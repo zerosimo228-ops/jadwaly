@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171b3b">
+<title>جدولي | تنظيم دروسك ومذاكرتك</title>
+<style>
+:root{--navy:#171b3b;--navy2:#252a55;--purple:#7564dc;--purple2:#eeeaff;--bg:#f5f6fc;--card:#fff;--text:#202342;--muted:#777b98;--line:#ececf5;--green:#168b68;--red:#d34c63;--shadow:0 12px 34px #20204b0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:var(--navy);color:white;padding:26px 18px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#9a8cff,#6353c9);display:grid;place-items:center;font-size:21px}.brand strong{font-size:19px}.brand small{display:block;color:#b9bbd6;margin-top:4px;font-size:11px}.nav{display:grid;gap:8px}.nav button{background:transparent;color:#c7c9df;text-align:right;padding:13px 14px;border-radius:12px;display:flex;align-items:center;gap:12px}.nav button.active,.nav button:hover{background:#ffffff18;color:white}.nav .ico{font-size:18px;width:22px;text-align:center}.side-note{margin-top:auto;background:#ffffff12;border:1px solid #ffffff1c;border-radius:16px;padding:15px;color:#d9daf0;font-size:12px;line-height:1.8}.side-note b{color:white;display:block;font-size:13px;margin-bottom:4px}
+main{flex:1;min-width:0;padding:30px 34px 50px;max-width:1500px;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:26px}.eyebrow{color:var(--purple);font-size:12px;font-weight:bold;margin-bottom:7px}.topbar h1{font-size:27px;margin:0;color:var(--navy)}.date{color:var(--muted);font-size:13px;margin-top:8px}.primary{background:var(--purple);color:white;border-radius:12px;padding:12px 17px;font-weight:bold;box-shadow:0 7px 18px #7564dc30}.primary:hover{background:#6553ce}.secondary{background:var(--purple2);color:#5e50c1;border-radius:10px;padding:10px 13px;font-weight:bold}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:22px}.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px}.stat-icon{width:46px;height:46px;border-radius:14px;background:#f0edff;display:grid;place-items:center;font-size:21px}.stat strong{font-size:25px;display:block;color:var(--navy)}.stat span{font-size:12px;color:var(--muted);display:block;margin-top:5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:21px;margin-bottom:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.panel-head h2{font-size:17px;margin:0;color:var(--navy)}.panel-head p{font-size:12px;color:var(--muted);margin:6px 0 0}.week{display:grid;grid-template-columns:repeat(7,minmax(105px,1fr));gap:9px;overflow-x:auto;padding-bottom:5px}.day{background:#fafaff;border:1px solid var(--line);border-radius:13px;min-height:185px;padding:10px}.day.today{border:1.5px solid #988be9;background:#f8f6ff}.day-name{font-size:12px;font-weight:bold;color:#555978;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:9px}.lesson{border-radius:9px;padding:9px;margin-bottom:7px;border-right:3px solid var(--purple);background:#eeeaff;font-size:11px;line-height:1.6;overflow-wrap:anywhere}.lesson b{display:block;font-size:12px;margin-bottom:3px}.lesson small{color:#65628a}.empty{color:#a0a2b7;font-size:11px;text-align:center;padding:28px 4px}.bottom-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.list{display:grid;gap:9px}.list-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px}.list-item b{font-size:13px}.list-item small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.actions{display:flex;gap:6px}.mini{background:#f3f2fb;color:#5f5a88;border-radius:8px;padding:7px 9px;font-size:11px}.mini.delete{background:#fff0f2;color:var(--red)}.notice{padding:11px 13px;border-radius:11px;background:#fff7e9;color:#946018;font-size:12px;margin-bottom:12px}.notice.good{background:#eaf8f2;color:#167554}.notice.bad{background:#fff0f2;color:#b33f55}.study-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:12px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:12px;color:#555978;font-weight:bold}.field input,.field select,.field textarea,.study-form input{width:100%;border:1px solid #e3e3ef;background:#fcfcff;border-radius:10px;padding:11px;color:var(--text);outline:none;min-width:0}.field input:focus,.field select:focus,.study-form input:focus{border-color:#9385e9;box-shadow:0 0 0 3px #7564dc16}.modal-backdrop{position:fixed;inset:0;background:#11142d88;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal-backdrop.show{display:flex}.modal{background:white;width:min(520px,100%);border-radius:20px;padding:22px;max-height:92vh;overflow:auto;box-shadow:0 25px 70px #10102c40}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{margin:0;font-size:19px;color:var(--navy)}.close{background:#f2f1f8;border-radius:9px;width:34px;height:34px;color:#666}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.modal-actions{display:flex;gap:9px;margin-top:16px}.modal-actions button{flex:1}.hidden{display:none!important}.tab{display:none}.tab.active{display:block}.mobile-nav{display:none}
+.plan-row{display:flex;align-items:flex-start;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;border-right:4px solid var(--purple);background:#fff}
+.plan-time{min-width:105px;font-size:12px;font-weight:bold;color:var(--navy);padding-top:2px}
+.plan-kind{font-size:10px;color:var(--muted);margin-top:4px}.plan-row.study{border-right-color:#7564dc;background:#faf9ff}.plan-row.lesson{border-right-color:#238caa;background:#f4fbfd}.plan-row.meal{border-right-color:#d58a35;background:#fffaf2}.plan-row.break{border-right-color:#329b78;background:#f3fbf7}.plan-title{font-size:13px;font-weight:bold}.plan-desc{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.6}
+@media(max-width:900px){.sidebar{width:205px}main{padding:24px 20px}.bottom-grid{grid-template-columns:1fr}.week{grid-template-columns:repeat(7,130px)}}
+@media(max-width:650px){.app{display:block}.sidebar{display:none}main{padding:20px 14px 90px}.topbar h1{font-size:22px}.topbar{align-items:flex-start}.primary{padding:10px 12px;font-size:12px}.stats{gap:8px}.stat{padding:12px 9px;gap:8px}.stat-icon{width:35px;height:35px;font-size:17px}.stat strong{font-size:20px}.stat span{font-size:10px}.panel{padding:15px}.mobile-nav{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:4}.mobile-nav button{background:transparent;color:#8889a4;font-size:10px;display:grid;gap:3px;justify-items:center;padding:5px 10px}.mobile-nav button.active{color:var(--purple);font-weight:bold}.mobile-nav span{font-size:18px}.study-form{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}}
+
+.subject-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.subject-card{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff}.subject-card strong{display:block;color:var(--navy);margin-bottom:5px}.subject-card small{color:var(--muted)}.progress-track{height:8px;background:#eeedf6;border-radius:20px;overflow:hidden;margin-top:9px}.progress-fill{height:100%;background:linear-gradient(90deg,#7564dc,#9b8df0);border-radius:20px}.tool-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.tool-row input,.tool-row select{border:1px solid #e3e3ef;border-radius:10px;padding:10px;background:#fff;min-width:0}.timer{font-size:36px;font-weight:bold;color:var(--navy);letter-spacing:1px;text-align:center;padding:8px}.muted-note{font-size:11px;color:var(--muted);line-height:1.8}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#f0edff;color:#6254c4;font-size:11px;font-weight:bold}
+@media(max-width:650px){.subject-grid{grid-template-columns:1fr}.tool-row>*{flex:1}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">✦</div><div><strong>جدولي</strong><small>نظّم وقتك وحقق هدفك</small></div></div>
+  <nav class="nav">
+    <button class="active" data-tab="home"><span class="ico">▦</span>الرئيسية</button>
+    <button data-tab="lessons"><span class="ico">◷</span>دروسي</button>
+    <button data-tab="study"><span class="ico">✎</span>مهام المذاكرة</button>
+    <button data-tab="planner"><span class="ico">🧭</span>منظّم يومي الذكي</button>
+    <button data-tab="subjects"><span class="ico">📘</span>خطة المواد</button>
+    <button data-tab="tools"><span class="ico">🧰</span>أدوات ونسخ احتياطي</button>
+  </nav>
+  <div class="side-note"><b>خطوة كل يوم ✨</b>نظّم دروسك، واستغل أوقات الفراغ، وخلي مذاكرتك أسهل.</div>
+</aside>
+<main>
+  <header class="topbar">
+    <div><div class="eyebrow">مساحتك لتنظيم يومك</div><h1 id="pageTitle">أهلاً بيك 👋</h1><div class="date" id="todayDate"></div></div>
+    <button class="primary" id="addLessonTop">＋ إضافة درس</button>
+  </header>
+  <section id="home" class="tab active">
+    <div class="stats">
+      <div class="stat"><div class="stat-icon">📚</div><div><strong id="statLessons">0</strong><span>درس مسجل</span></div></div>
+      <div class="stat"><div class="stat-icon">🗓️</div><div><strong id="statToday">0</strong><span>درس النهارده</span></div></div>
+      <div class="stat"><div class="stat-icon">⏳</div><div><strong id="statFree">—</strong><span>وقت فراغ اليوم</span></div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h2>جدول الأسبوع</h2><p>نظرة سريعة على مواعيد دروسك</p></div><button class="secondary" id="addLessonWeek">＋ درس جديد</button></div>
+      <div class="week" id="weekGrid"></div>
+    </div>
+    <div class="bottom-grid">
+      <div class="panel"><div class="panel-head"><div><h2>دروس النهارده</h2><p>مواعيدك خلال اليوم</p></div></div><div id="todayLessons" class="list"></div></div>
+      <div class="panel"><div class="panel-head"><div><h2>الأوقات المتاحة</h2><p>الفترات الفاضية بين دروسك اليوم</p></div></div><div id="freeTimes"></div></div>
+    </div>
+  </section>
+  <section id="lessons" class="tab">
+    <div class="panel"><div class="panel-head"><div><h2>كل الدروس</h2><p>ضيف وعدّل مواعيد حصصك في مكان واحد</p></div><button class="primary" id="addLessonList">＋ إضافة درس</button></div><div id="conflictNotice"></div><div id="allLessons" class="list"></div></div>
+  </section>
+  <section id="study" class="tab">
+    <div class="panel"><div class="panel-head"><div><h2>خطة المذاكرة</h2><p>اكتب المهام اللي عايز تخلصها وعلّم عليها لما تنتهي</p></div></div>
+      <form id="studyForm" class="study-form"><input id="studyInput" aria-label="مهمة المذاكرة" placeholder="مثلاً: حل 20 سؤال فيزياء" maxlength="100" required><input id="studySubject" aria-label="المادة" placeholder="المادة (اختياري)" maxlength="40"><button class="primary" type="submit">إضافة</button></form>
+      <div id="studyList" class="list"></div>
+    </div>
+  </section>
+  <section id="subjects" class="tab">
+    <div class="panel">
+      <div class="panel-head"><div><h2>خطة المواد والمذاكرة 🎯</h2><p>سجّل موادك وحدد مستواك فيها، والموقع يوزّع جلسات المذاكرة بأسماء المواد بدل جلسات عامة.</p></div></div>
+      <div class="field"><label for="schoolTrack">نوع الدراسة</label><select id="schoolTrack"><option value="عام">ثانوية عامة</option><option value="أزهر">ثانوية أزهرية</option></select></div>
+      <div class="notice">اختيارك لنوع الدراسة بيساعدك ترتّب المواد، لكن أنت اللي بتضيف المواد الفعلية حسب شعبتك وتخصصك؛ عشان المواد ممكن تختلف.</div>
+      <div class="form-grid">
+        <div class="field"><label for="newSubject">اسم المادة</label><input id="newSubject" maxlength="45" placeholder="مثلاً: الكيمياء أو الفقه"></div>
+        <div class="field"><label for="subjectLevel">مستواك في المادة</label><select id="subjectLevel"><option value="weak">محتاج تركيز أكتر</option><option value="medium" selected>متوسط</option><option value="strong">متمكن منها</option></select></div>
+        <div class="field"><label for="subjectSessions">جلسات مستهدفة أسبوعيًا</label><select id="subjectSessions"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div>
+        <div class="field"><label for="subjectGoal">هدفك في المادة (اختياري)</label><input id="subjectGoal" maxlength="90" placeholder="مثلاً: مراجعة الباب الأول وحل أسئلة"></div>
+      </div>
+      <button class="primary" id="addSubject">＋ إضافة المادة</button>
+    </div>
+    <div class="panel"><div class="panel-head"><div><h2>موادي وأولوياتي</h2><p>المواد الأضعف هتاخد أولوية أعلى في توزيع الجلسات.</p></div><span class="pill" id="subjectCount">0 مادة</span></div><div id="subjectList" class="subject-grid"></div></div>
+    <div class="panel"><div class="panel-head"><div><h2>إنجاز المذاكرة</h2><p>تابع المهام اللي خلصتها من إجمالي مهامك.</p></div></div><div id="progressSummary"></div></div>
+  </section>
+  <section id="tools" class="tab">
+    <div class="panel"><div class="panel-head"><div><h2>مؤقّت التركيز ⏱️</h2><p>جلسة تركيز قصيرة وبعدها راحة. تقدر توقفه أو تعيد تشغيله في أي وقت.</p></div></div>
+      <div class="timer" id="focusClock">25:00</div><div class="tool-row" style="justify-content:center"><button class="primary" id="timerStart">ابدأ</button><button class="secondary" id="timerPause">إيقاف مؤقت</button><button class="secondary" id="timerReset">إعادة</button><select id="timerMinutes" aria-label="مدة التركيز"><option value="25">25 دقيقة</option><option value="40">40 دقيقة</option><option value="50">50 دقيقة</option></select></div>
+      <p class="muted-note">المؤقّت بيشتغل طول ما الصفحة مفتوحة؛ مش تنبيه مضمون لو قفلت المتصفح. خد راحة لما تحتاج، واشرب مياه بانتظام.</p>
+    </div>
+    <div class="panel"><div class="panel-head"><div><h2>موعد امتحانك</h2><p>اختار تاريخًا عشان يظهرلك عدّاد تقريبي للأيام المتبقية.</p></div></div><div class="tool-row"><input id="examDate" type="date" aria-label="تاريخ الامتحان"><button class="secondary" id="saveExam">حفظ الموعد</button></div><div id="examCountdown" class="notice" style="margin-top:13px">لسه مفيش تاريخ امتحان متحدد.</div></div>
+    <div class="panel"><div class="panel-head"><div><h2>حماية بياناتك 💾</h2><p>اعمل نسخة احتياطية من الدروس والمهام والمواد والخطط، أو استرجع نسخة قديمة.</p></div></div><div class="tool-row"><button class="primary" id="exportBackup">⬇️ تنزيل نسخة احتياطية</button><label class="secondary" for="importBackup" style="cursor:pointer">⬆️ استرجاع نسخة</label><input id="importBackup" type="file" accept="application/json,.json" style="display:none"></div><p class="muted-note">الاسترجاع هيستبدل البيانات الحالية بالبيانات الموجودة في النسخة؛ نزّل نسخة من بياناتك الحالية الأول لو محتاج تحتفظ بيها.</p></div>
+  </section>
+  <section id="planner" class="tab">
+    <div class="panel">
+      <div class="panel-head"><div><h2>منظّم يومك الذكي ✨</h2><p>هنوزّع المذاكرة والراحة والوجبات حول دروسك المسجلة، من غير أي تداخل.</p></div></div>
+      <div class="notice good">الخطة اقتراح قابل للتعديل. اشرب مياه بانتظام، وخد استراحة أو ادخل الحمام وقت ما تحتاج؛ مش لازم تلتزم بوقت ثابت للحاجات دي.</div>
+      <div class="form-grid">
+        <div class="field"><label for="planStart">بداية يومك</label><input id="planStart" type="time" value="07:00"></div>
+        <div class="field"><label for="planEnd">نهاية يومك</label><input id="planEnd" type="time" value="23:00"></div>
+        <div class="field"><label for="breakfastAt">ميعاد الفطار التقريبي</label><input id="breakfastAt" type="time" value="08:00"></div>
+        <div class="field"><label for="lunchAt">ميعاد الغداء التقريبي</label><input id="lunchAt" type="time" value="14:00"></div>
+        <div class="field"><label for="dinnerAt">ميعاد العشاء التقريبي</label><input id="dinnerAt" type="time" value="20:00"></div>
+        <div class="field"><label for="studyLength">مدة جلسة المذاكرة</label><select id="studyLength"><option value="40">40 دقيقة</option><option value="50" selected>50 دقيقة</option><option value="60">ساعة</option></select></div>
+      </div>
+      <button class="primary" id="generatePlan">✨ رتّب يومي تلقائيًا</button>
+      <p class="date">الخطة بتعتمد على مواعيد الدروس المحفوظة في نفس المتصفح. لو غيّرت درس، اضغط ترتيب يومي مرة تانية.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h2>جدولك المقترح</h2><p>اختار يوم لمراجعة تفاصيله</p></div><select id="plannerDay" aria-label="اختيار اليوم" style="border:1px solid #e3e3ef;border-radius:10px;padding:9px;background:#fff"><option value="0">السبت</option><option value="1">الأحد</option><option value="2">الإثنين</option><option value="3">الثلاثاء</option><option value="4">الأربعاء</option><option value="5">الخميس</option><option value="6">الجمعة</option></select></div>
+      <div id="planSummary" class="notice">اضغط «رتّب يومي تلقائيًا» لإنشاء خطة تناسب دروسك.</div>
+      <div id="planTimeline" class="list"></div>
+    </div>
+  </section>
+</main>
+</div>
+<nav class="mobile-nav">
+<button class="active" data-tab="home"><span>▦</span>الرئيسية</button><button data-tab="lessons"><span>◷</span>دروسي</button><button data-tab="study"><span>✎</span>المهام</button><button data-tab="planner"><span>🧭</span>يومي</button><button data-tab="subjects"><span>📘</span>المواد</button><button data-tab="tools"><span>🧰</span>أدوات</button>
+</nav>
+<div class="modal-backdrop" id="lessonModal">
+<div class="modal">
+  <div class="modal-head"><h2 id="modalTitle">إضافة درس جديد</h2><button class="close" id="closeModal" aria-label="إغلاق">✕</button></div>
+  <form id="lessonForm">
+    <input type="hidden" id="lessonId">
+    <div class="form-grid">
+      <div class="field"><label for="subject">اسم المادة</label><input id="subject" required maxlength="40" placeholder="مثلاً: الرياضيات"></div>
+      <div class="field"><label for="teacher">اسم المدرس</label><input id="teacher" maxlength="50" placeholder="اسم المدرس"></div>
+      <div class="field"><label for="day">اليوم</label><select id="day"><option value="0">السبت</option><option value="1">الأحد</option><option value="2">الإثنين</option><option value="3">الثلاثاء</option><option value="4">الأربعاء</option><option value="5">الخميس</option><option value="6">الجمعة</option></select></div>
+      <div class="field"><label for="location">مكان الدرس</label><input id="location" maxlength="60" placeholder="اسم المكان أو أونلاين"></div>
+      <div class="field"><label for="start">وقت البداية</label><input id="start" type="time" required></div>
+      <div class="field"><label for="end">وقت النهاية</label><input id="end" type="time" required></div>
+    </div>
+    <div id="modalConflict"></div>
+    <div class="modal-actions"><button class="primary" type="submit">حفظ الدرس</button><button class="secondary" type="button" id="cancelModal">إلغاء</button></div>
+  </form>
+</div>
+</div>
+<script>
+const DAYS=['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+const COLORS=['#7564dc','#238caa','#d58a35','#329b78','#d05f85','#6379c8','#8b6a9f'];
+const $=id=>document.getElementById(id);
+let lessons=JSON.parse(localStorage.getItem('jadwaly_lessons')||'[]');
+let tasks=JSON.parse(localStorage.getItem('jadwaly_tasks')||'[]');
+let subjects=JSON.parse(localStorage.getItem('jadwaly_subjects')||'[]');
+const save=()=>{localStorage.setItem('jadwaly_lessons',JSON.stringify(lessons));localStorage.setItem('jadwaly_tasks',JSON.stringify(tasks));localStorage.setItem('jadwaly_subjects',JSON.stringify(subjects));};
+const mins=t=>{let [h,m]=t.split(':').map(Number);return h*60+m};
+const fmt=t=>{let [h,m]=t.split(':').map(Number),amp=h>=12?'م':'ص',hh=h%12||12;return `${hh}:${String(m).padStart(2,'0')} ${amp}`};
+const today=(new Date().getDay()+1)%7;
+$('todayDate').textContent=new Intl.DateTimeFormat('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());
+function overlaps(a,b){return a.day===b.day&&mins(a.start)<mins(b.end)&&mins(b.start)<mins(a.end)}
+function conflictsFor(item,ignoreId=''){return lessons.filter(x=>x.id!==ignoreId&&overlaps(x,item))}
+function lessonCard(l){let c=COLORS[l.day%COLORS.length];return `<div class="lesson" style="border-color:${c};background:${c}14"><b>${esc(l.subject)}</b><small>${fmt(l.start)} – ${fmt(l.end)}</small></div>`}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ $('statLessons').textContent=lessons.length;$('statToday').textContent=lessons.filter(x=>x.day===today).length;
+ let todayList=lessons.filter(x=>x.day===today).sort((a,b)=>a.start.localeCompare(b.start));
+ let total=0;todayList.forEach(x=>total+=mins(x.end)-mins(x.start));$('statFree').textContent=todayList.length?`${Math.max(0,Math.floor((16*60-total)/60))} س تقريبًا`:'اليوم فاضي';
+ $('weekGrid').innerHTML=DAYS.map((d,i)=>{let ls=lessons.filter(x=>x.day===i).sort((a,b)=>a.start.localeCompare(b.start));return `<div class="day ${i===today?'today':''}"><div class="day-name">${d}${i===today?' •':''}</div>${ls.length?ls.map(lessonCard).join(''):'<div class="empty">مفيش دروس</div>'}</div>`}).join('');
+ $('todayLessons').innerHTML=todayList.length?todayList.map(x=>`<div class="list-item"><div><b>${esc(x.subject)}</b><small>${fmt(x.start)} – ${fmt(x.end)}${x.teacher?' · '+esc(x.teacher):''}</small></div></div>`).join(''):'<div class="empty">مفيش دروس النهارده. يوم مناسب لترتيب مذاكرتك!</div>';
+ let gaps=[];let cursor=8*60;todayList.forEach(x=>{if(mins(x.start)>cursor)gaps.push([cursor,mins(x.start)]);cursor=Math.max(cursor,mins(x.end))});if(cursor<22*60)gaps.push([cursor,22*60]);
+ $('freeTimes').innerHTML=gaps.length?gaps.map(([a,b])=>`<div class="list-item"><div><b>${fmt(`${String(Math.floor(a/60)).padStart(2,'0')}:${String(a%60).padStart(2,'0')}`)} – ${fmt(`${String(Math.floor(b/60)).padStart(2,'0')}:${String(b%60).padStart(2,'0')}`)}</b><small>وقت متاح</small></div><span>✨</span></div>`).join(''):'<div class="empty">مفيش فترات فاضية واضحة</div>';
+ let sorted=[...lessons].sort((a,b)=>a.day-b.day||a.start.localeCompare(b.start));
+ $('allLessons').innerHTML=sorted.length?sorted.map(x=>`<div class="list-item"><div><b>${esc(x.subject)} <span style="color:#999;font-weight:normal">· ${DAYS[x.day]}</span></b><small>${fmt(x.start)} – ${fmt(x.end)}${x.teacher?' · '+esc(x.teacher):''}${x.location?' · '+esc(x.location):''}</small></div><div class="actions"><button class="mini" onclick="editLesson('${x.id}')">تعديل</button><button class="mini delete" onclick="deleteLesson('${x.id}')">حذف</button></div></div>`).join(''):'<div class="empty">لسه مفيش دروس مضافة. اضغط «إضافة درس» وابدأ.</div>';
+ let conflicts=[];for(let i=0;i<lessons.length;i++)for(let j=i+1;j<lessons.length;j++)if(overlaps(lessons[i],lessons[j]))conflicts.push([lessons[i],lessons[j]]);
+ $('conflictNotice').innerHTML=conflicts.length?`<div class="notice bad">⚠️ عندك ${conflicts.length} تعارض في المواعيد. راجع الدروس المتداخلة.</div>`:'<div class="notice good">✓ مواعيدك مفيهاش تعارض حاليًا.</div>';
+ $('studyList').innerHTML=tasks.length?tasks.map(t=>`<div class="list-item"><label style="display:flex;align-items:center;gap:10px;flex:1"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')" style="width:18px;height:18px;accent-color:#7564dc"><span><b style="${t.done?'text-decoration:line-through;color:#999':''}">${esc(t.title)}</b><small>${esc(t.subject||'مهمة مذاكرة')}</small></span></label><button class="mini delete" onclick="deleteTask('${t.id}')">حذف</button></div>`).join(''):'<div class="empty">مفيش مهام لسه. اكتب أول مهمة مذاكرة ليك.</div>';
+ renderSubjects();
+}
+function openModal(l){$('lessonModal').classList.add('show');$('lessonId').value=l?.id||'';$('modalTitle').textContent=l?'تعديل الدرس':'إضافة درس جديد';$('subject').value=l?.subject||'';$('teacher').value=l?.teacher||'';$('day').value=l?.day??today;$('location').value=l?.location||'';$('start').value=l?.start||'16:00';$('end').value=l?.end||'17:00';$('modalConflict').innerHTML='';}
+function closeModal(){$('lessonModal').classList.remove('show')}
+['addLessonTop','addLessonWeek','addLessonList'].forEach(id=>$(id).onclick=()=>openModal());
+$('closeModal').onclick=$('cancelModal').onclick=closeModal;
+$('lessonModal').addEventListener('click',e=>{if(e.target===$('lessonModal'))closeModal()});
+$('lessonForm').onsubmit=e=>{e.preventDefault();let id=$('lessonId').value;let l={id:id||String(Date.now()),subject:$('subject').value.trim(),teacher:$('teacher').value.trim(),day:Number($('day').value),location:$('location').value.trim(),start:$('start').value,end:$('end').value};if(!l.subject||!l.start||!l.end)return;if(mins(l.end)<=mins(l.start)){$('modalConflict').innerHTML='<div class="notice bad">وقت النهاية لازم يكون بعد وقت البداية.</div>';return}let c=conflictsFor(l,id);if(c.length){$('modalConflict').innerHTML=`<div class="notice bad">⚠️ فيه تعارض مع درس ${esc(c[0].subject)} في نفس اليوم. غيّر الموعد قبل الحفظ.</div>`;return}if(id)lessons=lessons.map(x=>x.id===id?l:x);else lessons.push(l);save();render();closeModal()};
+window.editLesson=id=>openModal(lessons.find(x=>x.id===id));
+window.deleteLesson=id=>{if(confirm('متأكد إنك عايز تحذف الدرس؟')){lessons=lessons.filter(x=>x.id!==id);save();render()}};
+$('studyForm').onsubmit=e=>{e.preventDefault();let title=$('studyInput').value.trim();if(!title)return;tasks.push({id:String(Date.now()),title,subject:$('studySubject').value.trim(),done:false});$('studyInput').value='';$('studySubject').value='';save();render()};
+window.toggleTask=id=>{tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);save();render()};
+window.deleteTask=id=>{tasks=tasks.filter(t=>t.id!==id);save();render()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));$(b.dataset.tab).classList.add('active');document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===b.dataset.tab));$('pageTitle').textContent=({home:'أهلاً بيك 👋',lessons:'دروسك كلها',study:'مهام مذاكرتك',planner:'منظّم يومك الذكي',subjects:'خطة المواد',tools:'أدواتك الذكية'})[b.dataset.tab]}));
+
+let generatedPlans=JSON.parse(localStorage.getItem('jadwaly_plans')||'{}');
+let plannerSettings=JSON.parse(localStorage.getItem('jadwaly_plan_settings')||'null')||{start:'07:00',end:'23:00',breakfast:'08:00',lunch:'14:00',dinner:'20:00',length:50};
+function savePlanner(){localStorage.setItem('jadwaly_plans',JSON.stringify(generatedPlans));localStorage.setItem('jadwaly_plan_settings',JSON.stringify(plannerSettings));}
+function timeText(n){let h=Math.floor(n/60),m=n%60;return fmt(`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`)}
+function addPlanBlock(arr,start,duration,type,title,desc=''){arr.push({start,end:start+duration,type,title,desc})}
+function generateDayPlan(day){
+ const start=mins(plannerSettings.start),end=mins(plannerSettings.end),length=Number(plannerSettings.length);
+ if(end<=start)return null;
+ let blocks=lessons.filter(x=>x.day===day).map(x=>({start:mins(x.start),end:mins(x.end),type:'lesson',title:'درس: '+x.subject,desc:(x.teacher?'المدرس: '+x.teacher+' · ':'')+(x.location||'')})).filter(x=>x.end>start&&x.start<end);
+ // Meals are suggested at user-selected times, and moved to the nearest available slot if a lesson overlaps.
+ const meals=[['الفطار',plannerSettings.breakfast,25],['الغداء',plannerSettings.lunch,40],['العشاء',plannerSettings.dinner,30]];
+ meals.forEach(([name,t,dur])=>{
+   let target=mins(t); if(target<start||target+dur>end)return;
+   let candidates=[target,target+30,target-30,target+60,target-60];
+   let chosen=candidates.find(s=>s>=start&&s+dur<=end&&!blocks.some(b=>s<b.end&&s+dur>b.start));
+   if(chosen!==undefined)addPlanBlock(blocks,chosen,dur,'meal',name,'وجبة ووقت هادي بعيد عن المذاكرة');
+ });
+ blocks.sort((a,b)=>a.start-b.start);
+ let out=[],cursor=start,studyCount=0;
+ function chooseSubject(){if(!subjects.length)return 'جلسة مذاكرة';let weighted=[];subjects.forEach(x=>{let n=(x.level==='weak'?3:x.level==='medium'?2:1)*Number(x.sessions||1);for(let k=0;k<n;k++)weighted.push(x.name)});let pick=weighted[(studyCount*7+day*3)%weighted.length];return pick||subjects[0].name;}
+ function fillGap(a,b){
+   let pos=a;
+   while(b-pos>=25){
+     let remain=b-pos;
+     if(remain>=length+10){
+       studyCount++;let chosen=chooseSubject();let info=subjects.find(x=>x.name===chosen);addPlanBlock(out,pos,length,'study','مذاكرة '+chosen,(info&&info.goal?'الهدف: '+info.goal+' · ':'')+'ابدأ بمراجعة سريعة ثم حل أسئلة وتأكد من فهمك');
+       pos+=length;
+       let rest=Math.min(studyCount%2===0?25:10,b-pos);
+       if(rest>=8){addPlanBlock(out,pos,rest,'break',studyCount%2===0?'راحة أطول':'راحة قصيرة','قوم اتحرك، اشرب مياه، وادخل الحمام لو محتاج');pos+=rest;}
+     }else{
+       let d=remain>=35?Math.min(30,remain):remain;
+       if(d>=20)addPlanBlock(out,pos,d,'rest','راحة / وقت شخصي','ممكن تتمشى شوية أو تجهّز حاجتك');
+       break;
+     }
+   }
+ }
+ blocks.forEach(b=>{
+   if(b.start>cursor)fillGap(cursor,b.start);
+   out.push(b);cursor=Math.max(cursor,b.end);
+ });
+ if(cursor<end)fillGap(cursor,end);
+ out.sort((a,b)=>a.start-b.start);
+ return out;
+}
+function generateAllPlans(){
+ plannerSettings={start:$('planStart').value,end:$('planEnd').value,breakfast:$('breakfastAt').value,lunch:$('lunchAt').value,dinner:$('dinnerAt').value,length:$('studyLength').value};
+ if(mins(plannerSettings.end)<=mins(plannerSettings.start)){alert('نهاية اليوم لازم تكون بعد بدايته.');return;}
+ generatedPlans={};DAYS.forEach((_,i)=>generatedPlans[i]=generateDayPlan(i));savePlanner();renderPlanner();
+}
+function renderPlanner(){
+ const day=Number($('plannerDay').value),plan=generatedPlans[day];
+ if(!plan){$('planSummary').textContent='لسه مفيش خطة لليوم ده. اضغط ترتيب يومي تلقائيًا.';$('planTimeline').innerHTML='';return;}
+ const counts={study:plan.filter(x=>x.type==='study').length,lesson:plan.filter(x=>x.type==='lesson').length};
+ $('planSummary').textContent=`خطة ${DAYS[day]}: ${counts.lesson} درس مسجل و${counts.study} جلسة مذاكرة مقترحة. تقدر تغيّر أوقاتك وتعيد إنشاء الخطة في أي وقت.`;
+ const labels={study:'مذاكرة',lesson:'درس مسجل',meal:'وجبة',break:'استراحة',rest:'وقت مرن'};
+ $('planTimeline').innerHTML=plan.length?plan.map(x=>`<div class="plan-row ${x.type}"><div class="plan-time">${timeText(x.start)} – ${timeText(x.end)}<div class="plan-kind">${labels[x.type]}</div></div><div><div class="plan-title">${esc(x.title)}</div><div class="plan-desc">${esc(x.desc)}</div></div></div>`).join(''):'<div class="empty">مفيش فترات داخل الوقت المحدد.</div>';
+}
+$('generatePlan').addEventListener('click',generateAllPlans);
+$('plannerDay').addEventListener('change',renderPlanner);
+$('planStart').value=plannerSettings.start;$('planEnd').value=plannerSettings.end;$('breakfastAt').value=plannerSettings.breakfast;$('lunchAt').value=plannerSettings.lunch;$('dinnerAt').value=plannerSettings.dinner;$('studyLength').value=String(plannerSettings.length);
+
+
+// إدارة المواد وتوزيع الأولويات
+function renderSubjects(){
+ const box=$('subjectList');if(!box)return;
+ $('subjectCount').textContent=subjects.length+' مادة';
+ box.innerHTML=subjects.length?subjects.map((x,i)=>`<div class="subject-card"><strong>${esc(x.name)}</strong><small>${x.level==='weak'?'محتاج تركيز أكتر':x.level==='medium'?'مستوى متوسط':'متمكن'} · ${x.sessions} جلسة أسبوعيًا</small>${x.goal?`<p class="muted-note">${esc(x.goal)}</p>`:''}<button class="mini delete" onclick="removeSubject(${i})">حذف المادة</button></div>`).join(''):'<div class="empty">أضف موادك عشان الموقع يوزّع جلسات المذاكرة عليها.</div>';
+ let done=tasks.filter(t=>t.done).length,total=tasks.length,pct=total?Math.round(done/total*100):0;
+ $('progressSummary').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px"><b>${done} من ${total} مهمة مكتملة</b><strong>${pct}%</strong></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><p class="muted-note">كل ما تضيف مهام مذاكرة وتعلّم عليها بعد الإنجاز، النسبة دي هتتحدّث تلقائيًا.</p>`;
+}
+$('addSubject').addEventListener('click',()=>{let name=$('newSubject').value.trim();if(!name){alert('اكتب اسم المادة الأول.');return}if(subjects.some(x=>x.name.toLowerCase()===name.toLowerCase())){alert('المادة دي مضافة بالفعل.');return}subjects.push({name,level:$('subjectLevel').value,sessions:Number($('subjectSessions').value),goal:$('subjectGoal').value.trim()});$('newSubject').value='';$('subjectGoal').value='';save();renderSubjects();});
+window.removeSubject=i=>{if(confirm('تحذف المادة من قائمة الأولويات؟')){subjects.splice(i,1);save();renderSubjects()}};
+$('schoolTrack').value=localStorage.getItem('jadwaly_track')||'عام';$('schoolTrack').addEventListener('change',e=>localStorage.setItem('jadwaly_track',e.target.value));
+// مؤقت تركيز
+let timerRemaining=1500,timerHandle=null;
+function showTimer(){let m=Math.floor(timerRemaining/60),sec=timerRemaining%60;$('focusClock').textContent=String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')}
+$('timerMinutes').addEventListener('change',()=>{clearInterval(timerHandle);timerHandle=null;timerRemaining=Number($('timerMinutes').value)*60;showTimer()});
+$('timerStart').addEventListener('click',()=>{if(timerHandle)return;timerHandle=setInterval(()=>{timerRemaining--;showTimer();if(timerRemaining<=0){clearInterval(timerHandle);timerHandle=null;alert('انتهت جلسة التركيز! خد راحة مناسبة.')}},1000)});
+$('timerPause').addEventListener('click',()=>{clearInterval(timerHandle);timerHandle=null});
+$('timerReset').addEventListener('click',()=>{clearInterval(timerHandle);timerHandle=null;timerRemaining=Number($('timerMinutes').value)*60;showTimer()});showTimer();
+// عداد الامتحان
+function updateExam(){let d=localStorage.getItem('jadwaly_exam_date');if(d){$('examDate').value=d;let diff=Math.ceil((new Date(d+'T00:00:00')-new Date(new Date().toDateString()))/86400000);$('examCountdown').textContent=diff>0?'متبقي '+diff+' يوم على الموعد اللي اخترته.':diff===0?'الموعد اللي اخترته هو النهارده.':'التاريخ اللي اخترته عدى؛ حدّثه لو محتاج.'}}
+$('saveExam').addEventListener('click',()=>{let d=$('examDate').value;if(!d){alert('اختار تاريخ الأول.');return}localStorage.setItem('jadwaly_exam_date',d);updateExam()});updateExam();
+// نسخ احتياطي واسترجاع كل بيانات جدولي
+$('exportBackup').addEventListener('click',()=>{let data={version:2,createdAt:new Date().toISOString(),lessons,tasks,subjects,plans:generatedPlans,plannerSettings,track:localStorage.getItem('jadwaly_track')||'عام',examDate:localStorage.getItem('jadwaly_exam_date')||''};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='jadwaly-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url)});
+$('importBackup').addEventListener('change',async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!data||!Array.isArray(data.lessons)||!Array.isArray(data.tasks))throw new Error('bad');if(!confirm('هيتم استبدال بيانات الموقع الحالية بالنسخة دي. متأكد؟'))return;lessons=data.lessons;tasks=data.tasks;subjects=Array.isArray(data.subjects)?data.subjects:[];generatedPlans=data.plans&&typeof data.plans==='object'?data.plans:{};if(data.plannerSettings)plannerSettings=data.plannerSettings;localStorage.setItem('jadwaly_track',data.track||'عام');if(data.examDate)localStorage.setItem('jadwaly_exam_date',data.examDate);save();savePlanner();render();renderPlanner();renderSubjects();updateExam();$('schoolTrack').value=data.track||'عام';alert('تم استرجاع النسخة الاحتياطية بنجاح.')}catch(err){alert('الملف مش نسخة احتياطية صحيحة من جدولي.')}finally{e.target.value=''}});
+
+render();
+renderPlanner();
+</script>
+</body>
+</html>
