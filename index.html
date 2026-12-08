@@ -112,6 +112,27 @@ button{transition:filter .18s ease,transform .18s ease,background .18s ease}butt
 .ref-daily-top{display:grid;grid-template-columns:.9fr 1.2fr 1.25fr;gap:8px;margin:10px 0}.ref-daily-top .paper-box{min-height:76px}.ref-daily-main{display:grid;grid-template-columns:1.25fr .9fr;gap:9px}.ref-daily-main>section{min-height:270px}.ref-daily-main aside{display:grid;gap:8px;align-content:start}.ref-daily-main aside .paper-box{min-height:78px}.ref-daily-bottom{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;margin-top:9px}.ref-daily-bottom .paper-box{min-height:112px}.ref-daily-reward{margin-top:9px;padding:10px;border-radius:10px;background:#fff8e9;border:1px dashed var(--accent);text-align:center;font-weight:800}.ref-daily-banner{display:flex;justify-content:space-between;align-items:center;background:color-mix(in srgb,var(--accent),white 84%);padding:10px 15px;border-radius:14px}.ref-daily-banner>span{font-size:28px}.ref-daily-banner div{text-align:center}.ref-daily-banner b{display:block;font-size:23px}.ref-daily-banner small{display:block;font-size:10px;margin-top:3px}
 @media(max-width:560px){.ref-daily-top{grid-template-columns:1fr 1fr}.ref-daily-main{grid-template-columns:1fr}.ref-daily-bottom{grid-template-columns:1fr 1fr}.ref-daily-bottom .paper-box:last-child{grid-column:1/-1}}
 
+
+/* نافذة دعم المطوّر */
+.support-trigger{border:1px solid #e8e2ff!important;color:#5e50c1!important}
+.support-modal{width:min(560px,100%)}
+.support-subtitle{margin:7px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
+.support-thanks{padding:13px;border-radius:12px;background:#f5f2ff;color:#51458e;font-size:12px;line-height:1.8;margin-bottom:14px}
+.support-methods{display:grid;gap:9px}
+.support-method{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--bg);min-width:0}
+.support-method-icon{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:var(--purple2);display:grid;place-items:center;font-size:19px}
+.support-method-info{display:grid;gap:4px;min-width:0;flex:1}
+.support-method-info strong{font-size:13px;color:var(--text)}
+.support-method-info small{font-size:10px;color:var(--muted)}
+.support-method-info bdi{font-size:11px;font-weight:bold;color:var(--purple);overflow-wrap:anywhere}
+.support-action{flex:0 0 auto;text-decoration:none;text-align:center;background:var(--purple);color:white;border-radius:9px;padding:9px 10px;font-size:10px;font-weight:bold}
+button.support-action{border:0;cursor:pointer}
+.support-footnote{font-size:10px;line-height:1.8;color:var(--muted);margin:13px 0 4px}
+.support-status{font-size:11px;color:var(--green);min-height:16px}
+.dark .support-thanks{background:#302b50;color:#e7e1ff}
+.dark .support-method{background:#191d33;border-color:#303550}
+@media(max-width:480px){.support-method{flex-wrap:wrap}.support-method-info{min-width:calc(100% - 60px)}.support-action{margin-right:51px}.support-modal{padding:17px}}
+
 </style>
 </head>
 <body>
@@ -152,7 +173,7 @@ button{transition:filter .18s ease,transform .18s ease,background .18s ease}butt
 <main>
   <header class="topbar">
     <div><div class="eyebrow">مساحتك لتنظيم يومك</div><h1 id="pageTitle">أهلاً بيك 👋</h1><div class="date" id="todayDate"></div></div>
-    <div class="top-actions"><input id="globalSearch" class="global-search" type="search" placeholder="بحث عن مادة أو درس أو مهمة..." aria-label="بحث"><button class="secondary" id="themeToggle" type="button" aria-label="تغيير المظهر">🌙 المظهر الداكن</button><button class="secondary" id="soundToggle" type="button" aria-pressed="true" aria-label="تشغيل أو إيقاف صوت الأزرار">🔊 الصوت يعمل</button><button class="secondary" id="printWeek" type="button">🖨️ طباعة الجدول</button><button class="primary" id="addLessonTop">＋ إضافة درس</button></div>
+    <div class="top-actions"><input id="globalSearch" class="global-search" type="search" placeholder="بحث عن مادة أو درس أو مهمة..." aria-label="بحث"><button class="secondary" id="themeToggle" type="button" aria-label="تغيير المظهر">🌙 المظهر الداكن</button><button class="secondary" id="soundToggle" type="button" aria-pressed="true" aria-label="تشغيل أو إيقاف صوت الأزرار">🔊 الصوت يعمل</button><button class="secondary" id="printWeek" type="button">🖨️ طباعة الجدول</button><button class="secondary support-trigger" id="supportOpen" type="button">❤️ دعم المطوّر</button><button class="primary" id="addLessonTop">＋ إضافة درس</button></div>
   </header>
   <div id="searchResults" class="search-results hidden"></div>
   <section id="home" class="tab active">
@@ -289,6 +310,35 @@ button{transition:filter .18s ease,transform .18s ease,background .18s ease}butt
     <button type="button" data-tab="calendar"><span>📅</span>التقويم</button>
     <button type="button" data-tab="notes"><span>🗒️</span>الملاحظات</button>
     <button type="button" data-tab="tools"><span>🧰</span>الأدوات والنسخ الاحتياطي</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="supportModal" role="dialog" aria-modal="true" aria-labelledby="supportTitle">
+  <div class="modal support-modal">
+    <div class="modal-head">
+      <div><h2 id="supportTitle">ساهم في تطوير جدولي بلس ❤️</h2><p class="support-subtitle">دعمك اختياري وبيساعدنا نطوّر الموقع ونضيف مميزات جديدة.</p></div>
+      <button class="close" id="supportClose" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="support-thanks">شكرًا لاستخدامك جدولي بلس. كل مساهمة، مهما كان مبلغها، محل تقدير ❤️</div>
+    <div class="support-methods">
+      <section class="support-method">
+        <div class="support-method-icon">💜</div>
+        <div class="support-method-info"><strong>InstaPay</strong><small>اضغط لفتح رابط التحويل</small><bdi>eslammostafa1417@instapay</bdi></div>
+        <a class="support-action" href="https://ipn.eg/S/eslammostafa1417/instapay/0o6i5V" target="_blank" rel="noopener noreferrer">فتح InstaPay ↗</a>
+      </section>
+      <section class="support-method">
+        <div class="support-method-icon">💳</div>
+        <div class="support-method-info"><strong>Telda</strong><small>حوّل إلى الرقم التالي</small><bdi>201042069518</bdi></div>
+        <button class="support-action copy-support" type="button" data-copy="201042069518">نسخ الرقم</button>
+      </section>
+      <section class="support-method">
+        <div class="support-method-icon">📱</div>
+        <div class="support-method-info"><strong>Vodafone Cash</strong><small>حوّل إلى رقم المحفظة التالي</small><bdi>201042069518</bdi></div>
+        <button class="support-action copy-support" type="button" data-copy="201042069518">نسخ الرقم</button>
+      </section>
+    </div>
+    <p class="support-footnote">اختار وسيلة الدفع المناسبة، وأدخل المبلغ بنفسك داخل تطبيق الدفع. الموقع لا يسحب أي أموال ولا يؤكد وصول التحويل تلقائيًا.</p>
+    <div class="support-status" id="supportStatus" role="status" aria-live="polite"></div>
   </div>
 </div>
 <nav class="mobile-nav" aria-label="التنقل الرئيسي">
@@ -951,6 +1001,34 @@ render();renderPlanner();renderSubjects();renderExams();renderGrades();renderNot
 
  chosen=0;renderGrid();renderPreview();
 })();
+
+// Support the developer: open the payment panel and copy transfer details.
+(function(){
+ const modal=document.getElementById('supportModal');
+ const open=document.getElementById('supportOpen');
+ const close=document.getElementById('supportClose');
+ const status=document.getElementById('supportStatus');
+ if(!modal||!open||!close)return;
+ const hide=()=>modal.classList.remove('show');
+ open.addEventListener('click',()=>{modal.classList.add('show');status.textContent='';});
+ close.addEventListener('click',hide);
+ modal.addEventListener('click',e=>{if(e.target===modal)hide();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('show'))hide();});
+ modal.querySelectorAll('.copy-support').forEach(btn=>btn.addEventListener('click',async()=>{
+   const value=btn.getAttribute('data-copy')||'';
+   try{
+     if(navigator.clipboard&&window.isSecureContext) await navigator.clipboard.writeText(value);
+     else{
+       const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';
+       document.body.appendChild(field);field.select();
+       const copied=document.execCommand('copy');field.remove();
+       if(!copied)throw new Error('copy unavailable');
+     }
+     status.textContent='تم نسخ الرقم. افتح تطبيق الدفع وأكمل التحويل بنفسك.';
+   }catch(err){status.textContent='تعذر النسخ تلقائيًا. يمكنك تحديد الرقم ونسخه يدويًا.';}
+ }));
+})();
+
 </script>
 </body>
 </html>
