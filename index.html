@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#171b3b">
-<title>جدولي | تنظيم دروسك ومذاكرتك</title>
+<title>جدولي بلس | منظّم دراستك</title>
 <style>
 :root{--navy:#171b3b;--navy2:#252a55;--purple:#7564dc;--purple2:#eeeaff;--bg:#f5f6fc;--card:#fff;--text:#202342;--muted:#777b98;--line:#ececf5;--green:#168b68;--red:#d34c63;--shadow:0 12px 34px #20204b0d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
@@ -135,7 +135,37 @@ button.support-action{border:0;cursor:pointer}
 
 .help-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.help-guide-grid article{padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--card)}.help-guide-grid b{color:var(--navy);font-size:13px}.help-guide-grid p{font-size:12px;line-height:1.8;color:var(--muted);margin:7px 0 0}
 @media(max-width:650px){.help-guide-grid{grid-template-columns:1fr}}
+
+/* Jadwaly Plus — Premium Android app skin */
+:root{--navy:#100d2b;--navy2:#1b1640;--purple:#9562ff;--purple2:#2a1d50;--bg:#0c0a20;--card:#171332;--text:#f6f2ff;--muted:#aaa2c9;--line:#30265a;--green:#37c978;--red:#ff6686;--shadow:0 14px 36px #05031270;color-scheme:dark}
+html{background:var(--bg)} body{background:radial-gradient(ellipse at 50% -15%,#39206b 0,transparent 42%),var(--bg);color:var(--text);padding-top:env(safe-area-inset-top);font-family:system-ui,Tahoma,Arial,sans-serif}
+.app{background:transparent}.sidebar{background:linear-gradient(180deg,#171033,#100d2b);border-left:1px solid #33245f}.brand-mark{background:linear-gradient(135deg,#c7a4ff,#762cff);box-shadow:0 0 25px #8b43ff65}.brand small{color:#c2b7e5}
+main{padding:clamp(16px,3vw,34px);padding-bottom:calc(100px + env(safe-area-inset-bottom))}.topbar{margin-bottom:22px}.topbar h1{color:#fff;letter-spacing:-.4px}
+.tab{animation:appPageIn .24s ease both}@keyframes appPageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.stat,.panel,.card,.lesson,.task,.note-card,.exam-card,.grade-card,.tool-card,.subject-card,.calendar-card,.planner-card,.print-card,.modal,.modal-backdrop .modal,.welcome-card{background:linear-gradient(145deg,#201944,#15112f)!important;color:var(--text)!important;border:1px solid #493575!important;box-shadow:var(--shadow)}
+.stat strong,.panel h2,.panel h3,.card h3{color:#fff}.stat small,.muted,.hint,.panel p{color:var(--muted)}
+button.primary,.primary,.welcome-enter{background:linear-gradient(100deg,#7a35e8,#b45bff)!important;color:#fff!important;border:1px solid #c28cff55!important;box-shadow:0 8px 24px #8c35ff3d;border-radius:15px}
+button:not(.primary):not(.close):not(.mobile-nav button),.more-menu-grid button{border-color:#47356f}
+input,select,textarea{background:#100d28!important;color:#fff!important;border:1px solid #4a3975!important;border-radius:12px}input::placeholder,textarea::placeholder{color:#8f86ad}
+.sidebar .nav button{color:#c8bee7}.sidebar .nav button.active,.sidebar .nav button:hover{background:linear-gradient(90deg,#8b42e833,#ffffff08);color:#fff;border:1px solid #8b56df55}
+.mobile-nav{z-index:30;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;max-width:620px;margin:auto;padding:8px 5px;border:1px solid #4b3675;border-radius:23px;background:#17112feF;box-shadow:0 10px 35px #03020cbb;backdrop-filter:blur(18px);display:flex;justify-content:space-around;gap:1px}
+.mobile-nav button{flex:1;min-width:0;padding:8px 2px;border-radius:15px;background:transparent;color:#a99dc9;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}.mobile-nav button span{font-size:19px}.mobile-nav button.active{background:linear-gradient(180deg,#8d4aff44,#8d4aff12);color:#fff;box-shadow:inset 0 0 0 1px #a56aff55}
+.mobile-more-menu{background:#191332;border-color:#594184;box-shadow:0 20px 55px #000b}.more-menu-head{color:#fff}.more-menu-head span{color:#b2a7ce}.more-menu-grid button{background:#211a41;color:#f6f0ff;border:1px solid #493575}.more-download-link{display:flex;align-items:center;gap:9px;padding:12px 10px;margin-top:8px;border:1px solid #8e5bea77;border-radius:13px;background:linear-gradient(100deg,#5625a5,#28164e);color:#fff;text-decoration:none;font-size:12px}.more-download-link span{font-size:19px}.more-download-link small{margin-right:auto;color:#d4c0ff;font-size:10px}
+.modal-backdrop{background:#070515d9;backdrop-filter:blur(7px)}.modal{border-radius:22px}.modal-head{border-color:var(--line)}.close{background:#342454;color:#fff}
+.week-day,.day-card,.calendar-day,.template-card,.print-template{background:#1b1638!important;border-color:#403064!important;color:#f6f2ff!important}
+.badge,.pill,.tag{border-color:#62458d}
+.welcome-screen{background:radial-gradient(circle at 50% 35%,#4a1d82 0,transparent 36%),radial-gradient(circle at 15% 85%,#3a176c 0,transparent 30%),linear-gradient(145deg,#09071d,#171039 58%,#24134b)}.welcome-card{background:#17112fe8!important;border-color:#8b59d977!important;backdrop-filter:blur(20px)}.welcome-mark{box-shadow:0 0 32px #a14cff88}
+#jadwalyHelpBox{background:#191332;border:1px solid #5b4387;color:#fff;box-shadow:0 15px 45px #0009}#jadwalyHelpBox input{background:#100d28;color:#fff}
+@media(max-width:650px){main{padding:17px 13px calc(108px + env(safe-area-inset-bottom))}.topbar{align-items:center}.topbar h1{font-size:21px}.mobile-nav{display:flex}.stats{gap:9px}.stat{border-radius:17px!important}.panel{border-radius:19px!important}.more-menu-grid{gap:9px}.more-menu-grid button{min-height:48px}}
+@media(min-width:651px){.mobile-nav{display:none}}
+
 </style>
+
+<meta name="theme-color" content="#100d2b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 <div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
@@ -352,6 +382,7 @@ button.support-action{border:0;cursor:pointer}
     <button type="button" data-tab="notes"><span>🗒️</span>الملاحظات</button>
     <button type="button" data-tab="tools"><span>🧰</span>الأدوات والنسخ الاحتياطي</button>
     <button type="button" data-tab="helpGuide"><span>❔</span>شرح الموقع</button>
+    <a class="more-download-link" href="download.html"><span>📲</span>تحميل التطبيق <small>نسخة أندرويد</small></a>
   </div>
 </div>
 
