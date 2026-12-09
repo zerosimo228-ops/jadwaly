@@ -1,0 +1,3 @@
+APK NOT BUILT IN THIS ENVIRONMENT.
+Reason: Android SDK and Gradle are not installed; npm dependency installation timed out.
+The project source and Android Gradle scaffold are included for build on an Android Studio machine.
