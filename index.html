@@ -133,6 +133,8 @@ button.support-action{border:0;cursor:pointer}
 .dark .support-method{background:#191d33;border-color:#303550}
 @media(max-width:480px){.support-method{flex-wrap:wrap}.support-method-info{min-width:calc(100% - 60px)}.support-action{margin-right:51px}.support-modal{padding:17px}}
 
+.help-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.help-guide-grid article{padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--card)}.help-guide-grid b{color:var(--navy);font-size:13px}.help-guide-grid p{font-size:12px;line-height:1.8;color:var(--muted);margin:7px 0 0}
+@media(max-width:650px){.help-guide-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -142,7 +144,7 @@ button.support-action{border:0;cursor:pointer}
     <div class="welcome-mark">✦</div>
     <div class="welcome-overline">أهلاً بيك في مساحتك الجديدة</div>
     <h1 id="welcomeTitle">جدولي</h1>
-    <p class="welcome-quote">مش لازم تنجز كل حاجة مرة واحدة؛<br>كل خطوة صغيرة ومنتظمة بتقرّبك من هدفك.</p>
+    <p class="welcome-quote">اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحَزن إذا شئت سهلاً.<br><br>مش لازم تنجز كل حاجة مرة واحدة؛<br>كل خطوة صغيرة ومنتظمة بتقرّبك من هدفك.</p>
     <div class="welcome-points"><span>📚 دروسك</span><span>🎯 خطتك</span><span>✨ إنجازك</span></div>
     <button class="welcome-enter" id="enterApp" type="button">اضغط هنا وابدأ <span>←</span></button>
     <small class="welcome-foot">رتّب وقتك بطريقتك، وخلي البداية أسهل.</small>
@@ -167,16 +169,35 @@ button.support-action{border:0;cursor:pointer}
     <div class="nav-label">أدوات إضافية</div>
     <button data-tab="tools"><span class="ico">🧰</span>الأدوات والنسخ الاحتياطي</button>
     <button data-tab="notes"><span class="ico">🗒️</span>دفتر الملاحظات</button>
+    <button data-tab="helpGuide"><span class="ico">❔</span>شرح استخدام الموقع</button>
   </nav>
   <div class="side-note"><b>خطوة كل يوم ✨</b>نظّم دروسك، واستغل أوقات الفراغ، وخلي مذاكرتك أسهل.</div>
 </aside>
 <main>
   <header class="topbar">
     <div><div class="eyebrow">مساحتك لتنظيم يومك</div><h1 id="pageTitle">أهلاً بيك 👋</h1><div class="date" id="todayDate"></div></div>
-    <div class="top-actions"><input id="globalSearch" class="global-search" type="search" placeholder="بحث عن مادة أو درس أو مهمة..." aria-label="بحث"><button class="secondary" id="themeToggle" type="button" aria-label="تغيير المظهر">🌙 المظهر الداكن</button><button class="secondary" id="soundToggle" type="button" aria-pressed="true" aria-label="تشغيل أو إيقاف صوت الأزرار">🔊 الصوت يعمل</button><button class="secondary" id="printWeek" type="button">🖨️ طباعة الجدول</button><button class="secondary support-trigger" id="supportOpen" type="button">❤️ دعم المطوّر</button><button class="primary" id="addLessonTop">＋ إضافة درس</button></div>
+    <div class="top-actions"><input id="globalSearch" class="global-search" type="search" placeholder="بحث عن مادة أو درس أو مهمة..." aria-label="بحث"><button class="secondary" id="themeToggle" type="button" aria-label="تغيير المظهر">🌙 المظهر الداكن</button><button class="secondary" id="desktopAskJadwaly" type="button">🤖 اسأل جدولي</button><button class="secondary" id="soundToggle" type="button" aria-pressed="true" aria-label="تشغيل أو إيقاف صوت الأزرار">🔊 الصوت يعمل</button><button class="secondary" id="printWeek" type="button">🖨️ طباعة الجدول</button><button class="secondary support-trigger" id="supportOpen" type="button">❤️ دعم المطوّر</button><button class="primary" id="addLessonTop">＋ إضافة درس</button></div>
   </header>
+  <div id="jadwalyCloudWidget">
+ <button id="jadwalyCloudOpen" type="button">☁️ الحساب والمزامنة</button>
+ <section id="jadwalyCloudPanel" aria-label="حساب جدولي والمزامنة">
+  <h3>حساب جدولي بلس</h3>
+  <p id="jadwalyCloudIntro">سجّل الدخول أو أنشئ حسابًا لحفظ بياناتك سحابيًا ومزامنتها بين أجهزتك.</p>
+  <div id="jadwalyCloudAuthFields">
+   <input id="jadwalyCloudEmail" type="email" autocomplete="email" placeholder="البريد الإلكتروني">
+   <input id="jadwalyCloudPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور (6 أحرف على الأقل)">
+   <div class="cloud-auth-modes"><button class="action" id="jadwalyCloudLoginMode" type="button">تسجيل الدخول</button><button class="action alt" id="jadwalyCloudSignupMode" type="button">إنشاء حساب</button></div>
+   <button class="action" id="jadwalyCloudLogin" type="button">تسجيل الدخول</button>
+   <button class="action alt" id="jadwalyCloudSignup" type="button" style="display:none">إنشاء حساب</button>
+   <button class="action alt" id="jadwalyCloudReset" type="button">إرسال رابط استعادة كلمة المرور</button>
+  </div>
+  <button class="action" id="jadwalyCloudLogout" type="button">تسجيل الخروج</button>
+  <div id="jadwalyCloudStatus" role="status" aria-live="polite">المزامنة غير مفعّلة حتى تسجّل الدخول.</div>
+ </section>
+</div>
   <div id="searchResults" class="search-results hidden"></div>
   <section id="home" class="tab active">
+  <div id="homeExamCountdown" class="notice good" style="display:none;margin-bottom:18px;position:sticky;top:8px;z-index:3" aria-live="polite"></div>
     <div class="page-intro"><div><span class="intro-kicker">مساحة البداية</span><h2>ابدأ يومك بخطوة واضحة</h2><p>راجع جدولك، واعرف دروس النهارده، وبعدها اختار مهمة واحدة تبدأ بيها.</p></div><span class="intro-icon">🌟</span></div>
     <div class="stats">
       <div class="stat"><div class="stat-icon">📚</div><div><strong id="statLessons">0</strong><span>درس مسجل</span></div></div>
@@ -283,6 +304,7 @@ button.support-action{border:0;cursor:pointer}
 
   <section id="exams" class="tab">
     <div class="page-intro"><div><span class="intro-kicker">الاستعداد للامتحانات</span><h2>سجّل الامتحان قبل ما يفاجئك</h2><p>أدخل المادة والتاريخ، ثم أنشئ مهام مراجعة تساعدك توزّع الاستعداد على الأيام المتاحة.</p></div><span class="intro-icon">📝</span></div>
+    <div class="panel" id="customExamPanel"><div class="panel-head"><div><h2>خصّص موعد امتحانك ⏳</h2><p>أضف موعد الميدتيرم أو نهاية العام أو موعدًا مخصصًا، وسيظهر أقرب موعد في الرئيسية.</p></div></div><form id="customExamForm" class="form-grid"><div class="field"><label for="customExamType">نوع الامتحان</label><select id="customExamType"><option>امتحان الميدتيرم</option><option>امتحانات نهاية العام</option><option>موعد امتحان مخصص</option></select></div><div class="field"><label for="customExamTitle">اسم الموعد</label><input id="customExamTitle" maxlength="60" placeholder="مثلاً: امتحان الفيزياء"></div><div class="field"><label for="customExamDate">التاريخ</label><input id="customExamDate" type="date" required></div><div class="field"><label for="customExamTime">الساعة</label><input id="customExamTime" type="time" value="09:00" required></div><div class="full"><button class="primary" type="submit">＋ حفظ الموعد</button></div></form><div id="customExamList" class="list" style="margin-top:14px"></div></div>
     <div class="panel"><div class="panel-head"><div><h2>الامتحانات والمراجعة 📝</h2><p>سجّل امتحاناتك وتابع الأيام المتبقية، وأنشئ مهام مراجعة مقترحة قبل كل امتحان.</p></div></div>
       <form id="examForm" class="form-grid"><div class="field"><label for="examSubject">المادة</label><input id="examSubject" maxlength="50" required placeholder="اسم المادة"></div><div class="field"><label for="examName">اسم الامتحان</label><input id="examName" maxlength="70" placeholder="امتحان شامل / شهري"></div><div class="field"><label for="examWhen">تاريخ الامتحان</label><input id="examWhen" type="date" required></div><div class="field"><label for="examNotes">ملاحظات</label><input id="examNotes" maxlength="120" placeholder="اختياري"></div><div class="full"><button class="primary" type="submit">＋ إضافة امتحان</button></div></form>
     </div><div class="panel"><div class="panel-head"><div><h2>امتحاناتي القادمة والسابقة</h2></div></div><div id="examList" class="list"></div></div>
@@ -298,6 +320,22 @@ button.support-action{border:0;cursor:pointer}
   <section id="notes" class="tab">
     <div class="page-intro"><div><span class="intro-kicker">دفتر أفكارك</span><h2>اكتب المعلومة قبل ما تنساها</h2><p>أضف عنوانًا ومادة ومحتوى واضحًا؛ تُحفظ ملاحظاتك تلقائيًا على نفس الجهاز والمتصفح.</p></div><span class="intro-icon">🗒️</span></div><div class="panel"><div class="panel-head"><div><h2>دفتر الملاحظات 🗒️</h2><p>اكتب ملاحظاتك واربط كل ملاحظة بمادة. يتم حفظ التعديل تلقائيًا على هذا الجهاز.</p></div></div><form id="noteForm"><input type="hidden" id="noteId"><div class="form-grid"><div class="field"><label for="noteTitle">عنوان الملاحظة</label><input id="noteTitle" maxlength="70" placeholder="عنوان مختصر" required></div><div class="field"><label for="noteSubject">المادة</label><input id="noteSubject" maxlength="50" placeholder="اختياري"></div><div class="field full"><label for="noteBody">الملاحظة</label><textarea id="noteBody" rows="5" maxlength="5000" placeholder="اكتب ملاحظتك هنا..." required></textarea></div></div><div class="tool-row"><button class="primary" type="submit">حفظ الملاحظة</button><button class="secondary" type="button" id="clearNote">ملاحظة جديدة</button></div></form></div><div class="panel"><div class="panel-head"><div><h2>ملاحظاتي المحفوظة</h2></div></div><div id="noteList" class="list"></div></div></section>
 
+  <section id="helpGuide" class="tab">
+    <div class="page-intro"><div><span class="intro-kicker">دليل جدولي بلس</span><h2>ابدأ استخدام الموقع بسهولة</h2><p>هنا هتلاقي شرحًا سريعًا لكل قسم ووظيفته، وتقدر تسأل المساعد عن أي ميزة.</p></div><span class="intro-icon">❔</span></div>
+    <div class="panel"><div class="panel-head"><div><h2>دليل الأقسام</h2><p>اختار القسم واقرأ استخدامه.</p></div></div><div class="help-guide-grid">
+      <article><b>🏠 الرئيسية</b><p>ملخص سريع لدروسك ومهامك ومواعيدك القادمة.</p></article>
+      <article><b>◷ دروسي</b><p>أضف المواد والمدرسين وأيام الدروس وأوقاتها لمتابعتها داخل جدولك.</p></article>
+      <article><b>✎ مهام المذاكرة</b><p>سجّل المهام وحدد المادة والموعد، وتابع ما أنجزته وما تبقى.</p></article>
+      <article><b>🧭 المنظّم اليومي الذكي</b><p>رتّب يومك ووزّع وقتك بين المذاكرة والدروس والراحة.</p></article>
+      <article><b>🖨️ طباعة الجداول</b><p>أنشئ جدول مذاكرة يوميًا أو أسبوعيًا أو شهريًا واختر قالبًا ثم اطبعه.</p></article>
+      <article><b>📘 خطة المواد</b><p>تابع المواد الدراسية وخطتك وتقدمك في كل مادة.</p></article>
+      <article><b>📝 الامتحانات ودرجاتي</b><p>سجّل مواعيد الامتحانات ونتائجك لمراجعة مستواك.</p></article>
+      <article><b>📅 التقويم</b><p>شاهد الدروس والمهام والامتحانات موزعة على أيام الشهر.</p></article>
+      <article><b>🧰 الأدوات والنسخ الاحتياطي</b><p>استخدم الأدوات المتاحة واحتفظ بنسخة احتياطية من بياناتك.</p></article>
+      <article><b>🗒️ دفتر الملاحظات</b><p>احفظ ملحوظاتك واربطها بالمواد للرجوع إليها لاحقًا.</p></article>
+      <article><b>☁️ الحساب والمزامنة</b><p>سجّل الدخول لحفظ بياناتك في حسابك ومزامنتها بين أجهزتك.</p></article>
+    </div></div>
+  </section>
 </main>
 </div>
 <div class="mobile-more-menu" id="mobileMoreMenu" aria-label="باقي أقسام الموقع" aria-hidden="true">
@@ -310,6 +348,7 @@ button.support-action{border:0;cursor:pointer}
     <button type="button" data-tab="calendar"><span>📅</span>التقويم</button>
     <button type="button" data-tab="notes"><span>🗒️</span>الملاحظات</button>
     <button type="button" data-tab="tools"><span>🧰</span>الأدوات والنسخ الاحتياطي</button>
+    <button type="button" data-tab="helpGuide"><span>❔</span>شرح الموقع</button>
   </div>
 </div>
 
@@ -347,6 +386,7 @@ button.support-action{border:0;cursor:pointer}
   <button type="button" data-tab="study"><span>✎</span>المهام</button>
   <button type="button" data-tab="planner"><span>🧭</span>يومي</button>
   <button type="button" id="mobileMoreToggle" aria-expanded="false" aria-controls="mobileMoreMenu"><span>＋</span>المزيد</button>
+  <button type="button" id="mobileAskJadwaly"><span>🤖</span>اسأل جدولي</button>
 </nav>
 <div class="modal-backdrop" id="lessonModal">
 <div class="modal">
@@ -369,6 +409,25 @@ button.support-action{border:0;cursor:pointer}
   </form>
 </div>
 </div>
+<style>
+#jadwalyCloudWidget{position:relative;z-index:20;display:flex;justify-content:flex-end;margin:0 0 12px auto;font-family:Tahoma,Arial,sans-serif;direction:rtl}
+#jadwalyCloudOpen{background:#171b3b;color:#fff;border:1px solid #7564dc;border-radius:12px;padding:10px 13px;font-size:12px;font-weight:bold;box-shadow:0 7px 22px #171b3b25}
+#jadwalyCloudPanel{display:none;position:absolute;top:42px;left:0;width:min(330px,calc(100vw - 24px));margin-top:8px;padding:16px;background:#fff;color:#202342;border:1px solid #e5e3f2;border-radius:16px;box-shadow:0 18px 50px #10102c30}
+#jadwalyCloudPanel.show{display:block}#jadwalyCloudPanel h3{font-size:15px;margin:0 0 7px;color:#171b3b}#jadwalyCloudPanel p{font-size:11px;line-height:1.7;color:#777b98;margin:0 0 10px}
+#jadwalyCloudPanel input{width:100%;box-sizing:border-box;border:1px solid #e3e3ef;border-radius:9px;padding:10px;margin:5px 0;font:12px Tahoma,Arial,sans-serif;direction:ltr;text-align:left}
+#jadwalyCloudPanel button.action{width:100%;border:0;border-radius:9px;padding:10px;margin-top:7px;background:#7564dc;color:#fff;font-weight:bold;font-size:12px}
+#jadwalyCloudPanel button.alt{background:#f0edff;color:#5e50c1}.cloud-auth-modes{display:grid;grid-template-columns:1fr 1fr;gap:7px}.cloud-auth-modes button{margin-top:4px!important}.cloud-auth-modes button.selected{background:#7564dc!important;color:#fff!important}#jadwalyCloudStatus{font-size:11px;line-height:1.6;margin-top:9px;color:#5e50c1;overflow-wrap:anywhere}
+#jadwalyCloudLogout{display:none;background:#fff0f2!important;color:#b33f55!important}
+@media(max-width:650px){#jadwalyCloudOpen{padding:9px 10px}}
+body.dark #jadwalyCloudPanel{background:#1c2037;color:#eef0ff;border-color:#303550}body.dark #jadwalyCloudPanel h3{color:#f0efff}body.dark #jadwalyCloudPanel input{background:#15192d;color:#f0f1ff;border-color:#3a3f5b}
+</style>
+
+
+<style>
+#jadwalyHelpFab{display:none!important}#jadwalyHelpBox{display:none;position:fixed;right:16px;bottom:78px;z-index:71;width:min(360px,calc(100vw - 32px));height:min(490px,70vh);background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 55px #10102c35;overflow:hidden;flex-direction:column}#jadwalyHelpBox.show{display:flex}.jh-head{padding:14px;background:var(--navy);color:white;display:flex;justify-content:space-between;align-items:center}.jh-head button{background:#ffffff20;color:white;border-radius:8px;padding:5px 9px}.jh-messages{padding:12px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:9px}.jh-msg{padding:10px 12px;border-radius:12px;background:var(--purple2);font-size:12px;line-height:1.8;max-width:90%;align-self:flex-start}.jh-msg.user{background:#7564dc;color:white;align-self:flex-end}.jh-input{display:flex;gap:7px;padding:10px;border-top:1px solid var(--line)}.jh-input input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--text)}.jh-input button{background:#7564dc;color:#fff;border-radius:10px;padding:0 14px}.dark #jadwalyHelpBox{background:var(--card);color:var(--text);border-color:var(--line)}.dark .jh-input{border-color:var(--line)}.dark .jh-msg{background:var(--purple2);color:var(--text)}.dark .jh-msg.user{background:#7564dc;color:#fff}@media(min-width:651px){#jadwalyHelpBox{right:24px;bottom:24px}}#desktopAskJadwaly{display:none}@media(min-width:651px){#desktopAskJadwaly{display:inline-flex}}.mobile-nav #mobileAskJadwaly{color:var(--purple)}.cloud-auth-modes{margin-bottom:5px}</style>
+
+<section id="jadwalyHelpBox" aria-label="مساعد استخدام جدولي" aria-live="polite"><header class="jh-head"><b>🤖 مساعد جدولي</b><button id="jadwalyHelpClose" type="button">✕</button></header><div class="jh-messages" id="jadwalyHelpMessages"><div class="jh-msg">أهلًا بيك! اسألني عن أي قسم أو ميزة في الموقع، زي إضافة درس أو طباعة جدول أو المزامنة.</div></div><form class="jh-input" id="jadwalyHelpForm"><input id="jadwalyHelpInput" autocomplete="off" placeholder="اكتب سؤالك هنا..."><button type="submit">إرسال</button></form></section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const DAYS=['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 const COLORS=['#7564dc','#238caa','#d58a35','#329b78','#d05f85','#6379c8','#8b6a9f'];
@@ -376,7 +435,7 @@ const $=id=>document.getElementById(id);
 let lessons=JSON.parse(localStorage.getItem('jadwaly_lessons')||'[]');
 let tasks=JSON.parse(localStorage.getItem('jadwaly_tasks')||'[]');
 let subjects=JSON.parse(localStorage.getItem('jadwaly_subjects')||'[]');
-const save=()=>{localStorage.setItem('jadwaly_lessons',JSON.stringify(lessons));localStorage.setItem('jadwaly_tasks',JSON.stringify(tasks));localStorage.setItem('jadwaly_subjects',JSON.stringify(subjects));};
+const save=()=>{localStorage.setItem('jadwaly_lessons',JSON.stringify(lessons));localStorage.setItem('jadwaly_tasks',JSON.stringify(tasks));localStorage.setItem('jadwaly_subjects',JSON.stringify(subjects));window.jadwalyCloudScheduleSave?.();};
 const mins=t=>{let [h,m]=t.split(':').map(Number);return h*60+m};
 const fmt=t=>{let [h,m]=t.split(':').map(Number),amp=h>=12?'م':'ص',hh=h%12||12;return `${hh}:${String(m).padStart(2,'0')} ${amp}`};
 const today=(new Date().getDay()+1)%7;
@@ -415,7 +474,7 @@ window.deleteTask=id=>{tasks=tasks.filter(t=>t.id!==id);save();render()};
 
 let generatedPlans=JSON.parse(localStorage.getItem('jadwaly_plans')||'{}');
 let plannerSettings=JSON.parse(localStorage.getItem('jadwaly_plan_settings')||'null')||{start:'07:00',end:'22:00',length:50};
-function savePlanner(){localStorage.setItem('jadwaly_plans',JSON.stringify(generatedPlans));localStorage.setItem('jadwaly_plan_settings',JSON.stringify(plannerSettings));}
+function savePlanner(){localStorage.setItem('jadwaly_plans',JSON.stringify(generatedPlans));localStorage.setItem('jadwaly_plan_settings',JSON.stringify(plannerSettings));window.jadwalyCloudScheduleSave?.();}
 function timeText(n){let h=Math.floor(n/60),m=n%60;return fmt(`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`)}
 function addPlanBlock(arr,start,duration,type,title,desc=''){arr.push({start,end:start+duration,type,title,desc})}
 function generateDayPlan(day){
@@ -507,6 +566,7 @@ function savePlus(){
   localStorage.setItem('jadwaly_notes',JSON.stringify(notes));
   localStorage.setItem('jadwaly_focus_sessions',JSON.stringify(focusSessions));
   localStorage.setItem('jadwaly_reminders',JSON.stringify(reminderSettings));
+  window.jadwalyCloudScheduleSave?.();
 }
 function safeId(){return 'j'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function isoDate(d){let x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`}
@@ -649,13 +709,13 @@ function checkReminders(){if(!reminderSettings.enabled||!notificationAvailable()
 updateNotificationStatus();initServiceWorker();setInterval(checkReminders,30000);
 
 // Search through real records and open the matching section.
-const tabTitles={home:'أهلاً بيك 👋',lessons:'دروسك كلها',study:'مهام مذاكرتك',planner:'منظّم يومك الذكي',printStudioPage:'طباعة الجداول',subjects:'خطة المواد',tools:'أدواتك الذكية',exams:'الامتحانات',grades:'درجاتي',calendar:'التقويم الشهري',notes:'دفتر الملاحظات'};
+const tabTitles={home:'أهلاً بيك 👋',lessons:'دروسك كلها',study:'مهام مذاكرتك',planner:'منظّم يومك الذكي',printStudioPage:'طباعة الجداول',subjects:'خطة المواد',tools:'أدواتك الذكية',exams:'الامتحانات',grades:'درجاتي',calendar:'التقويم الشهري',notes:'دفتر الملاحظات',helpGuide:'شرح استخدام الموقع'};
 function openTab(name){
  if(!tabTitles[name]||!$(name))return;
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===name));
  document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));
  $('pageTitle').textContent=tabTitles[name];
- const morePages=['subjects','tools','exams','grades','calendar','notes','printStudioPage'];
+ const morePages=['subjects','tools','exams','grades','calendar','notes','printStudioPage','helpGuide'];
  const moreButton=$('mobileMoreToggle');
  if(moreButton)moreButton.classList.toggle('active',morePages.includes(name));
  const moreMenu=$('mobileMoreMenu');
@@ -671,12 +731,12 @@ $('mobileMoreToggle').addEventListener('click',()=>{
  const menu=$('mobileMoreMenu'),opening=!menu.classList.contains('show');
  menu.classList.toggle('show',opening);menu.setAttribute('aria-hidden',String(!opening));
  $('mobileMoreToggle').setAttribute('aria-expanded',String(opening));
- $('mobileMoreToggle').classList.toggle('active',opening||['subjects','tools','exams','grades','calendar','notes','printStudioPage'].includes(document.querySelector('.tab.active')?.id));
+ $('mobileMoreToggle').classList.toggle('active',opening||['subjects','tools','exams','grades','calendar','notes','printStudioPage','helpGuide'].includes(document.querySelector('.tab.active')?.id));
 });
 document.addEventListener('click',e=>{
  if(!e.target.closest('#mobileMoreMenu')&&!e.target.closest('#mobileMoreToggle')){
   const menu=$('mobileMoreMenu');if(menu){menu.classList.remove('show');menu.setAttribute('aria-hidden','true');}
-  const b=$('mobileMoreToggle');if(b){b.setAttribute('aria-expanded','false');b.classList.toggle('active',['subjects','tools','exams','grades','calendar','notes','printStudioPage'].includes(document.querySelector('.tab.active')?.id));}
+  const b=$('mobileMoreToggle');if(b){b.setAttribute('aria-expanded','false');b.classList.toggle('active',['subjects','tools','exams','grades','calendar','notes','printStudioPage','helpGuide'].includes(document.querySelector('.tab.active')?.id));}
  }
 });
 
@@ -1029,6 +1089,138 @@ render();renderPlanner();renderSubjects();renderExams();renderGrades();renderNot
  }));
 })();
 
+
+// Supabase cloud sync for Jadwaly Plus. Only the publishable key is used in this browser app.
+(()=>{
+ const SUPABASE_URL='https://yepvyqctkdgwovjsiely.supabase.co';
+ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_pzpqGxg4IvftFdb4YvQwDw_8nwqftE4';
+ const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ const el=id=>document.getElementById(id);
+ const panel=el('jadwalyCloudPanel'),status=el('jadwalyCloudStatus'),intro=el('jadwalyCloudIntro');
+ let activeUser=null,saveTimer=null,handlingUser='',restoring=false,profileData=null;
+ const say=t=>{if(status)status.textContent=t};
+ const appStorage=()=>{const out={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('jadwaly_'))out[k]=localStorage.getItem(k)}return out};
+ const sameStorage=(a,b)=>{const aa=a||{},bb=b||{},ka=Object.keys(aa).sort(),kb=Object.keys(bb).sort();return ka.length===kb.length&&ka.every((k,i)=>k===kb[i]&&aa[k]===bb[k])};
+ const clearAppStorage=()=>{const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('jadwaly_')&&!['jadwaly_theme','jadwaly_ui_sound'].includes(k))keys.push(k)}keys.forEach(k=>localStorage.removeItem(k))};
+ const syncNow=async()=>{
+  if(!activeUser||restoring)return;
+  say('جارٍ حفظ التغييرات في السحابة…');
+  const meta=activeUser.user_metadata||{};const profile=profileData||{name:meta.full_name||'',education_system:meta.education_system||'',age:meta.age??null};const payload={user_id:activeUser.id,data:{storage:appStorage(),profile,schema:1},updated_at:new Date().toISOString()};
+  const {error}=await client.from('student_data').upsert(payload,{onConflict:'user_id'});
+  if(error){console.error('Jadwaly cloud sync:',error);say('تعذرت المزامنة: '+error.message+' — بياناتك المحلية ما زالت محفوظة على هذا الجهاز.');return}
+  say('تمت المزامنة بنجاح ✓');
+ };
+ window.jadwalyCloudScheduleSave=()=>{if(!activeUser||restoring)return;clearTimeout(saveTimer);saveTimer=setTimeout(syncNow,1100)};
+ const nativeSetItem=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){nativeSetItem.call(this,k,v);if(this===localStorage&&String(k).startsWith('jadwaly_'))window.jadwalyCloudScheduleSave?.()};
+ const showSignedIn=(email)=>{el('jadwalyCloudAuthFields').style.display='none';el('jadwalyCloudLogout').style.display='block';el('jadwalyCloudOpen').textContent='👤 حسابي';intro.textContent='تم تسجيل الدخول: '+email+' — بياناتك مرتبطة بحسابك.'};
+ const showSignedOut=()=>{el('jadwalyCloudAuthFields').style.display='block';el('jadwalyCloudLogout').style.display='none';el('jadwalyCloudOpen').textContent='☁️ الحساب والمزامنة';intro.textContent='سجّل الدخول أو أنشئ حسابًا لحفظ بياناتك سحابيًا ومزامنتها بين أجهزتك.'};
+ const activateSession=async(session)=>{
+  const user=session?.user;
+  if(!user){activeUser=null;handlingUser='';showSignedOut();say('المزامنة غير مفعّلة حتى تسجّل الدخول.');return}
+  activeUser=user;showSignedIn(user.email||'حسابك');
+  if(handlingUser===user.id)return;
+  handlingUser=user.id;
+  say('جارٍ تحميل بيانات حسابك…');
+  const {data:row,error}=await client.from('student_data').select('data,updated_at').eq('user_id',user.id).maybeSingle();
+  if(error){console.error(error);say('تعذر تحميل بيانات السحابة: '+error.message);handlingUser='';return}
+  const cloudStorage=row?.data?.storage;
+  const meta=user.user_metadata||{};profileData=row?.data?.profile||{name:meta.full_name||'',education_system:meta.education_system||'',age:meta.age??null};
+  if(cloudStorage&&typeof cloudStorage==='object'&&!Array.isArray(cloudStorage)){
+   const local=appStorage();
+   if(!sameStorage(local,cloudStorage)){
+    const hasLocal=Object.keys(local).some(k=>!['jadwaly_theme','jadwaly_ui_sound'].includes(k));
+    if(hasLocal&&!confirm('وجدنا بيانات محفوظة على هذا الجهاز وبيانات أخرى في حسابك السحابي. اضغط موافق لتحميل بيانات الحساب السحابية واستبدال بيانات هذا الجهاز، أو إلغاء للاحتفاظ ببيانات هذا الجهاز ورفعها إلى الحساب.')){await syncNow();return}
+    restoring=true;clearAppStorage();for(const [k,v] of Object.entries(cloudStorage)){if(k.startsWith('jadwaly_')&&typeof v==='string')localStorage.setItem(k,v)}restoring=false;
+    say('تم تحميل بياناتك السحابية. جارٍ تحديث الصفحة…');setTimeout(()=>location.reload(),450);return;
+   }
+   if(!row?.data?.profile){await syncNow();}else say('بياناتك وملفك الشخصي محدثان ومتزامنان ✓');
+  }else{
+   say('أول مزامنة لحسابك…');await syncNow();
+  }
+ };
+ el('jadwalyCloudOpen').addEventListener('click',()=>panel.classList.toggle('show'));
+ const setAuthMode=(mode)=>{const login=mode==='login';el('jadwalyCloudLogin').style.display=login?'block':'none';el('jadwalyCloudSignup').style.display=login?'none':'block';el('jadwalyCloudLoginMode').classList.toggle('selected',login);el('jadwalyCloudSignupMode').classList.toggle('selected',!login);el('jadwalyCloudPassword').autocomplete=login?'current-password':'new-password'};
+ el('jadwalyCloudLoginMode').addEventListener('click',()=>setAuthMode('login'));
+ el('jadwalyCloudSignupMode').addEventListener('click',()=>setAuthMode('signup'));setAuthMode('login');
+ el('jadwalyCloudLogin').addEventListener('click',async()=>{
+  const email=el('jadwalyCloudEmail').value.trim(),password=el('jadwalyCloudPassword').value;
+  if(!email||!password){say('اكتب البريد الإلكتروني وكلمة المرور أولًا.');return}
+  say('جارٍ تسجيل الدخول…');const {data,error}=await client.auth.signInWithPassword({email,password});
+  if(error){say('تعذر تسجيل الدخول: '+error.message);return}await activateSession(data.session);
+ });
+ el('jadwalyCloudSignup').addEventListener('click',async()=>{
+  const email=el('jadwalyCloudEmail').value.trim(),password=el('jadwalyCloudPassword').value;
+  if(!email||password.length<6){say('اكتب بريدًا صحيحًا وكلمة مرور من 6 أحرف على الأقل.');return}
+  const fullName=prompt('بيانات الطالب — الاسم:');if(!fullName||!fullName.trim()){say('تم إلغاء إنشاء الحساب؛ الاسم مطلوب.');return}
+  const educationRaw=prompt('اختر النظام التعليمي بكتابة أحد الاختيارات فقط: تعليم عام / أزهري / خاص / غير ذلك','تعليم عام');if(!educationRaw){say('تم إلغاء إنشاء الحساب.');return}
+  const educationMap={'عام':'تعليم عام','تعليم عام':'تعليم عام','أزهر':'أزهري','ازهري':'أزهري','أزهري':'أزهري','خاص':'خاص','غير ذلك':'غير ذلك'};const education=educationMap[educationRaw.trim()];if(!education){say('النظام التعليمي غير صحيح. استخدم: تعليم عام أو أزهري أو خاص أو غير ذلك.');return}
+  const ageText=prompt('عمر الطالب بالسنوات (اختياري — اتركه فارغًا للتخطي):','');if(ageText===null){say('تم إلغاء إنشاء الحساب.');return}const age=ageText.trim()===''?null:Number(ageText.trim());if(age!==null&&(!Number.isInteger(age)||age<5||age>100)){say('اكتب عمرًا صحيحًا أو اترك الحقل فارغًا.');return}
+  profileData={name:fullName.trim(),education_system:education,age};
+  say('جارٍ إنشاء الحساب…');const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:profileData.name,education_system:profileData.education_system,age:profileData.age}}});
+  if(error){say('تعذر إنشاء الحساب: '+error.message);return}
+  if(data.session){await activateSession(data.session);say('تم إنشاء الحساب وحفظ بيانات الملف الشخصي.')}else say('تم إنشاء الطلب وبيانات الملف الشخصي. افتح بريدك واضغط رابط تأكيد الحساب، ثم ارجع وسجّل الدخول.');
+ });
+ el('jadwalyCloudReset').addEventListener('click',async()=>{
+  const email=el('jadwalyCloudEmail').value.trim();if(!email){say('اكتب بريدك الإلكتروني أولًا.');return}
+  const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  say(error?'تعذر إرسال الرابط: '+error.message:'لو البريد مسجل، هيوصلك رابط استعادة كلمة المرور.');
+ });
+ el('jadwalyCloudLogout').addEventListener('click',async()=>{
+  if(!confirm('هل تريد تسجيل الخروج من هذا الحساب على هذا الجهاز؟'))return;
+  const {error}=await client.auth.signOut();if(error){say('تعذر تسجيل الخروج: '+error.message);return}
+  activeUser=null;handlingUser='';clearAppStorage();location.reload();
+ });
+ client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'||event==='TOKEN_REFRESHED')setTimeout(()=>activateSession(session),0);if(event==='SIGNED_OUT')setTimeout(()=>activateSession(null),0)});
+ client.auth.getSession().then(({data,error})=>{if(error){say('تعذر التحقق من الجلسة: '+error.message);return}activateSession(data.session)});
+})();
+
+</script>
+<script>
+(()=>{
+ const box=document.getElementById('jadwalyHelpBox'),close=document.getElementById('jadwalyHelpClose'),form=document.getElementById('jadwalyHelpForm'),input=document.getElementById('jadwalyHelpInput'),messages=document.getElementById('jadwalyHelpMessages');
+ const navAsk=document.getElementById('mobileAskJadwaly'),desktopAsk=document.getElementById('desktopAskJadwaly');if(!box||!form||!messages)return;
+ const add=(txt,who='bot')=>{const d=document.createElement('div');d.className='jh-msg'+(who==='user'?' user':'');d.textContent=txt;messages.appendChild(d);messages.scrollTop=messages.scrollHeight};
+ const open=()=>{box.classList.toggle('show');if(box.classList.contains('show'))input?.focus()};if(navAsk)navAsk.addEventListener('click',open);if(desktopAsk)desktopAsk.addEventListener('click',open);if(close)close.addEventListener('click',()=>box.classList.remove('show'));
+ const norm=v=>String(v||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+ const knowledge=[
+  {id:'home',keys:['الرئيسيه','الصفحه الرئيسيه','البدايه','الرئيسية'],answer:'الصفحة الرئيسية هي لوحة البداية: تعرض ملخص عدد الدروس، دروس اليوم، وقت الفراغ، والعداد التنازلي لأقرب امتحان إذا كنت أضفت موعدًا من صفحة الامتحانات.'},
+  {id:'lessons',keys:['دروسي','درس','اضافه درس','تعديل درس','حذف درس','مواعيد الدروس','المدرس'],answer:'قسم «دروسي» لإدارة حصصك. لإضافة درس اضغط «إضافة درس»، اكتب المادة وبيانات المدرس إن وجدت، وحدد اليوم والمكان ووقت البداية والنهاية ثم احفظ. يمكنك تعديل الدرس أو حذفه من قائمة الدروس، والموقع ينبهك إلى تعارض المواعيد.'},
+  {id:'study',keys:['مهام المذاكره','المهام','مهمه','مذاكره','انجاز','قائمه المهام'],answer:'قسم «مهام المذاكرة» لتنظيم المطلوب منك. اكتب المهمة والمادة، أضفها للقائمة، وبعد إنجازها علّم مربعها كمكتملة. ويمكنك حذف المهمة عند عدم الحاجة.'},
+  {id:'planner',keys:['منظم يومي','التنظيم اليومي','خطة يوم','تخطيط اليوم','جدول يومي'],answer:'«منظّم يومي الذكي» يساعدك ترتب أنشطة اليوم وتوزع وقتك. افتح القسم، أضف الأنشطة أو فترات المذاكرة، ثم راجع ترتيب يومك وعدّله حسب وقتك.'},
+  {id:'print',keys:['طباعه','طباعة','قالب','pdf','اطبع','الجدول المطبوع'],answer:'من «طباعة الجداول» اختر نوع الجدول المتاح (يومي أو أسبوعي أو شهري)، ثم اختر القالب، وعدّل محتواه وتنسيقه من أدوات المعاينة، وبعدها استخدم الطباعة أو حفظ PDF. الطباعة تخص الجدول الذي جهزته في صفحة الطباعة.'},
+  {id:'subjects',keys:['خطة المواد','المواد','ماده','المواد الدراسيه'],answer:'قسم «خطة المواد» لتنظيم المواد الدراسية ومتابعة خطتك لكل مادة. افتح القسم واستخدم نموذج إضافة المادة، ثم عدّل بياناتها من عناصر القائمة المتاحة.'},
+  {id:'exams',keys:['الامتحانات','امتحان','ميدتيرم','نهايه العام','عداد الامتحان','موعد امتحان'],answer:'في صفحة «الامتحانات» يوجد تسجيل امتحانات المواد ومهام المراجعة، وفوقها قسم «خصّص موعد امتحانك». اختر الميدتيرم أو نهاية العام أو موعدًا مخصصًا، وحدد التاريخ والساعة ثم احفظ. يمكنك إضافة أكثر من موعد وتعديلها أو حذفها؛ وأقرب موعد قادم يظهر عداده في الرئيسية.'},
+  {id:'grades',keys:['درجاتي','درجات','نتيجه','النسبه','تقدير'],answer:'قسم «درجاتي» لتسجيل نتائجك. أضف المادة واسم الاختبار والدرجة والنهاية العظمى، وسيعرض الموقع النسبة والنتيجة وفق البيانات التي أدخلتها.'},
+  {id:'calendar',keys:['التقويم','تقويم','الشهر','التاريخ'],answer:'قسم «التقويم» يعرض الأيام على شكل تقويم شهري والأحداث المرتبطة بها. انتقل بين الشهور واضغط اليوم لمراجعة ما يرتبط به.'},
+  {id:'tools',keys:['الادوات','نسخ احتياطي','نسخه احتياطيه','استعاده','النسخ الاحتياطي'],answer:'قسم «الأدوات والنسخ الاحتياطي» يحتوي أدوات مساعدة وخيارات حفظ نسخة من بياناتك واستعادتها. احتفظ بملف النسخة الاحتياطية في مكان آمن ولا تشاركه مع الآخرين.'},
+  {id:'notes',keys:['دفتر الملاحظات','ملاحظات','ملاحظه','نوتس'],answer:'«دفتر الملاحظات» لحفظ ملاحظاتك. أضف عنوانًا ومحتوى، ويمكنك ربط الملاحظة بمادة عند توفر الحقل، ثم احفظها للرجوع إليها.'},
+  {id:'guide',keys:['شرح الموقع','دليل الاستخدام','المساعد','كيف استخدم الموقع'],answer:'صفحة «شرح استخدام الموقع» تحتوي إرشادات عامة. وتقدر تسألني هنا باسم أي صفحة أو ميزة لأشرح لك استخدامها.'},
+  {id:'account',keys:['الحساب','تسجيل','دخول','انشاء حساب','بريد','كلمه المرور','supabase','مزامنه','سحابي'],answer:'من زر «الحساب والمزامنة» أعلى الصفحة افتح لوحة الحساب. أنشئ حسابًا بالبريد وكلمة المرور، أو سجّل الدخول لحسابك. بعد الدخول يحاول الموقع مزامنة بياناته مع Supabase. إذا فشلت المزامنة ستظهر رسالة توضح الخطأ وتبقى البيانات المحلية على الجهاز.'},
+  {id:'theme',keys:['الوضع الليلي','الوضع النهاري','الالوان','المظهر','داكن','فاتح'],answer:'زر «المظهر» أعلى الصفحة يبدّل بين الوضع الفاتح والداكن. الاختيار محفوظ محليًا على الجهاز.'},
+  {id:'sound',keys:['الصوت','صوت الازرار','كتم الصوت'],answer:'زر الصوت أعلى الصفحة يشغّل أو يوقف أصوات التفاعل مع الأزرار. اضغطه للتبديل بين الحالتين.'},
+  {id:'search',keys:['البحث','بحث','ادور على','ابحث عن'],answer:'استخدم مربع البحث أعلى الصفحة للبحث عن مادة أو درس أو مهمة. اكتب جزءًا من الاسم وستظهر النتائج المطابقة المتاحة.'},
+  {id:'support',keys:['دعم المطور','ادعم','الدعم'],answer:'زر «دعم المطوّر» يفتح خيارات دعم صاحب الموقع. استخدام الموقع لا يتطلب الدفع لمجرد تنظيم دروسك.'}
+ ];
+ let lastTopic=null;
+ const follow=/^(ازاي|كيف|طب|وبعدين|بعد كده|اكمل|كمل|وضح|اشرح|مثال|فين|منين|اعملها|اعمل ايه|يعني ايه|طيب)/;
+ function answer(q){const n=norm(q);let found=knowledge.find(k=>k.keys.some(w=>n.includes(norm(w))||norm(w).includes(n)&&n.length>4));if(!found&&follow.test(n)&&lastTopic)found=knowledge.find(k=>k.id===lastTopic);if(found){lastTopic=found.id;return found.answer+(follow.test(n)?' لو تقصد خطوة معينة داخل القسم، اكتب اسم الزر أو الخطوة وسأوضحها.':'')}
+ if(/مش موجود|مش لاقي|خاصيه|ميزة/.test(n))return 'مش هفترض وجود ميزة مش ظاهرة في الموقع. اكتب اسم الميزة اللي بتدور عليها، ولو مش موجودة ضمن أقسام جدولي هقولك بوضوح.';
+ return 'مش لاقي إجابة مؤكدة للسؤال ده في دليل الموقع الحالي، ومش هخمن. اسألني باسم صفحة أو زر مثل: دروسي، مهام المذاكرة، الطباعة، خطة المواد، الامتحانات، درجاتي، التقويم، الملاحظات، الحساب والمزامنة أو الوضع الليلي.'}
+ form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,'user');input.value='';add(answer(q));});
+})();
+</script>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id),key='jadwaly_exam_appointments';let items=[];
+ try{items=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(items))items=[]}catch(e){items=[]}
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const save=()=>{localStorage.setItem(key,JSON.stringify(items));window.jadwalyCloudScheduleSave?.();render()};
+ function render(){const list=$('customExamList');if(list)list.innerHTML=items.length?items.slice().sort((a,b)=>(a.date+'T'+a.time).localeCompare(b.date+'T'+b.time)).map(x=>`<div class="list-item"><div style="flex:1;min-width:0"><b>${esc(x.title||x.type)}</b><small>${esc(x.type)} · ${esc(x.date)} · ${esc(x.time)}</small></div><button class="secondary" type="button" data-edit-exam="${esc(x.id)}">تعديل</button><button class="secondary" type="button" data-delete-exam="${esc(x.id)}">حذف</button></div>`).join(''):'<div class="empty-search">لم تضف مواعيد امتحانات بعد. الإضافة اختيارية.</div>';
+ const next=items.filter(x=>new Date(x.date+'T'+(x.time||'00:00')+':00').getTime()>Date.now()).sort((a,b)=>(a.date+'T'+a.time).localeCompare(b.date+'T'+b.time))[0],banner=$('homeExamCountdown');if(!banner)return;if(!next){banner.style.display='none';return}const ms=new Date(next.date+'T'+(next.time||'00:00')+':00').getTime()-Date.now(),d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000);banner.style.display='block';banner.innerHTML=`<b>⏳ ${esc(next.title||next.type)}</b><br>متبقي ${d} يوم · ${h} ساعة · ${m} دقيقة · ${sec} ثانية`}
+ const form=$('customExamForm');if(form)form.addEventListener('submit',e=>{e.preventDefault();const date=$('customExamDate').value,time=$('customExamTime').value;if(!date||!time)return;items.push({id:window.crypto?.randomUUID?.()||String(Date.now()),type:$('customExamType').value,title:$('customExamTitle').value.trim(),date,time});form.reset();$('customExamTime').value='09:00';save()});
+ const list=$('customExamList');if(list)list.addEventListener('click',e=>{const d=e.target.closest('[data-delete-exam]'),b=e.target.closest('[data-edit-exam]');if(d){items=items.filter(x=>x.id!==d.dataset.deleteExam);save()}if(b){const x=items.find(a=>a.id===b.dataset.editExam);if(!x)return;const title=prompt('اسم الموعد:',x.title||'');if(title===null)return;const date=prompt('التاريخ بصيغة YYYY-MM-DD:',x.date);if(!date)return;const time=prompt('الساعة بصيغة HH:MM:',x.time);if(!time)return;x.title=title.trim();x.date=date;x.time=time;save()}});
+ render();setInterval(render,1000);
+})();
 </script>
 </body>
 </html>
