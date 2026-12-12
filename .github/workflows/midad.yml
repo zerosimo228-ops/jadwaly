@@ -10,17 +10,18 @@ jobs:
       - name: Fetch and unpack midad
         run: |
           set -e
-          curl -fsSL -o /tmp/midad.zip https://github.com/zerosimo228-ops/jadwaly/releases/download/site-midad/learn-code-ar.zip
+          curl -fsSL -o /tmp/midad.zip https://github.com/zerosimo228-ops/jadwaly/releases/download/site-midad-2/midad-site.zip
           rm -rf /tmp/midad && mkdir -p /tmp/midad
           unzip -o /tmp/midad.zip -d /tmp/midad
           rm -rf ./midad && mkdir -p ./midad
           cp -r /tmp/midad/learn-code-ar/. ./midad/
+          test -f ./midad/index.html
           ls -l midad | head
       - name: Commit
         run: |
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add midad
-          git commit -m "Site: add the midad static site under /midad/" || exit 0
+          git add -A midad
+          git commit -m "Site: publish the midad redesign under /midad/" || exit 0
           git push
