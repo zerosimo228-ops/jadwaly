@@ -17,6 +17,8 @@ const FILES = [
  "assets/js/platform.js",
  "assets/js/editor.js",
  "assets/js/features.js",
+ "assets/js/extras.js",
+ "bugs.html",
  "assets/favicon.svg",
  "assets/fonts/fonts.css",
  "courses/html-css.html",

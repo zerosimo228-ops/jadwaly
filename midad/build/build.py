@@ -59,7 +59,8 @@ def header(root, active=''):
            ('map','المسار','map.html'),
            ('courses','الدورات','index.html#courses'),
            ('challenges','تمارين','challenges.html'),
-           ('projects','مشاريع','projects.html')]
+           ('projects','مشاريع','projects.html'),
+           ('bugs','اكتشف الخطأ','bugs.html')]
     links = ''.join('<a href="%s%s"%s>%s</a>' % (root, href, cls(key), label) for key, label, href in nav)
     return """<header class="site-header">
   <div class="wrap">
@@ -78,7 +79,7 @@ def header(root, active=''):
 </header>""" % (root, SITE['name'], SITE['tagline'], links, root, ICON['moon'], ICON['sun'])
 
 def footer(root):
-    return """<footer class="site-footer">
+    html = """<footer class="site-footer">
   <div class="wrap">
     <div class="fgrid">
       <div>
@@ -126,8 +127,15 @@ def footer(root):
 <script>if('serviceWorker' in navigator && location.protocol!=='file:'){navigator.serviceWorker.register('%s../sw.js').catch(function(){})}</script>
 </body>
 </html>""" % (root, SITE['name'], SITE['tagline'], root, root, root, root, root, root, root, root, root, root, SITE['name'], SITE['tagline'], DATA_JS, root, root, root, root, root)
+    html = html.replace(
+        '<li><a href="%sdashboard.html">' % root,
+        '<li><a href="%sbugs.html">اكتشف الخطأ</a></li>\n        <li><a href="%sdashboard.html">' % (root, root))
+    html = html.replace(
+        '<script src="%sassets/js/features.js"></script>' % root,
+        '<script src="%sassets/js/features.js"></script>\n<script src="%sassets/js/extras.js"></script>' % (root, root))
+    return html
 
-BOOT = """<div id="boot" aria-hidden="true"><div class="log">
+BOOT = """<div id="boot"  aria-hidden="true"><div class="log">
 <span class="dim">midad@platform:~$</span> <span>init --track=web</span>
 <span class="dim">[ok]</span> <span>loading curriculum .......... 24 lessons</span>
 <span class="dim">[ok]</span> <span>local progress store ........ ready</span>
@@ -658,8 +666,9 @@ def challenges_page():
   <div class="meta"><span class="xp-tag">+%d XP</span><span>%s</span>
   <button class="btn btn-ghost btn-sm" type="button" data-task-done="%s" style="margin-inline-start:auto">علّم كمنجز</button></div>
 </article>""" % (n, title, diff, dlab, brief, ''.join('<li>%s</li>' % r for r in reqs), xp, course, n))
-    body = """<div class="cards2">%s</div>
-<p style="margin-top:22px;font-size:13.5px;color:var(--ink-3)">التمارين هنا مفتوحة: تُنجزها في محرّرك أو في <a href="playground.html" style="color:var(--neon)">المختبر</a>، ثم تعلّمها كمنجزة لتأخذ نقاط الخبرة. لا يوجد تصحيح آلي لهذه النسخة.</p>""" % ''.join(rows)
+    body = """<div class="panel daily-panel" style="margin-bottom:22px"><h2>تحدي اليوم</h2><div data-daily></div></div>
+<div class="cards2">%s</div>
+<p style="margin-top:22px;font-size:13.5px;color:var(--ink-3)">التمارين هنا مفتوحة: تُنجزها في محرّرك أو في <a href="playground.html" style="color:var(--neon)">المختبر</a>، ثم تعلّمها كمنجزة لتأخذ نقاط الخبرة. للتصحيح الآلي جرّب <a href="bugs.html" style="color:var(--neon)">اكتشف الخطأ</a>: كود مكسور، تصلحه، والصفحة تفحص نتيجتك.</p>""" % ''.join(rows)
     return simple_page('challenges', 'تمارين ومسائل', 'challenges / 06', 'تمارين مُقيَّمة بالنقاط', 'ستة تمارين متدرّجة من HTML و CSS إلى Python. كل تمرين له شروط واضحة ونقاط خبرة عند إنجازه.', body, 'challenges')
 
 def projects_page():
@@ -695,6 +704,7 @@ def dashboard_page():
 <div class="levelbar" id="dashLevel"></div>
 <div class="dash-grid">
   <div>
+    <div class="panel daily-panel"><h2>تحدي اليوم</h2><div data-daily></div></div>
     <div class="panel"><h2>تقدّمك في الدورات</h2><div id="dashCourses"></div></div>
     <div class="panel"><h2>الشارات</h2><div class="badges" id="dashBadges"></div></div>
   </div>
@@ -815,6 +825,20 @@ def interview_page():
     rows = ''.join('<details class="qa"><summary>%s</summary><p>%s</p></details>' % (q, a) for q, a in INTERVIEW)
     return simple_page('interview', 'أسئلة المقابلات', 'interview / 15', 'أسئلة تُسأل فعلًا', 'خمسة عشر سؤالًا أساسيًا في مقابلات المبتدئين، بإجابات قصيرة تصلح أن تُقال بصوتك.', '<div class="qa-list">%s</div>' % rows, 'interview')
 
+def bugs_page():
+    body = """<div class="bugbar">
+  <span><b>8</b> أكواد مكسورة</span><span>أصلح الكود ثم اضغط «افحص الحل»</span><span>+40 إلى +60 XP لكل تمرين</span>
+</div>
+<div id="bugRoot"><p style="color:var(--ink-3)">جارٍ التحميل…</p></div>
+<div class="panel" style="margin-top:22px"><h2>كيف يعمل الفحص</h2>
+<ul class="learn-list">
+<li>%s الفحص يشغّل كود JavaScript فعليًا في متصفحك ويتحقق من الناتج، أو يقرأ HTML و CSS و Python نصيًا. لا يرسل شيئًا لأي مكان.</li>
+<li>%s لا يوجد عقاب على المحاولات: جرّب كما تشاء، والتلميح متاح متى أردت.</li>
+<li>%s كل تمرين يُحسب مرة واحدة في نقاط الخبرة، ويبقى محلولًا بعد إغلاق الصفحة.</li>
+</ul></div>""" % (ICON['check'], ICON['check'], ICON['check'])
+    return simple_page('bugs', 'اكتشف الخطأ', 'debug / 08 bugs', 'اكتشف الخطأ وأصلحه', 'ثمانية أكواد بها خطأ واحد في كل واحد: وسم ناقص، محدد خاطئ، شرط لا يعمل، حلقة تتجاوز الحدود. أصلحها والفحص يخبرك.', body, 'bugs')
+
+
 def build_search_index(courses):
     idx = []
     for c in courses:
@@ -834,7 +858,7 @@ def build_pwa(courses):
     pages = ['index.html', 'map.html', 'dashboard.html', 'challenges.html', 'projects.html',
              'certificate.html', 'playground.html', 'terminal.html', 'glossary.html', 'interview.html',
              'search.json', 'assets/css/style.css', 'assets/js/app.js', 'assets/js/platform.js',
-             'assets/js/editor.js', 'assets/js/features.js', 'assets/favicon.svg', 'assets/fonts/fonts.css']
+             'assets/js/editor.js', 'assets/js/features.js', 'assets/js/extras.js', 'bugs.html', 'assets/favicon.svg', 'assets/fonts/fonts.css']
     for c in courses:
         pages.append('courses/%s.html' % c['id'])
         for i in range(1, len(c['lessons']) + 1):
@@ -878,7 +902,7 @@ def build_new_pages(courses):
     for name, fn in (('challenges.html', challenges_page), ('projects.html', projects_page),
                      ('map.html', map_page), ('dashboard.html', dashboard_page), ('certificate.html', certificate_page),
                      ('playground.html', playground_page), ('terminal.html', terminal_page),
-                     ('glossary.html', glossary_page), ('interview.html', interview_page)):
+                     ('glossary.html', glossary_page), ('interview.html', interview_page), ('bugs.html', bugs_page)):
         with open(os.path.join(ROOT, name), 'w', encoding='utf-8') as f:
             f.write(fn())
 

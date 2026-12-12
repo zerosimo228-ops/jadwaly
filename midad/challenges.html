@@ -20,7 +20,7 @@ var t=s&&s.theme?s.theme:'dark';
 document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
 </head>
-<body class="challenges"><div id="boot" aria-hidden="true"><div class="log">
+<body class="challenges"><div id="boot"  aria-hidden="true"><div class="log">
 <span class="dim">midad@platform:~$</span> <span>init --track=web</span>
 <span class="dim">[ok]</span> <span>loading curriculum .......... 24 lessons</span>
 <span class="dim">[ok]</span> <span>local progress store ........ ready</span>
@@ -33,7 +33,7 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
       <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7-4-4-7 7-1 4 4 1z"/><path d="M18 13l-4-4 1.5-1.5a2.1 2.1 0 0 1 3 0l1 1a2.1 2.1 0 0 1 0 3L18 13z"/></svg></span>
       <span>مِداد<small>تعلّم البرمجة بالعربي</small></span>
     </a>
-    <nav class="nav"><a href="dashboard.html">لوحة التقدّم</a><a href="map.html">المسار</a><a href="index.html#courses">الدورات</a><a href="challenges.html" class="is-active">تمارين</a><a href="projects.html">مشاريع</a>
+    <nav class="nav"><a href="dashboard.html">لوحة التقدّم</a><a href="map.html">المسار</a><a href="index.html#courses">الدورات</a><a href="challenges.html" class="is-active">تمارين</a><a href="projects.html">مشاريع</a><a href="bugs.html">اكتشف الخطأ</a>
       <a class="nav-cta btn btn-primary btn-sm" href="lessons/html-css/01.html">ابدأ التعلّم</a>
       <button class="icon-btn palette-btn" id="paletteBtn" type="button" aria-label="بحث سريع (Ctrl+K)" title="Ctrl+K">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -48,7 +48,8 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
     <h1>تمارين مُقيَّمة بالنقاط</h1>
     <p>ستة تمارين متدرّجة من HTML و CSS إلى Python. كل تمرين له شروط واضحة ونقاط خبرة عند إنجازه.</p>
   </div></section>
-  <section class="band"><div class="wrap"><div class="cards2"><article class="task" data-task="01">
+  <section class="band"><div class="wrap"><div class="panel daily-panel" style="margin-bottom:22px"><h2>تحدي اليوم</h2><div data-daily></div></div>
+<div class="cards2"><article class="task" data-task="01">
   <div class="top"><h3>بطاقة تعريف</h3><span class="diff easy">سهل</span></div>
   <p>اكتب صفحة HTML فيها عنوان باسمك، فقرة تعريف، وصورة مع alt وصفي.</p>
   <ul><li>عنوان h1 واحد</li><li>فقرة قصيرة</li><li>صورة مع alt</li></ul>
@@ -85,7 +86,7 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
   <div class="meta"><span class="xp-tag">+120 XP</span><span>python</span>
   <button class="btn btn-ghost btn-sm" type="button" data-task-done="06" style="margin-inline-start:auto">علّم كمنجز</button></div>
 </article></div>
-<p style="margin-top:22px;font-size:13.5px;color:var(--ink-3)">التمارين هنا مفتوحة: تُنجزها في محرّرك أو في <a href="playground.html" style="color:var(--neon)">المختبر</a>، ثم تعلّمها كمنجزة لتأخذ نقاط الخبرة. لا يوجد تصحيح آلي لهذه النسخة.</p></div></section>
+<p style="margin-top:22px;font-size:13.5px;color:var(--ink-3)">التمارين هنا مفتوحة: تُنجزها في محرّرك أو في <a href="playground.html" style="color:var(--neon)">المختبر</a>، ثم تعلّمها كمنجزة لتأخذ نقاط الخبرة. للتصحيح الآلي جرّب <a href="bugs.html" style="color:var(--neon)">اكتشف الخطأ</a>: كود مكسور، تصلحه، والصفحة تفحص نتيجتك.</p></div></section>
 </main>
 
 <footer class="site-footer">
@@ -107,6 +108,7 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
       <div><h5>تطبيق</h5><ul>
         <li><a href="challenges.html">تمارين ومسائل</a></li>
         <li><a href="projects.html">مشاريع كاملة</a></li>
+        <li><a href="bugs.html">اكتشف الخطأ</a></li>
         <li><a href="dashboard.html">لوحة التقدّم</a></li>
       </ul></div>
       <div><h5>عن المنصة</h5><ul>
@@ -133,6 +135,7 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 <script src="assets/js/platform.js"></script>
 <script src="assets/js/editor.js"></script>
 <script src="assets/js/features.js"></script>
+<script src="assets/js/extras.js"></script>
 <script>if('serviceWorker' in navigator && location.protocol!=='file:'){navigator.serviceWorker.register('../sw.js').catch(function(){})}</script>
 </body>
 </html>

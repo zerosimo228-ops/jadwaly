@@ -208,6 +208,23 @@
       : 'أكمل ' + d + ' من 24 درسًا في مسار تعلّم البرمجة على منصة مِداد.';
   }
 
-  function paintDash() { /* keeps dashboard in sync after quiz scoring */ }
-  window.Midad = { game: game, save: save, levelFor: levelFor, streak: streak, badges: BADGES, progress: progress };
+  function paintDash() {
+    try {
+      var stats = document.getElementById('dashStats');
+      if (!stats) return;
+      var L = levelFor(game.xp), nextMin = L.next ? L.next.min : L.lvl.min + 500;
+      var pct = Math.min(100, Math.round(((game.xp - L.lvl.min) / Math.max(1, nextMin - L.lvl.min)) * 100));
+      var vals = stats.querySelectorAll('.stat .val');
+      if (vals[0]) vals[0].textContent = game.xp;
+      if (vals[1]) vals[1].textContent = L.lvl.name;
+      if (vals[3]) vals[3].textContent = Object.keys(game.badges).length + '/' + BADGES.length;
+      var lv = document.getElementById('dashLevel');
+      if (lv) {
+        lv.innerHTML = '<div class="top"><b>' + L.lvl.name + '</b><span class="lvl">LVL ' + (L.idx + 1) + ' / ' + LEVELS.length + '</span>' +
+          '<span class="xp">' + game.xp + ' XP' + (L.next ? (' — ' + (L.next.min - game.xp) + ' إلى ' + L.next.name) : '') + '</span></div>' +
+          '<div class="bar"><i style="width:' + pct + '%"></i></div>';
+      }
+    } catch (e) {}
+  }
+  window.Midad = { game: game, save: save, levelFor: levelFor, streak: streak, badges: BADGES, progress: progress, paintDash: paintDash };
 })();

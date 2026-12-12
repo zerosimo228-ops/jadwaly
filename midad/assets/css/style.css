@@ -3,7 +3,7 @@
 /* ===== HACKER / CYBER THEME — dark first ===== */
 :root{
   --font-ar:'Plex Arabic','Segoe UI',system-ui,-apple-system,sans-serif;
-  --font-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+  --font-mono:'JetBrains Mono','Plex Arabic',ui-monospace,'SFMono-Regular',Menlo,monospace;
 
   --bg:#05070A; --bg-grad:#070B10;
   --surface:#0A0F15; --surface-2:#0D131A;
@@ -178,7 +178,7 @@ html[data-theme="dark"] .course-icon.py{background:#101F2C;color:#7EC0F0}
 html[data-theme="dark"] .lesson-list a.is-current .n{color:#08101F}
 .lesson-list a.is-done .n{background:var(--good-soft);border-color:transparent;color:var(--good)}
 .lesson-list a.is-done .n svg{width:12px;height:12px}
-@media(max-width:900px){.side-card.collapsible h4{display:none}.layout{grid-template-columns:1fr;gap:22px;padding:24px 0 56px}.layout .side{position:static;order:-1}.side-card.collapsible .lesson-list{display:none}.side-card.collapsible.open .lesson-list{display:flex}}
+@media(max-width:900px){.side-card.collapsible h4{display:none}.layout{grid-template-columns:1fr;gap:22px;padding:24px 0 56px}.layout .side{position:static;order:2}.side-card.collapsible .lesson-list{display:none}.side-card.collapsible.open .lesson-list{display:flex}}
 .side-toggle{display:none}
 .side-toggle .tr{display:inline-flex;align-items:center;gap:8px}
 .side-toggle .caret{width:14px;height:14px;transition:transform .18s;color:var(--ink-3)}
@@ -633,3 +633,26 @@ body.map{display:block;margin:0;gap:0}
 .qa summary::after{content:"+";float:left;color:var(--neon);font-family:var(--font-mono)}
 .qa[open] summary::after{content:"−"}
 .qa p{margin:0 0 14px;font-size:14px;color:var(--ink-2);line-height:1.8}
+
+/* ---- التحدي اليومي ---- */
+.daily-panel{border-color:var(--accent-line)}
+.daily-q{font-size:15.5px;line-height:1.85;color:var(--ink);margin-bottom:12px;font-weight:500}
+.daily-opts{display:grid;gap:8px}
+.daily-opt{text-align:start;font-family:inherit;font-size:14px;line-height:1.7;padding:11px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.daily-opt:hover{border-color:var(--accent-line);color:var(--ink)}
+.daily-opt.is-wrong{border-color:#e0563f;color:#e0563f;background:color-mix(in srgb,#e0563f 10%,transparent)}
+.daily-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.04em}
+.daily-done{font-size:14px;color:var(--neon);line-height:1.9}
+.daily-exp{margin-top:12px;font-size:13.5px;line-height:1.9;color:var(--ink-2);border-inline-start:2px solid var(--accent-line);padding-inline-start:12px}
+
+/* ---- اكتشف الخطأ ---- */
+.bugbar{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);margin-bottom:18px;letter-spacing:.04em}
+.bug-edit textarea{width:100%;min-height:150px;padding:14px;border-radius:10px;border:1px solid var(--line);background:#080b0f;color:#d8f5e8;font-family:var(--font-mono);font-size:13px;line-height:1.8;direction:ltr;text-align:left;resize:vertical;tab-size:2}
+.bug-edit textarea:focus{outline:none;border-color:var(--accent-line);box-shadow:0 0 0 3px color-mix(in srgb,var(--neon) 12%,transparent)}
+.bug-msg{margin-top:10px;font-size:13.5px;line-height:1.8;display:none}
+.bug-msg.is-ok,.bug-msg.is-no,.bug-msg.is-hint{display:block}
+.bug-msg.is-ok{color:var(--neon)}
+.bug-msg.is-no{color:#e0563f}
+.bug-msg.is-hint{color:var(--ink-2)}
+.bug-ok{font-family:var(--font-mono);font-size:11px;color:var(--neon);letter-spacing:.06em}
+[data-theme="light"] .bug-edit textarea{background:#f7f9f7;color:#14251c;border-color:#d8e2da}

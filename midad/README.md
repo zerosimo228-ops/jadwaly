@@ -19,9 +19,25 @@ learn-code-ar/
 │   ├── html-css/01.html … 08.html
 │   ├── javascript/01.html … 08.html
 │   └── python/01.html … 08.html
+├── map.html                   خريطة التعلّم: 24 عقدة (مكتمل / حالي / مقفل)
+├── dashboard.html             لوحة التقدّم: XP، المستوى، السلسلة، الشارات، الملاحظات، تحدي اليوم
+├── challenges.html            6 تمارين مُقيَّمة
+├── bugs.html                  8 تمارين «اكتشف الخطأ» مع فحص آلي للحل
+├── projects.html              3 مشاريع كاملة
+├── playground.html            مختبر HTML/CSS/JS بمعاينة حيّة وحفظ مقاطع
+├── terminal.html              طرفية بأوامر حقيقية وسجل بالأسهم
+├── glossary.html              قاموس 24 مصطلحًا
+├── interview.html             15 سؤال مقابلة
+├── certificate.html           شهادة إتمام قابلة للطباعة
+├── search.json                فهرس البحث (يستخدمه البحث السريع Ctrl+K)
+├── manifest.webmanifest, sw.js  PWA: تثبيت على الهاتف وعمل دون إنترنت
 ├── assets/
-│   ├── css/style.css          نظام التصميم (فاتح + داكن)
+│   ├── css/style.css          نظام التصميم (داكن افتراضي + فاتح)
 │   ├── js/app.js              التقدّم، النسخ، الاختبارات، الوضع الليلي
+│   ├── js/platform.js         XP والمستويات والشارات والخريطة واللوحة
+│   ├── js/editor.js           المحرّر داخل الدروس (تشغيل JS، معاينة HTML/CSS)
+│   ├── js/features.js         البحث، لوحة الأوامر، الملاحظات، الطرفية، المختبر
+│   ├── js/extras.js           التحدي اليومي وتمارين اكتشف الخطأ
 │   └── fonts/                 خطوط IBM Plex Sans Arabic و JetBrains Mono (محليّة)
 ├── build/  content/           مصدر توليد الصفحات (اختياري، غير مطلوب للتشغيل)
 └── README.md
