@@ -366,6 +366,7 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif!important;-webkit-font-smoot
 .plan-row.break .plan-kind{background:#eeeef7;color:#6b7090}
 .plan-title,.plan-row b,.plan-row strong{font-size:13.5px!important;font-weight:800!important;color:var(--dp-ink)!important}
 
+.subject-days{display:flex;flex-wrap:wrap;gap:6px}.day-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #e3e3ef;border-radius:999px;padding:6px 10px;font-size:12px;background:#fff;cursor:pointer}.day-chip input{accent-color:#7564dc}.dark .day-chip{background:#232741;border-color:#373451;color:#e7e6fb}
 /* lists (subjects / tasks) */
 .list{display:grid!important;gap:9px!important}
 .list>*{border-radius:14px!important}
@@ -595,7 +596,7 @@ body.dark .planner-empty p{color:#a2a7c2!important}
 </div>
   <div id="searchResults" class="search-results hidden"></div>
   <section id="home" class="tab active">
-<div class="hero-app"><p>جدولي بلس تطبيق عربي بيرتّب دروسك ومهامك وجدول مذاكرتك في مكان واحد، ويشتغل على الموبايل ويعمل بدون إنترنت.</p><a href="download.html">حمّل التطبيق للأندرويد · الإصدار 1.5</a></div>
+<div class="hero-app"><p>جدولي بلس تطبيق عربي بيرتّب دروسك ومهامك وجدول مذاكرتك في مكان واحد، ويشتغل على الموبايل ويعمل بدون إنترنت.</p><a href="download.html">حمّل التطبيق للأندرويد · الإصدار 1.6</a></div>
 
   <div id="homeExamCountdown" class="notice good" style="display:none;margin-bottom:18px;position:sticky;top:8px;z-index:3" aria-live="polite"></div>
     <div class="page-intro"><div><span class="intro-kicker">مساحة البداية</span><h2>ابدأ يومك بخطوة واضحة</h2><p>راجع جدولك، واعرف دروس النهارده، وبعدها اختار مهمة واحدة تبدأ بيها.</p></div><span class="intro-icon">🌟</span></div>
@@ -645,6 +646,7 @@ body.dark .planner-empty p{color:#a2a7c2!important}
         <div class="field"><label for="subjectSessions">جلسات مستهدفة أسبوعيًا</label><select id="subjectSessions"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div>
         <div class="field"><label for="subjectGoal">هدفك في المادة (اختياري)</label><input id="subjectGoal" maxlength="90" placeholder="مثلاً: مراجعة الباب الأول وحل أسئلة"></div>
         <div class="field"><label for="subjectColor">لون المادة</label><input id="subjectColor" type="color" value="#7564dc" aria-label="لون المادة" style="height:42px;padding:4px"></div>
+        <div class="field" style="grid-column:1/-1"><label>أيام المادة (اختياري)</label><div class="subject-days" id="subjectDays"><label class="day-chip"><input type="checkbox" class="subject-day" value="0">السبت</label><label class="day-chip"><input type="checkbox" class="subject-day" value="1">الأحد</label><label class="day-chip"><input type="checkbox" class="subject-day" value="2">الإثنين</label><label class="day-chip"><input type="checkbox" class="subject-day" value="3">الثلاثاء</label><label class="day-chip"><input type="checkbox" class="subject-day" value="4">الأربعاء</label><label class="day-chip"><input type="checkbox" class="subject-day" value="5">الخميس</label><label class="day-chip"><input type="checkbox" class="subject-day" value="6">الجمعة</label></div><small style="color:#70758f;font-size:11px">اختار الأيام اللي تحب تذاكر فيها المادة دي. لو ماختارتش، هنوزّعها على الأسبوع حسب عدد الجلسات.</small></div>
       </div>
       <button class="primary" id="addSubject">＋ إضافة المادة</button>
     </div>
@@ -758,7 +760,7 @@ body.dark .planner-empty p{color:#a2a7c2!important}
       <div class="settings-grid">
         <div class="settings-option"><div><b>حفظ البيانات</b><small>تُحفظ بياناتك محليًا تلقائيًا على هذا الجهاز.</small></div><span class="pill">تلقائي</span></div>
         <div class="settings-option"><div><b>إعادة تحميل التطبيق</b><small>استخدمها بعد تحديث ملفات التطبيق.</small></div><button class="secondary" type="button" id="reloadAppBtn">إعادة تحميل</button></div>
-        <div class="settings-option"><div><b>إصدار التطبيق</b><small>جدولي بلس</small></div><span class="pill" data-app-version>1.5</span></div>
+        <div class="settings-option"><div><b>إصدار التطبيق</b><small>جدولي بلس</small></div><span class="pill" data-app-version>1.6</span></div>
       </div>
     </div>
   </section>
@@ -767,11 +769,11 @@ body.dark .planner-empty p{color:#a2a7c2!important}
     <div class="panel">
       <div class="panel-head"><div><h2>إصدار الأندرويد</h2><p>ملف التثبيت المتاح حاليًا، وحجمه حوالي 5.4 ميجابايت.</p></div></div>
       <div class="settings-grid">
-        <div class="settings-option"><div><b>إصدار جدولي بلس</b><small>رقم إصدار الموقع والتطبيق</small></div><span class="pill" data-app-version>1.5</span></div>
+        <div class="settings-option"><div><b>إصدار جدولي بلس</b><small>رقم إصدار الموقع والتطبيق</small></div><span class="pill" data-app-version>1.6</span></div>
         <div class="settings-option"><div><b>النظام</b><small>يعمل على أندرويد</small></div><span class="pill">Android</span></div>
         <div class="settings-option"><div><b>ملف التطبيق</b><small>ملف تثبيت تجريبي، والحجم بيظهر عند بدء التحميل</small></div><span class="pill">تجريبي</span></div>
       </div>
-      <a class="download-cta" id="downloadApk" href="https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.5/jadwaly-plus-1.5.apk" target="_blank" rel="noopener noreferrer">⬇️ تحميل ملف التطبيق (APK)</a>
+      <a class="download-cta" id="downloadApk" href="https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.6/jadwaly-plus-1.6.apk" target="_blank" rel="noopener noreferrer">⬇️ تحميل ملف التطبيق (APK)</a>
       <p class="download-hint">ده ملف تثبيت أندرويد تجريبي. لو التثبيت اتوقف، فعّل «تثبيت التطبيقات من مصادر غير معروفة» لهاتفك، وبعدين افتح الملف تاني.</p>
       <div class="download-alt"><span class="download-badge">📱 أندرويد</span><span class="download-badge">☁️ مزامنة مع حسابك</span><span class="download-badge">📶 يفتح بدون إنترنت بعد أول مرة</span></div>
       <div class="download-alt" id="downloadStandaloneRow" style="display:none"><a class="download-badge" href="download.html" target="_blank" rel="noopener noreferrer">افتح صفحة التحميل المستقلة ↗</a></div>
@@ -1044,8 +1046,14 @@ function buildSubjectWeights(){
  return list.map(sub=>({sub:sub,w:Math.max(1,Math.min(14,Number(sub.sessions)||1)),cur:0}));
 }
 function resetSubjectPool(){planWeights=buildSubjectWeights()}
+function dayEligible(day){
+ const all=buildSubjectWeights();
+ const tagged=all.filter(x=>Array.isArray(x.sub.days)&&x.sub.days.length);
+ if(!tagged.length)return all;
+ return all.filter(x=>Array.isArray(x.sub.days)&&x.sub.days.length?x.sub.days.map(Number).indexOf(Number(day))>=0:true);
+}
 function pickSubject(last){
- if(!planWeights||!planWeights.length)resetSubjectPool();
+ if(!planWeights||!planWeights.length)return null;
  const total=planWeights.reduce((a,b)=>a+b.w,0);
  planWeights.forEach(x=>{x.cur+=x.w});
  const cands=planWeights.filter(x=>x.sub!==last);
@@ -1061,9 +1069,9 @@ function generateDayPlan(day){
  const slots=[];let cursor=start;
  busy.forEach(b=>{const a=Math.max(start,b.start),z=Math.min(end,b.end);if(a>cursor)slots.push([cursor,a]);cursor=Math.max(cursor,z)});
  if(cursor<end)slots.push([cursor,end]);
- let out=[];let lastSubject=null;
+ let out=[];let lastSubject=null;planWeights=dayEligible(day);if(!planWeights.length)return [];
  const hints=['ابدأ بفهم الفكرة ثم لخّصها بكلماتك','حل أسئلة متنوعة وراجع أخطاءك','اختبر نفسك من غير النظر إلى الكتاب','راجع أهم النقاط وثبّت المعلومات'];let subjectIndex=0;/* kept for compatibility */
- slots.forEach(([slotStart,slotEnd])=>{let pos=slotStart,session=0;while(slotEnd-pos>=25){let remaining=slotEnd-pos;let duration=remaining>=length?length:remaining;if(duration<25)break;let chosen=pickSubject(lastSubject);lastSubject=chosen;let title=chosen.name==='مذاكرة مادة تختارها'?'جلسة مذاكرة':`مذاكرة ${chosen.name}`;addPlanBlock(out,pos,duration,'study',title,(chosen.goal?'الهدف: '+chosen.goal+' · ':'')+hints[Math.floor(Math.random()*hints.length)]);pos+=duration;session++;if(slotEnd-pos>=12&&slotEnd-pos>=25){let rest=Math.min([10,15,20][Math.floor(Math.random()*3)],slotEnd-pos-25);if(rest>=8){addPlanBlock(out,pos,rest,'break','استراحة قصيرة','استراحة مرنة قبل الجلسة التالية');pos+=rest;}}}});
+ slots.forEach(([slotStart,slotEnd])=>{let pos=slotStart,session=0;while(slotEnd-pos>=25){let remaining=slotEnd-pos;let duration=remaining>=length?length:remaining;if(duration<25)break;let chosen=pickSubject(lastSubject);if(!chosen)break;lastSubject=chosen;let title=chosen.name==='مذاكرة مادة تختارها'?'جلسة مذاكرة':`مذاكرة ${chosen.name}`;addPlanBlock(out,pos,duration,'study',title,(chosen.goal?'الهدف: '+chosen.goal+' · ':'')+hints[Math.floor(Math.random()*hints.length)]);pos+=duration;session++;if(slotEnd-pos>=12&&slotEnd-pos>=25){let rest=Math.min([10,15,20][Math.floor(Math.random()*3)],slotEnd-pos-25);if(rest>=8){addPlanBlock(out,pos,rest,'break','استراحة قصيرة','استراحة مرنة قبل الجلسة التالية');pos+=rest;}}}});
  return out.sort((a,b)=>a.start-b.start);
 }
 function generateAllPlans(){
@@ -1223,7 +1231,7 @@ $('studyForm').onsubmit=e=>{e.preventDefault();let title=$('studyInput').value.t
 document.querySelectorAll('[data-task-filter]').forEach(b=>b.addEventListener('click',()=>{activeTaskFilter=b.dataset.taskFilter;renderTaskExtras()}));
 
 // Subjects and their independent colors.
-$('addSubject').onclick=()=>{let name=$('newSubject').value.trim();if(!name){alert('اكتب اسم المادة الأول.');return}if(subjects.some(x=>x.name.toLowerCase()===name.toLowerCase())){alert('المادة دي مضافة بالفعل.');return}subjects.push({name,level:$('subjectLevel').value,sessions:Number($('subjectSessions').value),goal:$('subjectGoal').value.trim(),color:$('subjectColor').value});$('newSubject').value='';$('subjectGoal').value='';save();renderSubjects();render()};
+$('addSubject').onclick=()=>{let name=$('newSubject').value.trim();if(!name){alert('اكتب اسم المادة الأول.');return}if(subjects.some(x=>x.name.toLowerCase()===name.toLowerCase())){alert('المادة دي مضافة بالفعل.');return}const dayPicks=[...document.querySelectorAll('.subject-day:checked')].map(x=>Number(x.value));subjects.push({name,level:$('subjectLevel').value,sessions:Number($('subjectSessions').value),goal:$('subjectGoal').value.trim(),color:$('subjectColor').value,days:dayPicks});document.querySelectorAll('.subject-day:checked').forEach(x=>x.checked=false);$('newSubject').value='';$('subjectGoal').value='';save();renderSubjects();render()};
 renderSubjects=function(){
  const box=$('subjectList');if(!box)return;$('subjectCount').textContent=subjects.length+' مادة';
  box.innerHTML=subjects.length?subjects.map((x,i)=>`<div class="subject-card"><strong><i class="subject-swatch" style="background:${esc(x.color||'#7564dc')}"></i>${esc(x.name)}</strong><small>${x.level==='weak'?'محتاج تركيز أكتر':x.level==='medium'?'مستوى متوسط':'متمكن'} · ${x.sessions||1} جلسة أسبوعيًا</small>${x.goal?`<p class="muted-note">${esc(x.goal)}</p>`:''}<div class="tool-row" style="margin-top:9px"><label class="muted-note">اللون <input type="color" value="${esc(x.color||'#7564dc')}" aria-label="لون ${esc(x.name)}" onchange="changeSubjectColor(${i},this.value)" style="width:36px;height:28px;padding:2px;border:0;background:transparent"></label><button class="mini delete" onclick="removeSubject(${i})">حذف المادة</button></div></div>`).join(''):'<div class="empty">أضف موادك عشان الموقع يوزّع جلسات المذاكرة عليها.</div>';
@@ -2075,7 +2083,7 @@ $('reloadAppBtn')?.addEventListener('click',()=>location.reload());
 </script>
 <script>
 (()=>{
- const VERSION='1.5';
+ const VERSION='1.6';
  document.querySelectorAll('[data-app-version]').forEach(el=>{el.textContent=VERSION});
  const hint=document.getElementById('downloadHint');
  if(hint)hint.dataset.version=VERSION;
