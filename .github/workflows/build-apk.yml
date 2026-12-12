@@ -1,3 +1,4 @@
+
 name: Update Jadwaly Plus and Build APK
 
 on:
@@ -17,20 +18,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract update
+      - name: Extract update ZIP
         run: |
-          mkdir extracted
+          mkdir -p extracted
           unzip -q Jadwaly_Plus_Update_1.3.0.zip -d extracted
-          echo "APP_DIR=extracted/JadwalyPlus_Android_Project" >> $GITHUB_ENV
 
-      - name: Update website and project files
-        run: |
-          cp -a "$APP_DIR/www/." .
-          cp "$APP_DIR/package.json" .
-          cp "$APP_DIR/capacitor.config.json" .
-          cp -a "$APP_DIR/scripts" .
-          cp -a "$APP_DIR/android-res" .
-          cp "$APP_DIR/.gitignore" .
+          if [ ! -d "extracted/www" ]; then
+            echo "ERROR: www folder not found in ZIP"
+            exit 1
+          fi
+
+          mkdir -p www
+          cp -a extracted/www/. www/
+          cp -a extracted/www/. .
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -43,24 +43,30 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Build Android APK
-        working-directory: extracted/JadwalyPlus_Android_Project
+      - name: Install and Build Android APK
         run: |
           npm install
-          npx cap add android
+
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+
           npx cap sync android
           bash scripts/copy-android-icons.sh
+
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Publish updated files
+      - name: Publish updated website files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html jadwaly-sw.js manifest.webmanifest zaghlool.png icons package.json capacitor.config.json scripts android-res .gitignore
+
+          git add index.html jadwaly-sw.js manifest.webmanifest zaghlool.png icons www
+
           if ! git diff --cached --quiet; then
-            git commit -m "Update Jadwaly Plus to 1.3.0"
+            git commit -m "Update Jadwaly Plus website files"
             git push
           fi
 
@@ -68,5 +74,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Jadwaly-Plus-APK
-          path: extracted/JadwalyPlus_Android_Project/android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
