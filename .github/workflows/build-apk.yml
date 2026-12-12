@@ -94,12 +94,17 @@ jobs:
       - name: Point the download links at the release
         run: |
           set -e
-          NEW="https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.1/app-debug.apk"
+          NEW="https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.2/jadwaly-plus-1.2.apk"
           OLD="https://www.mediafire.com/file/l4qr1w8mljvcmhc/app-debug.apk/file"
+          PREV="https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.1/app-debug.apk"
           changed=0
           for f in index.html download.html; do
             if grep -q "$OLD" "$f"; then
               sed -i "s|$OLD|$NEW|g" "$f"
+              changed=1
+            fi
+            if grep -q "$PREV" "$f"; then
+              sed -i "s|$PREV|$NEW|g" "$f"
               changed=1
             fi
           done
@@ -107,7 +112,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add index.html download.html
-            git commit -m "Point the APK download at release v1.1"
+            git commit -m "Point the APK download at release v1.2"
             git push
           else
             echo "download links already point at the release"
