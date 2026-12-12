@@ -424,6 +424,98 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif!important;-webkit-font-smoot
   #zaghloolFloat.peek-right{transform:translateX(-64%)!important}
   #zaghloolFloat.peek-left{transform:translateX(64%)!important}
 }
+
+/* ---- planner: schedule first, compact rows, real empty state ---- */
+#planner{display:flex!important;flex-direction:column}
+#planner>.page-intro{order:0}
+#planner>.planner-schedule{order:1}
+#planner>.planner-settings{order:2}
+#planner .planner-settings{margin-top:2px!important}
+.planner-fold{border:1px solid var(--dp-line,#ebebf5);border-radius:14px;background:#fbfbff;padding:0}
+.planner-fold>summary{list-style:none;cursor:pointer;padding:13px 14px;font-size:13px;font-weight:800;color:#4a3bc0;
+  display:flex;align-items:center;justify-content:space-between}
+.planner-fold>summary::-webkit-details-marker{display:none}
+.planner-fold>summary:after{content:"⚙";font-size:14px;opacity:.7}
+.planner-fold[open]>summary{border-bottom:1px solid var(--dp-line,#ebebf5)}
+.planner-fold .fold-body{padding:14px}
+#planTimeline{gap:6px!important;display:flex!important;flex-direction:column!important}
+#planTimeline .plan-row{padding:9px 12px!important;margin:0!important;border-radius:11px!important;gap:10px!important;
+  box-shadow:none!important;border-width:1px!important;border-inline-start-width:3px!important}
+#planTimeline .plan-row .plan-time{font-size:10.5px!important;line-height:1.35!important}
+#planTimeline .plan-row .plan-kind{margin-top:2px!important;padding:2px 7px!important;font-size:9.5px!important}
+#planTimeline .plan-row .plan-title,#planTimeline .plan-row b{font-size:12.5px!important}
+#planner .panel-head select#plannerDay{margin:0!important}
+.planner-empty{text-align:center;padding:22px 12px 10px}
+.planner-empty .pe-icon{font-size:30px;line-height:1;margin-bottom:8px}
+.planner-empty b{display:block;font-size:15px;font-weight:800;color:#1a1e39;margin-bottom:6px}
+.planner-empty p{font-size:12.5px;line-height:1.75;color:#70758f;margin:0 0 14px}
+.planner-empty button{width:100%;max-width:280px;margin:0 auto}
+#planner.empty-day #planSummary{display:none!important}
+
+/* dense session rows: one line per block, actions as small chips */
+@media (max-width:560px){
+  #planTimeline .plan-row{display:grid!important;grid-template-columns:auto 1fr auto!important;align-items:center!important;
+    gap:8px!important;padding:7px 10px!important;margin:0 0 5px!important}
+  #planTimeline .plan-row .plan-time{font-size:10px!important;line-height:1.3!important;min-width:72px;white-space:nowrap}
+  #planTimeline .plan-row .plan-kind{margin-top:2px!important;padding:1px 6px!important;font-size:9px!important;display:inline-block}
+  #planTimeline .plan-row .plan-desc{display:none!important}
+  #planTimeline .plan-row .plan-title{font-size:12.5px!important;line-height:1.35!important;font-weight:700!important}
+  #planTimeline .plan-actions{display:flex!important;flex-direction:column!important;gap:3px!important;flex:0 0 auto}
+  #planTimeline .plan-row .plan-title{font-size:12px!important}
+  #planTimeline .plan-actions .mini{padding:3px 6px!important;font-size:9px!important;border-radius:7px!important;
+    min-height:0!important;line-height:1.2!important;box-shadow:none!important;white-space:nowrap}
+  #planTimeline .plan-row .plan-title{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis}
+  #planTimeline .plan-row>div:nth-child(2){min-width:0!important}
+  #planner .panel-head h2{font-size:14.5px!important}
+}
+
+/* ---- dark mode: one palette, every surface ---- */
+body.dark{
+  --dp-bg:#0e1120;--dp-card:#161a2c;--dp-ink:#eceefb;--dp-muted:#a2a7c2;--dp-line:#262b45;
+  --dp-brand:#7b64f0;--dp-brand-soft:#241f45;
+  background:#0e1120!important;color:#eceefb!important;
+}
+body.dark .app,body.dark main,body.dark .tab{background:#0e1120!important;color:#eceefb!important}
+body.dark .panel,body.dark .stat,body.dark .planner-fold,body.dark .plan-row,
+body.dark .subject-card,body.dark .card,body.dark .settings-option{
+  background:#161a2c!important;border-color:#262b45!important;color:#eceefb!important;
+  box-shadow:0 8px 22px #00000055!important;
+}
+body.dark .plan-row.break{background:#131728!important}
+body.dark .page-intro,body.dark .page-intro>div{background:transparent!important}
+body.dark .page-intro h2,body.dark .panel-head h2,body.dark .topbar h1,
+body.dark .plan-title,body.dark .planner-empty b,body.dark h1,body.dark h2,body.dark h3,
+body.dark b,body.dark strong,body.dark label{color:#eceefb!important}
+body.dark p,body.dark small,body.dark span,body.dark .date,body.dark .eyebrow,
+body.dark .panel-head p,body.dark .page-intro p,body.dark .plan-time,body.dark .muted-note{
+  color:#a2a7c2!important;
+}
+body.dark .intro-kicker,body.dark .plan-kind{background:#241f45!important;color:#c9bcff!important}
+body.dark .intro-icon,body.dark .stat .stat-icon{background:#241f45!important;color:#c9bcff!important}
+body.dark .stat strong{color:#eceefb!important}
+body.dark .field input,body.dark .field select,body.dark .field textarea,
+body.dark .global-search,body.dark .top-actions input{
+  background:#101425!important;border-color:#2c3250!important;color:#eceefb!important;
+}
+body.dark .field input::placeholder,body.dark .global-search::placeholder{color:#7d82a0!important}
+body.dark .top-actions button,body.dark .secondary,body.dark button.secondary,
+body.dark .period-choice,body.dark .mini{
+  background:#1b2036!important;border-color:#2c3250!important;color:#c9bcff!important;
+}
+body.dark .period-choice.active{background:#6a53e8!important;color:#fff!important;border-color:#6a53e8!important}
+body.dark .notice{background:#141a2e!important;border-color:#2a3050!important;color:#c6cae4!important}
+body.dark .notice.good{background:#0f231b!important;border-color:#1e4636!important;color:#9fe3c6!important}
+body.dark table,body.dark th,body.dark td{background:transparent!important;color:#dcdff2!important;border-color:#2a3050!important}
+body.dark .mobile-nav{background:#0b0e1bf2!important;border-top-color:#262b45!important}
+body.dark .mobile-nav *{color:#a2a7c2!important}
+body.dark .mobile-nav .active *{color:#c9bcff!important}
+body.dark .hero-app{background:linear-gradient(135deg,#3a2b8c,#5a46d6)!important}
+body.dark .welcome-screen{background:#0a0d19!important}
+body.dark .welcome-card{background:#141828!important;color:#eceefb!important}
+body.dark .modal-backdrop,body.dark .print-studio-panel{background:#141828!important;color:#eceefb!important}
+body.dark #zaghloolFloat .zaghlool-bubble{background:#1b2036!important;color:#eceefb!important;border-color:#2c3250!important}
+body.dark .primary,body.dark button.primary{background:#6a53e8!important;color:#fff!important}
+body.dark .planner-empty p{color:#a2a7c2!important}
 </style>
 </head>
 <body>
@@ -1969,6 +2061,61 @@ $('reloadAppBtn')?.addEventListener('click',()=>location.reload());
  const nativeApp=!!(window.Capacitor||location.protocol==='file:'||location.protocol==='capacitor:');
  const standalone=document.getElementById('downloadStandaloneRow');
  if(standalone&&!nativeApp)standalone.style.display='';
+})();
+</script>
+
+<script>
+/* Planner: keep the day's schedule above the settings, fold the settings, and give
+   an empty day a real state with one clear action. Presentation only. */
+(function(){
+  var planner = document.getElementById('planner');
+  if (!planner) return;
+  var panels = planner.querySelectorAll(':scope > .panel');
+  if (panels.length >= 2) {
+    panels[0].classList.add('planner-settings');
+    panels[1].classList.add('planner-schedule');
+    var box = panels[0].querySelector('.form-grid');
+    if (box && !panels[0].querySelector('.planner-fold')) {
+      var fold = document.createElement('details');
+      fold.className = 'planner-fold';
+      var sum = document.createElement('summary');
+      sum.textContent = 'إعدادات الجدول · الوقت وعدد الجلسات';
+      var body = document.createElement('div');
+      body.className = 'fold-body';
+      panels[0].insertBefore(fold, box);
+      fold.appendChild(sum);
+      body.appendChild(box);
+      fold.appendChild(body);
+    }
+  }
+  var timeline = document.getElementById('planTimeline');
+  var summary = document.getElementById('planSummary');
+  if (!timeline) return;
+
+  function paintEmpty() {
+    var empty = timeline.querySelectorAll('.plan-row').length === 0;
+    planner.classList.toggle('empty-day', empty);
+    var old = timeline.querySelector('.planner-empty');
+    if (!empty) { if (old) old.remove(); return; }
+    if (old) return;
+    timeline.innerHTML = '';
+    var box = document.createElement('div');
+    box.className = 'planner-empty';
+    box.innerHTML = '<div class="pe-icon">🌤️</div><b>اليوم فاضي</b>' +
+      '<p>مفيش جلسات مذاكرة لليوم ده لسه. اضغط الزرار وهنوزّع موادك على وقتك في ثانية.</p>' +
+      '<button class="primary" type="button">أنشئ جدول اليوم</button>';
+    box.querySelector('button').addEventListener('click', function(){
+      var g = document.getElementById('generatePlan');
+      if (g) { g.click(); }
+    });
+    timeline.appendChild(box);
+    if (summary && !summary.textContent.trim()) summary.textContent = '';
+  }
+
+  new MutationObserver(paintEmpty).observe(timeline, { childList: true, subtree: false });
+  document.addEventListener('click', function(){ setTimeout(paintEmpty, 60); }, true);
+  setTimeout(paintEmpty, 300);
+  paintEmpty();
 })();
 </script>
 </body>
