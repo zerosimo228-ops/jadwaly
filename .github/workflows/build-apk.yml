@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - 'Jadwaly_Plus_1.3.2_Reviewed.zip'
       - 'Jadwaly_Plus_Update_1.3.2.zip'
 
 permissions:
@@ -18,13 +19,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract update ZIP
+      - name: Select and Extract Update ZIP
         run: |
+          set -e
+
+          if [ -f "Jadwaly_Plus_1.3.2_Reviewed.zip" ]; then
+            UPDATE_ZIP="Jadwaly_Plus_1.3.2_Reviewed.zip"
+          elif [ -f "Jadwaly_Plus_Update_1.3.2.zip" ]; then
+            UPDATE_ZIP="Jadwaly_Plus_Update_1.3.2.zip"
+          else
+            echo "ERROR: Update ZIP not found"
+            exit 1
+          fi
+
           mkdir -p extracted
-          unzip -q Jadwaly_Plus_Update_1.3.2.zip -d extracted
+          unzip -q "$UPDATE_ZIP" -d extracted
 
           if [ ! -d "extracted/www" ]; then
-            echo "ERROR: www folder not found in ZIP"
+            echo "ERROR: www folder not found"
             exit 1
           fi
 
@@ -45,6 +57,8 @@ jobs:
 
       - name: Install and Build Android APK
         run: |
+          set -e
+
           npm install
 
           if [ ! -d android ]; then
@@ -52,14 +66,17 @@ jobs:
           fi
 
           npx cap sync android
+
           bash scripts/copy-android-icons.sh
 
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Publish updated website files
+      - name: Publish Updated Website Files
         run: |
+          set -e
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
