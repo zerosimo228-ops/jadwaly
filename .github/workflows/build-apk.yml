@@ -26,7 +26,7 @@ jobs:
           # travel as a release asset so they can be updated without a local
           # toolchain. Unpacked over the checkout before anything is generated.
           curl -fsSL -o /tmp/android-inputs.zip \
-            https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.1/jadwaly-1.1-inputs.zip
+            https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.1/jadwaly-1.1-inputs-v2.zip
           unzip -o /tmp/android-inputs.zip -d .
 
       - name: Select and Extract Update ZIP
