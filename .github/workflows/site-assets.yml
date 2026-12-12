@@ -10,7 +10,7 @@ jobs:
       - name: Fetch and unpack the site assets
         run: |
           set -e
-          curl -fsSL -o /tmp/site-assets.zip https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.3/site-assets-1.3d.zip
+          curl -fsSL -o /tmp/site-assets.zip https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.3/site-assets-1.4.zip
           rm -rf /tmp/site-assets && mkdir -p /tmp/site-assets
           unzip -o /tmp/site-assets.zip -d /tmp/site-assets
           cp /tmp/site-assets/index.html ./index.html
