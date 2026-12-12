@@ -10,11 +10,11 @@ jobs:
       - name: Repoint the download links
         run: |
           set -e
-          OLD=https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.1/app-debug.apk
-          NEW=https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.2/jadwaly-plus-1.2.apk
+          OLD=https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.3/jadwaly-plus-1.3.apk
+          NEW=https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.3/jadwaly-plus-1.3.apk
           sed -i "s|$OLD|$NEW|g" index.html download.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Point the APK download at v1.2" || exit 0
+          git commit -am "Point the APK download at v1.3" || exit 0
           git push
           grep -o "releases/download/[^" ]*" index.html download.html | sort -u
