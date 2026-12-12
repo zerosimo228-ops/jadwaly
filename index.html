@@ -1199,6 +1199,7 @@ render();renderPlanner();renderSubjects();renderExams();renderGrades();renderNot
 
 // Supabase cloud sync for Jadwaly Plus. Only the publishable key is used in this browser app.
 (()=>{
+ if(!window.supabase?.createClient){const status=document.getElementById('jadwalyCloudStatus');if(status)status.textContent='المزامنة السحابية غير متاحة حاليًا. بياناتك المحلية تظل محفوظة على هذا الجهاز.';return}
  const SUPABASE_URL='https://yepvyqctkdgwovjsiely.supabase.co';
  const SUPABASE_PUBLISHABLE_KEY='sb_publishable_pzpqGxg4IvftFdb4YvQwDw_8nwqftE4';
  const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
