@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'Jadwaly_Plus_Update_1.3.0.zip'
+      - 'Jadwaly_Plus_Update_1.3.2.zip'
 
 permissions:
   contents: write
@@ -21,7 +21,7 @@ jobs:
       - name: Extract update ZIP
         run: |
           mkdir -p extracted
-          unzip -q Jadwaly_Plus_Update_1.3.0.zip -d extracted
+          unzip -q Jadwaly_Plus_Update_1.3.2.zip -d extracted
 
           if [ ! -d "extracted/www" ]; then
             echo "ERROR: www folder not found in ZIP"
