@@ -1,0 +1,28 @@
+name: Apply the site assets
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and unpack the site assets
+        run: |
+          set -e
+          curl -fsSL -o /tmp/site-assets.zip https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.3/site-assets-1.3.zip
+          rm -rf /tmp/site-assets && mkdir -p /tmp/site-assets
+          unzip -o /tmp/site-assets.zip -d /tmp/site-assets
+          cp /tmp/site-assets/index.html ./index.html
+          cp /tmp/site-assets/download.html ./download.html
+          cp /tmp/site-assets/zaghlool-character.png ./zaghlool-character.png
+          mkdir -p shots && cp /tmp/site-assets/shots/*.png shots/
+          ls -l index.html download.html zaghlool-character.png shots
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html download.html zaghlool-character.png shots
+          git commit -m "Site: slim mascot, first-screen download, real screenshots, v1.3, share tags, new design" || exit 0
+          git push
