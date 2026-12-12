@@ -464,7 +464,7 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif!important;-webkit-font-smoot
   #planTimeline .plan-row .plan-title{font-size:12px!important}
   #planTimeline .plan-actions .mini{padding:3px 6px!important;font-size:9px!important;border-radius:7px!important;
     min-height:0!important;line-height:1.2!important;box-shadow:none!important;white-space:nowrap}
-  #planTimeline .plan-row .plan-title{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis}
+  #planTimeline .plan-row .plan-title{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.45}
   #planTimeline .plan-row>div:nth-child(2){min-width:0!important}
   #planner .panel-head h2{font-size:14.5px!important}
 }
@@ -595,7 +595,7 @@ body.dark .planner-empty p{color:#a2a7c2!important}
 </div>
   <div id="searchResults" class="search-results hidden"></div>
   <section id="home" class="tab active">
-<div class="hero-app"><p>جدولي بلس تطبيق عربي بيرتّب دروسك ومهامك وجدول مذاكرتك في مكان واحد، ويشتغل على الموبايل ويعمل بدون إنترنت.</p><a href="download.html">حمّل التطبيق للأندرويد · الإصدار 1.4.1</a></div>
+<div class="hero-app"><p>جدولي بلس تطبيق عربي بيرتّب دروسك ومهامك وجدول مذاكرتك في مكان واحد، ويشتغل على الموبايل ويعمل بدون إنترنت.</p><a href="download.html">حمّل التطبيق للأندرويد · الإصدار 1.5</a></div>
 
   <div id="homeExamCountdown" class="notice good" style="display:none;margin-bottom:18px;position:sticky;top:8px;z-index:3" aria-live="polite"></div>
     <div class="page-intro"><div><span class="intro-kicker">مساحة البداية</span><h2>ابدأ يومك بخطوة واضحة</h2><p>راجع جدولك، واعرف دروس النهارده، وبعدها اختار مهمة واحدة تبدأ بيها.</p></div><span class="intro-icon">🌟</span></div>
@@ -673,6 +673,7 @@ body.dark .planner-empty p{color:#a2a7c2!important}
     </div>
     <div class="panel">
       <div class="panel-head"><div><h2>جدول مذاكرتك المقترح</h2><p>اختار يوم لمراجعة جلسات المذاكرة والراحة</p></div><select id="plannerDay" aria-label="اختيار اليوم" style="border:1px solid #e3e3ef;border-radius:10px;padding:9px;background:#fff"><option value="0">السبت</option><option value="1">الأحد</option><option value="2">الإثنين</option><option value="3">الثلاثاء</option><option value="4">الأربعاء</option><option value="5">الخميس</option><option value="6">الجمعة</option></select></div>
+      <div id="planFollowCard" class="notice good" style="display:none"></div>
       <div id="planSummary" class="notice">اضغط «أنشئ جدول مذاكرة» علشان تبدأ.</div>
       <div id="planTimeline" class="list"></div>
     </div>
@@ -746,7 +747,8 @@ body.dark .planner-empty p{color:#a2a7c2!important}
     <div class="panel"><div class="panel-head"><div><h2>مظهر التطبيق</h2><p>اختار الوضع الفاتح أو الداكن، وسيتم حفظ اختيارك على جهازك.</p></div></div>
       <div class="settings-option"><div><b>المظهر</b><small>التبديل بين الوضع الفاتح والداكن</small></div><button class="secondary" id="themeToggle" type="button" aria-label="تغيير المظهر">🌙 المظهر الداكن</button></div>
     </div>
-    <div class="panel"><div class="panel-head"><div><h2>الإشعارات والتنبيهات 🔔</h2><p>التذكيرات تعمل أثناء فتح الموقع، حسب دعم المتصفح وصلاحياته.</p></div></div><div class="tool-row"><button class="secondary" id="enableNotifications">تفعيل إذن الإشعارات</button><label class="notify-toggle"><input type="checkbox" id="notificationsEnabled"> تفعيل التذكيرات</label><label>قبل الدرس بـ <select id="lessonReminderLead"><option value="5">5 دقائق</option><option value="10" selected>10 دقائق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="60">ساعة</option></select></label></div><div class="field" style="margin-top:12px"><label for="taskReminderLead">تذكير المهام قبل موعدها</label><select id="taskReminderLead"><option value="0">في يومها</option><option value="60">قبلها بساعة</option><option value="1440" selected>قبلها بيوم</option></select></div><div id="notificationStatus" class="notice">الإشعارات غير مفعّلة.</div></div>
+    <div class="panel"><div class="panel-head"><div><h2>الإشعارات والتنبيهات 🔔</h2><p>في تطبيق أندرويد توصل التذكيرات على الجهاز حتى لو التطبيق مقفول. في المتصفح بتظهر أثناء فتح الصفحة بس.</p></div></div><div id="nativeNotifStatus" class="notice" style="display:none"></div>
+    <div class="tool-row"><button class="secondary" id="enableNotifications">تفعيل إذن الإشعارات</button><button class="secondary" id="testNotification" type="button">جرّب إشعار الآن</button><label class="notify-toggle"><input type="checkbox" id="notificationsEnabled"> تفعيل التذكيرات</label><label>قبل الدرس بـ <select id="lessonReminderLead"><option value="5">5 دقائق</option><option value="10" selected>10 دقائق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="60">ساعة</option></select></label></div><div class="field" style="margin-top:12px"><label for="taskReminderLead">تذكير المهام قبل موعدها</label><select id="taskReminderLead"><option value="0">في يومها</option><option value="60">قبلها بساعة</option><option value="1440" selected>قبلها بيوم</option></select></div><div id="notificationStatus" class="notice">الإشعارات غير مفعّلة.</div></div>
     
     <div class="panel"><div class="panel-head"><div><h2>زغلول رفيق المذاكرة 🐣</h2><p>تحكم في ظهور زغلول وفي مكانه على الشاشة.</p></div></div>
       <div class="settings-option"><div><b>إظهار زغلول</b><small>لو قفلتها، زغلول يختفي من الصفحة كلها.</small></div><label class="notify-toggle"><input type="checkbox" id="zaghloolVisible" checked><span>مفعّل</span></label></div>
@@ -756,7 +758,7 @@ body.dark .planner-empty p{color:#a2a7c2!important}
       <div class="settings-grid">
         <div class="settings-option"><div><b>حفظ البيانات</b><small>تُحفظ بياناتك محليًا تلقائيًا على هذا الجهاز.</small></div><span class="pill">تلقائي</span></div>
         <div class="settings-option"><div><b>إعادة تحميل التطبيق</b><small>استخدمها بعد تحديث ملفات التطبيق.</small></div><button class="secondary" type="button" id="reloadAppBtn">إعادة تحميل</button></div>
-        <div class="settings-option"><div><b>إصدار التطبيق</b><small>جدولي بلس</small></div><span class="pill" data-app-version>1.4.1</span></div>
+        <div class="settings-option"><div><b>إصدار التطبيق</b><small>جدولي بلس</small></div><span class="pill" data-app-version>1.5</span></div>
       </div>
     </div>
   </section>
@@ -765,11 +767,11 @@ body.dark .planner-empty p{color:#a2a7c2!important}
     <div class="panel">
       <div class="panel-head"><div><h2>إصدار الأندرويد</h2><p>ملف التثبيت المتاح حاليًا، وحجمه حوالي 5.4 ميجابايت.</p></div></div>
       <div class="settings-grid">
-        <div class="settings-option"><div><b>إصدار جدولي بلس</b><small>رقم إصدار الموقع والتطبيق</small></div><span class="pill" data-app-version>1.4.1</span></div>
+        <div class="settings-option"><div><b>إصدار جدولي بلس</b><small>رقم إصدار الموقع والتطبيق</small></div><span class="pill" data-app-version>1.5</span></div>
         <div class="settings-option"><div><b>النظام</b><small>يعمل على أندرويد</small></div><span class="pill">Android</span></div>
         <div class="settings-option"><div><b>ملف التطبيق</b><small>ملف تثبيت تجريبي، والحجم بيظهر عند بدء التحميل</small></div><span class="pill">تجريبي</span></div>
       </div>
-      <a class="download-cta" id="downloadApk" href="https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.4.1/jadwaly-plus-1.4.1.apk" target="_blank" rel="noopener noreferrer">⬇️ تحميل ملف التطبيق (APK)</a>
+      <a class="download-cta" id="downloadApk" href="https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.5/jadwaly-plus-1.5.apk" target="_blank" rel="noopener noreferrer">⬇️ تحميل ملف التطبيق (APK)</a>
       <p class="download-hint">ده ملف تثبيت أندرويد تجريبي. لو التثبيت اتوقف، فعّل «تثبيت التطبيقات من مصادر غير معروفة» لهاتفك، وبعدين افتح الملف تاني.</p>
       <div class="download-alt"><span class="download-badge">📱 أندرويد</span><span class="download-badge">☁️ مزامنة مع حسابك</span><span class="download-badge">📶 يفتح بدون إنترنت بعد أول مرة</span></div>
       <div class="download-alt" id="downloadStandaloneRow" style="display:none"><a class="download-badge" href="download.html" target="_blank" rel="noopener noreferrer">افتح صفحة التحميل المستقلة ↗</a></div>
@@ -1033,17 +1035,25 @@ window.deleteTask=id=>{tasks=tasks.filter(t=>t.id!==id);save();render()};
 
 let generatedPlans=JSON.parse(localStorage.getItem('jadwaly_plans')||'{}');
 let plannerSettings=JSON.parse(localStorage.getItem('jadwaly_plan_settings')||'null')||{start:'07:00',end:'22:00',length:50};
-function savePlanner(){localStorage.setItem('jadwaly_plans',JSON.stringify(generatedPlans));localStorage.setItem('jadwaly_plan_settings',JSON.stringify(plannerSettings));window.jadwalyCloudScheduleSave?.();}
+function savePlanner(){localStorage.setItem('jadwaly_plans',JSON.stringify(generatedPlans));localStorage.setItem('jadwaly_plan_settings',JSON.stringify(plannerSettings));window.jadwalyCloudScheduleSave?.();window.jadwalyNativeSync?.();}
 function timeText(n){let h=Math.floor(n/60),m=n%60;return fmt(`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`)}
 function addPlanBlock(arr,start,duration,type,title,desc=''){arr.push({start,end:start+duration,type,title,desc})}
-let planSubjectPool=null,planSubjectCursor=0;
-function buildSubjectPool(){
+let planWeights=null;
+function buildSubjectWeights(){
  const list=(subjects&&subjects.length)?subjects.slice().sort((a,b)=>({weak:0,medium:1,strong:2}[a.level]??1)-({weak:0,medium:1,strong:2}[b.level]??1)):[{name:'مذاكرة مادة تختارها',level:'medium',goal:''}];
- const pool=[];
- list.forEach(sub=>{const n=Math.max(1,Math.min(14,Number(sub.sessions)||1));for(let i=0;i<n;i++)pool.push(sub)});
- return pool;
+ return list.map(sub=>({sub:sub,w:Math.max(1,Math.min(14,Number(sub.sessions)||1)),cur:0}));
 }
-function resetSubjectPool(){planSubjectPool=buildSubjectPool();planSubjectCursor=0}
+function resetSubjectPool(){planWeights=buildSubjectWeights()}
+function pickSubject(last){
+ if(!planWeights||!planWeights.length)resetSubjectPool();
+ const total=planWeights.reduce((a,b)=>a+b.w,0);
+ planWeights.forEach(x=>{x.cur+=x.w});
+ const cands=planWeights.filter(x=>x.sub!==last);
+ const list=cands.length?cands:planWeights;
+ let best=list[0];list.forEach(x=>{if(x.cur>best.cur)best=x});
+ best.cur-=total;
+ return best.sub;
+}
 function generateDayPlan(day){
  const start=mins(plannerSettings.start),end=mins(plannerSettings.end),length=Number(plannerSettings.length);
  if(end<=start)return null;
@@ -1051,9 +1061,9 @@ function generateDayPlan(day){
  const slots=[];let cursor=start;
  busy.forEach(b=>{const a=Math.max(start,b.start),z=Math.min(end,b.end);if(a>cursor)slots.push([cursor,a]);cursor=Math.max(cursor,z)});
  if(cursor<end)slots.push([cursor,end]);
- let out=[];if(!planSubjectPool)resetSubjectPool();const available=planSubjectPool;
+ let out=[];let lastSubject=null;
  const hints=['ابدأ بفهم الفكرة ثم لخّصها بكلماتك','حل أسئلة متنوعة وراجع أخطاءك','اختبر نفسك من غير النظر إلى الكتاب','راجع أهم النقاط وثبّت المعلومات'];let subjectIndex=0;/* kept for compatibility */
- slots.forEach(([slotStart,slotEnd])=>{let pos=slotStart,session=0;while(slotEnd-pos>=25){let remaining=slotEnd-pos;let duration=remaining>=length?length:remaining;if(duration<25)break;let chosen=available[planSubjectCursor++%available.length];let title=chosen.name==='مذاكرة مادة تختارها'?'جلسة مذاكرة':`مذاكرة ${chosen.name}`;addPlanBlock(out,pos,duration,'study',title,(chosen.goal?'الهدف: '+chosen.goal+' · ':'')+hints[Math.floor(Math.random()*hints.length)]);pos+=duration;session++;if(slotEnd-pos>=12&&slotEnd-pos>=25){let rest=Math.min([10,15,20][Math.floor(Math.random()*3)],slotEnd-pos-25);if(rest>=8){addPlanBlock(out,pos,rest,'break','استراحة قصيرة','استراحة مرنة قبل الجلسة التالية');pos+=rest;}}}});
+ slots.forEach(([slotStart,slotEnd])=>{let pos=slotStart,session=0;while(slotEnd-pos>=25){let remaining=slotEnd-pos;let duration=remaining>=length?length:remaining;if(duration<25)break;let chosen=pickSubject(lastSubject);lastSubject=chosen;let title=chosen.name==='مذاكرة مادة تختارها'?'جلسة مذاكرة':`مذاكرة ${chosen.name}`;addPlanBlock(out,pos,duration,'study',title,(chosen.goal?'الهدف: '+chosen.goal+' · ':'')+hints[Math.floor(Math.random()*hints.length)]);pos+=duration;session++;if(slotEnd-pos>=12&&slotEnd-pos>=25){let rest=Math.min([10,15,20][Math.floor(Math.random()*3)],slotEnd-pos-25);if(rest>=8){addPlanBlock(out,pos,rest,'break','استراحة قصيرة','استراحة مرنة قبل الجلسة التالية');pos+=rest;}}}});
  return out.sort((a,b)=>a.start-b.start);
 }
 function generateAllPlans(){
@@ -1067,7 +1077,7 @@ function generateAllPlans(){
  let dated={};
  const count=period==='daily'?1:period==='weekly'?7:new Date(startDate.getFullYear(),startDate.getMonth()+1,0).getDate();
  for(let i=0;i<count;i++){let d=new Date(startDate);d.setDate(d.getDate()+i);let day=(d.getDay()+1)%7;dated[`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`]=period==='daily'?generateDayPlan(day):generatedPlans[day]||[];}
- localStorage.setItem('jadwaly_print_date_plans',JSON.stringify(dated));
+ localStorage.setItem('jadwaly_print_date_plans',JSON.stringify(dated));localStorage.setItem('jadwaly_plan_meta',JSON.stringify({createdAt:new Date().toISOString(),period:period,startDate:localStorage.getItem('jadwaly_plan_start_date')||''}));
  let selectedDay=(startDate.getDay()+1)%7;$('plannerDay').value=String(selectedDay);savePlanner();renderPlanner();
  const sourceDay=document.getElementById('printSourceDay');if(sourceDay)sourceDay.value=String(selectedDay);
  const printDate=document.getElementById('printStartDate');if(printDate)printDate.value=startDate.toISOString().slice(0,10);
@@ -1076,7 +1086,18 @@ function generateAllPlans(){
  if(typeof syncPeriod==='function')syncPeriod();
  $('planSummary').textContent=`تم إنشاء جدول ${period==='daily'?'يومي':period==='weekly'?'أسبوعي':'شهري'} يبدأ ${startDate.toLocaleDateString('ar-EG')}، مع استبعاد مواعيد الدروس من جلسات المذاكرة.`;
 }
+function updatePlanFollowCard(){
+ const el=$('planFollowCard');if(!el)return;
+ let meta=null;try{meta=JSON.parse(localStorage.getItem('jadwaly_plan_meta')||'null')}catch(e){}
+ const hasPlan=Object.keys(generatedPlans||{}).some(k=>(generatedPlans[k]||[]).length);
+ if(!hasPlan){el.style.display='none';el.textContent='';return}
+ const periodName={daily:'يومي',weekly:'أسبوعي',monthly:'شهري'}[(meta&&meta.period)||localStorage.getItem('jadwaly_plan_period')||'weekly']||'أسبوعي';
+ const when=meta&&meta.createdAt?new Date(meta.createdAt).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}):'';
+ el.style.display='';
+ el.innerHTML='<b>الجدول اللي بتتابعه:</b> جدول '+periodName+(when?' اتعمل في '+when:'')+'. الجدول محفوظ وثابت — مش بيتغيّر لوحده كل يوم، وبيتجدّد بس لما تضغط «أنشئ جدول مذاكرة».';
+}
 function renderPlanner(){
+ updatePlanFollowCard();
  const day=Number($('plannerDay').value),plan=generatedPlans[day];
  if(!plan){$('planSummary').textContent='لسه مفيش جدول مذاكرة لليوم ده. اضغط «أنشئ جدول مذاكرة».';$('planTimeline').innerHTML='';return;}
  const counts={study:plan.filter(x=>x.type==='study').length};
@@ -2054,7 +2075,7 @@ $('reloadAppBtn')?.addEventListener('click',()=>location.reload());
 </script>
 <script>
 (()=>{
- const VERSION='1.4.1';
+ const VERSION='1.5';
  document.querySelectorAll('[data-app-version]').forEach(el=>{el.textContent=VERSION});
  const hint=document.getElementById('downloadHint');
  if(hint)hint.dataset.version=VERSION;
@@ -2116,6 +2137,70 @@ $('reloadAppBtn')?.addEventListener('click',()=>location.reload());
   document.addEventListener('click', function(){ setTimeout(paintEmpty, 60); }, true);
   setTimeout(paintEmpty, 300);
   paintEmpty();
+})();
+</script>
+
+<script>
+(function(){
+  var cap=window.Capacitor, LN=cap&&cap.Plugins&&cap.Plugins.LocalNotifications;
+  window.jadwalyNativeNotifications=!!LN;
+  var statusEl=document.getElementById('nativeNotifStatus');
+  function setStatus(t,cls){if(!statusEl)return;statusEl.style.display='';statusEl.textContent=t;statusEl.className='notice '+(cls||'');}
+  function lead(){try{var r=JSON.parse(localStorage.getItem('jadwaly_reminders')||'null');return r&&r.lessonLead?Number(r.lessonLead):10}catch(e){return 10}}
+  function planEntries(){
+    var dated={};try{dated=JSON.parse(localStorage.getItem('jadwaly_print_date_plans')||'{}')}catch(e){}
+    var out=[],today=new Date();today.setHours(0,0,0,0);var leadM=lead();
+    for(var i=0;i<8;i++){
+      var d=new Date(today);d.setDate(d.getDate()+i);
+      var key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+      var plan=dated[key];if(!Array.isArray(plan))continue;
+      plan.filter(function(x){return x.type==='study'}).forEach(function(x){
+        var startM=Number(x.start)||0;
+        var at=new Date(d);at.setHours(Math.floor(startM/60),startM%60,0,0);
+        at=new Date(at.getTime()-leadM*60000);
+        if(at.getTime()>Date.now()+60000)out.push({at:at,title:x.title||'جلسة مذاكرة',startM:startM,key:key});
+      });
+    }
+    return out;
+  }
+  function hhmm(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+  async function ensureChannel(){try{await LN.createChannel({id:'jadwaly-sessions',name:'تذكيرات جلسات المذاكرة',description:'تنبيه قبل كل جلسة مذاكرة',importance:4,visibility:1,lights:true,vibration:true})}catch(e){}}
+  window.jadwalyNativeSync=async function(force){
+    if(!LN)return {ok:false,reason:'web'};
+    try{
+      var perm=await LN.checkPermissions();
+      if(perm.display!=='granted'&&force){perm=await LN.requestPermissions();}
+      if(perm.display!=='granted'){if(force)setStatus('الإشعارات مش مسموح بيها. افتح إعدادات التطبيق واسمح لإشعارات جدولي بلس.','warn');return {ok:false,reason:'denied'}}
+      await ensureChannel();
+      var pending=await LN.getPending();
+      var list=(pending&&pending.notifications)||[];
+      if(list.length){await LN.cancel({notifications:list.map(function(n){return {id:n.id}})})}
+      var entries=planEntries();
+      var notes=entries.slice(0,60).map(function(e,i){return {id:i+1,title:'قربت جلسة '+e.title.replace('مذاكرة ',''),body:'جلسة الساعة '+hhmm(e.startM)+' · جدولي بلس',schedule:{at:e.at},channelId:'jadwaly-sessions',smallIcon:'ic_stat_icon_config_sample',autoCancel:true}});
+      if(notes.length){await LN.schedule({notifications:notes})}
+      var exact='';
+      try{var ex=await LN.checkExactNotificationSetting&&LN.checkExactNotificationSetting();if(ex&&ex.exact_alarm&&ex.exact_alarm!=='granted')exact=' لو التوقيت مش دقيق، اسمح بـ«التنبيهات والمنبهات» من إعدادات التطبيق.'}catch(e){}
+      setStatus('الإشعارات مفعّلة على الجهاز: '+notes.length+' تذكير قبل جلساتك في الأيام الجاية.'+exact,'good');
+      return {ok:true,count:notes.length};
+    }catch(err){setStatus('مش قادر أجدول الإشعارات: '+((err&&err.message)||err),'warn');return {ok:false,reason:String(err)}}
+  };
+  var en=document.getElementById('enableNotifications');
+  if(en&&LN){en.onclick=async function(){await window.jadwalyNativeSync(true)};
+    LN.checkPermissions().then(function(p){if(p&&p.display==='granted'){window.jadwalyNativeSync(false)}}).catch(function(){});
+  }
+  var tb=document.getElementById('testNotification');
+  if(tb){tb.addEventListener('click',async function(){
+    if(!LN){alert('الإشعارات المجدولة على الجهاز متاحة في تطبيق أندرويد بس. هنا التذكيرات بتظهر وأنت فاتح الصفحة.');return}
+    try{
+      var perm=await LN.requestPermissions();
+      if(perm.display!=='granted'){setStatus('محتاج تسمح بالإشعارات الأول.','warn');return}
+      await ensureChannel();
+      await LN.schedule({notifications:[{id:999,title:'جدولي بلس',body:'كده الإشعارات شغالة على جهازك ✅',schedule:{at:new Date(Date.now()+5000)},channelId:'jadwaly-sessions'}]});
+      setStatus('هنبعت لك إشعار تجريبي بعد 5 ثواني. اطلع من التطبيق أو اقفل الشاشة وشوفه.','good');
+    }catch(err){setStatus('مش قادر أجدول إشعار تجريبي: '+((err&&err.message)||err),'warn')}
+  })}
+  if(LN){LN.checkPermissions().then(function(p){if(p&&p.display==='granted'){window.jadwalyNativeSync(false)}}).catch(function(){});}
+  else{setStatus('التذكيرات هنا بتظهر وأنت فاتح الصفحة بس. في تطبيق أندرويد بتوصل على الجهاز حتى لو التطبيق مقفول.','')}
 })();
 </script>
 </body>
