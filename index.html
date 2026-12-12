@@ -2,15 +2,21 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#171b3b">
-<title>جدولي بلس | منظّم دراستك</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>جدولي | تنظيم دروسك ومذاكرتك</title>
 <style>
 :root{--navy:#171b3b;--navy2:#252a55;--purple:#7564dc;--purple2:#eeeaff;--bg:#f5f6fc;--card:#fff;--text:#202342;--muted:#777b98;--line:#ececf5;--green:#168b68;--red:#d34c63;--shadow:0 12px 34px #20204b0d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
 .app{display:flex;min-height:100vh}.sidebar{width:245px;background:var(--navy);color:white;padding:26px 18px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#9a8cff,#6353c9);display:grid;place-items:center;font-size:21px}.brand strong{font-size:19px}.brand small{display:block;color:#b9bbd6;margin-top:4px;font-size:11px}.nav{display:grid;gap:8px}.nav button{background:transparent;color:#c7c9df;text-align:right;padding:13px 14px;border-radius:12px;display:flex;align-items:center;gap:12px}.nav button.active,.nav button:hover{background:#ffffff18;color:white}.nav .ico{font-size:18px;width:22px;text-align:center}.side-note{margin-top:auto;background:#ffffff12;border:1px solid #ffffff1c;border-radius:16px;padding:15px;color:#d9daf0;font-size:12px;line-height:1.8}.side-note b{color:white;display:block;font-size:13px;margin-bottom:4px}
 main{flex:1;min-width:0;padding:30px 34px 50px;max-width:1500px;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:26px}.eyebrow{color:var(--purple);font-size:12px;font-weight:bold;margin-bottom:7px}.topbar h1{font-size:27px;margin:0;color:var(--navy)}.date{color:var(--muted);font-size:13px;margin-top:8px}.primary{background:var(--purple);color:white;border-radius:12px;padding:12px 17px;font-weight:bold;box-shadow:0 7px 18px #7564dc30}.primary:hover{background:#6553ce}.secondary{background:var(--purple2);color:#5e50c1;border-radius:10px;padding:10px 13px;font-weight:bold}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:22px}.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px}.stat-icon{width:46px;height:46px;border-radius:14px;background:#f0edff;display:grid;place-items:center;font-size:21px}.stat strong{font-size:25px;display:block;color:var(--navy)}.stat span{font-size:12px;color:var(--muted);display:block;margin-top:5px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:21px;margin-bottom:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.panel-head h2{font-size:17px;margin:0;color:var(--navy)}.panel-head p{font-size:12px;color:var(--muted);margin:6px 0 0}.week{display:grid;grid-template-columns:repeat(7,minmax(105px,1fr));gap:9px;overflow-x:auto;padding-bottom:5px}.day{background:#fafaff;border:1px solid var(--line);border-radius:13px;min-height:185px;padding:10px}.day.today{border:1.5px solid #988be9;background:#f8f6ff}.day-name{font-size:12px;font-weight:bold;color:#555978;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:9px}.lesson{border-radius:9px;padding:9px;margin-bottom:7px;border-right:3px solid var(--purple);background:#eeeaff;font-size:11px;line-height:1.6;overflow-wrap:anywhere}.lesson b{display:block;font-size:12px;margin-bottom:3px}.lesson small{color:#65628a}.empty{color:#a0a2b7;font-size:11px;text-align:center;padding:28px 4px}.bottom-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.list{display:grid;gap:9px}.list-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px}.list-item b{font-size:13px}.list-item small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.actions{display:flex;gap:6px}.mini{background:#f3f2fb;color:#5f5a88;border-radius:8px;padding:7px 9px;font-size:11px}.mini.delete{background:#fff0f2;color:var(--red)}.notice{padding:11px 13px;border-radius:11px;background:#fff7e9;color:#946018;font-size:12px;margin-bottom:12px}.notice.good{background:#eaf8f2;color:#167554}.notice.bad{background:#fff0f2;color:#b33f55}.study-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:12px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:12px;color:#555978;font-weight:bold}.field input,.field select,.field textarea,.study-form input{width:100%;border:1px solid #e3e3ef;background:#fcfcff;border-radius:10px;padding:11px;color:var(--text);outline:none;min-width:0}.field input:focus,.field select:focus,.study-form input:focus{border-color:#9385e9;box-shadow:0 0 0 3px #7564dc16}.modal-backdrop{position:fixed;inset:0;background:#11142d88;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal-backdrop.show{display:flex}.modal{background:white;width:min(520px,100%);border-radius:20px;padding:22px;max-height:92vh;overflow:auto;box-shadow:0 25px 70px #10102c40}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{margin:0;font-size:19px;color:var(--navy)}.close{background:#f2f1f8;border-radius:9px;width:34px;height:34px;color:#666}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.modal-actions{display:flex;gap:9px;margin-top:16px}.modal-actions button{flex:1}.hidden{display:none!important}.tab{display:none}.tab.active{display:block}.mobile-nav{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:21px;margin-bottom:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.panel-head h2{font-size:17px;margin:0;color:var(--navy)}.panel-head p{font-size:12px;color:var(--muted);margin:6px 0 0}.week{display:grid;grid-template-columns:repeat(7,minmax(105px,1fr));gap:9px;overflow-x:auto;padding-bottom:5px}.day{background:#fafaff;border:1px solid var(--line);border-radius:13px;min-height:185px;padding:10px}.day.today{border:1.5px solid #988be9;background:#f8f6ff}.day-name{font-size:12px;font-weight:bold;color:#555978;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:9px}.lesson{border-radius:9px;padding:9px;margin-bottom:7px;border-right:3px solid var(--purple);background:#eeeaff;font-size:11px;line-height:1.6;overflow-wrap:anywhere}.lesson b{display:block;font-size:12px;margin-bottom:3px}.lesson small{color:#65628a}.empty{color:#a0a2b7;font-size:11px;text-align:center;padding:28px 4px}.bottom-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.list{display:grid;gap:9px}.list-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px}.list-item b{font-size:13px}.list-item small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.actions{display:flex;gap:6px}.mini{background:#f3f2fb;color:#5f5a88;border-radius:8px;padding:7px 9px;font-size:11px}.mini.delete{background:#fff0f2;color:var(--red)}.notice{padding:11px 13px;border-radius:11px;background:#fff7e9;color:#946018;font-size:12px;margin-bottom:12px}.notice.good{background:#eaf8f2;color:#167554}.notice.bad{background:#fff0f2;color:#b33f55}.study-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:12px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:12px;color:#555978;font-weight:bold}.field input,.field select,.field textarea,.study-form input{width:100%;border:1px solid #e3e3ef;background:#fcfcff;border-radius:10px;padding:11px;color:var(--text);outline:none;min-width:0}.field input:focus,.field select:focus,.study-form input:focus{border-color:#9385e9;box-shadow:0 0 0 3px #7564dc16}.modal-backdrop{position:fixed;inset:0;background:#11142d88;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal-backdrop.show{display:flex}.modal{background:white;width:min(520px,100%);border-radius:20px;padding:22px;max-height:92vh;overflow:auto;box-shadow:0 25px 70px #10102c40}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{margin:0;font-size:19px;color:var(--navy)}.close{background:#f2f1f8;border-radius:9px;width:34px;height:34px;color:#666}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.modal-actions{display:flex;gap:9px;margin-top:16px}.modal-actions button{flex:1}.hidden{display:none!important}.tab{display:none}.tab.active{display:block}.mobile-nav{padding-bottom:calc(8px + env(safe-area-inset-bottom));display:none}
 .plan-row{display:flex;align-items:flex-start;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;border-right:4px solid var(--purple);background:#fff}
 .plan-time{min-width:105px;font-size:12px;font-weight:bold;color:var(--navy);padding-top:2px}
 .plan-kind{font-size:10px;color:var(--muted);margin-top:4px}.plan-row.study{border-right-color:#7564dc;background:#faf9ff}.plan-row.lesson{border-right-color:#238caa;background:#f4fbfd}.plan-row.meal{border-right-color:#d58a35;background:#fffaf2}.plan-row.break{border-right-color:#329b78;background:#f3fbf7}.plan-title{font-size:13px;font-weight:bold}.plan-desc{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.6}
@@ -135,38 +141,30 @@ button.support-action{border:0;cursor:pointer}
 
 .help-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.help-guide-grid article{padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--card)}.help-guide-grid b{color:var(--navy);font-size:13px}.help-guide-grid p{font-size:12px;line-height:1.8;color:var(--muted);margin:7px 0 0}
 @media(max-width:650px){.help-guide-grid{grid-template-columns:1fr}}
-
-/* Jadwaly Plus — Premium Android app skin */
-:root{--navy:#100d2b;--navy2:#1b1640;--purple:#9562ff;--purple2:#2a1d50;--bg:#0c0a20;--card:#171332;--text:#f6f2ff;--muted:#aaa2c9;--line:#30265a;--green:#37c978;--red:#ff6686;--shadow:0 14px 36px #05031270;color-scheme:dark}
-html{background:var(--bg)} body{background:radial-gradient(ellipse at 50% -15%,#39206b 0,transparent 42%),var(--bg);color:var(--text);padding-top:env(safe-area-inset-top);font-family:system-ui,Tahoma,Arial,sans-serif}
-.app{background:transparent}.sidebar{background:linear-gradient(180deg,#171033,#100d2b);border-left:1px solid #33245f}.brand-mark{background:linear-gradient(135deg,#c7a4ff,#762cff);box-shadow:0 0 25px #8b43ff65}.brand small{color:#c2b7e5}
-main{padding:clamp(16px,3vw,34px);padding-bottom:calc(100px + env(safe-area-inset-bottom))}.topbar{margin-bottom:22px}.topbar h1{color:#fff;letter-spacing:-.4px}
-.tab{animation:appPageIn .24s ease both}@keyframes appPageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-.stat,.panel,.card,.lesson,.task,.note-card,.exam-card,.grade-card,.tool-card,.subject-card,.calendar-card,.planner-card,.print-card,.modal,.modal-backdrop .modal,.welcome-card{background:linear-gradient(145deg,#201944,#15112f)!important;color:var(--text)!important;border:1px solid #493575!important;box-shadow:var(--shadow)}
-.stat strong,.panel h2,.panel h3,.card h3{color:#fff}.stat small,.muted,.hint,.panel p{color:var(--muted)}
-button.primary,.primary,.welcome-enter{background:linear-gradient(100deg,#7a35e8,#b45bff)!important;color:#fff!important;border:1px solid #c28cff55!important;box-shadow:0 8px 24px #8c35ff3d;border-radius:15px}
-button:not(.primary):not(.close):not(.mobile-nav button),.more-menu-grid button{border-color:#47356f}
-input,select,textarea{background:#100d28!important;color:#fff!important;border:1px solid #4a3975!important;border-radius:12px}input::placeholder,textarea::placeholder{color:#8f86ad}
-.sidebar .nav button{color:#c8bee7}.sidebar .nav button.active,.sidebar .nav button:hover{background:linear-gradient(90deg,#8b42e833,#ffffff08);color:#fff;border:1px solid #8b56df55}
-.mobile-nav{z-index:30;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;max-width:620px;margin:auto;padding:8px 5px;border:1px solid #4b3675;border-radius:23px;background:#17112feF;box-shadow:0 10px 35px #03020cbb;backdrop-filter:blur(18px);display:flex;justify-content:space-around;gap:1px}
-.mobile-nav button{flex:1;min-width:0;padding:8px 2px;border-radius:15px;background:transparent;color:#a99dc9;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}.mobile-nav button span{font-size:19px}.mobile-nav button.active{background:linear-gradient(180deg,#8d4aff44,#8d4aff12);color:#fff;box-shadow:inset 0 0 0 1px #a56aff55}
-.mobile-more-menu{background:#191332;border-color:#594184;box-shadow:0 20px 55px #000b}.more-menu-head{color:#fff}.more-menu-head span{color:#b2a7ce}.more-menu-grid button{background:#211a41;color:#f6f0ff;border:1px solid #493575}.more-download-link{display:flex;align-items:center;gap:9px;padding:12px 10px;margin-top:8px;border:1px solid #8e5bea77;border-radius:13px;background:linear-gradient(100deg,#5625a5,#28164e);color:#fff;text-decoration:none;font-size:12px}.more-download-link span{font-size:19px}.more-download-link small{margin-right:auto;color:#d4c0ff;font-size:10px}
-.modal-backdrop{background:#070515d9;backdrop-filter:blur(7px)}.modal{border-radius:22px}.modal-head{border-color:var(--line)}.close{background:#342454;color:#fff}
-.week-day,.day-card,.calendar-day,.template-card,.print-template{background:#1b1638!important;border-color:#403064!important;color:#f6f2ff!important}
-.badge,.pill,.tag{border-color:#62458d}
-.welcome-screen{background:radial-gradient(circle at 50% 35%,#4a1d82 0,transparent 36%),radial-gradient(circle at 15% 85%,#3a176c 0,transparent 30%),linear-gradient(145deg,#09071d,#171039 58%,#24134b)}.welcome-card{background:#17112fe8!important;border-color:#8b59d977!important;backdrop-filter:blur(20px)}.welcome-mark{box-shadow:0 0 32px #a14cff88}
-#jadwalyHelpBox{background:#191332;border:1px solid #5b4387;color:#fff;box-shadow:0 15px 45px #0009}#jadwalyHelpBox input{background:#100d28;color:#fff}
-@media(max-width:650px){main{padding:17px 13px calc(108px + env(safe-area-inset-bottom))}.topbar{align-items:center}.topbar h1{font-size:21px}.mobile-nav{display:flex}.stats{gap:9px}.stat{border-radius:17px!important}.panel{border-radius:19px!important}.more-menu-grid{gap:9px}.more-menu-grid button{min-height:48px}}
-@media(min-width:651px){.mobile-nav{display:none}}
-
 </style>
 
-<meta name="theme-color" content="#100d2b">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest">
-</head>
+<style id="jadwaly-update-130">
+#jadwalyCloudPanel .cloud-auth-profile{display:grid;gap:8px;margin:8px 0}
+#jadwalyCloudPanel .cloud-auth-profile input,#jadwalyCloudPanel .cloud-auth-profile select{width:100%;box-sizing:border-box;min-height:44px;border:1px solid #d9dced;border-radius:12px;padding:10px;background:var(--card);color:var(--ink);font:inherit}
+.settings-option{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid var(--line);border-radius:14px;margin-top:10px}
+.settings-option b,.settings-option small{display:block}.settings-option small{color:var(--muted);margin-top:4px}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.zaghlool-card{display:flex;align-items:center;gap:18px;min-width:0}
+.zaghlool-card img{width:116px;height:116px;object-fit:contain;border-radius:22px;flex:0 0 auto}
+.zaghlool-copy{min-width:0}.zaghlool-copy h2{margin:4px 0}.zaghlool-copy p{color:var(--muted);line-height:1.7}
+.achievements-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.achievement{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:14px 9px;border:1px solid var(--line);border-radius:15px;background:var(--card)}
+.achievement>span{font-size:26px}.achievement small{color:var(--muted)}.achievement em{font-size:11px;font-style:normal}
+.achievement.locked{opacity:.55;filter:grayscale(.7)}.achievement.unlocked{border-color:#e2b64c;background:linear-gradient(145deg,#fff8df,var(--card))}
+@media(max-width:640px){.settings-grid{grid-template-columns:1fr}.zaghlool-card{align-items:flex-start;gap:12px}.zaghlool-card img{width:84px;height:84px}.settings-option{align-items:flex-start;flex-direction:column}.settings-option button{width:100%}}
+@media print{
+ body.printing-planner #printStudioPage{display:block!important;visibility:visible!important}
+ body.printing-planner #printablePlanner,body.printing-planner #printablePlanner *{visibility:visible!important}
+ body.printing-planner #printablePlanner{position:absolute!important;left:0!important;top:0!important;width:100%!important;background:#fff!important;color:#111!important}
+ body.printing-planner .paper-preview{display:block!important;box-shadow:none!important;border:0!important}
+}
+</style>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head>
 <body>
 <div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
   <div class="welcome-orb orb-one"></div><div class="welcome-orb orb-two"></div>
@@ -200,13 +198,14 @@ input,select,textarea{background:#100d28!important;color:#fff!important;border:1
     <button data-tab="tools"><span class="ico">🧰</span>الأدوات والنسخ الاحتياطي</button>
     <button data-tab="notes"><span class="ico">🗒️</span>دفتر الملاحظات</button>
     <button data-tab="helpGuide"><span class="ico">❔</span>شرح استخدام الموقع</button>
+    <button data-tab="settings"><span class="ico">⚙️</span>الإعدادات</button>
   </nav>
   <div class="side-note"><b>خطوة كل يوم ✨</b>نظّم دروسك، واستغل أوقات الفراغ، وخلي مذاكرتك أسهل.</div>
 </aside>
 <main>
   <header class="topbar">
     <div><div class="eyebrow">مساحتك لتنظيم يومك</div><h1 id="pageTitle">أهلاً بيك 👋</h1><div class="date" id="todayDate"></div></div>
-    <div class="top-actions"><input id="globalSearch" class="global-search" type="search" placeholder="بحث عن مادة أو درس أو مهمة..." aria-label="بحث"><button class="secondary" id="themeToggle" type="button" aria-label="تغيير المظهر">🌙 المظهر الداكن</button><button class="secondary" id="desktopAskJadwaly" type="button">🤖 اسأل جدولي</button><button class="secondary" id="soundToggle" type="button" aria-pressed="true" aria-label="تشغيل أو إيقاف صوت الأزرار">🔊 الصوت يعمل</button><button class="secondary" id="printWeek" type="button">🖨️ طباعة الجدول</button><button class="secondary support-trigger" id="supportOpen" type="button">❤️ دعم المطوّر</button><button class="primary" id="addLessonTop">＋ إضافة درس</button></div>
+    <div class="top-actions"><input id="globalSearch" class="global-search" type="search" placeholder="بحث عن مادة أو درس أو مهمة..." aria-label="بحث"><button class="secondary" id="desktopAskJadwaly" type="button">🤖 اسأل جدولي</button><button class="secondary support-trigger" id="supportOpen" type="button">❤️ دعم المطوّر</button></div>
   </header>
   <div id="jadwalyCloudWidget">
  <button id="jadwalyCloudOpen" type="button">☁️ الحساب والمزامنة</button>
@@ -216,6 +215,11 @@ input,select,textarea{background:#100d28!important;color:#fff!important;border:1
   <div id="jadwalyCloudAuthFields">
    <input id="jadwalyCloudEmail" type="email" autocomplete="email" placeholder="البريد الإلكتروني">
    <input id="jadwalyCloudPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور (6 أحرف على الأقل)">
+   <div id="jadwalyCloudProfileFields" class="cloud-auth-profile" style="display:none">
+    <input id="jadwalyCloudFullName" type="text" autocomplete="name" maxlength="80" placeholder="اسم الطالب">
+    <select id="jadwalyCloudEducation"><option value="">النظام التعليمي</option><option value="تعليم عام">تعليم عام</option><option value="أزهري">أزهري</option><option value="خاص">خاص</option><option value="غير ذلك">غير ذلك</option></select>
+    <input id="jadwalyCloudAge" type="number" min="5" max="100" inputmode="numeric" placeholder="العمر (اختياري)">
+   </div>
    <div class="cloud-auth-modes"><button class="action" id="jadwalyCloudLoginMode" type="button">تسجيل الدخول</button><button class="action alt" id="jadwalyCloudSignupMode" type="button">إنشاء حساب</button></div>
    <button class="action" id="jadwalyCloudLogin" type="button">تسجيل الدخول</button>
    <button class="action alt" id="jadwalyCloudSignup" type="button" style="display:none">إنشاء حساب</button>
@@ -234,6 +238,9 @@ input,select,textarea{background:#100d28!important;color:#fff!important;border:1
       <div class="stat"><div class="stat-icon">🗓️</div><div><strong id="statToday">0</strong><span>درس النهارده</span></div></div>
       <div class="stat"><div class="stat-icon">⏳</div><div><strong id="statFree">—</strong><span>وقت فراغ اليوم</span></div></div>
     </div>
+
+    <div class="panel" id="zaghloolPanel"><div class="zaghlool-card"><img src="zaghlool.png" alt="زغلول"><div class="zaghlool-copy"><span class="intro-kicker">رفيق المذاكرة</span><h2>زغلول</h2><p id="zaghloolMessage">أهلًا! خلّينا نبدأ بمهمة واحدة وننجزها.</p><div class="tool-row"><button class="primary" type="button" id="zaghloolTip">نصيحة من زغلول</button><button class="secondary" type="button" id="zaghloolCheer">شجّعني</button></div></div></div></div>
+    <div class="panel"><div class="panel-head"><div><h2>إنجازاتك 🏆</h2><p>تُفتح الشارات مع تقدمك في المهام والدروس وجلسات التركيز.</p></div></div><div id="achievementsGrid" class="achievements-grid"></div></div>
     <div class="panel">
       <div class="panel-head"><div><h2>جدول الأسبوع</h2><p>نظرة سريعة على مواعيد دروسك</p></div><button class="secondary" id="addLessonWeek">＋ درس جديد</button></div>
       <div class="week" id="weekGrid"></div>
@@ -242,13 +249,18 @@ input,select,textarea{background:#100d28!important;color:#fff!important;border:1
       <div class="panel"><div class="panel-head"><div><h2>دروس النهارده</h2><p>مواعيدك خلال اليوم</p></div></div><div id="todayLessons" class="list"></div></div>
       <div class="panel"><div class="panel-head"><div><h2>الأوقات المتاحة</h2><p>الفترات الفاضية بين دروسك اليوم</p></div></div><div id="freeTimes"></div></div>
     </div>
-  </section>
+  <div class="panel"><div class="panel-head"><div><h2>متابعة الإنجاز 📈</h2><p>الأرقام مبنية على مهامك وجلسات التركيز المسجلة على هذا الجهاز.</p></div></div><div id="fullProgress"></div></div>
+    </section>
   <section id="lessons" class="tab">
     <div class="page-intro"><div><span class="intro-kicker">تنظيم المواعيد</span><h2>كل دروسك في مكان واحد</h2><p>أضف الدرس وحدد أيامه وأوقاته، وراجع التنبيهات لو فيه مواعيد متعارضة.</p></div><span class="intro-icon">📚</span></div>
     <div class="panel"><div class="panel-head"><div><h2>كل الدروس</h2><p>ضيف وعدّل مواعيد حصصك في مكان واحد</p></div><button class="primary" id="addLessonList">＋ إضافة درس</button></div><div id="conflictNotice"></div><div id="allLessons" class="list"></div></div>
   </section>
   <section id="study" class="tab">
     <div class="page-intro"><div><span class="intro-kicker">قائمة التنفيذ</span><h2>حوّل المطلوب منك لمهام صغيرة</h2><p>اكتب المهمة والمادة وموعدها، وحدد أهميتها، ثم علّم عليها عند الانتهاء.</p></div><span class="intro-icon">✅</span></div>
+    <div class="panel"><div class="panel-head"><div><h2>مؤقّت التركيز ⏱️</h2><p>جلسة تركيز قصيرة وبعدها راحة. تقدر توقفه أو تعيد تشغيله في أي وقت.</p></div></div>
+      <div class="timer" id="focusClock">25:00</div><div class="timer-mode" id="timerMode">فترة التركيز</div><div class="tool-row" style="justify-content:center"><button class="primary" id="timerStart">ابدأ</button><button class="secondary" id="timerPause">إيقاف مؤقت</button><button class="secondary" id="timerResume">استكمال</button><button class="secondary" id="timerReset">إعادة ضبط</button><select id="timerMinutes" aria-label="مدة التركيز"><option value="25">25 دقيقة</option><option value="40">40 دقيقة</option><option value="50">50 دقيقة</option><option value="60">60 دقيقة</option></select><select id="restMinutes" aria-label="مدة الراحة"><option value="5">راحة 5 دقائق</option><option value="10" selected>راحة 10 دقائق</option><option value="15">راحة 15 دقيقة</option></select></div>
+      <p class="muted-note">المؤقّت بيشتغل طول ما الصفحة مفتوحة؛ مش تنبيه مضمون لو قفلت المتصفح. خد راحة لما تحتاج، واشرب مياه بانتظام.</p>
+    </div>
     <div class="panel"><div class="panel-head"><div><h2>خطة المذاكرة</h2><p>اكتب المهام اللي عايز تخلصها وعلّم عليها لما تنتهي</p></div></div>
       <form id="studyForm" class="study-form"><input id="studyInput" aria-label="مهمة المذاكرة" placeholder="مثلاً: حل 20 سؤال فيزياء" maxlength="100" required><input id="studySubject" aria-label="المادة" placeholder="المادة (اختياري)" maxlength="40"><input id="studyDue" type="date" aria-label="موعد الإنجاز"><select id="studyPriority" aria-label="أهمية المهمة"><option value="عادية">أهمية عادية</option><option value="مهمة">مهمة</option><option value="عاجلة">عاجلة</option></select><button class="primary" type="submit">إضافة</button></form>
       <div class="tool-row task-filters"><button class="mini" data-task-filter="all">الكل</button><button class="mini" data-task-filter="open">المتبقية</button><button class="mini" data-task-filter="done">المكتملة</button></div>
@@ -274,14 +286,7 @@ input,select,textarea{background:#100d28!important;color:#fff!important;border:1
     <div class="panel"><div class="panel-head"><div><h2>إنجاز المذاكرة</h2><p>تابع المهام اللي خلصتها من إجمالي مهامك.</p></div></div><div id="progressSummary"></div></div>
   </section>
   <section id="tools" class="tab">
-    <div class="page-intro"><div><span class="intro-kicker">مساعداتك اليومية</span><h2>أدوات التركيز والمتابعة والحفظ</h2><p>استخدم المؤقّت، وتابع التقدم، واضبط التذكيرات، واحتفظ بنسخة احتياطية من بياناتك.</p></div><span class="intro-icon">🧰</span></div>
-    <div class="panel"><div class="panel-head"><div><h2>مؤقّت التركيز ⏱️</h2><p>جلسة تركيز قصيرة وبعدها راحة. تقدر توقفه أو تعيد تشغيله في أي وقت.</p></div></div>
-      <div class="timer" id="focusClock">25:00</div><div class="timer-mode" id="timerMode">فترة التركيز</div><div class="tool-row" style="justify-content:center"><button class="primary" id="timerStart">ابدأ</button><button class="secondary" id="timerPause">إيقاف مؤقت</button><button class="secondary" id="timerResume">استكمال</button><button class="secondary" id="timerReset">إعادة ضبط</button><select id="timerMinutes" aria-label="مدة التركيز"><option value="25">25 دقيقة</option><option value="40">40 دقيقة</option><option value="50">50 دقيقة</option><option value="60">60 دقيقة</option></select><select id="restMinutes" aria-label="مدة الراحة"><option value="5">راحة 5 دقائق</option><option value="10" selected>راحة 10 دقائق</option><option value="15">راحة 15 دقيقة</option></select></div>
-      <p class="muted-note">المؤقّت بيشتغل طول ما الصفحة مفتوحة؛ مش تنبيه مضمون لو قفلت المتصفح. خد راحة لما تحتاج، واشرب مياه بانتظام.</p>
-    </div>
-    <div class="panel"><div class="panel-head"><div><h2>موعد امتحانك</h2><p>احتفظنا بالموعد القديم، ويمكنك إدارة أكثر من امتحان من قسم الامتحانات.</p></div></div><div class="tool-row"><input id="examDate" type="date" aria-label="تاريخ الامتحان"><button class="secondary" id="saveExam">حفظ الموعد</button></div><div id="examCountdown" class="notice" style="margin-top:13px">لسه مفيش تاريخ امتحان متحدد.</div></div>
-    <div class="panel"><div class="panel-head"><div><h2>الإشعارات والتنبيهات 🔔</h2><p>التذكيرات تعمل أثناء فتح الموقع، حسب دعم المتصفح وصلاحياته.</p></div></div><div class="tool-row"><button class="secondary" id="enableNotifications">تفعيل إذن الإشعارات</button><label class="notify-toggle"><input type="checkbox" id="notificationsEnabled"> تفعيل التذكيرات</label><label>قبل الدرس بـ <select id="lessonReminderLead"><option value="5">5 دقائق</option><option value="10" selected>10 دقائق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="60">ساعة</option></select></label></div><div class="field" style="margin-top:12px"><label for="taskReminderLead">تذكير المهام قبل موعدها</label><select id="taskReminderLead"><option value="0">في يومها</option><option value="60">قبلها بساعة</option><option value="1440" selected>قبلها بيوم</option></select></div><div id="notificationStatus" class="notice">الإشعارات غير مفعّلة.</div></div>
-    <div class="panel"><div class="panel-head"><div><h2>متابعة الإنجاز 📈</h2><p>الأرقام مبنية على مهامك وجلسات التركيز المسجلة على هذا الجهاز.</p></div></div><div id="fullProgress"></div></div>
+    <div class="page-intro"><div><span class="intro-kicker">مساعداتك اليومية</span><h2>النسخ الاحتياطي وإدارة بياناتك</h2><p>احتفظ بنسخة احتياطية من بياناتك واسترجعها عند الحاجة.</p></div><span class="intro-icon">🧰</span></div>
     <div class="panel"><div class="panel-head"><div><h2>حماية بياناتك 💾</h2><p>اعمل نسخة احتياطية من الدروس والمهام والمواد والخطط، أو استرجع نسخة قديمة.</p></div></div><div class="tool-row"><button class="primary" id="exportBackup">⬇️ تنزيل نسخة احتياطية</button><label class="secondary" for="importBackup" style="cursor:pointer">⬆️ استرجاع نسخة</label><input id="importBackup" type="file" accept="application/json,.json" style="display:none"></div><p class="muted-note">الاسترجاع هيستبدل البيانات الحالية بالبيانات الموجودة في النسخة؛ نزّل نسخة من بياناتك الحالية الأول لو محتاج تحتفظ بيها.</p></div>
   </section>
   <section id="planner" class="tab">
@@ -369,6 +374,22 @@ input,select,textarea{background:#100d28!important;color:#fff!important;border:1
       <form id="developerContactForm" class="form-grid"><div class="field"><label for="developerContactName">اسمك (اختياري)</label><input id="developerContactName" maxlength="60" placeholder="اسمك"></div><div class="field"><label for="developerContactSubject">عنوان الرسالة</label><input id="developerContactSubject" maxlength="100" required placeholder="مثلاً: مشكلة في تسجيل الدخول"></div><div class="field full"><label for="developerContactMessage">اكتب رسالتك</label><textarea id="developerContactMessage" rows="4" maxlength="2000" required placeholder="اشرح المشكلة أو اكتب اقتراحك بالتفصيل..."></textarea></div><div class="field full"><button class="primary" type="submit">إرسال الرسالة للمطوّر</button><small id="developerContactStatus" role="status" style="display:block;margin-top:8px;color:var(--muted)">سيتم فتح واتساب على رقم المطوّر مع تجهيز رسالتك؛ اضغط إرسال داخل واتساب.</small></div></form>
     </div>
   </section>
+
+  <section id="settings" class="tab">
+    <div class="page-intro"><div><span class="intro-kicker">تحكم كامل</span><h2>إعدادات جدولي بلس</h2><p>خصص شكل التطبيق والتنبيهات وطريقة استخدامه.</p></div><span class="intro-icon">⚙️</span></div>
+    <div class="panel"><div class="panel-head"><div><h2>مظهر التطبيق</h2><p>اختار الوضع الفاتح أو الداكن، وسيتم حفظ اختيارك على جهازك.</p></div></div>
+      <div class="settings-option"><div><b>المظهر</b><small>التبديل بين الوضع الفاتح والداكن</small></div><button class="secondary" id="themeToggle" type="button" aria-label="تغيير المظهر">🌙 المظهر الداكن</button></div>
+    </div>
+    <div class="panel"><div class="panel-head"><div><h2>الإشعارات والتنبيهات 🔔</h2><p>التذكيرات تعمل أثناء فتح الموقع، حسب دعم المتصفح وصلاحياته.</p></div></div><div class="tool-row"><button class="secondary" id="enableNotifications">تفعيل إذن الإشعارات</button><label class="notify-toggle"><input type="checkbox" id="notificationsEnabled"> تفعيل التذكيرات</label><label>قبل الدرس بـ <select id="lessonReminderLead"><option value="5">5 دقائق</option><option value="10" selected>10 دقائق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="60">ساعة</option></select></label></div><div class="field" style="margin-top:12px"><label for="taskReminderLead">تذكير المهام قبل موعدها</label><select id="taskReminderLead"><option value="0">في يومها</option><option value="60">قبلها بساعة</option><option value="1440" selected>قبلها بيوم</option></select></div><div id="notificationStatus" class="notice">الإشعارات غير مفعّلة.</div></div>
+    
+    <div class="panel"><div class="panel-head"><div><h2>إعدادات عامة</h2><p>خيارات أساسية لإدارة التطبيق.</p></div></div>
+      <div class="settings-grid">
+        <div class="settings-option"><div><b>حفظ البيانات</b><small>تُحفظ بياناتك محليًا تلقائيًا على هذا الجهاز.</small></div><span class="pill">تلقائي</span></div>
+        <div class="settings-option"><div><b>إعادة تحميل التطبيق</b><small>استخدمها بعد تحديث ملفات التطبيق.</small></div><button class="secondary" type="button" id="reloadAppBtn">إعادة تحميل</button></div>
+        <div class="settings-option"><div><b>إصدار التطبيق</b><small>جدولي بلس</small></div><span class="pill">1.3.0</span></div>
+      </div>
+    </div>
+  </section>
 </main>
 </div>
 <div class="mobile-more-menu" id="mobileMoreMenu" aria-label="باقي أقسام الموقع" aria-hidden="true">
@@ -382,7 +403,7 @@ input,select,textarea{background:#100d28!important;color:#fff!important;border:1
     <button type="button" data-tab="notes"><span>🗒️</span>الملاحظات</button>
     <button type="button" data-tab="tools"><span>🧰</span>الأدوات والنسخ الاحتياطي</button>
     <button type="button" data-tab="helpGuide"><span>❔</span>شرح الموقع</button>
-    <a class="more-download-link" href="download.html"><span>📲</span>تحميل التطبيق <small>نسخة أندرويد</small></a>
+    <button type="button" data-tab="settings"><span>⚙️</span>الإعدادات</button>
   </div>
 </div>
 
@@ -497,14 +518,14 @@ function render(){
 }
 function openModal(l){$('lessonModal').classList.add('show');$('lessonId').value=l?.id||'';$('modalTitle').textContent=l?'تعديل الدرس':'إضافة درس جديد';$('subject').value=l?.subject||'';$('teacher').value=l?.teacher||'';$('day').value=l?.day??today;$('location').value=l?.location||'';$('start').value=l?.start||'16:00';$('end').value=l?.end||'17:00';$('modalConflict').innerHTML='';}
 function closeModal(){$('lessonModal').classList.remove('show')}
-['addLessonTop','addLessonWeek','addLessonList'].forEach(id=>$(id).onclick=()=>openModal());
+['addLessonWeek','addLessonList'].forEach(id=>$(id).onclick=()=>openModal());
 $('closeModal').onclick=$('cancelModal').onclick=closeModal;
 $('lessonModal').addEventListener('click',e=>{if(e.target===$('lessonModal'))closeModal()});
 $('lessonForm').onsubmit=e=>{e.preventDefault();let id=$('lessonId').value;let l={id:id||String(Date.now()),subject:$('subject').value.trim(),teacher:$('teacher').value.trim(),day:Number($('day').value),location:$('location').value.trim(),start:$('start').value,end:$('end').value};if(!l.subject||!l.start||!l.end)return;if(mins(l.end)<=mins(l.start)){$('modalConflict').innerHTML='<div class="notice bad">وقت النهاية لازم يكون بعد وقت البداية.</div>';return}let c=conflictsFor(l,id);if(c.length){$('modalConflict').innerHTML=`<div class="notice bad">⚠️ فيه تعارض مع درس ${esc(c[0].subject)} في نفس اليوم. غيّر الموعد قبل الحفظ.</div>`;return}if(id)lessons=lessons.map(x=>x.id===id?l:x);else lessons.push(l);save();render();closeModal()};
 window.editLesson=id=>openModal(lessons.find(x=>x.id===id));
 window.deleteLesson=id=>{if(confirm('متأكد إنك عايز تحذف الدرس؟')){lessons=lessons.filter(x=>x.id!==id);save();render()}};
 $('studyForm').onsubmit=e=>{e.preventDefault();let title=$('studyInput').value.trim();if(!title)return;tasks.push({id:String(Date.now()),title,subject:$('studySubject').value.trim(),done:false});$('studyInput').value='';$('studySubject').value='';save();render()};
-window.toggleTask=id=>{tasks=tasks.map(t=>t.id===id?{...t,done:!t.done,doneAt:!t.done?new Date().toISOString():''}:t);save();render()};
+window.toggleTask=id=>{tasks=tasks.map(t=>t.id===id?{...t,done:!t.done,doneAt:!t.done?new Date().toISOString():''}:t);save();render();renderFullProgress();renderAchievements()};
 window.deleteTask=id=>{tasks=tasks.filter(t=>t.id!==id);save();render()};
 
 
@@ -658,6 +679,8 @@ lessonCard=function(l){let c=subjectColor(l.subject,l.day);let extra=[l.teacher,
 function renderTaskExtras(){
   const box=$('studyList');if(!box)return;
   let arr=tasks.filter(t=>activeTaskFilter==='all'||(activeTaskFilter==='done'?t.done:!t.done));
+  const priorityOrder={'عاجلة':0,'مهمة':1,'عادية':2};
+  arr.sort((a,b)=>(priorityOrder[a.priority||'عادية']-priorityOrder[b.priority||'عادية'])||String(a.dueDate||'9999-12-31').localeCompare(String(b.dueDate||'9999-12-31')));
   if(!arr.length){box.innerHTML='<div class="empty">لا توجد مهام في هذا العرض.</div>';return}
   box.innerHTML=arr.map(t=>`<div class="list-item"><label style="display:flex;align-items:center;gap:10px;flex:1;min-width:0"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${esc(t.id)}')" style="width:18px;height:18px;accent-color:#7564dc"><span style="min-width:0"><b style="${t.done?'text-decoration:line-through;color:#999':''}">${esc(t.title)}</b><small>${esc(t.subject||'مهمة مذاكرة')}${t.dueDate?' · الموعد: '+displayDate(t.dueDate):''}</small></span></label><span class="priority-tag ${esc(t.priority||'عادية')}">${esc(t.priority||'عادية')}</span><div class="actions"><button class="mini" onclick="editTask('${esc(t.id)}')">تعديل</button><button class="mini delete" onclick="deleteTask('${esc(t.id)}')">حذف</button></div></div>`).join('');
 }
@@ -745,19 +768,19 @@ function checkReminders(){if(!reminderSettings.enabled||!notificationAvailable()
 updateNotificationStatus();initServiceWorker();setInterval(checkReminders,30000);
 
 // Search through real records and open the matching section.
-const tabTitles={home:'أهلاً بيك 👋',lessons:'دروسك كلها',study:'مهام مذاكرتك',planner:'منظّم يومك الذكي',printStudioPage:'طباعة الجداول',subjects:'خطة المواد',tools:'أدواتك الذكية',exams:'الامتحانات',grades:'درجاتي',calendar:'التقويم الشهري',notes:'دفتر الملاحظات',helpGuide:'شرح استخدام الموقع'};
+const tabTitles={home:'أهلاً بيك 👋',lessons:'دروسك كلها',study:'مهام مذاكرتك',planner:'منظّم يومك الذكي',printStudioPage:'طباعة الجداول',subjects:'خطة المواد',tools:'النسخ الاحتياطي',exams:'الامتحانات',grades:'درجاتي',calendar:'التقويم الشهري',notes:'دفتر الملاحظات',helpGuide:'شرح استخدام الموقع',settings:'الإعدادات'};
 function openTab(name){
  if(!tabTitles[name]||!$(name))return;
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===name));
  document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));
  $('pageTitle').textContent=tabTitles[name];
- const morePages=['subjects','tools','exams','grades','calendar','notes','printStudioPage','helpGuide'];
+ const morePages=['subjects','tools','exams','grades','calendar','notes','printStudioPage','helpGuide','settings'];
  const moreButton=$('mobileMoreToggle');
  if(moreButton)moreButton.classList.toggle('active',morePages.includes(name));
  const moreMenu=$('mobileMoreMenu');
  if(moreMenu){moreMenu.classList.remove('show');moreMenu.setAttribute('aria-hidden','true');}
  if(moreButton)moreButton.setAttribute('aria-expanded','false');
- if(name==='exams')renderExams();if(name==='grades')renderGrades();if(name==='notes')renderNotes();if(name==='calendar')renderCalendar();if(name==='tools')renderFullProgress();
+ if(name==='exams')renderExams();if(name==='grades')renderGrades();if(name==='notes')renderNotes();if(name==='calendar')renderCalendar();if(name==='home'){renderFullProgress();renderAchievements()}if(name==='settings')updateNotificationStatus();
  window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('[data-tab]').forEach(b=>{b.addEventListener('click',()=>openTab(b.dataset.tab))});
@@ -784,30 +807,13 @@ $('enterApp').addEventListener('click',()=>{
  setTimeout(()=>{welcome.hidden=true;},420);
 });
 
-// Small synthesized tap sound; no external audio files or network requests are used.
-let uiSoundEnabled=localStorage.getItem('jadwaly_ui_sound')!=='off';
-let uiAudioContext=null;
-function updateSoundButton(){const b=$('soundToggle');if(!b)return;b.textContent=uiSoundEnabled?'🔊 الصوت يعمل':'🔇 الصوت مغلق';b.setAttribute('aria-pressed',String(uiSoundEnabled));}
-function playUiSound(){
- if(!uiSoundEnabled)return;
- try{
-  const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
-  uiAudioContext=uiAudioContext||new AudioCtx();
-  if(uiAudioContext.state==='suspended')uiAudioContext.resume();
-  const now=uiAudioContext.currentTime,osc=uiAudioContext.createOscillator(),gain=uiAudioContext.createGain();
-  osc.type='sine';osc.frequency.setValueAtTime(620,now);osc.frequency.exponentialRampToValueAtTime(470,now+0.065);
-  gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(0.035,now+0.008);gain.gain.exponentialRampToValueAtTime(0.0001,now+0.085);
-  osc.connect(gain);gain.connect(uiAudioContext.destination);osc.start(now);osc.stop(now+0.09);
- }catch(err){/* Sound is optional; never block a button action. */}
-}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled&&!b.hasAttribute('data-no-sound'))playUiSound();},true);
-$('soundToggle').addEventListener('click',()=>{uiSoundEnabled=!uiSoundEnabled;localStorage.setItem('jadwaly_ui_sound',uiSoundEnabled?'on':'off');updateSoundButton();});
-updateSoundButton();
+// Sound feature intentionally excluded from this release.
+localStorage.removeItem('jadwaly_ui_sound');
 
 $('globalSearch').addEventListener('input',e=>{let q=e.target.value.trim().toLowerCase(),box=$('searchResults');if(!q){box.classList.add('hidden');box.innerHTML='';return}let matches=[];lessons.filter(x=>x.subject.toLowerCase().includes(q)||String(x.teacher||'').toLowerCase().includes(q)).slice(0,8).forEach(x=>matches.push({type:'lessons',label:`درس: ${x.subject} · ${DAYS[x.day]} · ${fmt(x.start)}`}));tasks.filter(x=>x.title.toLowerCase().includes(q)||String(x.subject||'').toLowerCase().includes(q)).slice(0,8).forEach(x=>matches.push({type:'study',label:`مهمة: ${x.title}`}));subjects.filter(x=>x.name.toLowerCase().includes(q)).slice(0,8).forEach(x=>matches.push({type:'subjects',label:`مادة: ${x.name}`}));if(!matches.length){box.innerHTML='<div class="empty-search">لا توجد نتيجة مطابقة.</div>';box.classList.remove('hidden');return}box.innerHTML=matches.slice(0,15).map((x,i)=>`<button type="button" data-search-index="${i}">${esc(x.label)}</button>`).join('');box.classList.remove('hidden');box.querySelectorAll('[data-search-index]').forEach(b=>b.onclick=()=>{openTab(matches[Number(b.dataset.searchIndex)].type);box.classList.add('hidden');$('globalSearch').value='';});});
 $('themeToggle').onclick=()=>{document.body.classList.toggle('dark');let dark=document.body.classList.contains('dark');localStorage.setItem('jadwaly_theme',dark?'dark':'light');$('themeToggle').textContent=dark?'☀️ المظهر الفاتح':'🌙 المظهر الداكن'};
 if(localStorage.getItem('jadwaly_theme')==='dark'){document.body.classList.add('dark');$('themeToggle').textContent='☀️ المظهر الفاتح'}
-$('printWeek').onclick=()=>openTab('printStudioPage');
+
 
 // Expanded backup while retaining the old backup format and fields.
 $('exportBackup').onclick=()=>{let data={version:4,createdAt:new Date().toISOString(),lessons,tasks,subjects,plans:generatedPlans,datedPlans:JSON.parse(localStorage.getItem('jadwaly_print_date_plans')||'{}'),plannerSettings,planPeriod:localStorage.getItem('jadwaly_plan_period')||'weekly',planStartDate:localStorage.getItem('jadwaly_plan_start_date')||'',track:localStorage.getItem('jadwaly_track')||'عام',examDate:localStorage.getItem('jadwaly_exam_date')||'',exams,grades,notes,focusSessions,reminderSettings,theme:localStorage.getItem('jadwaly_theme')||'light'};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='jadwaly-plus-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
@@ -815,8 +821,8 @@ $('importBackup').onchange=async e=>{let file=e.target.files[0];if(!file)return;
 
 // Ensure all added screens are painted on first load, and task completion updates every statistic.
 const oldToggleTask=window.toggleTask;
-window.toggleTask=id=>{tasks=tasks.map(t=>t.id===id?{...t,done:!t.done,doneAt:!t.done?new Date().toISOString():''}:t);save();render()};
-render();renderPlanner();renderSubjects();renderExams();renderGrades();renderNotes();renderCalendar();renderFullProgress();updateExamPlus();$('saveExam').addEventListener('click',()=>{renderExams();renderCalendar()});
+window.toggleTask=id=>{tasks=tasks.map(t=>t.id===id?{...t,done:!t.done,doneAt:!t.done?new Date().toISOString():''}:t);save();render();renderFullProgress();renderAchievements()};
+render();renderPlanner();renderSubjects();renderExams();renderGrades();renderNotes();renderCalendar();renderFullProgress();renderAchievements();updateExamPlus();$('saveExam').addEventListener('click',()=>{renderExams();renderCalendar()});
 // Recalculate the weekly calendar when opening it; date is user-local.
 
 
@@ -1137,7 +1143,7 @@ render();renderPlanner();renderSubjects();renderExams();renderGrades();renderNot
  const say=t=>{if(status)status.textContent=t};
  const appStorage=()=>{const out={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('jadwaly_'))out[k]=localStorage.getItem(k)}return out};
  const sameStorage=(a,b)=>{const aa=a||{},bb=b||{},ka=Object.keys(aa).sort(),kb=Object.keys(bb).sort();return ka.length===kb.length&&ka.every((k,i)=>k===kb[i]&&aa[k]===bb[k])};
- const clearAppStorage=()=>{const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('jadwaly_')&&!['jadwaly_theme','jadwaly_ui_sound'].includes(k))keys.push(k)}keys.forEach(k=>localStorage.removeItem(k))};
+ const clearAppStorage=()=>{const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('jadwaly_')&&k!=='jadwaly_theme')keys.push(k)}keys.forEach(k=>localStorage.removeItem(k))};
  const syncNow=async()=>{
   if(!activeUser||restoring)return;
   say('جارٍ حفظ التغييرات في السحابة…');
@@ -1164,7 +1170,7 @@ render();renderPlanner();renderSubjects();renderExams();renderGrades();renderNot
   if(cloudStorage&&typeof cloudStorage==='object'&&!Array.isArray(cloudStorage)){
    const local=appStorage();
    if(!sameStorage(local,cloudStorage)){
-    const hasLocal=Object.keys(local).some(k=>!['jadwaly_theme','jadwaly_ui_sound'].includes(k));
+    const hasLocal=Object.keys(local).some(k=>k!=='jadwaly_theme');
     if(hasLocal&&!confirm('وجدنا بيانات محفوظة على هذا الجهاز وبيانات أخرى في حسابك السحابي. اضغط موافق لتحميل بيانات الحساب السحابية واستبدال بيانات هذا الجهاز، أو إلغاء للاحتفاظ ببيانات هذا الجهاز ورفعها إلى الحساب.')){await syncNow();return}
     restoring=true;clearAppStorage();for(const [k,v] of Object.entries(cloudStorage)){if(k.startsWith('jadwaly_')&&typeof v==='string')localStorage.setItem(k,v)}restoring=false;
     say('تم تحميل بياناتك السحابية. جارٍ تحديث الصفحة…');setTimeout(()=>location.reload(),450);return;
@@ -1175,7 +1181,7 @@ render();renderPlanner();renderSubjects();renderExams();renderGrades();renderNot
   }
  };
  el('jadwalyCloudOpen').addEventListener('click',()=>panel.classList.toggle('show'));
- const setAuthMode=(mode)=>{const login=mode==='login';el('jadwalyCloudLogin').style.display=login?'block':'none';el('jadwalyCloudSignup').style.display=login?'none':'block';el('jadwalyCloudLoginMode').classList.toggle('selected',login);el('jadwalyCloudSignupMode').classList.toggle('selected',!login);el('jadwalyCloudPassword').autocomplete=login?'current-password':'new-password'};
+ const setAuthMode=(mode)=>{const login=mode==='login';el('jadwalyCloudLogin').style.display=login?'block':'none';el('jadwalyCloudSignup').style.display=login?'none':'block';el('jadwalyCloudProfileFields').style.display=login?'none':'grid';el('jadwalyCloudLoginMode').classList.toggle('selected',login);el('jadwalyCloudSignupMode').classList.toggle('selected',!login);el('jadwalyCloudPassword').autocomplete=login?'current-password':'new-password';el('jadwalyCloudIntro').textContent=login?'سجّل الدخول للوصول إلى بياناتك ومزامنتها.':'أنشئ حسابك مرة واحدة لحفظ بياناتك ومزامنتها بين أجهزتك.'};
  el('jadwalyCloudLoginMode').addEventListener('click',()=>setAuthMode('login'));
  el('jadwalyCloudSignupMode').addEventListener('click',()=>setAuthMode('signup'));setAuthMode('login');
  el('jadwalyCloudLogin').addEventListener('click',async()=>{
@@ -1186,15 +1192,19 @@ render();renderPlanner();renderSubjects();renderExams();renderGrades();renderNot
  });
  el('jadwalyCloudSignup').addEventListener('click',async()=>{
   const email=el('jadwalyCloudEmail').value.trim(),password=el('jadwalyCloudPassword').value;
-  if(!email||password.length<6){say('اكتب بريدًا صحيحًا وكلمة مرور من 6 أحرف على الأقل.');return}
-  const fullName=prompt('بيانات الطالب — الاسم:');if(!fullName||!fullName.trim()){say('تم إلغاء إنشاء الحساب؛ الاسم مطلوب.');return}
-  const educationRaw=prompt('اختر النظام التعليمي بكتابة أحد الاختيارات فقط: تعليم عام / أزهري / خاص / غير ذلك','تعليم عام');if(!educationRaw){say('تم إلغاء إنشاء الحساب.');return}
-  const educationMap={'عام':'تعليم عام','تعليم عام':'تعليم عام','أزهر':'أزهري','ازهري':'أزهري','أزهري':'أزهري','خاص':'خاص','غير ذلك':'غير ذلك'};const education=educationMap[educationRaw.trim()];if(!education){say('النظام التعليمي غير صحيح. استخدم: تعليم عام أو أزهري أو خاص أو غير ذلك.');return}
-  const ageText=prompt('عمر الطالب بالسنوات (اختياري — اتركه فارغًا للتخطي):','');if(ageText===null){say('تم إلغاء إنشاء الحساب.');return}const age=ageText.trim()===''?null:Number(ageText.trim());if(age!==null&&(!Number.isInteger(age)||age<5||age>100)){say('اكتب عمرًا صحيحًا أو اترك الحقل فارغًا.');return}
-  profileData={name:fullName.trim(),education_system:education,age};
-  say('جارٍ إنشاء الحساب…');const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:profileData.name,education_system:profileData.education_system,age:profileData.age}}});
+  const fullName=el('jadwalyCloudFullName').value.trim(),education=el('jadwalyCloudEducation').value,ageText=el('jadwalyCloudAge').value.trim();
+  if(!email||!/^\\S+@\\S+\\.\\S+$/.test(email)){say('اكتب بريدًا إلكترونيًا صحيحًا.');return}
+  if(password.length<6){say('كلمة المرور لازم تكون 6 أحرف على الأقل.');return}
+  if(!fullName){say('اكتب اسم الطالب.');el('jadwalyCloudFullName').focus();return}
+  if(!education){say('اختار النظام التعليمي.');el('jadwalyCloudEducation').focus();return}
+  const age=ageText===''?null:Number(ageText);
+  if(age!==null&&(!Number.isInteger(age)||age<5||age>100)){say('اكتب عمرًا صحيحًا أو اتركه فارغًا.');return}
+  profileData={name:fullName,education_system:education,age};
+  say('جارٍ إنشاء الحساب…');
+  const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:profileData.name,education_system:profileData.education_system,age:profileData.age}}});
   if(error){say('تعذر إنشاء الحساب: '+error.message);return}
-  if(data.session){await activateSession(data.session);say('تم إنشاء الحساب وحفظ بيانات الملف الشخصي.')}else say('تم إنشاء الطلب وبيانات الملف الشخصي. افتح بريدك واضغط رابط تأكيد الحساب، ثم ارجع وسجّل الدخول.');
+  if(data.session){await activateSession(data.session);say('تم إنشاء الحساب وحفظ بيانات الملف الشخصي.')}
+  else say('تم إنشاء الحساب. افتح بريدك واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.');
  });
  el('jadwalyCloudReset').addEventListener('click',async()=>{
   const email=el('jadwalyCloudEmail').value.trim();if(!email){say('اكتب بريدك الإلكتروني أولًا.');return}
@@ -1232,8 +1242,7 @@ render();renderPlanner();renderSubjects();renderExams();renderGrades();renderNot
   {id:'notes',keys:['دفتر الملاحظات','ملاحظات','ملاحظه','نوتس','اكتب ملاحظه'],title:'دفتر الملاحظات',answer:'«دفتر الملاحظات» لحفظ أفكارك ومعلوماتك. اكتب عنوانًا ومحتوى، وأضف المادة لو حابب، ثم احفظ. هتقدر ترجع للمعلومة بدل ما تضيع وسط المحادثات أو الورق.'},
   {id:'guide',keys:['شرح الموقع','دليل الاستخدام','المساعد','كيف استخدم الموقع','شرح جدولي'],title:'شرح استخدام الموقع',answer:'صفحة «شرح استخدام الموقع» فيها دليل سريع لأقسام جدولي. ومن نفس الصفحة تقدر تتواصل مع المطوّر لو عندك مشكلة أو اقتراح. وأنا هنا أقدر أشرح أي زر أو خطوة بالتفصيل.'},
   {id:'account',keys:['الحساب','تسجيل','دخول','انشاء حساب','بريد','كلمه المرور','supabase','مزامنه','سحابي','حفظ بيانات','مش عارف اسجل'],title:'الحساب والمزامنة',answer:'من زر «الحساب والمزامنة» أعلى الصفحة افتح لوحة الحساب. أنشئ حسابًا بالبريد وكلمة المرور أو سجّل الدخول. بعد الدخول يحاول الموقع مزامنة بياناتك عبر Supabase بين أجهزتك. لو تأكيد البريد مفعّل، افتح رسالة التأكيد أولًا. لو المزامنة فشلت راجع رسالة الحالة، وبياناتك المحلية تفضل على الجهاز.'},
-  {id:'theme',keys:['الوضع الليلي','الوضع النهاري','الالوان','المظهر','داكن','فاتح'],title:'المظهر',answer:'زر «المظهر» أعلى الصفحة يبدّل بين الوضع الفاتح والداكن. اختار الشكل المريح لك، والاختيار بيتحفظ محليًا على الجهاز.'},
-  {id:'sound',keys:['الصوت','صوت الازرار','كتم الصوت'],title:'أصوات الأزرار',answer:'زر الصوت أعلى الصفحة يشغّل أو يوقف أصوات التفاعل مع الأزرار. اضغطه للتبديل بين الحالتين.'},
+  {id:'theme',keys:['الوضع الليلي','الوضع النهاري','الالوان','المظهر','داكن','فاتح'],title:'المظهر',answer:'افتح صفحة «الإعدادات» وبدّل بين الوضع الفاتح والداكن. اختار الشكل المريح لك، والاختيار بيتحفظ محليًا على الجهاز.'},
   {id:'search',keys:['البحث','بحث','ادور على','ابحث عن','مش لاقي'],title:'البحث',answer:'استخدم مربع البحث أعلى الصفحة للبحث عن مادة أو درس أو مهمة. اكتب جزءًا من الاسم، وهتظهر النتائج المطابقة المتاحة.'},
   {id:'support',keys:['دعم المطور','ادعم','الدعم','تبرع'],title:'دعم المطوّر',answer:'زر «دعم المطوّر» اختياري لمساندة تطوير الموقع. استخدام جدولي وتنظيم دروسك مش مشروط بالدفع.'},
   {id:'developer',keys:['التحدث مع المطور','كلم المطور','تواصل مع المطور','مشكله في الموقع','اقتراح','ابلغ عن خطا'],title:'التحدث مع المطوّر',answer:'من صفحة «شرح استخدام الموقع» هتلاقي قسم «التحدث مع المطوّر». اكتب عنوان رسالتك ووصف المشكلة أو الاقتراح، وحدد وسيلة الرد المناسبة.'}
@@ -1243,6 +1252,11 @@ render();renderPlanner();renderSubjects();renderExams();renderGrades();renderNot
  const score=(n,k)=>Math.max(...k.keys.map(w=>{const z=norm(w);return n===z?100:n.includes(z)?65:z.includes(n)&&n.length>=4?45:0}),0);
  function answer(q){
   const n=norm(q); if(!n)return 'اكتب سؤالك وأنا أوضح لك.';
+  const doneTasks=tasks.filter(t=>t.done),openTasks=tasks.filter(t=>!t.done);
+  if(/كام مهمه|عدد المهام|المهام المتبقيه|اللي عليا|باقي عليا/.test(n))return `عندك ${openTasks.length} مهمة متبقية، وأنجزت ${doneTasks.length} مهمة.`;
+  if(/عدد الدروس|كام درس|دروسي كام/.test(n))return `مسجل عندك ${lessons.length} درس في جدولي بلس.`;
+  if(/انجازي|تقدمي|نسبه الانجاز|انا انجزت/.test(n)){const total=tasks.length,pct=total?Math.round(doneTasks.length/total*100):0;return `أنجزت ${doneTasks.length} من ${total} مهمة، بنسبة ${pct}%.`;}
+  if(/اذاكر ايه|ابدأ بايه|اعمل ايه دلوقتي|اول مهمه/.test(n)){const next=openTasks.slice().sort((a,b)=>({'عاجلة':0,'مهمة':1,'عادية':2}[a.priority||'عادية']-({'عاجلة':0,'مهمة':1,'عادية':2}[b.priority||'عادية']))||String(a.dueDate||'9999-12-31').localeCompare(String(b.dueDate||'9999-12-31')))[0];return next?`ابدأ بالمهمة «${next.title}»${next.subject?' في '+next.subject:''}.`:'مافيش مهام متبقية. أضف مهمة محددة وقابلة للإنجاز.';}
   let found=knowledge.map(k=>({k,s:score(n,k)})).sort((a,b)=>b.s-a.s)[0];
   if((!found||found.s<25)&&follow.test(n)&&lastTopic)found={k:knowledge.find(k=>k.id===lastTopic),s:30};
   if(found&&found.s>=25&&found.k){lastTopic=found.k.id;lastQuestion=q;
@@ -1274,6 +1288,25 @@ render();renderPlanner();renderSubjects();renderExams();renderGrades();renderNot
 
 <script>
 (()=>{const f=document.getElementById('developerContactForm');if(!f)return;const phone='9609974100';const status=document.getElementById('developerContactStatus');if(status)status.textContent='عند إرسال النموذج هيفتح واتساب على رقم التواصل، والرسالة هتكون جاهزة للإرسال.';f.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('developerContactName').value.trim();const subject=document.getElementById('developerContactSubject').value.trim();const message=document.getElementById('developerContactMessage').value.trim();if(!subject||!message)return;const draft='رسالة من مستخدم جدولي بلس\nالاسم: '+(name||'غير مذكور')+'\nالعنوان: '+subject+'\nالتفاصيل: '+message;const url='https://wa.me/'+phone+'?text='+encodeURIComponent(draft);const opened=window.open(url,'_blank','noopener,noreferrer');if(!opened){status.textContent='المتصفح منع فتح واتساب. انسخ الرابط وافتحه يدويًا: '+url;return;}status.textContent='فتحنا واتساب وجهّزنا رسالتك. اضغط إرسال داخل واتساب لإيصالها للمطوّر.';});})();
+
+function updateZaghlool(message){const el=$('zaghloolMessage');if(el)el.textContent=message;}
+const zaghloolTips=['قسّم الدرس إلى أجزاء صغيرة، وابدأ بأول جزء فقط.','ابدأ بالمهمة الأهم بدل التنقل بين مواد كثيرة.','بعد المذاكرة، اختبر نفسك من غير النظر إلى الكتاب.','اكتب سؤالًا واحدًا لم تفهمه وارجع له بعد الجلسة.'];
+const zaghloolCheers=['إنجاز مهمة واحدة أفضل من تأجيل الخطة كلها.','ركز في الخطوة الحالية، مش في كل اللي وراك.','كل جلسة منتظمة بتبني عادة أقوى.'];
+function renderAchievements(){
+ const box=$('achievementsGrid');if(!box)return;
+ const done=tasks.filter(t=>t.done).length;
+ const items=[
+  {icon:'🌱',name:'أول خطوة',desc:'إكمال أول مهمة',ok:done>=1},
+  {icon:'📚',name:'منظّم',desc:'تسجيل 5 دروس',ok:lessons.length>=5},
+  {icon:'🔥',name:'مثابر',desc:'إكمال 10 مهام',ok:done>=10},
+  {icon:'⏱️',name:'تركيز',desc:'إنجاز 3 جلسات تركيز',ok:focusSessions.length>=3},
+  {icon:'🏆',name:'إنجاز كبير',desc:'إكمال 25 مهمة',ok:done>=25}
+ ];
+ box.innerHTML=items.map(a=>`<article class="achievement ${a.ok?'unlocked':'locked'}"><span>${a.icon}</span><b>${a.name}</b><small>${a.desc}</small><em>${a.ok?'تم الفتح':'مقفولة'}</em></article>`).join('');
+}
+$('zaghloolTip')?.addEventListener('click',()=>updateZaghlool(zaghloolTips[Math.floor(Math.random()*zaghloolTips.length)]));
+$('zaghloolCheer')?.addEventListener('click',()=>updateZaghlool(zaghloolCheers[Math.floor(Math.random()*zaghloolCheers.length)]));
+$('reloadAppBtn')?.addEventListener('click',()=>location.reload());
 </script>
 </body>
 </html>
