@@ -10,7 +10,7 @@ jobs:
       - name: Fetch and unpack the site assets
         run: |
           set -e
-          curl -fsSL -o /tmp/site-assets.zip https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.4/site-assets-1.4b.zip
+          curl -fsSL -o /tmp/site-assets.zip https://github.com/user-attachments/files/36271491/2-site-assets-1.4.1.zip
           rm -rf /tmp/site-assets && mkdir -p /tmp/site-assets
           unzip -o /tmp/site-assets.zip -d /tmp/site-assets
           cp /tmp/site-assets/index.html ./index.html
@@ -24,5 +24,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html download.html zaghlool-character.png shots
-          git commit -m "Site: slim mascot, first-screen download, real screenshots, v1.3, share tags, new design" || exit 0
+          git commit -m "Site: publish 1.4.1 pages" || exit 0
           git push
