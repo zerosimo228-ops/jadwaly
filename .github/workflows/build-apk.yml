@@ -91,22 +91,6 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Verify APK signature
-        run: |
-          set -e
-          APK=android/app/build/outputs/apk/debug/app-debug.apk
-          SIGNER=""
-          for bt in "$ANDROID_HOME"/build-tools/*/apksigner; do [ -x "$bt" ] && SIGNER="$bt"; done
-          [ -n "$SIGNER" ] || { echo "::error::apksigner not found"; exit 1; }
-          CERT=$("$SIGNER" verify --print-certs "$APK" | grep 'SHA-256 digest' | head -1 | awk '{print $NF}' | tr 'A-F' 'a-f')
-          EXPECTED=$(tr -d ':[:space:]' < android-signing/cert-sha256.txt | tr 'A-F' 'a-f')
-          echo "APK certificate SHA-256: $CERT"
-          echo "expected:                $EXPECTED"
-          if [ "$CERT" != "$EXPECTED" ]; then
-            echo "::error::APK is signed with an unexpected key; publishing would break updates."
-            exit 1
-          fi
-
       - name: Point the download links at the release
         run: |
           set -e
@@ -127,6 +111,22 @@ jobs:
             git push
           else
             echo "download links already point at the release"
+          fi
+
+      - name: Verify APK signature
+        run: |
+          set -e
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          SIGNER=""
+          for bt in "$ANDROID_HOME"/build-tools/*/apksigner; do [ -x "$bt" ] && SIGNER="$bt"; done
+          [ -n "$SIGNER" ] || { echo "::error::apksigner not found"; exit 1; }
+          CERT=$("$SIGNER" verify --print-certs "$APK" | grep 'SHA-256 digest' | head -1 | awk '{print $NF}' | tr 'A-F' 'a-f')
+          EXPECTED=$(tr -d ':[:space:]' < android-signing/cert-sha256.txt | tr 'A-F' 'a-f')
+          echo "APK certificate SHA-256: $CERT"
+          echo "expected:                $EXPECTED"
+          if [ "$CERT" != "$EXPECTED" ]; then
+            echo "::error::APK is signed with an unexpected key; publishing would break updates."
+            exit 1
           fi
 
       - name: Upload APK
