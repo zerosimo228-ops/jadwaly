@@ -214,7 +214,7 @@ button.support-action{border:0;cursor:pointer}
 @keyframes zaghloolIdle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-1deg)}}
 @keyframes zaghloolHandWave{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-28deg)}}
 @keyframes zaghloolHello{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg) translateY(-2px)}}
-@media(max-width:650px){#zaghloolFloat{width:72px!important;height:106px!important;bottom:calc(82px + env(safe-area-inset-bottom))}}
+@media(max-width:650px){#zaghloolFloat{width:52px!important;height:72px!important;bottom:calc(82px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){#zaghloolFloat .zaghlool-character{animation:none!important}#zaghloolFloat.wave .zaghlool-wave-hand{animation:none!important}}
 </style>
 
@@ -713,7 +713,7 @@ body.dark .jw-hero-btn{background:#fff!important;color:#1A1546!important}
 body.dark .jw-hero-btn b{color:#1A1546!important}
 body.dark .jw-hero-btn svg{color:#4A3BD0!important}
 .jw-hero-cta{margin-top:14px!important}
-@media(min-width:901px){.jw-hero-cta{justify-content:flex-start!important}.jw-hero-btn{flex:0 1 330px!important;max-width:330px!important}}
+@media(min-width:901px){.jw-hero-cta{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important}.jw-hero-btn{flex:0 0 auto!important;width:330px!important;max-width:330px!important;height:auto!important;min-height:0!important}}
 /* stats labels never wrap */
 .jw-strip-item span{white-space:nowrap;font-size:10.5px!important;letter-spacing:-.1px}
 .jw-strip-item strong{white-space:nowrap;font-size:18px!important}
@@ -1208,7 +1208,7 @@ body.dark #jadwalyCloudPanel{background:#1c2037;color:#eef0ff;border-color:#3035
 #zaghloolFloat.dragging .zaghlool-character{transition:none}
 #zaghloolFloat.mascot-hidden{display:none!important}
 body.auth-open #zaghloolFloat{opacity:0!important;pointer-events:none!important;transition:opacity .18s ease}
-@media(max-width:650px){#zaghloolFloat{width:72px!important;height:106px!important}}
+@media(max-width:650px){#zaghloolFloat{width:52px!important;height:72px!important}}
 @media(prefers-reduced-motion:reduce){#zaghloolFloat .zaghlool-character{transition:none}}
 
 /* ===== صفحة التحميل ===== */
@@ -2304,7 +2304,11 @@ $('reloadAppBtn')?.addEventListener('click',()=>location.reload());
  const dockTop=()=>{const d=document.getElementById('zaghloolDock');if(!d)return vh()-170;const r=d.getBoundingClientRect();return r.height?r.top:vh()-170};
  const bw=()=>b.offsetWidth||84, bh=()=>b.offsetHeight||124;
  const homePos=()=>{const mobile=vw()<=650;const w=rect().width||bw(),h=rect().height||bh();return {x:Math.max(6,vw()-w-12),y:Math.max(8,vh()-h-(mobile?82:88))}};
- const laneY=()=>Math.round(dockTop()+Math.max(0,68-bh()));
+ const laneY=()=>{const d=document.getElementById('zaghloolDock');const nav=document.querySelector('.mobile-nav');
+   const navTop=nav?nav.getBoundingClientRect().top:vh();
+   const dockBottom=d?d.getBoundingClientRect().bottom:navTop;
+   const bottom=Math.min(dockBottom,navTop-4);
+   return Math.round(bottom-bh());};
  const place=(x,y)=>{const yy=(vw()<=650?laneY():y);b.style.setProperty('left',Math.round(x)+'px','important');b.style.setProperty('top',yy+'px','important');b.style.setProperty('right','auto','important');b.style.setProperty('bottom','auto','important')};
  const rect=()=>b.getBoundingClientRect();
  const keepVisible=Math.min(30,Math.round(bw()*0.42));
@@ -3108,6 +3112,14 @@ body[data-zg="celebrate"] .jw-hero-bear img{animation:zgPop 1s ease-out 2}
   setTimeout(paint,400); setTimeout(paint,1200);
 })();
 </script>
+
+<style id="jw2-dock-fix">
+/* mascot lane: size the docked bear so it fits the lane above the bottom nav */
+@media(max-width:650px){
+  #zaghloolDock{bottom:calc(70px + env(safe-area-inset-bottom))!important;height:76px!important}
+  #zaghloolFloat{height:72px!important;max-height:72px!important;width:52px!important}
+}
+</style>
 
 </body>
 </html>
