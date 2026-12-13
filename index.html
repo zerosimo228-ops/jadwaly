@@ -1074,7 +1074,7 @@ body.dark .jw-dl-cta svg{color:#3a2fa0!important}
       <div class="settings-grid">
         <div class="settings-option"><div><b>حفظ البيانات</b><small>تُحفظ بياناتك محليًا تلقائيًا على هذا الجهاز.</small></div><span class="pill">تلقائي</span></div>
         <div class="settings-option"><div><b>إعادة تحميل التطبيق</b><small>استخدمها بعد تحديث ملفات التطبيق.</small></div><button class="secondary" type="button" id="reloadAppBtn">إعادة تحميل</button></div>
-        <div class="settings-option"><div><b>إصدار التطبيق</b><small>جدولي بلس</small></div><span class="pill" data-app-version>2.4</span></div>
+        <div class="settings-option"><div><b>إصدار التطبيق</b><small>جدولي بلس</small></div><span class="pill" data-app-version>2.5</span></div>
       </div>
     </div>
   </section>
@@ -1088,7 +1088,7 @@ body.dark .jw-dl-cta svg{color:#3a2fa0!important}
       </div>
     </div>
     <div class="jw-dl-chips">
-      <span class="jw-dl-chip">الإصدار <b data-app-version>2.4</b></span>
+      <span class="jw-dl-chip">الإصدار <b data-app-version>2.5</b></span>
       <span class="jw-dl-chip">≈ 5 ميجابايت</span>
       <span class="jw-dl-chip">أندرويد 5.1 وأحدث</span>
     </div>
@@ -2481,7 +2481,7 @@ $('reloadAppBtn')?.addEventListener('click',()=>location.reload());
 </script>
 <script>
 (()=>{
- const VERSION='2.4';
+ const VERSION='2.5';
  document.querySelectorAll('[data-app-version]').forEach(el=>{el.textContent=VERSION});
  const hint=document.getElementById('downloadHint');
  if(hint)hint.dataset.version=VERSION;
@@ -3861,6 +3861,33 @@ function jwCtx(ds){
     tasks:tasks.slice(0,12).map(t=>({text:t.title,meta:t.subject||'',done:!!t.done}))};
 }
 </script>
+<style id="jw-desk">
+/* ---- desktop: use the width, keep the phone exactly as it is ---- */
+@media (min-width:1200px){
+  main{max-width:1300px;margin:0 auto;padding:26px 34px 52px}
+  .tab{font-size:15px}
+  .page-intro{margin-bottom:20px}
+  .page-intro h2{font-size:29px;letter-spacing:-.2px}
+  .page-intro p{font-size:14.5px;max-width:74ch}
+  .panel{padding:24px 26px;border-radius:20px;box-shadow:0 14px 34px #20204b0f}
+  .panel-head h2{font-size:19px}
+  .panel-head p{font-size:13px}
+  .stat{padding:16px 14px}
+  .stat strong{font-size:24px}
+  .stat span{font-size:11.5px}
+  .jw-hero{padding:34px 36px;border-radius:26px}
+  /* lessons: cards in two columns */
+  #lessons>.panel>.list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+  /* planner, tasks and exams: panels side by side instead of one long column */
+  #planner,#study{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px;align-items:start}
+  #planner>.page-intro,#study>.page-intro{grid-column:1/-1}
+  #planner>.panel,#study>.panel{min-width:0}
+  .jw3-top{padding:14px 4px 18px}
+  .jw3-brand{font-size:20px}
+  .jw3-brand small{font-size:12px}
+}
+@media (min-width:1600px){ main{max-width:1440px} }
+</style>
 <script id="jw3-navfix">
 (function(){
   function go(t){
