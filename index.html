@@ -2337,6 +2337,7 @@ body.dark .jw2-chip[data-act^="done"],.dark .jw2-chip[data-act^="done"]{backgrou
 <script>
 (()=>{const f=document.getElementById('developerContactForm');if(!f)return;const phone='9609974100';const status=document.getElementById('developerContactStatus');if(status)status.textContent='عند إرسال النموذج هيفتح واتساب على رقم التواصل، والرسالة هتكون جاهزة للإرسال.';f.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('developerContactName').value.trim();const subject=document.getElementById('developerContactSubject').value.trim();const message=document.getElementById('developerContactMessage').value.trim();if(!subject||!message)return;const draft='رسالة من مستخدم جدولي بلس\nالاسم: '+(name||'غير مذكور')+'\nالعنوان: '+subject+'\nالتفاصيل: '+message;const url='https://wa.me/'+phone+'?text='+encodeURIComponent(draft);const opened=window.open(url,'_blank','noopener,noreferrer');if(!opened){status.textContent='المتصفح منع فتح واتساب. انسخ الرابط وافتحه يدويًا: '+url;return;}status.textContent='فتحنا واتساب وجهّزنا رسالتك. اضغط إرسال داخل واتساب لإيصالها للمطوّر.';});})();
 
+const $=id=>document.getElementById(id);
 function updateZaghlool(message){const el=$('zaghloolMessage');if(el)el.textContent=message;}
 const zaghloolTips=['قسّم الدرس إلى أجزاء صغيرة، وابدأ بأول جزء فقط.','ابدأ بالمهمة الأهم بدل التنقل بين مواد كثيرة.','بعد المذاكرة، اختبر نفسك من غير النظر إلى الكتاب.','اكتب سؤالًا واحدًا لم تفهمه وارجع له بعد الجلسة.'];
 const zaghloolCheers=['إنجاز مهمة واحدة أفضل من تأجيل الخطة كلها.','ركز في الخطوة الحالية، مش في كل اللي وراك.','كل جلسة منتظمة بتبني عادة أقوى.'];
@@ -2612,7 +2613,8 @@ $('reloadAppBtn')?.addEventListener('click',()=>location.reload());
     if(g) g.textContent = h<12 ? 'صباح الخير' : (h<17 ? 'نهارك سعيد' : 'مساء الخير');
     var appDay=(now.getDay()+1)%7;
     var list=[];
-    try{ list=(window.lessons||[]).filter(function(l){return Number(l.day)===appDay})
+    try{ var src=Array.isArray(window.lessons)?window.lessons:JSON.parse(localStorage.getItem('jadwaly_lessons')||'[]');
+         list=(Array.isArray(src)?src:[]).filter(function(l){return Number(l.day)===appDay})
             .sort(function(a,b){return String(a.start).localeCompare(String(b.start))}); }catch(e){}
     var out=document.getElementById('heroNext'); if(!out) return;
     if(!list.length){ out.textContent='مفيش دروس النهارده — يوم مناسب للمراجعة أو الراحة.'; return; }
@@ -2913,9 +2915,10 @@ body[data-zg="celebrate"] .jw-hero-bear img{animation:zgPop 1s ease-out 2}
   function paintDay(){
     var box=q('#todayLessons'); if(!box) return;
     var d=(todayIdx()+dayOff+7)%7;
-    var L=(typeof lessons!=='undefined'&&lessons)?lessons:(window.lessons||[]);
+    var L=(function(){try{var a=Array.isArray(window.lessons)?window.lessons:JSON.parse(localStorage.getItem('jadwaly_lessons')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}})();
     var list=L.filter(function(x){return Number(x.day)===d}).sort(function(a,b){return String(a.start).localeCompare(String(b.start))});
-    var card=(typeof lessonCard==='function')?lessonCard:function(l){return '<div class="lesson"><b>'+l.subject+'</b></div>'};
+    var escTxt=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+    var card=(typeof lessonCard==='function')?lessonCard:function(l){return '<div class="lesson"><b>'+escTxt(l.subject)+'</b></div>'};
     box.innerHTML=list.length?list.map(card).join(''):'<div class="empty">'+(dayOff===0?'مفيش دروس النهارده':'مفيش دروس يوم '+DAYS[d])+'</div>';
     var h=q('#jwDayPanelTitle'); if(h) h.textContent=dayOff===0?'دروس النهارده':'دروس '+DAYS[d];
     var lab=q('#jwDayLabel'); if(lab) lab.textContent=DAYS[d];
@@ -4073,10 +4076,18 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
   var SESS_KEY = 'jadwaly_sb_session';
   var FP_KEY = 'jadwaly_sync_fp';
   var TS_KEY = 'jadwaly_sync_ts';
+  var OWNER_KEY = 'jadwaly_sync_owner';
+  var BACKUP_KEY = 'jadwaly_prev_owner_backup';
   var EXCLUDE = [
     'jadwaly_turso_url', 'jadwaly_turso_token', 'jadwaly_sync_state',
     'jadwaly_reminder_sent', 'jadwaly_zaghlool_position_v3',
+    'jadwaly_prev_owner_backup', 'jadwaly_sync_owner',
     SESS_KEY, FP_KEY, TS_KEY
+  ];
+  // Keys that belong to the device, not to a student's account.
+  var DEVICE_KEYS = [
+    'jadwaly_theme', 'jadwaly_flow_v1', 'jadwaly_onboard_v2', 'jadwaly_local_only',
+    'jadwaly_zaghlool_hidden', 'jadwaly_reminder_sent', 'jadwaly_zaghlool_position_v3'
   ];
 
   var mode = 'login';
@@ -4121,6 +4132,69 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
   function clearSession() {
     try { ls().removeItem(SESS_KEY); } catch (e) {}
     try { ls().removeItem(FP_KEY); } catch (e) {}
+  }
+
+  /* -------------------------------------------------- whose data is this --- */
+
+  // Study data on this device belongs to exactly one account. Without this the
+  // app uploaded whatever was on the device to whichever account signed in next,
+  // so one student's timetable and profile landed in another student's account.
+  function currentOwner() {
+    try { return ls().getItem(OWNER_KEY) || ''; } catch (e) { return ''; }
+  }
+  function setOwner(id) {
+    try { ls().setItem(OWNER_KEY, String(id || '')); } catch (e) {}
+  }
+  function studyKeys() {
+    var out = [];
+    var keys = Object.keys(ls());
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (k.indexOf('jadwaly_') !== 0) continue;
+      if (EXCLUDE.indexOf(k) >= 0) continue;
+      if (k === OWNER_KEY || k === BACKUP_KEY) continue;
+      if (DEVICE_KEYS.indexOf(k) >= 0) continue;
+      out.push(k);
+    }
+    return out;
+  }
+  // Seal this device's study data into one copy, then clear the working set, so
+  // nothing from the previous account can be shown to the next one or uploaded
+  // into it. The copy stays on the device; nothing is thrown away.
+  function archiveLocal(reason) {
+    var keys = studyKeys();
+    var box = { owner: currentOwner() || 'unknown', at: Date.now(), reason: reason || '', keys: {} };
+    for (var i = 0; i < keys.length; i++) {
+      try { box.keys[keys[i]] = ls().getItem(keys[i]); } catch (e) {}
+      try { ls().removeItem(keys[i]); } catch (e) {}
+    }
+    writeJSON(BACKUP_KEY, box);
+    try { ls().removeItem(TS_KEY); } catch (e) {}
+    try { ls().removeItem(FP_KEY); } catch (e) {}
+    return keys.length;
+  }
+  // Decide, before any sync, whether this device's data is the signed-in
+  // account's to upload.
+  async function bindAccount(s) {
+    if (!s || !s.user_id) return;
+    var own = currentOwner();
+    if (own === s.user_id) return;
+    if (own) {
+      archiveLocal('account_switch');
+      setOwner(s.user_id);
+      return;
+    }
+    // No owner recorded yet (first sign-in on this device, or an app updated
+    // from a build that did not record one). The device's work belongs to this
+    // account only when the account is still empty; an account that already has
+    // data is never fed another device's leftovers.
+    var serverHasData = false;
+    try {
+      var probe = await api('/data', { method: 'GET' });
+      serverHasData = !!(probe && probe.records && Object.keys(probe.records).length);
+    } catch (e) { serverHasData = false; }
+    if (serverHasData && studyKeys().length) archiveLocal('account_not_empty');
+    setOwner(s.user_id);
   }
 
   function sbHeaders(token) {
@@ -4392,6 +4466,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
       var k = keys[i];
       var rec = payload.records[k];
       if (!rec || typeof rec.d !== 'string') continue;
+      if (k === OWNER_KEY || k === BACKUP_KEY || EXCLUDE.indexOf(k) >= 0) continue;
       if ((ts[k] || 0) >= rec.ts) continue;
       try { ls().setItem(k, rec.d); } catch (e) { continue; }
       ts[k] = rec.ts;
@@ -4411,6 +4486,8 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
 
   async function push(force) {
     if (pushing || !session()) return false;
+    // Never upload this device's data into an account it does not belong to.
+    if (currentOwner() !== session().user_id) return false;
     pushing = true;
     try {
       var records = collect();
@@ -4453,6 +4530,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     opts = opts || {};
     if (!session()) return;
     try {
+      await bindAccount(session());
       var changed = await pull();
       var hadEmptyServer = false;
       if (opts.importLegacyIfEmpty) {
