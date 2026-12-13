@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171b3b">
 <meta name="description" content="تحميل تطبيق جدولي بلس للأندرويد — نظّم دروسك ومهامك ومذاكرتك من الموبايل.">
-<title>تحميل جدولي بلس 2.1 | تطبيق الأندرويد</title>
+<title>تحميل جدولي بلس 2.4 | أندرويد وويندوز</title>
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <style>
@@ -61,9 +61,27 @@ ol.steps li b{color:var(--navy)}
   .chip{color:#c3bcff}
   .foot a{color:#c3bcff}
 }
+
+.pc-cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:6px;padding:15px 18px;border:0;border-radius:15px;background:linear-gradient(135deg,#6353c9,#8a6bf0);color:#fff;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 12px 26px #6353c92e;transition:transform .16s ease,box-shadow .16s ease}
+.pc-cta:hover{transform:translateY(-1px);box-shadow:0 16px 30px #6353c93d}
+.pc-cta:disabled{background:#cfd0e2;color:#5d5f7d;box-shadow:none;cursor:default;transform:none}
+.pc-line{margin:12px 0 0;font-size:12px;color:var(--muted);display:flex;align-items:flex-start;gap:7px}
+.pc-state{margin:12px 0 0;font-size:12px;font-weight:700;color:#3f2f8f;background:var(--purple2);border-radius:11px;padding:10px 12px}
+.pc-steps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.pc-steps h3{margin:0 0 7px;font-size:13px;color:var(--navy)}
+.pc-steps ol{margin:0;padding-right:18px;font-size:12px;color:var(--text)}
+.pc-steps li{margin-bottom:7px}
+.pc-badge{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:7px 11px;border-radius:20px;background:#eef7f2;color:#168b68;font-size:11px;font-weight:700}
+@media(max-width:560px){.pc-steps{grid-template-columns:1fr}}
+@media(prefers-color-scheme:dark){
+  .pc-cta{background:linear-gradient(135deg,#7a67e8,#9a7bf5)}
+  .pc-cta:disabled{background:#2a2f4d;color:#9ea2c4}
+  .pc-state{color:#d8d2ff}
+  .pc-badge{background:#16291f;color:#8fe0bd}
+}
 </style>
 <meta property="og:type" content="website">
-<meta property="og:title" content="تحميل جدولي بلس 2.1">
+<meta property="og:title" content="تحميل جدولي بلس 2.4">
 <meta property="og:description" content="حمّل تطبيق جدولي بلس للأندرويد: تنظيم الدروس والمهام وجدول المذاكرة، مع جدول أسبوعي قابل للطباعة وحفظ PDF.">
 <meta property="og:image" content="https://zerosimo228-ops.github.io/jadwaly/shots/home.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -90,7 +108,37 @@ img{max-width:100%;height:auto}
     <h1>حمّل جدولي بلس على الأندرويد</h1>
     <p>نفس دروسك ومهامك وامتحاناتك، من غير ما تفتح المتصفح كل مرة. سجّل الدخول بنفس حسابك وهتلاقي بياناتك زي ما هي.</p>
     <a class="cta" href="https://github.com/zerosimo228-ops/jadwaly/releases/latest/download/jadwaly-plus.apk" target="_blank" rel="noopener noreferrer">تحميل ملف التطبيق (APK)</a>
-    <p class="hero-note">الإصدار 2.3 · حجم الملف حوالي 5.4 ميجابايت</p>
+    <p class="hero-note">الإصدار 2.4 · حجم الملف حوالي 5.4 ميجابايت</p>
+  </section>
+
+  <section class="card" id="pcInstall">
+    <h2>للكمبيوتر (ويندوز 10 و 11)</h2>
+    <p class="sub">ثبّت جدولي بلس كتطبيق على الكمبيوتر من المتصفح، من غير أي ملف تنزيل.</p>
+    <button class="pc-cta" id="pcInstallBtn" type="button">ثبّت التطبيق على الكمبيوتر</button>
+    <p class="pc-line">بيشتغل على ويندوز 10 و 11 مع Chrome أو Edge. ويندوز 7 و 8 مش مدعومين لأن المتصفحات الحديثة وقفت دعمهم.</p>
+    <p class="pc-line">يفتح في نافذة خاصة بيه، وبيشتغل بدون إنترنت بعد أول فتح.</p>
+    <p class="pc-state" id="pcState" hidden></p>
+    <div class="pc-steps" id="pcSteps">
+      <div>
+        <h3>على Chrome</h3>
+        <ol>
+          <li>افتح جدولي بلس في Chrome على الكمبيوتر.</li>
+          <li>من قائمة ⋮ فوق يمين اختار «تثبيت جدولي بلس»، أو اضغط أيقونة التثبيت ⊕ اللي في شريط العنوان.</li>
+          <li>اضغط «تثبيت».</li>
+          <li>هتلاقي أيقونة جدولي على سطح المكتب وفي قائمة ابدأ.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>على Edge</h3>
+        <ol>
+          <li>افتح جدولي بلس في Edge.</li>
+          <li>من قائمة ⋯ اختار «التطبيقات» ثم «تثبيت هذا الموقع كتطبيق».</li>
+          <li>اضغط «تثبيت».</li>
+          <li>افتحه من قائمة ابدأ أو من سطح المكتب.</li>
+        </ol>
+      </div>
+    </div>
+    <span class="pc-badge">✦ نفس حسابك ونفس بياناتك على الكمبيوتر</span>
   </section>
 
   <section class="card">
@@ -135,5 +183,48 @@ img{max-width:100%;height:auto}
 
   <p class="foot">جدولي بلس — نسخة الأندرويد التجريبية<br><a href="index.html">فتح جدولي بلس</a></p>
 </main>
+<script id="jw-pc-install">
+(function(){
+  var btn=document.getElementById('pcInstallBtn');
+  var state=document.getElementById('pcState');
+  var steps=document.getElementById('pcSteps');
+  var deferred=null;
+  function say(msg){ if(state){ state.textContent=msg||''; state.hidden=!msg; } }
+  function installed(){
+    if(btn){ btn.textContent='التطبيق مثبت على الجهاز ده'; btn.disabled=true; }
+    if(steps) steps.hidden=true;
+  }
+  var standalone=false;
+  try{ standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true; }catch(e){}
+  if(standalone){ installed(); say('التطبيق مثبت بالفعل وانت شغّاله منه دلوقتي.'); }
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred=e;
+    if(btn){ btn.disabled=false; }
+    say('متصفحك جاهز — اضغط الزر وسيظهر صندوق التثبيت.');
+  });
+  window.addEventListener('appinstalled', function(){
+    deferred=null; installed();
+    say('تم التثبيت. افتح جدولي بلس من قائمة ابدأ أو من سطح المكتب.');
+  });
+  if(btn) btn.addEventListener('click', function(){
+    if(deferred && typeof deferred.prompt==='function'){
+      var ev=deferred; deferred=null;
+      try{ ev.prompt(); }catch(e){}
+      if(ev.userChoice && ev.userChoice.then){
+        ev.userChoice.then(function(choice){
+          if(choice && choice.outcome==='accepted'){ say('تم التثبيت.'); }
+          else { say('التثبيت اتلغى — تقدر تجرّب الخطوات اللي تحت.'); if(steps) steps.hidden=false; }
+        });
+      }
+      return;
+    }
+    say('المتصفح مش بيعرض التثبيت دلوقتي — اتبع خطوات Chrome أو Edge اللي تحت.');
+    if(steps){ steps.hidden=false; try{ steps.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} }
+  });
+  if('serviceWorker' in navigator){
+    try{ navigator.serviceWorker.register('./jadwaly-sw.js').catch(function(){}); }catch(e){}
+  }
+})();
+</script>
 </body>
 </html>

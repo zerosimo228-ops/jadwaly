@@ -1074,7 +1074,7 @@ body.dark .jw-dl-cta svg{color:#3a2fa0!important}
       <div class="settings-grid">
         <div class="settings-option"><div><b>حفظ البيانات</b><small>تُحفظ بياناتك محليًا تلقائيًا على هذا الجهاز.</small></div><span class="pill">تلقائي</span></div>
         <div class="settings-option"><div><b>إعادة تحميل التطبيق</b><small>استخدمها بعد تحديث ملفات التطبيق.</small></div><button class="secondary" type="button" id="reloadAppBtn">إعادة تحميل</button></div>
-        <div class="settings-option"><div><b>إصدار التطبيق</b><small>جدولي بلس</small></div><span class="pill" data-app-version>2.3</span></div>
+        <div class="settings-option"><div><b>إصدار التطبيق</b><small>جدولي بلس</small></div><span class="pill" data-app-version>2.4</span></div>
       </div>
     </div>
   </section>
@@ -1088,7 +1088,7 @@ body.dark .jw-dl-cta svg{color:#3a2fa0!important}
       </div>
     </div>
     <div class="jw-dl-chips">
-      <span class="jw-dl-chip">الإصدار <b data-app-version>2.3</b></span>
+      <span class="jw-dl-chip">الإصدار <b data-app-version>2.4</b></span>
       <span class="jw-dl-chip">≈ 5 ميجابايت</span>
       <span class="jw-dl-chip">أندرويد 5.1 وأحدث</span>
     </div>
@@ -2481,7 +2481,7 @@ $('reloadAppBtn')?.addEventListener('click',()=>location.reload());
 </script>
 <script>
 (()=>{
- const VERSION='2.3';
+ const VERSION='2.4';
  document.querySelectorAll('[data-app-version]').forEach(el=>{el.textContent=VERSION});
  const hint=document.getElementById('downloadHint');
  if(hint)hint.dataset.version=VERSION;
