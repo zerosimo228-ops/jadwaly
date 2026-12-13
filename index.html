@@ -3928,13 +3928,13 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
   document.body.style.overflow = 'hidden';
 
   var state = { step: 0, mode: 'new', name: '', age: '', system: 'عام', stage: '', year: '' };
-  var systems = ['عام', 'أزهري', 'خاص'];
+  var systems = ['عام', 'أزهري', 'خاص', 'تعليم عالي'];
+  var HIGHER = { id: 'تعليم عالي', years: [], age: [17, 40] };
   // each stage brings its own years, and higher education has none
   var STAGES = [
     { id: 'ابتدائي', years: ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة'], age: [6, 12] },
     { id: 'إعدادي', years: ['الأولى', 'الثانية', 'الثالثة'], age: [12, 15] },
-    { id: 'ثانوي', years: ['الأولى', 'الثانية', 'الثالثة'], age: [15, 19] },
-    { id: 'تعليم عالي', years: [], age: [17, 40] }
+    { id: 'ثانوي', years: ['الأولى', 'الثانية', 'الثالثة'], age: [15, 19] }
   ];
   function stageOf(id) {
     for (var i = 0; i < STAGES.length; i++) if (STAGES[i].id === id) return STAGES[i];
@@ -3981,7 +3981,8 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
       );
     }
     if (s === 1) {
-      var st = stageOf(state.stage);
+      var higher = state.system === 'تعليم عالي';
+      var st = higher ? HIGHER : stageOf(state.stage);
       var ageNum = parseInt(state.age, 10);
       var odd = false;
       if (st && state.age !== '' && !isNaN(ageNum)) {
@@ -3992,9 +3993,7 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
           st.years.map(function (y) {
             return '<button type="button" class="fw-chip' + (y === state.year ? ' on' : '') + '" data-year="' + y + '">' + y + '</button>';
           }).join('') + '</div></div>'
-        : st
-          ? '<div class="fw-note">تعليم عالي من غير سنة دراسية.</div>'
-          : '';
+        : '';
       // school type belongs to setup: it changes the curriculum for an Azhari student
       var schoolRow = '<div class="fw-field"><label>نوع التعليم</label><div class="fw-chips">' + chips(systems, state.system, 'system') + '</div></div>';
       return (
@@ -4003,17 +4002,19 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
         '<h2>نعرّف بيك</h2>' +
         '<p class="fw-sub">عشان نظبّط الجدول على سنتك ومرحلتك.</p>' +
         '<div class="fw-pair">' +
-        '<div class="fw-field fw-grow"><label>اسمك <em>اختياري</em></label>' +
+        '<div class="fw-field fw-grow"><label>اسمك</label>' +
         '<div class="fw-box"><input id="fwName" type="text" placeholder="اسمك" value="' + (state.name || '').replace(/"/g, '&quot;') + '" maxlength="40"></div></div>' +
         '<div class="fw-field fw-age"><label>السن</label>' +
         '<div class="fw-box"><input id="fwAge" type="text" inputmode="numeric" placeholder="16" value="' + (state.age || '') + '" maxlength="2"></div></div>' +
         '</div>' +
-        '<div class="fw-field"><label>المرحلة</label><div class="fw-chips fw-stages">' +
-        STAGES.map(function (g) {
-          return '<button type="button" class="fw-chip' + (g.id === state.stage ? ' on' : '') + '" data-stage="' + g.id + '">' + g.id + '</button>';
-        }).join('') + '</div></div>' +
-        yearRow +
         schoolRow +
+        (higher
+          ? ''
+          : '<div class="fw-field"><label>المرحلة</label><div class="fw-chips fw-stages">' +
+            STAGES.map(function (g) {
+              return '<button type="button" class="fw-chip' + (g.id === state.stage ? ' on' : '') + '" data-stage="' + g.id + '">' + g.id + '</button>';
+            }).join('') + '</div></div>') +
+        (higher ? '<div class="fw-note">تعليم عالي من غير مرحلة ولا سنة دراسية.</div>' : yearRow) +
         (odd ? '<div class="fw-warn">السن ده مش متوقع لمرحلة ' + st.id + '، بس مفيش مشكلة، كمّل عادي.</div>' : '') +
         (state.name.trim() ? '' : '<div class="fw-warn" id="fwNameHint">اكتب اسمك الأول عشان نكمّل.</div>') +
         '<button type="button" class="fw-primary' + (state.name.trim() ? '' : ' off') + '" data-go="next">التالي</button>' +
@@ -4066,8 +4067,8 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
         name: state.name || '',
         age: state.age === '' ? null : Number(state.age),
         system: state.system || '',
-        stage: state.stage || '',
-        year: state.year || ''
+        stage: state.system === 'تعليم عالي' ? '' : state.stage || '',
+        year: state.system === 'تعليم عالي' ? '' : state.year || ''
       }));
     } catch (e) {}
   }
