@@ -1,0 +1,44 @@
+name: Build the Windows desktop app
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Assemble the Electron app
+        run: |
+          set -e
+          mkdir -p desktop/app
+          for f in index.html jadwaly-sw.js manifest.webmanifest; do
+            if [ -f "$f" ]; then cp "$f" desktop/app/; fi
+          done
+          if [ -d icons ]; then mkdir -p desktop/app/icons && cp -a icons/. desktop/app/icons/; fi
+          if [ -d fonts ]; then mkdir -p desktop/app/fonts && cp -a fonts/. desktop/app/fonts/; fi
+          for f in supabase-js.js zaghlool.png zaghlool-character.png; do
+            if [ -f "$f" ]; then cp "$f" desktop/app/; fi
+          done
+          echo "Y29uc3QgeyBhcHAsIEJyb3dzZXJXaW5kb3csIHNoZWxsLCBNZW51IH0gPSByZXF1aXJlKCdlbGVjdHJvbicpOwpjb25zdCBwYXRoID0gcmVxdWlyZSgncGF0aCcpOwpmdW5jdGlvbiBjcmVhdGVXaW5kb3coKSB7CiAgY29uc3Qgd2luID0gbmV3IEJyb3dzZXJXaW5kb3coewogICAgd2lkdGg6IDEyODAsIGhlaWdodDogODYwLCBtaW5XaWR0aDogOTQwLCBtaW5IZWlnaHQ6IDYyMCwKICAgIGJhY2tncm91bmRDb2xvcjogJyNmNWY2ZmMnLCB0aXRsZTogJ0phZHdhbHkgUGx1cycsIGF1dG9IaWRlTWVudUJhcjogdHJ1ZSwKICAgIGljb246IHBhdGguam9pbihfX2Rpcm5hbWUsICdhcHAnLCAnaWNvbnMnLCAnaWNvbi01MTIucG5nJyksCiAgICB3ZWJQcmVmZXJlbmNlczogeyBjb250ZXh0SXNvbGF0aW9uOiB0cnVlLCBub2RlSW50ZWdyYXRpb246IGZhbHNlLCBzcGVsbGNoZWNrOiBmYWxzZSB9CiAgfSk7CiAgd2luLmxvYWRGaWxlKHBhdGguam9pbihfX2Rpcm5hbWUsICdhcHAnLCAnaW5kZXguaHRtbCcpKTsKICB3aW4ud2ViQ29udGVudHMuc2V0V2luZG93T3BlbkhhbmRsZXIoKHsgdXJsIH0pID0+IHsgaWYgKC9eaHR0cHM/Oi9pLnRlc3QodXJsKSkgc2hlbGwub3BlbkV4dGVybmFsKHVybCk7IHJldHVybiB7IGFjdGlvbjogJ2RlbnknIH07IH0pOwogIHdpbi53ZWJDb250ZW50cy5vbignd2lsbC1uYXZpZ2F0ZScsIChlLCB1cmwpID0+IHsgaWYgKCF1cmwuc3RhcnRzV2l0aCgnZmlsZTovLycpKSB7IGUucHJldmVudERlZmF1bHQoKTsgc2hlbGwub3BlbkV4dGVybmFsKHVybCk7IH0gfSk7Cn0KYXBwLndoZW5SZWFkeSgpLnRoZW4oKCkgPT4geyBNZW51LnNldEFwcGxpY2F0aW9uTWVudShudWxsKTsgY3JlYXRlV2luZG93KCk7IGFwcC5vbignYWN0aXZhdGUnLCAoKSA9PiB7IGlmIChCcm93c2VyV2luZG93LmdldEFsbFdpbmRvd3MoKS5sZW5ndGggPT09IDApIGNyZWF0ZVdpbmRvdygpOyB9KTsgfSk7CmFwcC5vbignd2luZG93LWFsbC1jbG9zZWQnLCAoKSA9PiB7IGlmIChwcm9jZXNzLnBsYXRmb3JtICE9PSAnZGFyd2luJykgYXBwLnF1aXQoKTsgfSk7Cg==" | base64 -d > desktop/main.js
+          echo "ewogICJuYW1lIjogImphZHdhbHktcGx1cy1kZXNrdG9wIiwKICAidmVyc2lvbiI6ICIyLjUuMCIsCiAgImRlc2NyaXB0aW9uIjogIkphZHdhbHkgUGx1cyBmb3IgV2luZG93cyIsCiAgIm1haW4iOiAibWFpbi5qcyIsCiAgImF1dGhvciI6ICJ6ZXJvc2ltbzIyOC1vcHMiLAogICJsaWNlbnNlIjogIk1JVCIsCiAgImJ1aWxkIjogewogICAgImFwcElkIjogImNvbS5qYWR3YWx5LnBsdXMuZGVza3RvcCIsCiAgICAicHJvZHVjdE5hbWUiOiAiSmFkd2FseSBQbHVzIiwKICAgICJhcnRpZmFjdE5hbWUiOiAiSmFkd2FseS1QbHVzLURlc2t0b3AtJHt2ZXJzaW9ufS13aW4teDY0LnppcCIsCiAgICAiZGlyZWN0b3JpZXMiOiB7ICJvdXRwdXQiOiAiZGlzdCIgfSwKICAgICJmaWxlcyI6IFsibWFpbi5qcyIsICJhcHAvKiovKiJdLAogICAgIndpbiI6IHsgInRhcmdldCI6IFt7ICJ0YXJnZXQiOiAiemlwIiwgImFyY2giOiBbIng2NCJdIH1dLCAiaWNvbiI6ICJhcHAvaWNvbnMvaWNvbi01MTIucG5nIiB9CiAgfQp9Cg==" | base64 -d > desktop/package.json
+          ls -l desktop desktop/app | head -30
+      - name: Build the Windows zip
+        working-directory: desktop
+        run: |
+          set -e
+          npm i -D electron@45.7.0 electron-builder
+          npx electron-builder --win zip --x64
+          ls -l dist
+      - name: Attach the zip to the 2.5 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          ls -l desktop/dist
+          gh release upload v2.5 desktop/dist/*.zip --clobber
