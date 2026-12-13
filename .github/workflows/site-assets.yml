@@ -1,26 +1,34 @@
 name: Apply the site assets
+
 on: workflow_dispatch
+
 permissions:
   contents: write
+
 jobs:
   apply:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Pull the bundled pages out of the published APK
+      - name: Pull the bundled site out of the published APK
         run: |
           set -e
-          curl -fsSL -o /tmp/app.apk https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.8/jadwaly-plus.apk
+          curl -fsSL -o /tmp/app.apk https://github.com/zerosimo228-ops/jadwaly/releases/download/v2.0/jadwaly-plus.apk
           rm -rf /tmp/apk && mkdir -p /tmp/apk
-          unzip -o /tmp/app.apk 'assets/public/index.html' 'assets/public/download.html' -d /tmp/apk
+          unzip -o /tmp/app.apk 'assets/public/*' -d /tmp/apk
           cp /tmp/apk/assets/public/index.html ./index.html
           cp /tmp/apk/assets/public/download.html ./download.html
-          ls -l index.html download.html
+          cp /tmp/apk/assets/public/manifest.json ./manifest.json
+          cp /tmp/apk/assets/public/sw.js ./sw.js
+          rm -rf ./icons ./fonts
+          cp -r /tmp/apk/assets/public/icons ./icons
+          cp -r /tmp/apk/assets/public/fonts ./fonts
+          ls -l index.html download.html manifest.json sw.js
       - name: Commit
         run: |
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html download.html
-          git commit -m "Site: publish 1.8 pages from the 1.8 APK" || exit 0
+          git add index.html download.html manifest.json sw.js icons fonts
+          git commit -m "Site: publish 2.0 pages and PWA assets from the 2.0 APK" || exit 0
           git push
