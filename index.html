@@ -3900,6 +3900,11 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
     '#jwFlow .fw-state{display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 12px;border-radius:12px;background:#F4F6FF;font-size:11.5px;color:#3A4160}' +
     '#jwFlow .fw-state .dot{width:7px;height:7px;border-radius:50%;background:#1F9D62;box-shadow:0 0 0 3px rgba(31,157,98,.16);flex:0 0 auto}' +
     '#jwFlow .fw-state b{font-weight:800;color:#1B7F51}' +
+    '#jwFlow .fw-pair{display:flex;gap:9px}#jwFlow .fw-pair .fw-grow{flex:1;min-width:0}#jwFlow .fw-pair .fw-age{flex:0 0 88px}' +
+    '#jwFlow .fw-stages{gap:6px}#jwFlow .fw-stages .fw-chip{padding:8px 9px;font-size:11.5px}' +
+    '#jwFlow .fw-note{font-size:11.5px;color:#8B90AC;background:#F6F7FC;border-radius:11px;padding:10px 12px;margin-bottom:14px}' +
+    '#jwFlow .fw-primary.off{background:linear-gradient(180deg,#B9BEF3,#A9AEEA)!important;box-shadow:none!important}' +
+    '#jwFlow .fw-warn{font-size:11px;line-height:1.7;color:#9A6B18;background:#FFF7E6;border:1px solid #F3E3BE;border-radius:11px;padding:9px 11px;margin:0 0 12px}' +
     '#jwFlow .fw-foot{margin-top:18px;text-align:center;font-size:10.5px;line-height:1.9;color:#5A6390}' +
     '@media(min-width:760px){#jwFlow .fw-shell{max-width:470px}#jwFlow .fw-card{padding:42px 38px 34px;border-radius:30px}' +
     '#jwFlow h2{font-size:33px;letter-spacing:-.7px}#jwFlow .fw-sub{font-size:14px}}';
@@ -3922,9 +3927,19 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
   document.documentElement.style.overflow = 'hidden';
   document.body.style.overflow = 'hidden';
 
-  var state = { step: 0, mode: 'new', name: '', system: 'عام', year: 'تانية ثانوي' };
+  var state = { step: 0, mode: 'new', name: '', age: '', system: 'عام', stage: '', year: '' };
   var systems = ['عام', 'أزهري', 'خاص'];
-  var years = ['أولى ثانوي', 'تانية ثانوي', 'تالتة ثانوي'];
+  // each stage brings its own years, and higher education has none
+  var STAGES = [
+    { id: 'ابتدائي', years: ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة'], age: [6, 12] },
+    { id: 'إعدادي', years: ['الأولى', 'الثانية', 'الثالثة'], age: [12, 15] },
+    { id: 'ثانوي', years: ['الأولى', 'الثانية', 'الثالثة'], age: [15, 19] },
+    { id: 'تعليم عالي', years: [], age: [17, 40] }
+  ];
+  function stageOf(id) {
+    for (var i = 0; i < STAGES.length; i++) if (STAGES[i].id === id) return STAGES[i];
+    return null;
+  }
 
   function stepsHtml() {
     var d = state.step;
@@ -3966,16 +3981,42 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
       );
     }
     if (s === 1) {
+      var st = stageOf(state.stage);
+      var ageNum = parseInt(state.age, 10);
+      var odd = false;
+      if (st && state.age !== '' && !isNaN(ageNum)) {
+        odd = ageNum < st.age[0] - 1 || ageNum > st.age[1] + 3;
+      }
+      var yearRow = st && st.years.length
+        ? '<div class="fw-field"><label>السنة الدراسية</label><div class="fw-chips">' +
+          st.years.map(function (y) {
+            return '<button type="button" class="fw-chip' + (y === state.year ? ' on' : '') + '" data-year="' + y + '">' + y + '</button>';
+          }).join('') + '</div></div>'
+        : st
+          ? '<div class="fw-note">تعليم عالي من غير سنة دراسية.</div>'
+          : '';
+      // school type belongs to setup: it changes the curriculum for an Azhari student
+      var schoolRow = '<div class="fw-field"><label>نوع التعليم</label><div class="fw-chips">' + chips(systems, state.system, 'system') + '</div></div>';
       return (
         stepsHtml() +
         '<div class="fw-eyebrow"><b>٢</b> من ٣</div>' +
         '<h2>نعرّف بيك</h2>' +
-        '<p class="fw-sub">سؤالين بس، عشان نظبّط الجدول على سنتك ونظامك.</p>' +
-        '<div class="fw-field"><label>اسمك <em>اختياري</em></label>' +
-        '<div class="fw-box"><input id="fwName" type="text" placeholder="اكتب اسمك" value="' + (state.name || '').replace(/"/g, '&quot;') + '" maxlength="40"></div></div>' +
-        '<div class="fw-field"><label>النظام التعليمي</label><div class="fw-chips">' + chips(systems, state.system, 'system') + '</div></div>' +
-        '<div class="fw-field"><label>السنة الدراسية</label><div class="fw-chips">' + chips(years, state.year, 'year') + '</div></div>' +
-        '<button type="button" class="fw-primary" data-go="next">التالي</button>' +
+        '<p class="fw-sub">عشان نظبّط الجدول على سنتك ومرحلتك.</p>' +
+        '<div class="fw-pair">' +
+        '<div class="fw-field fw-grow"><label>اسمك <em>اختياري</em></label>' +
+        '<div class="fw-box"><input id="fwName" type="text" placeholder="اسمك" value="' + (state.name || '').replace(/"/g, '&quot;') + '" maxlength="40"></div></div>' +
+        '<div class="fw-field fw-age"><label>السن</label>' +
+        '<div class="fw-box"><input id="fwAge" type="text" inputmode="numeric" placeholder="16" value="' + (state.age || '') + '" maxlength="2"></div></div>' +
+        '</div>' +
+        '<div class="fw-field"><label>المرحلة</label><div class="fw-chips fw-stages">' +
+        STAGES.map(function (g) {
+          return '<button type="button" class="fw-chip' + (g.id === state.stage ? ' on' : '') + '" data-stage="' + g.id + '">' + g.id + '</button>';
+        }).join('') + '</div></div>' +
+        yearRow +
+        schoolRow +
+        (odd ? '<div class="fw-warn">السن ده مش متوقع لمرحلة ' + st.id + '، بس مفيش مشكلة، كمّل عادي.</div>' : '') +
+        (state.name.trim() ? '' : '<div class="fw-warn" id="fwNameHint">اكتب اسمك الأول عشان نكمّل.</div>') +
+        '<button type="button" class="fw-primary' + (state.name.trim() ? '' : ' off') + '" data-go="next">التالي</button>' +
         '<div class="fw-divider"></div>' +
         '<div class="fw-quiet"><button type="button" data-go="back">رجوع</button><button type="button" data-go="skip">تخطي</button></div>'
       );
@@ -4004,7 +4045,7 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
       '<div class="fw-eyebrow"><b>✓</b> خلاص</div>' +
       '<h2>جدولك جاهز</h2>' +
       '<p class="fw-sub">افتح دروسك وضيف أول حصة، وبعدها المهام والامتحانات هتلاقيها مستنياك.</p>' +
-      '<div class="fw-summary"><span>حفظ تلقائي</span><span>من غير إنترنت</span><span>' + (state.system || 'عام') + '</span></div>' +
+      '<div class="fw-summary"><span>حفظ تلقائي</span><span>من غير إنترنت</span>' + (state.stage ? '<span>' + state.stage + (state.year ? ' · ' + state.year : '') + '</span>' : '') + '</div>' +
       '<button type="button" class="fw-primary" data-go="finish">افتح جدولي</button>' +
       '<div class="fw-state"><span class="dot"></span><span><b>حفظ تلقائي</b> · على جهازك، من غير إنترنت</span></div>' +
       '<div class="fw-divider"></div>' +
@@ -4021,7 +4062,13 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
 
   function saveProfile() {
     try {
-      localStorage.setItem(PROFILE, JSON.stringify({ name: state.name || '', system: state.system || '', year: state.year || '' }));
+      localStorage.setItem(PROFILE, JSON.stringify({
+        name: state.name || '',
+        age: state.age === '' ? null : Number(state.age),
+        system: state.system || '',
+        stage: state.stage || '',
+        year: state.year || ''
+      }));
     } catch (e) {}
   }
 
@@ -4065,6 +4112,13 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
     if (go) {
       var action = go.getAttribute('data-go');
       if (action === 'next') {
+        if (state.step === 1 && !state.name.trim()) {
+          var hint = document.getElementById('fwNameHint');
+          if (hint) hint.style.display = '';
+          var nm = document.getElementById('fwName');
+          if (nm) nm.focus();
+          return;
+        }
         if (state.step === 0 && state.mode === 'restore') {
           var input = document.getElementById('importBackup');
           finish(false);
@@ -4103,6 +4157,17 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
       paint();
       return;
     }
+    var chipStage = t.closest('[data-stage]');
+    if (chipStage) {
+      var next = chipStage.getAttribute('data-stage');
+      if (next !== state.stage) {
+        state.stage = next;
+        state.year = '';
+      }
+      saveProfile();
+      paint();
+      return;
+    }
     var chipSystem = t.closest('[data-system]');
     if (chipSystem) {
       state.system = chipSystem.getAttribute('data-system');
@@ -4127,6 +4192,15 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
   root.addEventListener('input', function (e) {
     if (e.target && e.target.id === 'fwName') {
       state.name = e.target.value;
+      saveProfile();
+      var hint = document.getElementById('fwNameHint');
+      if (hint) hint.style.display = state.name.trim() ? 'none' : '';
+      var nextBtn = document.querySelector('#jwFlow .fw-primary[data-go="next"]');
+      if (nextBtn) nextBtn.classList.toggle('off', !state.name.trim());
+    }
+    if (e.target && e.target.id === 'fwAge') {
+      state.age = e.target.value.replace(/[^0-9]/g, '').slice(0, 2);
+      if (e.target.value !== state.age) e.target.value = state.age;
       saveProfile();
     }
   });
