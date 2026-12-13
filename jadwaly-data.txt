@@ -1,0 +1,348 @@
+/**
+ * Jadwaly Plus — data API for Supabase Edge Functions.
+ *
+ * One file, no imports, nothing to install. Paste it into the dashboard editor,
+ * deploy, done.
+ *
+ * Its only job: hold the Turso token where the browser cannot read it, check the
+ * Supabase session token the browser sends, and read or write only that
+ * student's rows.
+ *
+ * Accounts, passwords, sign-up and password reset are Supabase Auth and never
+ * come through here. Study data lives on Turso. Turso cannot verify a Supabase
+ * token itself (its JWKS support covers Clerk/Auth0/WorkOS only) and its
+ * permissions are table-level, so without this function every signed-in student
+ * could read every other student's rows.
+ *
+ * Secrets to add on the Edge Function Secrets page (never in the browser):
+ *   TURSO_URL     libsql://jadwaly-zerosimo228-ops.aws-eu-central-1.turso.io
+ *   TURSO_TOKEN   a Turso token for that database
+ *
+ * Routes (JSON only):
+ *   GET  /health   -> {ok,db,supabase}
+ *   GET  /data     -> {records,now}
+ *   POST /data     {records:{key:{d,ts}}} -> {records,now}
+ */
+
+const env = (key) => {
+  try {
+    if (typeof Deno !== 'undefined' && Deno.env && typeof Deno.env.get === 'function') return Deno.env.get(key) || '';
+  } catch (_) { /* ignore */ }
+  try {
+    if (typeof process !== 'undefined' && process.env) return process.env[key] || '';
+  } catch (_) { /* ignore */ }
+  return '';
+};
+
+const DB_URL = String(env('TURSO_URL')).trim()
+  .replace(/^libsql:\/\//i, 'https://')
+  .replace(/^turso:\/\//i, 'https://')
+  .replace(/\/+$/, '');
+const DB_TOKEN = env('TURSO_TOKEN');
+
+// Supabase injects these into every function; the fallbacks are the project's
+// public URL and publishable key, which the page already ships with.
+const SUPABASE_URL = String(env('SUPABASE_URL') || 'https://yepvyqctkdgwovjsiely.supabase.co').replace(/\/+$/, '');
+const SUPABASE_KEY = env('SUPABASE_ANON_KEY') || env('SUPABASE_PUBLISHABLE_KEY') || 'sb_publishable_pzpqGxg4IvftFdb4YvQwDw_8nwqftE4';
+
+const MAX_BODY = 1000000;
+const MAX_KEYS = 400;
+const APP_ORIGINS = ['https://zerosimo228-ops.github.io'];
+
+/* ---------------------------------------------------------------- Turso --- */
+
+const enc = (v) => {
+  if (v === null || v === undefined) return { type: 'null' };
+  if (typeof v === 'number') {
+    return Number.isInteger(v) ? { type: 'integer', value: String(v) } : { type: 'float', value: v };
+  }
+  return { type: 'text', value: String(v) };
+};
+
+const dec = (cell) => {
+  if (!cell) return null;
+  if (cell.type === 'null') return null;
+  if (cell.type === 'integer' || cell.type === 'float') return Number(cell.value);
+  return cell.value;
+};
+
+async function pipeline(requests) {
+  if (!DB_URL || !DB_TOKEN) throw new Error('db_not_configured');
+  const res = await fetch(`${DB_URL}/v2/pipeline`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${DB_TOKEN}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ requests: [...requests, { type: 'close' }] }),
+    signal: AbortSignal.timeout(9000),
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`turso_http_${res.status}`);
+  let payload;
+  try { payload = JSON.parse(text); } catch (_) { throw new Error('turso_bad_json'); }
+  for (const r of payload.results || []) {
+    if (r && r.type === 'error') throw new Error((r.error && r.error.message) || 'turso_error');
+  }
+  return payload.results || [];
+}
+
+function rowsFrom(results, index) {
+  const r = results[index];
+  if (!r || r.type !== 'ok') return [];
+  const exec = r.response && r.response.result;
+  if (!exec || !exec.rows) return [];
+  return exec.rows.map((row) => row.map(dec));
+}
+
+async function all(sql, args = []) {
+  const results = await pipeline([{ type: 'execute', stmt: { sql, args: args.map(enc), want_rows: true } }]);
+  return rowsFrom(results, 0);
+}
+
+async function batch(stmts) {
+  const results = await pipeline(
+    stmts.map((s) => ({ type: 'execute', stmt: { sql: s.sql, args: (s.args || []).map(enc), want_rows: true } }))
+  );
+  return stmts.map((_, i) => rowsFrom(results, i));
+}
+
+const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS study_records (
+     account_id TEXT NOT NULL,
+     k          TEXT NOT NULL,
+     d          TEXT,
+     ts         INTEGER NOT NULL,
+     PRIMARY KEY (account_id, k)
+   )`,
+];
+
+let schemaReady = null;
+function ensureSchema() {
+  if (!schemaReady) {
+    schemaReady = batch(SCHEMA.map((sql) => ({ sql }))).catch((err) => {
+      schemaReady = null;
+      throw err;
+    });
+  }
+  return schemaReady;
+}
+
+/* ------------------------------------------------- Supabase token check --- */
+
+const b64uToBytes = (s) => {
+  const norm = String(s).replace(/-/g, '+').replace(/_/g, '/');
+  const pad = norm.length % 4 ? '='.repeat(4 - (norm.length % 4)) : '';
+  const bin = atob(norm + pad);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+};
+
+const b64uToJson = (s) => JSON.parse(new TextDecoder().decode(b64uToBytes(s)));
+
+let jwksCache = { at: 0, keys: [] };
+
+async function supabaseKeys() {
+  if (Date.now() - jwksCache.at < 600000 && jwksCache.keys.length) return jwksCache.keys;
+  try {
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/.well-known/jwks.json`, { signal: AbortSignal.timeout(6000) });
+    if (!res.ok) return jwksCache.keys;
+    const body = await res.json();
+    const keys = (body && body.keys) || [];
+    jwksCache = { at: Date.now(), keys };
+    return keys;
+  } catch (_) {
+    return jwksCache.keys;
+  }
+}
+
+const ALGS = {
+  RS256: { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
+  RS384: { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-384' },
+  RS512: { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-512' },
+  ES256: { name: 'ECDSA', hash: 'SHA-256', namedCurve: 'P-256' },
+  ES384: { name: 'ECDSA', hash: 'SHA-384', namedCurve: 'P-384' },
+};
+
+async function verifyWithJwks(token, header) {
+  const spec = ALGS[header.alg];
+  if (!spec) return null;
+  const keys = await supabaseKeys();
+  const jwk = keys.find((k) => !header.kid || k.kid === header.kid) || keys[0];
+  if (!jwk) return null;
+  try {
+    const key = await crypto.subtle.importKey('jwk', jwk, { name: spec.name, hash: spec.hash }, false, ['verify']);
+    const [h, p, s] = String(token).split('.');
+    const data = new TextEncoder().encode(`${h}.${p}`);
+    const sig = b64uToBytes(s);
+    const ok = await crypto.subtle.verify({ name: spec.name, hash: spec.hash }, key, sig, data);
+    return ok ? b64uToJson(p) : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+/** Verify a Supabase access token. Returns {id,email} or null. */
+async function verifySupabaseToken(token) {
+  const parts = String(token || '').split('.');
+  if (parts.length !== 3) return null;
+  let header;
+  let payload;
+  try {
+    header = b64uToJson(parts[0]);
+    payload = b64uToJson(parts[1]);
+  } catch (_) {
+    return null;
+  }
+  const now = Math.floor(Date.now() / 1000);
+  if (typeof payload.exp === 'number' && payload.exp + 30 < now) return null;
+  if (payload.role === 'anon') return null;
+
+  // Asymmetric signing keys: check locally against the project's public JWKS.
+  if (header.alg && header.alg !== 'HS256') {
+    const verified = await verifyWithJwks(token, header);
+    if (verified && verified.sub) return { id: String(verified.sub), email: String(verified.email || '') };
+  }
+
+  // HS256 (legacy secret) or anything the local check could not settle: ask
+  // Supabase whether this token belongs to a live session. The publishable key
+  // is public, so no secret is needed for this.
+  try {
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    const user = await res.json();
+    if (!user || !user.id) return null;
+    return { id: String(user.id), email: String(user.email || '') };
+  } catch (_) {
+    return null;
+  }
+}
+
+/* ----------------------------------------------------------------- http --- */
+
+function corsHeaders(req) {
+  const origin = req.headers.get('origin') || '';
+  const headers = {
+    'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type,Authorization,apikey',
+    'Access-Control-Max-Age': '86400',
+    Vary: 'Origin',
+  };
+  const allowed = APP_ORIGINS.indexOf(origin) >= 0 || /^http:\/\/localhost(:\d+)?$/.test(origin) || /^http:\/\/127\.0\.0\.1(:\d+)?$/.test(origin);
+  if (origin && allowed) headers['Access-Control-Allow-Origin'] = origin;
+  return headers;
+}
+
+const json = (req, status, body) => new Response(JSON.stringify(body), {
+  status,
+  headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...corsHeaders(req) },
+});
+
+const fail = (req, status, error) => json(req, status, { ok: false, error });
+
+async function readJson(req) {
+  const raw = await req.text();
+  if (raw.length > MAX_BODY) throw Object.assign(new Error('too_large'), { status: 413 });
+  if (!raw) return {};
+  try {
+    return JSON.parse(raw);
+  } catch (_) {
+    throw Object.assign(new Error('bad_json'), { status: 400 });
+  }
+}
+
+async function requireUser(req) {
+  const header = req.headers.get('authorization') || '';
+  const m = /^Bearer\s+(.+)$/i.exec(header);
+  if (!m) return null;
+  return verifySupabaseToken(m[1].trim());
+}
+
+/* ------------------------------------------------------------- handlers --- */
+
+async function handleDataGet(req, user) {
+  const rows = await all('SELECT k, d, ts FROM study_records WHERE account_id = ? LIMIT ?', [user.id, MAX_KEYS]);
+  const records = {};
+  for (const [k, d, ts] of rows) records[String(k)] = { d: d == null ? '' : String(d), ts: Number(ts) };
+  return json(req, 200, { ok: true, records, now: Date.now() });
+}
+
+async function handleDataPost(req, user) {
+  const body = await readJson(req);
+  const incoming = body && body.records;
+  if (!incoming || typeof incoming !== 'object') return fail(req, 400, 'bad_records');
+
+  const keys = Object.keys(incoming);
+  if (keys.length > MAX_KEYS) return fail(req, 413, 'too_many_records');
+
+  const stmts = [];
+  for (const k of keys) {
+    if (!k.startsWith('jadwaly_') || k.length > 120) continue;
+    const rec = incoming[k];
+    if (!rec || typeof rec.d !== 'string' || rec.d.length > 400000) continue;
+    const ts = Number(rec.ts);
+    if (!Number.isFinite(ts)) continue;
+    stmts.push({
+      sql: `INSERT INTO study_records (account_id,k,d,ts) VALUES (?,?,?,?)
+            ON CONFLICT(account_id,k) DO UPDATE SET d = excluded.d, ts = excluded.ts
+            WHERE excluded.ts > study_records.ts`,
+      args: [user.id, k, rec.d, Math.round(ts)],
+    });
+  }
+  if (stmts.length) await batch(stmts);
+
+  const rows = stmts.length
+    ? await all(
+      `SELECT k, d, ts FROM study_records WHERE account_id = ? AND k IN (${stmts.map(() => '?').join(',')})`,
+      [user.id, ...stmts.map((s) => s.args[1])]
+    )
+    : [];
+  const records = {};
+  for (const [k, d, ts] of rows) records[String(k)] = { d: d == null ? '' : String(d), ts: Number(ts) };
+  return json(req, 200, { ok: true, records, now: Date.now() });
+}
+
+/* --------------------------------------------------------------- router --- */
+
+async function handler(req) {
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders(req) });
+
+  const url = new URL(req.url);
+  let route = url.pathname
+    .replace(/^.*\/functions\/v1\/[^/]+/, '')
+    .replace(/^.*\/api(?=\/|$)/, '') || '/';
+  if (route.length > 1) route = route.replace(/\/+$/, '');
+  const method = req.method.toUpperCase();
+
+  if (!DB_URL || !DB_TOKEN) return fail(req, 503, 'db_not_configured');
+
+  try {
+    await ensureSchema();
+
+    if (route === '/health' && method === 'GET') {
+      const ping = await all('SELECT 1', []);
+      return json(req, 200, { ok: true, db: ping.length ? 'up' : 'unknown', supabase: SUPABASE_URL ? 'configured' : 'missing' });
+    }
+
+    if (route === '/data') {
+      const user = await requireUser(req);
+      if (!user) return fail(req, 401, 'unauthorized');
+      if (method === 'GET') return await handleDataGet(req, user);
+      if (method === 'POST') return await handleDataPost(req, user);
+    }
+
+    return fail(req, 404, 'not_found');
+  } catch (err) {
+    if (err && err.status) return fail(req, err.status, err.message);
+    if (err && err.message === 'db_not_configured') return fail(req, 503, 'db_not_configured');
+    return fail(req, 500, 'server_error');
+  }
+}
+
+export default handler;
+
+// Supabase Edge Functions start the server for you; Node (my tests) does not.
+if (typeof Deno !== 'undefined' && typeof Deno.serve === 'function') {
+  Deno.serve(handler);
+}
