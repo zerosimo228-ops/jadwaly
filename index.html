@@ -4666,11 +4666,13 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     try {
       // Supabase asks for the current password again when it is set to be strict,
       // so sign in with it first: that also proves it is the owner doing this.
+      // The update itself carries the current password too, so the dashboard's
+      // "require current password" setting can be on without breaking this screen.
       var s = session();
       var check = await sb('/auth/v1/token?grant_type=password', { body: { email: s.email, password: current } });
       if (!check.access_token) throw new Error('كلمة المرور الحالية مش مظبوطة.');
       saveSession(check);
-      await sb('/auth/v1/user', { method: 'PUT', token: check.access_token, body: { password: next } });
+      await sb('/auth/v1/user', { method: 'PUT', token: check.access_token, body: { password: next, current_password: current } });
       status('كلمة المرور اتغيرت. استخدمها في المرة الجاية.', 'ok');
       $('jwPwForm').hidden = true;
       $('jwPwToggle').setAttribute('aria-expanded', 'false');
