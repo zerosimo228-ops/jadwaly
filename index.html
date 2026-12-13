@@ -1309,7 +1309,7 @@ function render(){
  $('weekGrid').innerHTML=DAYS.map((d,i)=>{let ls=lessons.filter(x=>x.day===i).sort((a,b)=>a.start.localeCompare(b.start));return `<div class="day ${i===today?'today':''}"><div class="day-name">${d}${i===today?' •':''}</div><div class="day-lessons">${ls.length?ls.map(lessonCard).join(''):'<span class="day-none" aria-label="مفيش دروس">—</span>'}</div></div>`}).join('');
  $('todayLessons').innerHTML=todayList.length?todayList.map(x=>`<div class="list-item"><div><b>${esc(x.subject)}</b><small>${fmt(x.start)} – ${fmt(x.end)}${x.teacher?' · '+esc(x.teacher):''}</small></div></div>`).join(''):'<div class="empty">مفيش دروس النهارده. يوم مناسب لترتيب مذاكرتك!</div>';
  let gaps=[];let cursor=8*60;todayList.forEach(x=>{if(mins(x.start)>cursor)gaps.push([cursor,mins(x.start)]);cursor=Math.max(cursor,mins(x.end))});if(cursor<22*60)gaps.push([cursor,22*60]);
- $('freeTimes').innerHTML=gaps.length?gaps.map(([a,b])=>`<div class="list-item"><div><b>${fmt(`${String(Math.floor(a/60)).padStart(2,'0')}:${String(a%60).padStart(2,'0')}`)} – ${fmt(`${String(Math.floor(b/60)).padStart(2,'0')}:${String(b%60).padStart(2,'0')}`)}</b><small>وقت متاح</small></div><span>✨</span></div>`).join(''):'<div class="empty">مفيش فترات فاضية واضحة</div>';
+ $('freeTimes').innerHTML=gaps.length?gaps.map(([a,b])=>`<div class="list-item"><div><b>${fmt(`${String(Math.floor(a/60)).padStart(2,'0')}:${String(a%60).padStart(2,'0')}`)} – ${fmt(`${String(Math.floor(b/60)).padStart(2,'0')}:${String(b%60).padStart(2,'0')}`)}</b><small>وقت متاح</small></div><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#8b7bf0;flex:0 0 14px" aria-hidden="true"><path d="M12 4.2l1.7 4.1 4.1 1.7-4.1 1.7L12 15.8l-1.7-4.1L6.2 10l4.1-1.7z"/></svg></div>`).join(''):'<div class="empty">مفيش فترات فاضية واضحة</div>';
  let sorted=[...lessons].sort((a,b)=>a.day-b.day||a.start.localeCompare(b.start));
  $('allLessons').innerHTML=sorted.length?sorted.map(x=>`<div class="list-item"><div><b>${esc(x.subject)} <span style="color:#999;font-weight:normal">· ${DAYS[x.day]}</span></b><small>${fmt(x.start)} – ${fmt(x.end)}${x.teacher?' · '+esc(x.teacher):''}${x.location?' · '+esc(x.location):''}</small></div><div class="actions"><button class="mini" onclick="editLesson('${x.id}')">تعديل</button><button class="mini delete" onclick="deleteLesson('${x.id}')">حذف</button></div></div>`).join(''):'<div class="empty">لسه مفيش دروس مضافة. اضغط «إضافة درس» وابدأ.</div>';
  let conflicts=[];for(let i=0;i<lessons.length;i++)for(let j=i+1;j<lessons.length;j++)if(overlaps(lessons[i],lessons[j]))conflicts.push([lessons[i],lessons[j]]);
@@ -3129,7 +3129,7 @@ body[data-zg="celebrate"] .jw-hero-bear img{animation:zgPop 1s ease-out 2}
   .panel:has(#weekGrid){width:auto!important;max-width:100%!important}
   .jw-mid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:20px;align-items:start}
   .jw-mid>.panel{margin-bottom:20px}
-  .jw-mid>.bottom-grid{margin:0;grid-template-columns:1fr 1fr;gap:16px}
+  .jw-mid>.bottom-grid{margin:0;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
   .week .day{gap:14px!important}
   .week .day-lessons{flex:0 1 auto!important;justify-content:flex-start!important}
 }
