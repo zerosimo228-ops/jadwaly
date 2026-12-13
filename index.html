@@ -196,7 +196,7 @@ button.support-action{border:0;cursor:pointer}
 }
 #zaghloolFloat.wave .zaghlool-wave-hand{opacity:1;animation:zaghloolHandWave .58s ease-in-out 5}
 #zaghloolFloat.wave .zaghlool-character{animation:zaghloolHello .58s ease-in-out 5}
-#zaghloolFloat.peek-right{transform:translateX(70%)!important}
+#zaghloolFloat.peek-right,#zaghloolFloat.peek-left{transform:none!important}
 #zaghloolFloat.peek-left{transform:translateX(-70%)!important}
 #zaghloolFloat.peek-right .zaghlool-character,
 #zaghloolFloat.peek-left .zaghlool-character{clip-path:inset(0 0 64% 0);animation:none}
@@ -367,6 +367,7 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif!important;-webkit-font-smoot
 .plan-title,.plan-row b,.plan-row strong{font-size:13.5px!important;font-weight:800!important;color:var(--dp-ink)!important}
 
 .subject-days{display:flex!important;flex-wrap:wrap!important;gap:8px!important}.subject-days .day-chip{display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:0!important;max-height:none!important;border:1px solid #e3e3ef!important;border-radius:999px!important;padding:7px 12px!important;font-size:12.5px!important;background:#fff!important;cursor:pointer;width:auto!important;height:auto!important;min-width:0!important;line-height:1.2!important;text-align:center!important}.subject-days .day-chip input[type=checkbox]{width:16px!important;height:16px!important;min-height:0!important;max-height:16px!important;padding:0!important;margin:0!important;border-radius:4px!important;flex:0 0 auto!important;box-shadow:none!important;background:#fff!important;accent-color:#7564dc!important;appearance:auto!important}.dark .subject-days .day-chip{background:#232741!important;border-color:#373451!important;color:#e7e6fb!important}
+@media(max-width:650px){.week{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;overflow-x:visible!important;gap:6px!important;padding-bottom:0!important}.week>*{min-width:0!important;width:auto!important}.week .day{min-height:0!important;display:flex!important;align-items:center!important;gap:8px!important;padding:7px 10px!important;border-radius:11px!important;overflow:hidden}.week .day .day-name{flex:0 0 66px!important;font-size:11.5px!important;padding:0!important;border:0!important;margin:0!important;white-space:nowrap}.week .day .lesson{flex:0 0 auto!important;font-size:10.5px!important;padding:3px 8px!important;border-radius:999px!important;min-width:0!important;width:auto!important;border-width:1px!important;display:inline-block!important}.week .day .lesson small,.week .day .lesson .lesson-meta{display:none!important}.week .day .empty{font-size:11px!important;color:#8a8fa8!important;padding:0!important}.week .day.expanded{flex-wrap:wrap!important;align-items:flex-start!important}.week .day.expanded .day-name{flex-basis:100%!important;font-weight:800!important;margin-bottom:2px!important}.week .day.expanded .lesson{flex:1 1 100%!important;border-radius:9px!important;padding:7px 9px!important;font-size:11.5px!important}.week .day.expanded .lesson small,.week .day.expanded .lesson .lesson-meta{display:block!important}}
 /* lists (subjects / tasks) */
 .list{display:grid!important;gap:9px!important}
 .list>*{border-radius:14px!important}
@@ -427,7 +428,7 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif!important;-webkit-font-smoot
 }
 
 /* ---- planner: schedule first, compact rows, real empty state ---- */
-#planner{display:flex!important;flex-direction:column}
+#planner.tab{display:none!important}#planner.tab.active{display:flex!important;flex-direction:column}
 #planner>.page-intro{order:0}
 #planner>.planner-schedule{order:1}
 #planner>.planner-settings{order:2}
@@ -518,6 +519,7 @@ body.dark #zaghloolFloat .zaghlool-bubble{background:#1b2036!important;color:#ec
 body.dark .primary,body.dark button.primary{background:#6a53e8!important;color:#fff!important}
 body.dark .planner-empty p{color:#a2a7c2!important}
 </style>
+<style>#zaghloolFloat,#zaghloolFloat.peek-left,#zaghloolFloat.peek-right,#zaghloolFloat.dragging,#zaghloolFloat.mascot-hidden{transform:none!important}</style>
 </head>
 <body>
 <div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
@@ -596,7 +598,7 @@ body.dark .planner-empty p{color:#a2a7c2!important}
 </div>
   <div id="searchResults" class="search-results hidden"></div>
   <section id="home" class="tab active">
-<div class="hero-app"><p>جدولي بلس تطبيق عربي بيرتّب دروسك ومهامك وجدول مذاكرتك في مكان واحد، ويشتغل على الموبايل ويعمل بدون إنترنت.</p><a href="download.html">حمّل التطبيق للأندرويد · الإصدار 1.6.2</a></div>
+<div class="hero-app"><p>جدولي بلس تطبيق عربي بيرتّب دروسك ومهامك وجدول مذاكرتك في مكان واحد، ويشتغل على الموبايل ويعمل بدون إنترنت.</p><a href="download.html">حمّل التطبيق للأندرويد · الإصدار 1.7</a></div>
 
   <div id="homeExamCountdown" class="notice good" style="display:none;margin-bottom:18px;position:sticky;top:8px;z-index:3" aria-live="polite"></div>
     <div class="page-intro"><div><span class="intro-kicker">مساحة البداية</span><h2>ابدأ يومك بخطوة واضحة</h2><p>راجع جدولك، واعرف دروس النهارده، وبعدها اختار مهمة واحدة تبدأ بيها.</p></div><span class="intro-icon">🌟</span></div>
@@ -760,7 +762,7 @@ body.dark .planner-empty p{color:#a2a7c2!important}
       <div class="settings-grid">
         <div class="settings-option"><div><b>حفظ البيانات</b><small>تُحفظ بياناتك محليًا تلقائيًا على هذا الجهاز.</small></div><span class="pill">تلقائي</span></div>
         <div class="settings-option"><div><b>إعادة تحميل التطبيق</b><small>استخدمها بعد تحديث ملفات التطبيق.</small></div><button class="secondary" type="button" id="reloadAppBtn">إعادة تحميل</button></div>
-        <div class="settings-option"><div><b>إصدار التطبيق</b><small>جدولي بلس</small></div><span class="pill" data-app-version>1.6.2</span></div>
+        <div class="settings-option"><div><b>إصدار التطبيق</b><small>جدولي بلس</small></div><span class="pill" data-app-version>1.7</span></div>
       </div>
     </div>
   </section>
@@ -769,11 +771,11 @@ body.dark .planner-empty p{color:#a2a7c2!important}
     <div class="panel">
       <div class="panel-head"><div><h2>إصدار الأندرويد</h2><p>ملف التثبيت المتاح حاليًا، وحجمه حوالي 5.4 ميجابايت.</p></div></div>
       <div class="settings-grid">
-        <div class="settings-option"><div><b>إصدار جدولي بلس</b><small>رقم إصدار الموقع والتطبيق</small></div><span class="pill" data-app-version>1.6.2</span></div>
+        <div class="settings-option"><div><b>إصدار جدولي بلس</b><small>رقم إصدار الموقع والتطبيق</small></div><span class="pill" data-app-version>1.7</span></div>
         <div class="settings-option"><div><b>النظام</b><small>يعمل على أندرويد</small></div><span class="pill">Android</span></div>
         <div class="settings-option"><div><b>ملف التطبيق</b><small>ملف تثبيت تجريبي، والحجم بيظهر عند بدء التحميل</small></div><span class="pill">تجريبي</span></div>
       </div>
-      <a class="download-cta" id="downloadApk" href="https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.6.2/jadwaly-plus-1.6.2.apk" target="_blank" rel="noopener noreferrer">⬇️ تحميل ملف التطبيق (APK)</a>
+      <a class="download-cta" id="downloadApk" href="https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.7/jadwaly-plus-1.7.apk" target="_blank" rel="noopener noreferrer">⬇️ تحميل ملف التطبيق (APK)</a>
       <p class="download-hint">ده ملف تثبيت أندرويد تجريبي. لو التثبيت اتوقف، فعّل «تثبيت التطبيقات من مصادر غير معروفة» لهاتفك، وبعدين افتح الملف تاني.</p>
       <div class="download-alt"><span class="download-badge">📱 أندرويد</span><span class="download-badge">☁️ مزامنة مع حسابك</span><span class="download-badge">📶 يفتح بدون إنترنت بعد أول مرة</span></div>
       <div class="download-alt" id="downloadStandaloneRow" style="display:none"><a class="download-badge" href="download.html" target="_blank" rel="noopener noreferrer">افتح صفحة التحميل المستقلة ↗</a></div>
@@ -1011,6 +1013,7 @@ function render(){
  $('statLessons').textContent=lessons.length;$('statToday').textContent=lessons.filter(x=>x.day===today).length;
  let todayList=lessons.filter(x=>x.day===today).sort((a,b)=>a.start.localeCompare(b.start));
  let total=0;todayList.forEach(x=>total+=mins(x.end)-mins(x.start));$('statFree').textContent=todayList.length?`${Math.max(0,Math.floor((16*60-total)/60))} س تقريبًا`:'اليوم فاضي';
+ $('weekGrid').addEventListener('click',e=>{const day=e.target.closest('.day');if(!day)return;if(window.innerWidth>650)return;day.classList.toggle('expanded')});
  $('weekGrid').innerHTML=DAYS.map((d,i)=>{let ls=lessons.filter(x=>x.day===i).sort((a,b)=>a.start.localeCompare(b.start));return `<div class="day ${i===today?'today':''}"><div class="day-name">${d}${i===today?' •':''}</div>${ls.length?ls.map(lessonCard).join(''):'<div class="empty">مفيش دروس</div>'}</div>`}).join('');
  $('todayLessons').innerHTML=todayList.length?todayList.map(x=>`<div class="list-item"><div><b>${esc(x.subject)}</b><small>${fmt(x.start)} – ${fmt(x.end)}${x.teacher?' · '+esc(x.teacher):''}</small></div></div>`).join(''):'<div class="empty">مفيش دروس النهارده. يوم مناسب لترتيب مذاكرتك!</div>';
  let gaps=[];let cursor=8*60;todayList.forEach(x=>{if(mins(x.start)>cursor)gaps.push([cursor,mins(x.start)]);cursor=Math.max(cursor,mins(x.end))});if(cursor<22*60)gaps.push([cursor,22*60]);
@@ -1997,8 +2000,8 @@ $('reloadAppBtn')?.addEventListener('click',()=>location.reload());
  const vw=()=>document.documentElement.clientWidth||innerWidth;
  const vh=()=>window.innerHeight;
  const bw=()=>b.offsetWidth||84, bh=()=>b.offsetHeight||124;
- const homePos=()=>{const mobile=vw()<=650;return {x:Math.max(6,vw()-bw()-12),y:Math.max(8,vh()-bh()-(mobile?82:88))}};
- const place=(x,y)=>{b.style.left=Math.round(x)+'px';b.style.top=Math.round(y)+'px';b.style.right='auto';b.style.bottom='auto'};
+ const homePos=()=>{const mobile=vw()<=650;const w=rect().width||bw(),h=rect().height||bh();return {x:Math.max(6,vw()-w-12),y:Math.max(8,vh()-h-(mobile?82:88))}};
+ const place=(x,y)=>{b.style.setProperty('left',Math.round(x)+'px','important');b.style.setProperty('top',Math.round(y)+'px','important');b.style.setProperty('right','auto','important');b.style.setProperty('bottom','auto','important')};
  const rect=()=>b.getBoundingClientRect();
  const keepVisible=Math.min(30,Math.round(bw()*0.42));
  const clampX=x=>Math.min(Math.max(x,-(bw()-keepVisible)),vw()-keepVisible);
@@ -2006,7 +2009,7 @@ $('reloadAppBtn')?.addEventListener('click',()=>location.reload());
  const isPeek=()=>b.classList.contains('peek-right')||b.classList.contains('peek-left');
  const clearPeek=()=>b.classList.remove('peek-right','peek-left');
  function persist(){const r=rect();try{localStorage.setItem(POS_KEY,JSON.stringify({x:r.left,y:r.top,peek:b.classList.contains('peek-right')?'right':b.classList.contains('peek-left')?'left':''}))}catch(e){}}
- function applyPeek(side){clearPeek();b.classList.add(side==='right'?'peek-right':'peek-left');place(side==='right'?vw()-bw():0,clampY(rect().top));persist()}
+ function applyPeek(side){clearPeek();b.classList.add(side==='right'?'peek-right':'peek-left');place(side==='right'?vw()-keepVisible:-(bw()-keepVisible),clampY(rect().top));persist()}
  function goHome(){clearPeek();const h=homePos();place(h.x,h.y);persist()}
  function showTip(){bubble.textContent=tips[Math.floor(Math.random()*tips.length)];b.classList.remove('wave');void b.offsetWidth;b.classList.add('wave','show-message');clearTimeout(b._hide);b._hide=setTimeout(()=>b.classList.remove('show-message','wave'),4200)}
  function settle(){const r=rect();
@@ -2063,6 +2066,9 @@ $('reloadAppBtn')?.addEventListener('click',()=>location.reload());
  let hidden=false;
  try{hidden=localStorage.getItem(HIDDEN_KEY)==='1'}catch(e){}
  if(hidden)b.classList.add('mascot-hidden');
+ const mascotImg=b.querySelector('img');const rehome=()=>{try{if(!localStorage.getItem(POS_KEY))goHome()}catch(e){}};
+ if(mascotImg){mascotImg.addEventListener('load',rehome);if(mascotImg.complete)rehome()}
+ addEventListener('load',rehome);setTimeout(rehome,250);setTimeout(rehome,900);
  window.jadwalyZaghlool={
    show(){b.classList.remove('mascot-hidden');try{localStorage.setItem(HIDDEN_KEY,'0')}catch(e){}},
    hide(){b.classList.add('mascot-hidden');try{localStorage.setItem(HIDDEN_KEY,'1')}catch(e){}},
@@ -2083,7 +2089,7 @@ $('reloadAppBtn')?.addEventListener('click',()=>location.reload());
 </script>
 <script>
 (()=>{
- const VERSION='1.6.2';
+ const VERSION='1.7';
  document.querySelectorAll('[data-app-version]').forEach(el=>{el.textContent=VERSION});
  const hint=document.getElementById('downloadHint');
  if(hint)hint.dataset.version=VERSION;
