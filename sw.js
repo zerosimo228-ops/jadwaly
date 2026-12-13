@@ -1,5 +1,5 @@
 /* Jadwaly Plus offline shell */
-var CACHE = 'jadwaly-2.0.0';
+var CACHE = 'jadwaly-2.7.0';
 var SHELL = ['./','./index.html','./download.html','./manifest.json','./zaghlool-character.png','./icons/icon-192.png','./icons/icon-512.png','./fonts/tajawal-400-arabic.woff2','./fonts/tajawal-700-arabic.woff2','./fonts/tajawal-800-arabic.woff2','./fonts/tajawal-400-latin.woff2','./fonts/tajawal-700-latin.woff2'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
