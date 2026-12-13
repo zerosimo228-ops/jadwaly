@@ -13,7 +13,7 @@ jobs:
       - name: Pull the bundled site out of the published APK
         run: |
           set -e
-          curl -fsSL -o /tmp/app.apk https://github.com/zerosimo228-ops/jadwaly/releases/download/v2.1/jadwaly-plus.apk
+          curl -fsSL -o /tmp/app.apk https://github.com/zerosimo228-ops/jadwaly/releases/download/v2.2/jadwaly-plus.apk
           rm -rf /tmp/apk && mkdir -p /tmp/apk
           unzip -o /tmp/app.apk 'assets/public/*' -d /tmp/apk
           cp /tmp/apk/assets/public/index.html ./index.html
