@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
-<title>جدولي | تنظيم دروسك ومذاكرتك</title>
+<title>جدولي بلس | تنظيم دروسك ومذاكرتك</title>
 <style>
 :root{--navy:#171b3b;--navy2:#252a55;--purple:#7564dc;--purple2:#eeeaff;--bg:#f5f6fc;--card:#fff;--text:#202342;--muted:#777b98;--line:#ececf5;--green:#168b68;--red:#d34c63;--shadow:0 12px 34px #20204b0d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
@@ -832,7 +832,7 @@ body.dark .jw-dl-cta svg{color:#3a2fa0!important}
   <div class="welcome-card">
     <div class="welcome-mark">✦</div>
     <div class="welcome-overline">أهلاً بيك في مساحتك الجديدة</div>
-    <h1 id="welcomeTitle">جدولي</h1>
+    <h1 id="welcomeTitle">جدولي بلس</h1>
     <p class="welcome-quote">اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحَزن إذا شئت سهلاً.<br><br>مش لازم تنجز كل حاجة مرة واحدة؛<br>كل خطوة صغيرة ومنتظمة بتقرّبك من هدفك.</p>
     <div class="welcome-points"><span>📚 دروسك</span><span>🎯 خطتك</span><span>✨ إنجازك</span></div>
     <button class="welcome-enter" id="enterApp" type="button" onclick="document.getElementById(&quot;welcomeScreen&quot;).hidden=true;document.body.classList.remove(&quot;welcome-open&quot;);document.body.classList.add(&quot;app-entered&quot;)">اضغط هنا وابدأ <span>←</span></button>
@@ -841,11 +841,12 @@ body.dark .jw-dl-cta svg{color:#3a2fa0!important}
 </div>
 <div class="app">
 <aside class="sidebar">
-  <div class="brand"><div class="brand-mark">✦</div><div><strong>جدولي</strong><small>نظّم وقتك وحقق هدفك</small></div></div>
-  <nav class="nav" aria-label="أقسام جدولي">
+  <div class="brand"><div class="brand-mark">✦</div><div><strong>جدولي بلس</strong><small>نظّم وقتك وحقق هدفك</small></div></div>
+  <nav class="nav" aria-label="أقسام جدولي بلس">
     <div class="nav-label">يومي ودروسي</div>
     <button class="active" data-tab="home"><span class="ico">▦</span>الرئيسية</button>
     <button data-tab="lessons"><span class="ico">◷</span>دروسي</button>
+    <button data-tab="prayer"><span class="ico">🕌</span>مواقيت الصلاة</button>
     <div class="nav-label">التخطيط والمذاكرة</div>
     <button data-tab="study"><span class="ico">✎</span>مهام المذاكرة</button>
     <button data-tab="cards"><span class="ico">🃏</span>بطاقات المراجعة</button>
@@ -868,7 +869,7 @@ body.dark .jw-dl-cta svg{color:#3a2fa0!important}
 <main>
   <header class="topbar">
     <div><div class="eyebrow">مساحتك لتنظيم يومك</div><h1 id="pageTitle">أهلاً بيك 👋</h1><div class="date" id="todayDate"></div></div>
-    <div class="top-actions"><input id="globalSearch" class="global-search" type="search" placeholder="بحث عن مادة أو درس أو مهمة..." aria-label="بحث"><button class="secondary" id="topThemeToggle" type="button" aria-label="تبديل الوضع"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="vertical-align:-2px;margin-inline-end:4px"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>الوضع الليلي</button><button class="secondary" id="desktopAskJadwaly" type="button">🤖 اسأل جدولي</button><button class="secondary support-trigger" id="supportOpen" type="button" hidden>دعم المطوّر</button></div>
+    <div class="top-actions"><input id="globalSearch" class="global-search" type="search" maxlength="80" placeholder="بحث عن مادة أو درس أو مهمة..." aria-label="بحث"><button class="secondary" id="topThemeToggle" type="button" aria-label="تبديل الوضع"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="vertical-align:-2px;margin-inline-end:4px"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>الوضع الليلي</button><button class="secondary" id="desktopAskJadwaly" type="button">🤖 اسأل جدولي</button><button class="secondary support-trigger" id="supportOpen" type="button" hidden>دعم المطوّر</button></div>
   </header>
 
   <div id="jadwalyCloudWidget"><button id="jadwalyCloudOpen" type="button">👤 دخول</button></div>
@@ -1078,6 +1079,35 @@ body.dark .jw-cards-form textarea{background:#15192d;color:#f0f1ff;border-color:
 .jw-rv-grades[hidden],#jwRvA[hidden],#jwCardsReview[hidden],#jwCardCancel[hidden],#jwRvDone[hidden],#jwRvShowRow[hidden],#jwRvBody[hidden],#jwRvSubject[hidden]{display:none!important}
 
 </style>
+<style id="jw-daily-css">
+/* ================= سؤال اليوم ================= */
+#jwDailyQ [hidden]{display:none!important}
+#jwDailyQ{margin:0 0 14px;border:1px solid var(--line,#ececf5);border-radius:18px;background:var(--card,#fff);padding:14px 14px 12px;box-shadow:0 6px 18px rgba(20,30,80,.06)}
+#jwDailyQ .dq-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+#jwDailyQ .dq-title{font-weight:800;font-size:14px;color:var(--text,#202342)}
+#jwDailyQ .dq-chip{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#eef0ff;color:#4a3fb0}
+#jwDailyQ .dq-chip.base{background:#fff3e0;color:#8a5a12}
+#jwDailyQ .dq-q{font-size:14.5px;line-height:1.9;font-weight:700;color:var(--text,#202342);margin:6px 0 10px}
+#jwDailyQ .dq-a{font-size:13.5px;line-height:1.9;color:#1f7a4d;background:#eefaf2;border-radius:12px;padding:9px 11px;margin:0 0 10px}
+#jwDailyQ .dq-row{display:flex;gap:8px;flex-wrap:wrap}
+#jwDailyQ button{font-family:inherit;cursor:pointer;border-radius:11px;font-weight:700;font-size:12.5px;padding:8px 13px;border:1px solid var(--line,#ececf5);background:#f6f7ff;color:#4a3fb0}
+#jwDailyQ button.primary{background:linear-gradient(135deg,#6C63FF,#8b5cf6);border:0;color:#fff}
+#jwDailyQ button.ok{background:#eefaf2;color:#1f7a4d;border-color:#cdebd9}
+#jwDailyQ button.no{background:#fdeef0;color:#a3243b;border-color:#f6d3d8}
+#jwDailyQ .dq-note{font-size:11px;line-height:1.8;color:#7a7f9e;margin:9px 0 0}
+#jwDailyQ .dq-set{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px;font-size:11.5px;color:#5A608A}
+#jwDailyQ select{font-family:inherit;font-size:11.5px;padding:5px 7px;border-radius:9px;border:1px solid var(--line,#ececf5);background:#fff;color:#202342}
+#jwDailyQ.done{border-color:#cdebd9;background:linear-gradient(180deg,#f7fdf9,#fff)}
+#jwDailyQ .dq-done{font-size:13px;font-weight:800;color:#1f7a4d;margin:2px 0 6px}
+body.dark #jwDailyQ{background:#1b1f36;border-color:#31365a}
+body.dark #jwDailyQ .dq-title,body.dark #jwDailyQ .dq-q{color:#eef0ff}
+body.dark #jwDailyQ .dq-chip{background:#2b2f52;color:#c9c6ff}
+body.dark #jwDailyQ .dq-a{background:#173a2a;color:#9fe6bd}
+body.dark #jwDailyQ button{background:#242a48;border-color:#31365a;color:#c9c6ff}
+body.dark #jwDailyQ select{background:#242a48;border-color:#31365a;color:#eef0ff}
+body.dark #jwDailyQ .dq-note{color:#8e94b8}
+
+</style>
   <section id="cards" class="tab">
     <div class="page-intro"><div><span class="intro-kicker">مراجعة سريعة</span><h2>اسأل نفسك قبل ما الامتحان يسألك</h2><p>كل بطاقة سؤال في وش وإجابة في ضهر. اللي تعرفه بيرجع بعد أسبوع، واللي بتنساه بيرجعلك بكرة.</p></div><span class="intro-icon">🃏</span></div>
 
@@ -1117,7 +1147,7 @@ body.dark .jw-cards-form textarea{background:#15192d;color:#f0f1ff;border-color:
     </div>
 
     <div class="panel" id="jwCardsAddPanel">
-      <div class="panel-head"><div><h2>بطاقة جديدة ✍️</h2><p>سؤال قصير من درس، وإجابة في سطرين. متكتبش paragraph كامل.</p></div></div>
+      <div class="panel-head"><div><h2>بطاقة جديدة ✍️</h2><p>سؤال قصير من درس، وإجابة في سطرين. متكتبش فقرة كاملة.</p></div></div>
       <form id="jwCardForm" class="jw-cards-form">
         <input type="hidden" id="jwCardId">
         <div class="field"><label for="jwCardQ">السؤال</label><textarea id="jwCardQ" maxlength="300" required placeholder="مثلاً: إيه الفرق بين الخلية النباتية والحيوانية؟"></textarea></div>
@@ -1130,6 +1160,61 @@ body.dark .jw-cards-form textarea{background:#15192d;color:#f0f1ff;border-color:
     <div class="panel">
       <div class="panel-head"><div><h2>بطاقاتك</h2><p>المراجعة بتتقدّم لوحدها حسب إجابتك، مش حسب التاريخ.</p></div><span class="pill" id="jwCardsCount">0 بطاقة</span></div>
       <div id="jwCardsList" class="jw-cards-list"></div>
+    </div>
+  </section>
+
+<style id="jw-prayer-css">
+/* ===== مواقيت الصلاة ===== */
+.panel.jw-pr-today{background:linear-gradient(150deg,#12203a,#173056 60%,#1d3f5c)!important;border:0!important;color:#fff!important;box-shadow:0 16px 40px #0f1b2f33}
+.panel.jw-pr-today .intro-kicker{color:#9fd3e8!important;background:transparent!important}
+.panel.jw-pr-today h2{color:#fff!important;margin:6px 0 3px;font-size:19px}
+.panel.jw-pr-today p{color:#bcd2e4!important;margin:0;font-size:12px}
+.jw-pr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+.jw-pr-next{text-align:center;background:#ffffff14;border:1px solid #ffffff2b;border-radius:16px;padding:10px 14px;min-width:112px}
+.jw-pr-next b{display:block;color:#fff;font-size:14px;margin-bottom:4px}
+.jw-pr-next span{display:block;color:#bcd2e4;font-size:10.5px}
+.jw-pr-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.jw-pr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:12px;background:#ffffff0f;border:1px solid #ffffff1a;font-size:13px;color:#eaf2fb}
+.jw-pr-row .jw-pr-name{font-weight:bold}
+.jw-pr-row .jw-pr-time{font-variant-numeric:tabular-nums;color:#cfe3f5}
+.jw-pr-row.sunrise{opacity:.72}
+.jw-pr-row.now{background:#ffffff26;border-color:#8fd0e8;box-shadow:0 0 0 1px #8fd0e855}
+.jw-pr-row.now .jw-pr-time{color:#fff}
+.jw-pr-badge{font-size:9.5px;background:#8fd0e8;color:#0d2436;border-radius:99px;padding:3px 8px;font-weight:bold}
+.panel.jw-pr-today .muted-note{color:#9db4c9!important}
+@media(max-width:650px){.jw-pr-head{flex-direction:column}.jw-pr-next{width:100%;min-width:0}.panel.jw-pr-today h2{font-size:17px}}
+
+</style>
+  <section id="prayer" class="tab">
+    <div class="page-intro"><div><span class="intro-kicker">يومك مع الصلاة</span><h2>مواقيت الصلاة في مدينتك</h2><p>اختار مدينتك مرة واحدة، والتطبيق يحسب المواقيت على جهازك من إحداثياتها. من غير إنترنت، ومن غير ما نطلب صلاحية موقع.</p></div><span class="intro-icon">🕌</span></div>
+
+    <div class="panel jw-pr-today">
+      <div class="jw-pr-head">
+        <div>
+          <span class="intro-kicker">النهارده</span>
+          <h2 id="jwPrCityName">—</h2>
+          <p id="jwPrDate">—</p>
+        </div>
+        <div class="jw-pr-next">
+          <b id="jwPrNextName">—</b>
+          <span id="jwPrNextIn">—</span>
+        </div>
+      </div>
+      <ul class="jw-pr-list" id="jwPrList"></ul>
+      <p class="muted-note" id="jwPrNote">—</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><div><h2>إعدادات المدينة والحساب</h2><p>اختارها مرة واحدة، وهتتحفظ مع حسابك وتفضل على أي جهاز.</p></div></div>
+      <div class="form-grid">
+        <div class="field"><label for="jwPrCountry">الدولة</label><select id="jwPrCountry"></select></div>
+        <div class="field"><label for="jwPrCity">المدينة</label><select id="jwPrCity"></select></div>
+        <div class="field"><label for="jwPrMethod">طريقة الحساب</label><select id="jwPrMethod"></select></div>
+        <div class="field"><label for="jwPrAsr">مذهب العصر</label><select id="jwPrAsr"><option value="1">الجمهور (شافعي ومالكي وحنبلي)</option><option value="2">الحنفي</option></select></div>
+        <div class="field"><label for="jwPrLead">تنبيه قبل الأذان</label><select id="jwPrLead"><option value="5">5 دقائق</option><option value="10">10 دقائق</option><option value="15" selected>15 دقيقة</option><option value="20">20 دقيقة</option><option value="30">نصف ساعة</option></select></div>
+        <div class="field"><label>تذكير الأذان على الموبايل</label><label class="notify-toggle" style="display:flex;align-items:center;gap:8px;min-height:42px"><input type="checkbox" id="jwPrRemind"> فعّل التذكير</label></div>
+      </div>
+      <p class="muted-note">طريقة «الهيئة المصرية العامة للمساحة» هي الافتراضية لمصر. لو مدينتك شمالية جدًا ومش بتوصل لزاوية الفجر، هنكتب «—» بدل وقت مش مضمون.</p>
     </div>
   </section>
 
@@ -1221,7 +1306,7 @@ body.dark .jw-cards-form textarea{background:#15192d;color:#f0f1ff;border-color:
   </div>
   <div class="jw-dl-note">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.8v.1"/></svg>
-    <p><b>مش عايز تثبّت؟</b> استخدم جدولي من المتصفح، وأضفه للشاشة الرئيسية من قائمة المتصفح «إضافة إلى الشاشة الرئيسية». نفس الدروس ونفس المزامنة.</p>
+    <p><b>مش عايز تثبّت؟</b> استخدم جدولي بلس من المتصفح، وأضفه للشاشة الرئيسية من قائمة المتصفح «إضافة إلى الشاشة الرئيسية». نفس الدروس ونفس المزامنة.</p>
   </div>
 </section>
 </main>
@@ -1414,7 +1499,7 @@ body.auth-open #zaghloolFloat{opacity:0!important;pointer-events:none!important;
 </style>
 
 
-<section id="jadwalyHelpBox" aria-label="مساعد استخدام جدولي" aria-live="polite"><header class="jh-head"><b>🤖 مساعد جدولي</b><button id="jadwalyHelpClose" type="button">✕</button></header><div class="jh-messages" id="jadwalyHelpMessages"><div class="jh-msg">أهلًا بيك! أنا اسأل جدولي. اسألني عن أي كلمة أو ميزة، وهشرحلك معناها وأهميتها وطريقة استخدامها. تقدر كمان تسأل سؤال متابعة.</div><div class="jh-quick" aria-label="أسئلة سريعة"><button type="button" data-jh-q="إزاي أضيف درس؟">إضافة درس</button><button type="button" data-jh-q="إزاي أطبع جدول؟">طباعة جدول</button><button type="button" data-jh-q="إزاي أنقل بياناتي لجهاز تاني؟">النسخ الاحتياطي</button><button type="button" data-jh-q="إزاي أتواصل مع المطور؟">المطوّر</button></div></div><form class="jh-input" id="jadwalyHelpForm"><input id="jadwalyHelpInput" autocomplete="off" placeholder="اكتب سؤالك هنا..."><button type="submit">إرسال</button></form></section>
+<section id="jadwalyHelpBox" aria-label="مساعد استخدام جدولي بلس" aria-live="polite"><header class="jh-head"><b>🤖 مساعد جدولي</b><button id="jadwalyHelpClose" type="button">✕</button></header><div class="jh-messages" id="jadwalyHelpMessages"><div class="jh-msg">أهلًا بيك! أنا اسأل جدولي. اسألني عن أي كلمة أو ميزة، وهشرحلك معناها وأهميتها وطريقة استخدامها. تقدر كمان تسأل سؤال متابعة.</div><div class="jh-quick" aria-label="أسئلة سريعة"><button type="button" data-jh-q="إزاي أضيف درس؟">إضافة درس</button><button type="button" data-jh-q="إزاي أطبع جدول؟">طباعة جدول</button><button type="button" data-jh-q="إزاي أنقل بياناتي لجهاز تاني؟">النسخ الاحتياطي</button><button type="button" data-jh-q="إزاي أتواصل مع المطور؟">المطوّر</button></div></div><form class="jh-input" id="jadwalyHelpForm"><input id="jadwalyHelpInput" autocomplete="off" maxlength="300" placeholder="اكتب سؤالك هنا..."><button type="submit">إرسال</button></form></section>
 
 
 <script>
@@ -1570,7 +1655,7 @@ function showTimer(){let m=Math.floor(timerRemaining/60),sec=timerRemaining%60;$
 // عداد الامتحان القديم: عناصر واجهته أزيلت في الإصدار الجديد، لذلك نربطها فقط إذا كانت موجودة.
 function updateExam(){let d=localStorage.getItem('jadwaly_exam_date'),dateField=$('examDate'),countdown=$('examCountdown');if(d&&dateField&&countdown){dateField.value=d;let diff=Math.ceil((new Date(d+'T00:00:00')-new Date(new Date().toDateString()))/86400000);countdown.textContent=diff>0?'متبقي '+diff+' يوم على الموعد اللي اخترته.':diff===0?'الموعد اللي اخترته هو النهارده.':'التاريخ اللي اخترته عدى؛ حدّثه لو محتاج.'}}
 $('saveExam')?.addEventListener('click',()=>{let dateField=$('examDate');if(!dateField)return;let d=dateField.value;if(!d){alert('اختار تاريخ الأول.');return}localStorage.setItem('jadwaly_exam_date',d);updateExam()});updateExam();
-// نسخ احتياطي واسترجاع كل بيانات جدولي
+// نسخ احتياطي واسترجاع كل بيانات جدولي بلس
 
 render();
 renderPlanner();
@@ -1742,17 +1827,17 @@ function renderFullProgress(){let box=$('fullProgress');if(!box)return;let done=
 
 // Notifications: in-page checks only; no false promise of background delivery.
 function notificationAvailable(){return 'Notification' in window}
-function updateNotificationStatus(){let msg='';if(!notificationAvailable())msg='متصفحك لا يدعم إشعارات الويب؛ ستظهر التذكيرات داخل الموقع فقط.';else if(!window.isSecureContext)msg='إشعارات النظام تتطلب HTTPS أو localhost. الملف المباشر يعمل بخصائصه الأخرى، لكن الإشعارات تحتاج استضافة آمنة.';else if(Notification.permission==='denied')msg='تم رفض الإذن. غيّر صلاحية الموقع من إعدادات المتصفح.';else if(Notification.permission!=='granted')msg='لم يتم منح إذن الإشعارات بعد.';else if(swRegistration)msg='تم السماح بالإشعارات وتجهيز Service Worker. التذكير بالمواعيد يُفحص أثناء بقاء الصفحة مفتوحة.';else msg='تم السماح بالإشعارات. يجري تجهيز Service Worker؛ يلزم وجود jadwaly-sw.js بجانب الصفحة لإشعارات الهاتف.';$('notificationStatus').textContent=msg;$('notificationsEnabled').checked=!!reminderSettings.enabled;$('lessonReminderLead').value=String(reminderSettings.lessonLead);$('taskReminderLead').value=String(reminderSettings.taskLead)}
+function updateNotificationStatus(){let msg='';if(!notificationAvailable())msg='متصفحك لا يدعم إشعارات الويب؛ ستظهر التذكيرات داخل الموقع فقط.';else if(!window.isSecureContext)msg='إشعارات النظام تتطلب HTTPS أو localhost. الملف المباشر يعمل بخصائصه الأخرى، لكن الإشعارات تحتاج استضافة آمنة.';else if(Notification.permission==='denied')msg='تم رفض الإذن. غيّر صلاحية الموقع من إعدادات المتصفح.';else if(Notification.permission!=='granted')msg='لم يتم منح إذن الإشعارات بعد.';else if(swRegistration)msg='تم السماح بالإشعارات وتجهيز التنبيهات. التذكير بالمواعيد بيتفحص طول ما الصفحة مفتوحة.';else msg='تم السماح بالإشعارات. بيتجهّز التنبيه دلوقت؛ محتاج ملف jadwaly-sw.js جانب الصفحة عشان إشعارات الموبايل تشتغل.';$('notificationStatus').textContent=msg;$('notificationsEnabled').checked=!!reminderSettings.enabled;$('lessonReminderLead').value=String(reminderSettings.lessonLead);$('taskReminderLead').value=String(reminderSettings.taskLead)}
 async function initServiceWorker(){if(!window.isSecureContext||!('serviceWorker' in navigator))return null;try{const existing=await navigator.serviceWorker.getRegistrations();if(existing&&existing.length){swRegistration=existing[0];updateNotificationStatus();return swRegistration}swRegistration=await navigator.serviceWorker.register('./jadwaly-sw.js');await navigator.serviceWorker.ready;updateNotificationStatus();return swRegistration}catch(err){swRegistration=null;updateNotificationStatus();return null}}
 function showInAppReminder(title,body){let toast=document.createElement('div');toast.className='reminder-toast';toast.innerHTML=`<b>${esc(title)}</b>${esc(body)}`;document.body.appendChild(toast);setTimeout(()=>toast.remove(),7000)}
-$('enableNotifications').onclick=async()=>{if(!notificationAvailable()){alert('المتصفح لا يدعم الإشعارات؛ ستظهر التذكيرات داخل الموقع فقط.');return}if(!window.isSecureContext){alert('افتح الموقع من عنوان HTTPS أو localhost لمنح إذن الإشعارات.');updateNotificationStatus();return}try{let p=await Notification.requestPermission();if(p==='granted')await initServiceWorker();updateNotificationStatus();if(p==='granted')alert('تم منح الإذن. ستعمل إشعارات الهاتف عند توفر ملف Service Worker.')}catch(e){alert('تعذر طلب إذن الإشعارات من المتصفح.')}};
+$('enableNotifications').onclick=async()=>{if(!notificationAvailable()){alert('المتصفح لا يدعم الإشعارات؛ ستظهر التذكيرات داخل الموقع فقط.');return}if(!window.isSecureContext){alert('افتح الموقع من عنوان HTTPS أو localhost لمنح إذن الإشعارات.');updateNotificationStatus();return}try{let p=await Notification.requestPermission();if(p==='granted')await initServiceWorker();updateNotificationStatus();if(p==='granted')alert('تم منح الإذن. سإشعارات الموبايل بتشتغل لما يكون ملف التنبيهات موجود جانب الصفحة.')}catch(e){alert('تعذر طلب إذن الإشعارات من المتصفح.')}};
 $('notificationsEnabled').onchange=e=>{reminderSettings.enabled=e.target.checked;savePlus();updateNotificationStatus()};$('lessonReminderLead').onchange=e=>{reminderSettings.lessonLead=Number(e.target.value);savePlus()};$('taskReminderLead').onchange=e=>{reminderSettings.taskLead=Number(e.target.value);savePlus()};
 function sendNotice(title,body,key){if(reminderSent.has(key))return;reminderSent.add(key);sessionStorage.setItem('jadwaly_reminder_sent',JSON.stringify([...reminderSent]));if(!notificationAvailable()||Notification.permission!=='granted'){showInAppReminder(title,body);return}const options={body,tag:key};(async()=>{try{if(!swRegistration&&window.isSecureContext&&('serviceWorker' in navigator))swRegistration=await navigator.serviceWorker.getRegistration();if(swRegistration&&swRegistration.showNotification){await swRegistration.showNotification(title,options)}else{new Notification(title,options)}}catch(err){showInAppReminder(title,body)}})()}
 function checkReminders(){if(!reminderSettings.enabled||!notificationAvailable()||Notification.permission!=='granted')return;let now=new Date(),todayIndex=(now.getDay()+1)%7,nowM=now.getHours()*60+now.getMinutes();lessons.filter(x=>x.day===todayIndex).forEach(x=>{let diff=mins(x.start)-nowM;if(diff>=0&&diff<=Number(reminderSettings.lessonLead)){let key=`lesson-${isoDate(now)}-${x.id}`;sendNotice('موعد درس قريب',`${x.subject} يبدأ بعد ${diff} دقيقة`,key)}});tasks.filter(x=>x.dueDate).forEach(x=>{let target=new Date(x.dueDate+'T09:00:00'),diff=Math.round((target-now)/60000);if(!x.done&&diff>=0&&diff<=Number(reminderSettings.taskLead)){let key=`task-${x.id}-${x.dueDate}`;sendNotice('تذكير بمهمة مذاكرة',`${x.title} · ${x.subject||''}`,key)}})}
 updateNotificationStatus();initServiceWorker();setInterval(checkReminders,30000);
 
 // Search through real records and open the matching section.
-const tabTitles={cards:'بطاقات المراجعة',download:'تحميل التطبيق',home:'أهلاً بيك 👋',lessons:'دروسك كلها',study:'مهام مذاكرتك',planner:'منظّم يومك الذكي',printStudioPage:'طباعة الجداول',subjects:'خطة المواد',tools:'النسخ الاحتياطي',exams:'الامتحانات',grades:'درجاتي',calendar:'التقويم الشهري',notes:'دفتر الملاحظات',helpGuide:'شرح استخدام الموقع',settings:'الإعدادات'};
+const tabTitles={cards:'بطاقات المراجعة',prayer:'مواقيت الصلاة',download:'تحميل التطبيق',home:'أهلاً بيك 👋',lessons:'دروسك كلها',study:'مهام مذاكرتك',planner:'منظّم يومك الذكي',printStudioPage:'طباعة الجداول',subjects:'خطة المواد',tools:'النسخ الاحتياطي',exams:'الامتحانات',grades:'درجاتي',calendar:'التقويم الشهري',notes:'دفتر الملاحظات',helpGuide:'شرح استخدام الموقع',settings:'الإعدادات'};
 function openTab(name){
  if(!tabTitles[name]||!$(name))return;
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===name));
@@ -1802,8 +1887,8 @@ const syncThemeButtons=()=>{const dark=document.body.classList.contains('dark');
 
 
 // Expanded backup while retaining the old backup format and fields.
-$('exportBackup').onclick=()=>{let data={version:4,createdAt:new Date().toISOString(),lessons,tasks,subjects,plans:generatedPlans,datedPlans:JSON.parse(localStorage.getItem('jadwaly_print_date_plans')||'{}'),plannerSettings,planPeriod:localStorage.getItem('jadwaly_plan_period')||'weekly',planStartDate:localStorage.getItem('jadwaly_plan_start_date')||'',track:localStorage.getItem('jadwaly_track')||'عام',examDate:localStorage.getItem('jadwaly_exam_date')||'',exams,grades,notes,focusSessions,reminderSettings,theme:localStorage.getItem('jadwaly_theme')||'light'};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='jadwaly-plus-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-$('importBackup').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!data||!Array.isArray(data.lessons)||!Array.isArray(data.tasks))throw new Error('bad');if(!confirm('سيتم استبدال البيانات الحالية بالنسخة المختارة. نزّل نسخة حالية أولًا إن كنت تحتاجها. هل تتابع؟'))return;lessons=data.lessons;tasks=data.tasks;subjects=Array.isArray(data.subjects)?data.subjects:[];generatedPlans=data.plans&&typeof data.plans==='object'?data.plans:{};if(data.datedPlans&&typeof data.datedPlans==='object')localStorage.setItem('jadwaly_print_date_plans',JSON.stringify(data.datedPlans));if(data.planPeriod)localStorage.setItem('jadwaly_plan_period',data.planPeriod);if(data.planStartDate)localStorage.setItem('jadwaly_plan_start_date',data.planStartDate);if(data.plannerSettings)plannerSettings=data.plannerSettings;localStorage.setItem('jadwaly_track',data.track||'عام');if(data.examDate)localStorage.setItem('jadwaly_exam_date',data.examDate);else localStorage.removeItem('jadwaly_exam_date');exams=Array.isArray(data.exams)?data.exams:[];if(!exams.length&&data.examDate)exams.push({id:'legacy-exam',subject:'امتحان',name:'الموعد المحفوظ سابقًا',date:data.examDate,notes:'موعد محفوظ من الإصدار السابق'});grades=Array.isArray(data.grades)?data.grades:[];notes=Array.isArray(data.notes)?data.notes:[];focusSessions=Array.isArray(data.focusSessions)?data.focusSessions:[];if(data.reminderSettings)reminderSettings=data.reminderSettings;save();savePlanner();savePlus();render();renderPlanner();renderSubjects();renderExams();renderGrades();renderNotes();updateExam();$('schoolTrack').value=data.track||'عام';if(data.theme){localStorage.setItem('jadwaly_theme',data.theme);document.body.classList.toggle('dark',data.theme==='dark')}updateNotificationStatus();alert('تم استرجاع النسخة الاحتياطية بنجاح.')}catch(err){alert('الملف مش نسخة احتياطية صحيحة من جدولي.')}finally{e.target.value=''}};
+$('exportBackup').onclick=()=>{let data={version:5,createdAt:new Date().toISOString(),cards:JSON.parse(localStorage.getItem('jadwaly_cards')||'[]'),lessons,tasks,subjects,plans:generatedPlans,datedPlans:JSON.parse(localStorage.getItem('jadwaly_print_date_plans')||'{}'),plannerSettings,planPeriod:localStorage.getItem('jadwaly_plan_period')||'weekly',planStartDate:localStorage.getItem('jadwaly_plan_start_date')||'',track:localStorage.getItem('jadwaly_track')||'عام',examDate:localStorage.getItem('jadwaly_exam_date')||'',exams,grades,notes,focusSessions,reminderSettings,theme:localStorage.getItem('jadwaly_theme')||'light'};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='jadwaly-plus-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('importBackup').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!data||!Array.isArray(data.lessons)||!Array.isArray(data.tasks))throw new Error('bad');if(!confirm('سيتم استبدال البيانات الحالية بالنسخة المختارة. نزّل نسخة حالية أولًا إن كنت تحتاجها. هل تتابع؟'))return;lessons=data.lessons;tasks=data.tasks;subjects=Array.isArray(data.subjects)?data.subjects:[];generatedPlans=data.plans&&typeof data.plans==='object'?data.plans:{};if(data.datedPlans&&typeof data.datedPlans==='object')localStorage.setItem('jadwaly_print_date_plans',JSON.stringify(data.datedPlans));if(data.planPeriod)localStorage.setItem('jadwaly_plan_period',data.planPeriod);if(data.planStartDate)localStorage.setItem('jadwaly_plan_start_date',data.planStartDate);if(data.plannerSettings)plannerSettings=data.plannerSettings;localStorage.setItem('jadwaly_track',data.track||'عام');if(data.examDate)localStorage.setItem('jadwaly_exam_date',data.examDate);else localStorage.removeItem('jadwaly_exam_date');exams=Array.isArray(data.exams)?data.exams:[];if(!exams.length&&data.examDate)exams.push({id:'legacy-exam',subject:'امتحان',name:'الموعد المحفوظ سابقًا',date:data.examDate,notes:'موعد محفوظ من الإصدار السابق'});grades=Array.isArray(data.grades)?data.grades:[];notes=Array.isArray(data.notes)?data.notes:[];focusSessions=Array.isArray(data.focusSessions)?data.focusSessions:[];if(Array.isArray(data.cards))localStorage.setItem('jadwaly_cards',JSON.stringify(data.cards));if(window.jadwalyCardsRender)window.jadwalyCardsRender();;if(data.reminderSettings)reminderSettings=data.reminderSettings;save();savePlanner();savePlus();render();renderPlanner();renderSubjects();renderExams();renderGrades();renderNotes();updateExam();$('schoolTrack').value=data.track||'عام';if(data.theme){localStorage.setItem('jadwaly_theme',data.theme);document.body.classList.toggle('dark',data.theme==='dark')}updateNotificationStatus();alert('تم استرجاع النسخة الاحتياطية بنجاح.')}catch(err){alert('الملف مش نسخة احتياطية صحيحة من جدولي بلس.')}finally{e.target.value=''}};
 
 // Ensure all added screens are painted on first load, and task completion updates every statistic.
 const oldToggleTask=window.toggleTask;
@@ -2897,11 +2982,11 @@ function showPdfPages(pages){
   {id:'calendar',keys:['التقويم','تقويم','الشهر','التاريخ','مواعيد الشهر'],title:'التقويم',answer:'«التقويم» يعرض الشهر وأيامه، ويساعدك تراجع الأحداث المرتبطة بكل يوم مثل الدروس والمهام والامتحانات. تنقّل بين الشهور واضغط على اليوم لعرض التفاصيل.'},
   {id:'tools',keys:['الادوات','نسخ احتياطي','نسخه احتياطيه','استعاده','النسخ الاحتياطي','backup'],title:'الأدوات والنسخ الاحتياطي',answer:'قسم «الأدوات والنسخ الاحتياطي» فيه أدوات مساعدة وخيارات تصدير نسخة من بياناتك واستعادتها. النسخة الاحتياطية مهمة لو هتغيّر جهازك أو المتصفح. احتفظ بالملف في مكان آمن وما تبعتوش لحد.'},
   {id:'notes',keys:['دفتر الملاحظات','ملاحظات','ملاحظه','نوتس','اكتب ملاحظه'],title:'دفتر الملاحظات',answer:'«دفتر الملاحظات» لحفظ أفكارك ومعلوماتك. اكتب عنوانًا ومحتوى، وأضف المادة لو حابب، ثم احفظ. هتقدر ترجع للمعلومة بدل ما تضيع وسط المحادثات أو الورق.'},
-  {id:'guide',keys:['شرح الموقع','دليل الاستخدام','المساعد','كيف استخدم الموقع','شرح جدولي'],title:'شرح استخدام الموقع',answer:'صفحة «شرح استخدام الموقع» فيها دليل سريع لأقسام جدولي. ومن نفس الصفحة تقدر تتواصل مع المطوّر لو عندك مشكلة أو اقتراح. وأنا هنا أقدر أشرح أي زر أو خطوة بالتفصيل.'},
+  {id:'guide',keys:['شرح الموقع','دليل الاستخدام','المساعد','كيف استخدم الموقع','شرح جدولي'],title:'شرح استخدام الموقع',answer:'صفحة «شرح استخدام الموقع» فيها دليل سريع لأقسام جدولي بلس. ومن نفس الصفحة تقدر تتواصل مع المطوّر لو عندك مشكلة أو اقتراح. وأنا هنا أقدر أشرح أي زر أو خطوة بالتفصيل.'},
   {id:'account',keys:['الحساب','المزامنة','مزامنه','تسجيل الدخول','دخول','حساب جديد','انشاء حساب','كلمه المرور','الباسورد','نسيت الباسورد','استرجاع','سحابي','حفظ بيانات','نسخه احتياطيه'],title:'حسابك في جدولي بلس',answer:'من «الإعدادات» → «حسابك في جدولي بلس» تسجّل دخولك أو تعمل حساب جديد. أول ما تدخل، بياناتك بتتزامن لوحدها بين أجهزتك. ولو نسيت كلمة المرور، اضغط «نسيت كلمة المرور؟» وهتلاقي رابط في إيميلك تختار منه واحدة جديدة. التطبيق شغال من غير حساب كمان، وبياناتك بتفضل على جهازك.'},
   {id:'theme',keys:['الوضع الليلي','الوضع النهاري','الالوان','المظهر','داكن','فاتح'],title:'المظهر',answer:'افتح صفحة «الإعدادات» وبدّل بين الوضع الفاتح والداكن. اختار الشكل المريح لك، والاختيار بيتحفظ محليًا على الجهاز.'},
   {id:'search',keys:['البحث','بحث','ادور على','ابحث عن','مش لاقي'],title:'البحث',answer:'استخدم مربع البحث أعلى الصفحة للبحث عن مادة أو درس أو مهمة. اكتب جزءًا من الاسم، وهتظهر النتائج المطابقة المتاحة.'},
-  {id:'support',keys:['دعم المطور','ادعم','الدعم','تبرع'],title:'دعم المطوّر',answer:'زر «دعم المطوّر» اختياري لمساندة تطوير الموقع. استخدام جدولي وتنظيم دروسك مش مشروط بالدفع.'},
+  {id:'support',keys:['دعم المطور','ادعم','الدعم','تبرع'],title:'دعم المطوّر',answer:'زر «دعم المطوّر» اختياري لمساندة تطوير الموقع. استخدام جدولي بلس وتنظيم دروسك مش مشروط بالدفع.'},
   {id:'developer',keys:['التحدث مع المطور','كلم المطور','تواصل مع المطور','مشكله في الموقع','اقتراح','ابلغ عن خطا'],title:'التحدث مع المطوّر',answer:'من صفحة «شرح استخدام الموقع» هتلاقي قسم «التحدث مع المطوّر». اكتب عنوان رسالتك ووصف المشكلة أو الاقتراح، وحدد وسيلة الرد المناسبة.'}
   ];
 
@@ -4216,7 +4301,7 @@ body.jw-on-home #jadwalyCloudWidget{display:flex!important}
     if(main&&!doc.querySelector('.jw3-top')){
       var bar=doc.createElement('div'); bar.className='jw3-top';
       bar.innerHTML='<button class="jw3-icon" type="button" id="jw3Burger" aria-label="كل الأقسام" aria-expanded="false" aria-controls="jw3Drawer">'+IC.burger+'</button>'+
-        '<div class="jw3-brand">جدولي<small>نظّم وقتك وحقق هدفك</small></div>'+
+        '<div class="jw3-brand">جدولي بلس<small>نظّم وقتك وحقق هدفك</small></div>'+
         '<button class="jw3-icon" type="button" id="jw3Gear" aria-label="الإعدادات">'+IC.gear+'</button>';
       main.insertBefore(bar, main.firstChild);
     }
@@ -4229,6 +4314,7 @@ body.jw-on-home #jadwalyCloudWidget{display:flex!important}
         '<div class="jw3-sheet-head"><strong>كل الأقسام</strong><button type="button" id="jw3Close" aria-label="إغلاق">✕</button></div>'+
         '<div class="jw3-group"><span>المتابعة</span><div class="jw3-grid">'+
           item('study','بطاقات المراجعة','data-tab="cards"')+
+          item('planner','مواقيت الصلاة','data-tab="prayer"')+
           item('subjects','خطة المواد','data-tab="subjects"')+
           item('grades','درجاتي','data-tab="grades"')+
           item('calendar','التقويم','data-tab="calendar"')+
@@ -6128,7 +6214,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
         '<p class="fw-sub">دروسك ومهامك وامتحاناتك في مكان واحد، ويفتح من غير إنترنت.</p>' +
         '<div class="fw-choices">' +
         '<button type="button" class="fw-choice' + (state.mode === 'new' ? ' on' : '') + '" data-mode="new">' +
-        '<div class="ico">✦</div><div class="t"><b>أول مرة أستخدم جدولي</b><small>نظّم جدولك في دقيقتين</small></div><span class="mark"></span></button>' +
+        '<div class="ico">✦</div><div class="t"><b>أول مرة أستخدم جدولي بلس</b><small>نظّم جدولك في دقيقتين</small></div><span class="mark"></span></button>' +
         '<button type="button" class="fw-choice' + (state.mode === 'restore' ? ' on' : '') + '" data-mode="restore">' +
         '<div class="ico">⤓</div><div class="t"><b>عندي نسخة احتياطية</b><small>استرجع بياناتك من ملف</small></div><span class="mark"></span></button>' +
         '</div>' +
@@ -8731,6 +8817,229 @@ function createRig(bear) {
 })();
 </script>
 
+<script id="jw-daily-js">
+/* ================= سؤال اليوم =================
+   سؤال واحد كل يوم، بيتسحب من بطاقات الطالب نفسه الأول، وبعدها من مجموعة بداية صغيرة.
+   كل حاجة محلية: مفيش أي اعتماد على بلوكات تانية، وبس بيقرا مفاتيح التطبيق. */
+(function(){
+  'use strict';
+  var KEY='jadwaly_daily_q', CFG='jadwaly_daily_cfg', CARDS='jadwaly_cards', PROFILE='jadwaly_profile';
+  var STEPS=[0,1,3,7,16,35], DAY=86400000;
+
+  /* مجموعة البداية: حقائق أساسية في المواد، مش منقولة من كتاب وزارة ولا منسوبة لأي جهة.
+     stage فاضي = تنفع لأي مرحلة. */
+  var BASE=[
+    {id:'b-phy-1',sub:'فيزياء',stage:'ثانوي',q:'وحدة قياس المقاومة الكهربية إيه؟',a:'الأوم (Ω).'},
+    {id:'b-phy-2',sub:'فيزياء',stage:'ثانوي',q:'قانون أوم بيقول إيه؟',a:'شدة التيار = فرق الجهد ÷ المقاومة (ت = ج ÷ م).'},
+    {id:'b-phy-3',sub:'فيزياء',stage:'',q:'وحدة قياس القوة إيه؟',a:'النيوتن (N).'},
+    {id:'b-phy-4',sub:'فيزياء',stage:'ثانوي',q:'سرعة الضوء في الفراغ تقريبًا كام؟',a:'حوالي 3 × 10⁸ متر في الثانية.'},
+    {id:'b-phy-5',sub:'فيزياء',stage:'ثانوي',q:'شدة المجال الكهربي بتتقاس بوحدة إيه؟',a:'فولت لكل متر (V/m).'},
+    {id:'b-chem-1',sub:'كيمياء',stage:'ثانوي',q:'الرمز الكيميائي للحديد إيه؟',a:'Fe.'},
+    {id:'b-chem-2',sub:'كيمياء',stage:'ثانوي',q:'عدد أفوجادرو تقريبًا كام؟',a:'6.02 × 10²³.'},
+    {id:'b-chem-3',sub:'كيمياء',stage:'ثانوي',q:'الرقم الهيدروجيني للماء النقي عند 25°م كام؟',a:'7 (متعادل).'},
+    {id:'b-chem-4',sub:'كيمياء',stage:'ثانوي',q:'صيغة حمض الكبريتيك إيه؟',a:'H₂SO₄.'},
+    {id:'b-chem-5',sub:'كيمياء',stage:'ثانوي',q:'العنصر اللي عدده الذري 11 إيه؟',a:'الصوديوم (Na).'},
+    {id:'b-bio-1',sub:'أحياء',stage:'',q:'وحدة بناء الكائن الحي إيه؟',a:'الخلية.'},
+    {id:'b-bio-2',sub:'أحياء',stage:'',q:'أي عضية مسؤولة عن التنفس الخلوي؟',a:'الميتوكوندريا.'},
+    {id:'b-bio-3',sub:'أحياء',stage:'',q:'العملية اللي النبات بيعمل بيها غذاءه إيه؟',a:'البناء الضوئي.'},
+    {id:'b-bio-4',sub:'أحياء',stage:'',q:'أي غاز بينتج عن عملية البناء الضوئي؟',a:'الأكسجين.'},
+    {id:'b-bio-5',sub:'أحياء',stage:'',q:'أي عضو مسؤول عن تنقية الدم من الفضلات؟',a:'الكُلية.'},
+    {id:'b-math-1',sub:'رياضيات',stage:'',q:'مجموع قياسات زوايا المثلث كام؟',a:'180 درجة.'},
+    {id:'b-math-2',sub:'رياضيات',stage:'',q:'مساحة الدائرة بقانون إيه؟',a:'π × نصف القطر².'},
+    {id:'b-math-3',sub:'رياضيات',stage:'ثانوي',q:'مشتقة س² بالنسبة لس إيه؟',a:'2س.'},
+    {id:'b-math-4',sub:'رياضيات',stage:'ثانوي',q:'جا²س + جتا²س = كام؟',a:'1.'},
+    {id:'b-math-5',sub:'رياضيات',stage:'إعدادي',q:'حل المعادلة س² = 9 إيه؟',a:'س = 3 أو س = −3.'},
+    {id:'b-ar-1',sub:'لغة عربية',stage:'',q:'علامة إعراب الفاعل إيه؟',a:'الرفع (الضمة أو ما ينوب عنها).'},
+    {id:'b-ar-2',sub:'لغة عربية',stage:'',q:'أنواع الخبر إيه؟',a:'مفرد، وجملة، وشبه جملة.'},
+    {id:'b-ar-3',sub:'لغة عربية',stage:'',q:'جمع كلمة "كتاب" إيه؟',a:'كُتُب.'},
+    {id:'b-ar-4',sub:'لغة عربية',stage:'',q:'مضاد "الكرم" إيه؟',a:'البُخل.'},
+    {id:'b-en-1',sub:'إنجليزي',stage:'',q:'What is the past simple of "go"?',a:'went.'},
+    {id:'b-en-2',sub:'إنجليزي',stage:'',q:'What is the plural of "child"?',a:'children.'},
+    {id:'b-en-3',sub:'إنجليزي',stage:'',q:'What is the past participle of "write"?',a:'written.'},
+    {id:'b-geo-1',sub:'جغرافيا',stage:'',q:'عاصمة مصر إيه؟',a:'القاهرة.'},
+    {id:'b-geo-2',sub:'جغرافيا',stage:'',q:'أطول نهر في مصر إيه؟',a:'نهر النيل.'},
+    {id:'b-geo-3',sub:'جغرافيا',stage:'',q:'عدد أيام السنة الكبيسة كام؟',a:'366 يوم.'}
+  ];
+
+  function $(id){return document.getElementById(id)}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function readJSON(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+  function writeJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function midnight(ms){var d=new Date(ms||Date.now());d.setHours(0,0,0,0);return d.getTime()}
+  function dayKey(ms){var d=new Date(ms||Date.now());return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function cards(){var v=readJSON(CARDS,[]);return Array.isArray(v)?v.filter(function(c){return c&&c.q&&c.a}):[]}
+  function saveCards(list){writeJSON(CARDS,list);try{window.jadwalyCloudScheduleSave&&window.jadwalyCloudScheduleSave()}catch(e){}try{window.jadwalyCardsRender&&window.jadwalyCardsRender()}catch(e){}}
+  function cfg(){
+    var c=readJSON(CFG,null)||{};
+    return {on:c.on!==false,hour:typeof c.hour==='number'?c.hour:16,seen:Array.isArray(c.seen)?c.seen:[]};
+  }
+  function setCfg(c){writeJSON(CFG,c)}
+
+  function profile(){var p=readJSON(PROFILE,null);return p&&typeof p==='object'?p:null}
+
+  /* اختيار سؤال النهارده */
+  function basePool(){
+    var p=profile(), stage=p&&p.stage?String(p.stage):'';
+    var c=cfg(), seen=c.seen||[];
+    var pool=BASE.filter(function(b){return !stage||!b.stage||b.stage===stage});
+    var fresh=pool.filter(function(b){return seen.indexOf(b.id)<0});
+    return fresh.length?fresh:pool;
+  }
+  function pickCard(){
+    var end=midnight()+DAY-1;
+    // البطاقة المستحقة النهارده بتظهر في المراجعة العادية، فمش بنكرّرها هنا
+    var pool=cards().filter(function(c){return (Number(c.due)||0)>end});
+    if(!pool.length) return null;
+    var total=0, weights=pool.map(function(c){
+      var w=1+(Number(c.no)||0)*3+((Number(c.box)||0)===0?2:0)-(Number(c.ok)||0);
+      if(w<1) w=1; total+=w; return w;
+    });
+    var r=Math.random()*total, acc=0;
+    for(var i=0;i<pool.length;i++){acc+=weights[i]; if(r<=acc) return pool[i]}
+    return pool[pool.length-1];
+  }
+  function makeToday(){
+    var c=pickCard();
+    if(c){
+      return {d:dayKey(),src:'card',id:c.id,sub:c.sub||'',q:c.q,a:c.a,ans:null,at:Date.now()};
+    }
+    var pool=basePool();
+    if(!pool.length) return null;
+    var b=pool[Math.floor(Math.random()*pool.length)];
+    return {d:dayKey(),src:'base',id:b.id,sub:b.sub||'',q:b.q,a:b.a,ans:null,at:Date.now()};
+  }
+  function today(){
+    var t=readJSON(KEY,null);
+    if(t&&t.d===dayKey()&&t.q) return t;
+    var made=makeToday();
+    if(!made) return null;
+    writeJSON(KEY,made);
+    if(made.src==='base'){
+      var c=cfg();
+      c.seen=(c.seen||[]).concat([made.id]).slice(-40);
+      setCfg(c);
+    }
+    return made;
+  }
+
+  function answer(g){
+    var t=readJSON(KEY,null); if(!t||t.d!==dayKey()) return;
+    t.ans=g; t.at=Date.now();
+    writeJSON(KEY,t);
+    if(t.src==='card'){
+      var list=cards(), idx=-1;
+      for(var i=0;i<list.length;i++){if(list[i].id===t.id){idx=i;break}}
+      if(idx>=0){
+        var c=list[idx];
+        c.seen=(Number(c.seen)||0)+1;
+        if(g==='ok'){
+          c.ok=(Number(c.ok)||0)+1;
+          c.box=Math.min(5,(Number(c.box)||0)+1);
+          c.due=midnight()+STEPS[c.box]*DAY;
+        }else{
+          c.no=(Number(c.no)||0)+1;
+          c.box=0; c.due=midnight();
+        }
+        c.at=Date.now();
+        saveCards(list);
+      }
+    }
+    render();
+  }
+
+  function addToCards(){
+    var t=readJSON(KEY,null); if(!t) return;
+    var list=cards();
+    var dup=list.some(function(c){return String(c.q).trim()===String(t.q).trim()});
+    if(!dup){
+      list.push({id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),q:t.q,a:t.a,sub:t.sub,box:0,due:midnight(),seen:0,ok:0,no:0,at:Date.now()});
+      saveCards(list);
+    }
+    var b=$('jwDailyAdded'); if(b){b.disabled=true;b.textContent='بقت في بطاقاتك ✓'}
+  }
+
+  function render(){
+    var box=$('jwDailyQ'); if(!box) return;
+    var t=today();
+    if(!t){
+      box.className='';
+      box.innerHTML='<div class="dq-head"><span class="dq-title">🎯 سؤال اليوم</span></div>'+
+        '<div class="dq-q">لسه مفيش حاجة نسألك فيها</div>'+
+        '<p class="dq-note">ضيف كام بطاقة من دروسك، وبعدها هسألك سؤال كل يوم من اللي انت كاتبه.</p>';
+      return;
+    }
+    var c=cfg(), done=t.ans==='ok'||t.ans==='no';
+    var head='<div class="dq-head"><span class="dq-title">🎯 سؤال اليوم</span>'+
+      (t.sub?'<span class="dq-chip">'+esc(t.sub)+'</span>':'')+
+      (t.src==='base'?'<span class="dq-chip base">من مجموعة البداية</span>':'<span class="dq-chip">من بطاقاتك</span>')+
+      '</div>';
+    var body;
+    if(done){
+      body=head+
+        '<div class="dq-done">'+(t.ans==='ok'?'جاوبت صح النهارده ✓':'شوفته النهارده، وهيرجعلك تاني')+'</div>'+
+        '<div class="dq-q">'+esc(t.q)+'</div>'+
+        '<div class="dq-a">'+esc(t.a)+'</div>'+
+        '<p class="dq-note">'+(t.src==='card'?'اتحدّثت في بطاقاتك حسب إجابتك.':'سؤال بكرة جديد إن شاء الله.')+'</p>';
+    }else{
+      body=head+
+        '<div class="dq-q">'+esc(t.q)+'</div>'+
+        '<div class="dq-a" id="jwDailyA" hidden>'+esc(t.a)+'</div>'+
+        '<div class="dq-row" id="jwDailyRow1"><button class="primary" id="jwDailyShow">شوف الإجابة</button></div>'+
+        '<div class="dq-row" id="jwDailyRow2" hidden><button class="ok" id="jwDailyOk">عرفتها</button><button class="no" id="jwDailyNo">مش عرفت</button></div>'+
+        (t.src==='base'?'<div class="dq-row" style="margin-top:8px"><button id="jwDailyAdded">ضيفها لبطاقاتي</button></div>':'')+
+        '<p class="dq-note">'+(t.src==='card'?'السؤال ده من بطاقاتك، وإجابتك بتحدّد إمتى يرجعلك.':'دي أسئلة أساسيات مش من كتاب وزارة. تقدر تضيفها لبطاقاتك وتعدّل عليها.')+'</p>';
+    }
+    var p=profile();
+    var when='<div class="dq-set"><span>تنبيه السؤال:</span><select id="jwDailyHour">'+
+      [8,12,14,16,18,20,21].map(function(h){return '<option value="'+h+'"'+(h===c.hour?' selected':'')+'>'+h+':00</option>'}).join('')+
+      '</select><span>'+(p&&p.stage?esc(p.stage+(p.year?' · '+p.year:'')):'')+'</span></div>';
+    box.className=done?'done':'';
+    box.innerHTML=body+when;
+
+    var show=$('jwDailyShow'); if(show) show.onclick=function(){
+      var a=$('jwDailyA'); if(a) a.hidden=false;
+      var r1=$('jwDailyRow1'); if(r1) r1.hidden=true;
+      var r2=$('jwDailyRow2'); if(r2) r2.hidden=false;
+    };
+    var ok=$('jwDailyOk'); if(ok) ok.onclick=function(){answer('ok')};
+    var no=$('jwDailyNo'); if(no) no.onclick=function(){answer('no')};
+    var add=$('jwDailyAdded'); if(add) add.onclick=addToCards;
+    var sel=$('jwDailyHour'); if(sel) sel.onchange=function(){var cc=cfg();cc.hour=Number(sel.value)||16;setCfg(cc);try{window.jadwalyNotifyRefresh&&window.jadwalyNotifyRefresh()}catch(e){}};
+  }
+
+  /* التنبيه: بيمشي على نفس مفتاح إشعارات الموبايل بتاع التطبيق */
+  window.jadwalyDailyReminders=function(days){
+    var c=cfg();
+    if(!c.on) return [];
+    var t=readJSON(KEY,null);
+    var out=[], base=new Date(); base.setHours(0,0,0,0);
+    for(var i=0;i<(days||2);i++){
+      var d=new Date(base); d.setDate(d.getDate()+i);
+      var at=new Date(d); at.setHours(c.hour,0,0,0);
+      if(at.getTime()<Date.now()-25*60000) continue;
+      if(t&&t.d===dayKey(d.getTime())&&(t.ans==='ok'||t.ans==='no')) continue;
+      out.push({at:at,title:'سؤال اليوم مستنياك',body:'سؤال واحد بس'+(t&&t.sub?' في '+t.sub:'')+' · افتح بطاقات المراجعة',key:'dailyq|'+dayKey(d.getTime())});
+    }
+    return out;
+  };
+
+  function mount(){
+    var sec=document.getElementById('cards'); if(!sec) return;
+    if(document.getElementById('jwDailyQ')) return;
+    var box=document.createElement('div');
+    box.id='jwDailyQ';
+    var first=sec.querySelector('.wrap')||sec.firstElementChild||null;
+    if(first&&first.parentNode===sec) sec.insertBefore(box,first);
+    else sec.insertBefore(box,sec.firstChild);
+    render();
+  }
+  window.jadwalyDailyRender=render;
+
+  function boot(){ mount(); setTimeout(mount,400); setTimeout(render,900); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+</script>
+
 
 <script id="jw-notify-js">
 /* ================= إشعارات الموبايل (تكملة لنظام التطبيق، مش نسخة تانية) =================
@@ -8825,6 +9134,8 @@ function createRig(bear) {
       at=new Date(at.getTime()-taskLead*60000);
       out.push({at:at,title:'مهمة مستنياك: '+(t.title||''),body:(t.subject?t.subject+' · ':'')+'موعدها '+due,key:'task|'+(t.id||t.title)+'|'+due});
     });
+    if(window.jadwalyPrayerReminders){try{out=out.concat(window.jadwalyPrayerReminders(2))}catch(e){}}
+    if(window.jadwalyDailyReminders){try{out=out.concat(window.jadwalyDailyReminders(2))}catch(e){}}
     return out.filter(function(r){return r.at&&!isNaN(r.at.getTime())}).sort(function(a,b){return a.at-b.at});
   }
   window.jadwalyUpcomingReminders=function(d){return upcoming(d||8,true)};
@@ -9018,6 +9329,308 @@ function createRig(bear) {
     if(cb) cb.addEventListener('change',function(){setTimeout(tick,1200);setTimeout(scheduleExtras,1500)});
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+</script>
+
+
+<script id="jw-prayer-js">
+/* ================= مواقيت الصلاة =================
+   الحساب كله على الجهاز من إحداثيات المدينة (خوارزمية PrayTimes المعروفة)،
+   مفيش أي طلب إنترنت ومفيش صلاحية موقع. لو الشمس مش بتوصل لزاوية الفجر أو
+   العشاء في مدينة شمالية، بنكتب «—» بدل ما نخترع وقت.
+   الإعدادات في jadwaly_prayer (بتتزامن مع حساب الطالب زي باقي إعداداته). */
+(function(){
+  'use strict';
+  var KEY='jadwaly_prayer';
+  var METHODS={
+    egypt:{name:'الهيئة المصرية العامة للمساحة',fajr:19.5,isha:17.5},
+    mwl:{name:'رابطة العالم الإسلامي',fajr:18,isha:17},
+    umm:{name:'أم القرى (مكة المكرمة)',fajr:18.5,isha:'90'},
+    karachi:{name:'جامعة العلوم الإسلامية بكراتشي',fajr:18,isha:18},
+    isna:{name:'الجمعية الإسلامية لأمريكا الشمالية',fajr:15,isha:15},
+    dubai:{name:'دبي',fajr:18.2,isha:18.2},
+    turkey:{name:'تركيا (ديانت)',fajr:18,isha:17}
+  };
+  var PLACES=[
+    {id:'EG',tz:'Africa/Cairo',name:'مصر',cities:[
+      ['cairo','القاهرة',30.044,31.236],['giza','الجيزة',30.013,31.208],['alex','الإسكندرية',31.200,29.919],
+      ['zagazig','الزقازيق',30.588,31.502],['mansoura','المنصورة',31.041,31.379],['tanta','طنطا',30.789,31.000],
+      ['banha','بنها',30.466,31.184],['kafrelsheikh','كفر الشيخ',31.112,30.940],['damanhour','دمنهور',31.034,30.470],
+      ['shebin','شبين الكوم',30.556,31.010],['portsaid','بورسعيد',31.265,32.302],['ismailia','الإسماعيلية',30.596,32.271],
+      ['suez','السويس',29.966,32.549],['damietta','دمياط',31.417,31.814],['fayoum','الفيوم',29.308,30.842],
+      ['benisuef','بني سويف',29.074,31.098],['minya','المنيا',28.109,30.750],['asyut','أسيوط',27.181,31.184],
+      ['sohag','سوهاج',26.560,31.695],['qena','قنا',26.155,32.727],['luxor','الأقصر',25.687,32.640],
+      ['aswan','أسوان',24.089,32.900],['hurghada','الغردقة',27.257,33.812],['sharm','شرم الشيخ',27.916,34.330],
+      ['matrouh','مرسى مطروح',31.354,27.237],['arish','العريش',31.132,33.798],['october','6 أكتوبر',29.936,30.918]
+    ]},
+    {id:'SA',tz:'Asia/Riyadh',name:'السعودية',cities:[['makkah','مكة المكرمة',21.4225,39.8262],['madinah','المدينة المنورة',24.4686,39.6142],['riyadh','الرياض',24.7136,46.6753],['jeddah','جدة',21.4858,39.1925],['dammam','الدمام',26.4207,50.0888]]},
+    {id:'AE',tz:'Asia/Dubai',name:'الإمارات',cities:[['dubai','دبي',25.2048,55.2708],['abudhabi','أبوظبي',24.4539,54.3773],['sharjah','الشارقة',25.3463,55.4209]]},
+    {id:'KW',tz:'Asia/Kuwait',name:'الكويت',cities:[['kuwait','مدينة الكويت',29.3759,47.9774]]},
+    {id:'QA',tz:'Asia/Qatar',name:'قطر',cities:[['doha','الدوحة',25.2854,51.5310]]},
+    {id:'BH',tz:'Asia/Bahrain',name:'البحرين',cities:[['manama','المنامة',26.2285,50.5860]]},
+    {id:'OM',tz:'Asia/Muscat',name:'عُمان',cities:[['muscat','مسقط',23.5880,58.3829]]},
+    {id:'JO',tz:'Asia/Amman',name:'الأردن',cities:[['amman','عمّان',31.9539,35.9106]]},
+    {id:'PS',tz:'Asia/Gaza',name:'فلسطين',cities:[['quds','القدس',31.7683,35.2137],['gaza','غزة',31.5017,34.4668]]},
+    {id:'LB',tz:'Asia/Beirut',name:'لبنان',cities:[['beirut','بيروت',33.8938,35.5018]]},
+    {id:'SY',tz:'Asia/Damascus',name:'سوريا',cities:[['damascus','دمشق',33.5138,36.2765]]},
+    {id:'IQ',tz:'Asia/Baghdad',name:'العراق',cities:[['baghdad','بغداد',33.3152,44.3661]]},
+    {id:'LY',tz:'Africa/Tripoli',name:'ليبيا',cities:[['tripoli','طرابلس',32.8872,13.1913]]},
+    {id:'TN',tz:'Africa/Tunis',name:'تونس',cities:[['tunis','تونس',36.8065,10.1815]]},
+    {id:'DZ',tz:'Africa/Algiers',name:'الجزائر',cities:[['algiers','الجزائر',36.7538,3.0588]]},
+    {id:'MA',tz:'Africa/Casablanca',name:'المغرب',cities:[['rabat','الرباط',34.0209,-6.8416],['casablanca','الدار البيضاء',33.5731,-7.5898]]},
+    {id:'SD',tz:'Africa/Khartoum',name:'السودان',cities:[['khartoum','الخرطوم',15.5007,32.5599]]},
+    {id:'YE',tz:'Asia/Aden',name:'اليمن',cities:[['sanaa','صنعاء',15.3694,44.1910]]},
+    {id:'TR',tz:'Europe/Istanbul',name:'تركيا',cities:[['istanbul','إسطنبول',41.0082,28.9784]]},
+    {id:'GB',tz:'Europe/London',name:'بريطانيا',cities:[['london','لندن',51.5074,-0.1278]]},
+    {id:'DE',tz:'Europe/Berlin',name:'ألمانيا',cities:[['berlin','برلين',52.5200,13.4050]]},
+    {id:'FR',tz:'Europe/Paris',name:'فرنسا',cities:[['paris','باريس',48.8566,2.3522]]},
+    {id:'US',tz:'America/New_York',name:'أمريكا',cities:[['newyork','نيويورك',40.7128,-74.0060]]},
+    {id:'CA',tz:'America/Toronto',name:'كندا',cities:[['toronto','تورونتو',43.6532,-79.3832]]},
+    {id:'MY',tz:'Asia/Kuala_Lumpur',name:'ماليزيا',cities:[['kl','كوالالمبور',3.1390,101.6869]]},
+    {id:'ID',tz:'Asia/Jakarta',name:'إندونيسيا',cities:[['jakarta','جاكرتا',-6.2088,106.8456]]},
+    {id:'PK',tz:'Asia/Karachi',name:'باكستان',cities:[['karachi','كراتشي',24.8607,67.0011],['islamabad','إسلام آباد',33.6844,73.0479]]},
+    {id:'IN',tz:'Asia/Kolkata',name:'الهند',cities:[['delhi','دلهي',28.6139,77.2090]]}
+  ];
+
+  var D2R=Math.PI/180, R2D=180/Math.PI;
+  function dsin(d){return Math.sin(d*D2R)} function dcos(d){return Math.cos(d*D2R)}
+  function dtan(d){return Math.tan(d*D2R)} function darcsin(x){return Math.asin(x)*R2D}
+  function darccos(x){return Math.acos(x)*R2D} function darctan2(y,x){return Math.atan2(y,x)*R2D}
+  function darccot(x){return Math.atan(1/x)*R2D}
+  function fixAngle(a){a=a-360*Math.floor(a/360);return a<0?a+360:a}
+  function fixHour(a){a=a-24*Math.floor(a/24);return a<0?a+24:a}
+  function julian(y,m,d){
+    if(m<=2){y-=1;m+=12}
+    var A=Math.floor(y/100), B=2-A+Math.floor(A/4);
+    return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5;
+  }
+  function sunPos(jd){
+    var D=jd-2451545.0;
+    var g=fixAngle(357.529+0.98560028*D);
+    var q=fixAngle(280.459+0.98564736*D);
+    var L=fixAngle(q+1.915*dsin(g)+0.020*dsin(2*g));
+    var e=23.439-0.00000036*D;
+    var RA=darctan2(dcos(e)*dsin(L),dcos(L))/15;
+    return {decl:darcsin(dsin(e)*dsin(L)),eqt:q/15-fixHour(RA)};
+  }
+  function midDay(jd,t){return fixHour(12-sunPos(jd+t).eqt)}
+  function angleTime(jd,lat,angle,t,dir){
+    var d=sunPos(jd+t).decl;
+    var noon=midDay(jd,t);
+    var r=(-dsin(angle)-dsin(d)*dsin(lat))/(dcos(d)*dcos(lat));
+    if(r>1||r<-1) return NaN;
+    var h=darccos(r)/15;
+    return noon+(dir==='ccw'?-h:h);
+  }
+  function asrTime(jd,lat,factor,t){
+    var d=sunPos(jd+t).decl;
+    return angleTime(jd,lat,-darccot(factor+dtan(Math.abs(lat-d))),t,'cw');
+  }
+  /* ساعات UTC عشرية لليوم المطلوب */
+  function timesUTC(y,m,d,lat,lng,methodKey,asrFactor){
+    var M=METHODS[methodKey]||METHODS.egypt;
+    var jd=julian(y,m,d)-lng/(15*24);
+    var t=0.5;
+    var fajr=angleTime(jd,lat,M.fajr,t,'ccw');
+    var sunrise=angleTime(jd,lat,0.833,t,'ccw');
+    var asr=asrTime(jd,lat,asrFactor||1,t);
+    var sunset=angleTime(jd,lat,0.833,t,'cw');
+    var isha=(M.isha==='90')?sunset+1.5:angleTime(jd,lat,M.isha,t,'cw');
+    var dhuhr=midDay(jd,isFinite(fajr)?fajr:12);
+    for(var it=0;it<2;it++){
+      if(isFinite(fajr)){var f2=angleTime(jd,lat,M.fajr,(isFinite(fajr)?fajr:12)/24,'ccw');if(isFinite(f2))fajr=f2}
+      if(isFinite(sunrise)){var s2=angleTime(jd,lat,0.833,(isFinite(sunrise)?sunrise:12)/24,'ccw');if(isFinite(s2))sunrise=s2}
+      if(isFinite(asr)){var a2=asrTime(jd,lat,asrFactor||1,(isFinite(asr)?asr:15)/24);if(isFinite(a2))asr=a2}
+      if(isFinite(sunset)){var u2=angleTime(jd,lat,0.833,(isFinite(sunset)?sunset:18)/24,'cw');if(isFinite(u2))sunset=u2}
+      if(M.isha==='90'){isha=sunset+1.5}
+      else if(isFinite(isha)){var i2=angleTime(jd,lat,M.isha,(isFinite(isha)?isha:20)/24,'cw');if(isFinite(i2))isha=i2}
+      dhuhr=midDay(jd,(isFinite(fajr)?fajr:12)/24);
+    }
+    var adj=-lng/15;
+    return {fajr:fajr+adj,sunrise:sunrise+adj,dhuhr:dhuhr+adj,asr:asr+adj,maghrib:sunset+adj,isha:isha+adj};
+  }
+  function settings(){
+    var v=null;try{v=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+    if(!v||typeof v!=='object') return {country:'EG',city:'cairo',method:'egypt',asr:1,remind:false,lead:15,set:false};
+    if(!v.country)v.country='EG'; if(!v.city)v.city='cairo'; if(!v.method)v.method='egypt';
+    if(v.asr==null)v.asr=1; if(v.lead==null)v.lead=15;
+    return v;
+  }
+  function saveSettings(p){
+    var s=settings(); for(var k in p) if(p.hasOwnProperty(k)) s[k]=p[k];
+    s.set=true;
+    try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
+    try{window.jadwalyCloudScheduleSave&&window.jadwalyCloudScheduleSave()}catch(e){}
+    return s;
+  }
+  function cityOf(s){
+    for(var i=0;i<PLACES.length;i++){
+      if(PLACES[i].id!==s.country) continue;
+      for(var j=0;j<PLACES[i].cities.length;j++){
+        var c=PLACES[i].cities[j];
+        if(c[0]===s.city) return {country:PLACES[i].name,id:PLACES[i].id,name:c[1],lat:c[2],lng:c[3],tz:PLACES[i].tz};
+      }
+    }
+    var first=PLACES[0].cities[0];
+    return {country:PLACES[0].name,id:PLACES[0].id,name:first[1],lat:first[2],lng:first[3],tz:PLACES[0].tz};
+  }
+  /* أوقات اليوم كـ Date بالتوقيت المحلي للجهاز */
+  function dayTimes(date){
+    var s=settings(), c=cityOf(s);
+    var y=date.getFullYear(), m=date.getMonth()+1, d=date.getDate();
+    var u=timesUTC(y,m,d,c.lat,c.lng,s.method,Number(s.asr)||1);
+    var base=Date.UTC(y,m-1,d);
+    var out={city:c};
+    ['fajr','sunrise','dhuhr','asr','maghrib','isha'].forEach(function(k){
+      out[k]=isFinite(u[k])?new Date(base+u[k]*3600000):null;
+    });
+    return out;
+  }
+  window.jadwalyPrayerDay=dayTimes;
+
+  var NAMES={fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
+  var ORDER=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
+  var timer=null;
+  function $(id){return document.getElementById(id)}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  var curTz='';
+  function hhmm(dt){
+    if(!dt) return '—';
+    var h=dt.getHours(), m=dt.getMinutes();
+    if(curTz){
+      try{
+        var parts=new Intl.DateTimeFormat('en-GB',{timeZone:curTz,hour:'2-digit',minute:'2-digit',hour12:false}).format(dt).split(':');
+        h=Number(parts[0]); m=Number(parts[1]);
+      }catch(e){}
+    }
+    var am=h<12?'ص':'م', hh=h%12||12;
+    return hh+':'+(m<10?'0':'')+m+' '+am;
+  }
+  function tzOffsetMinutes(tz,dt){
+    if(!tz) return null;
+    try{
+      var p=new Intl.DateTimeFormat('en-GB',{timeZone:tz,timeZoneName:'longOffset'}).formatToParts(dt).filter(function(x){return x.type==='timeZoneName'})[0];
+      if(!p) return null;
+      var m=/GMT([+-])(\d{2}):(\d{2})/.exec(p.value);
+      if(!m) return 0;
+      return (m[1]==='-'?-1:1)*(Number(m[2])*60+Number(m[3]));
+    }catch(e){return null}
+  }
+  function untilText(ms){
+    if(ms<0) ms=0;
+    var mins=Math.floor(ms/60000), h=Math.floor(mins/60), m=mins%60;
+    if(h>0) return 'باقي '+h+' س و'+m+' د';
+    return 'باقي '+m+' دقيقة';
+  }
+  function nextPrayer(today,now){
+    for(var i=0;i<ORDER.length;i++){
+      var k=ORDER[i];
+      if(k==='sunrise') continue;
+      if(today[k]&&today[k].getTime()>now) return {key:k,at:today[k]};
+    }
+    var tmr=dayTimes(new Date(Date.now()+86400000));
+    if(tmr.fajr) return {key:'fajr',at:tmr.fajr,tomorrow:true};
+    return null;
+  }
+  function fillCountries(){
+    var s=settings(), sel=$('jwPrCountry');
+    if(!sel) return;
+    sel.innerHTML=PLACES.map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+'</option>'}).join('');
+    sel.value=s.country;
+    fillCities(s.city);
+  }
+  function fillCities(selected){
+    var s=settings(), sel=$('jwPrCity');
+    if(!sel) return;
+    var ctry=null;
+    for(var i=0;i<PLACES.length;i++) if(PLACES[i].id===$('jwPrCountry').value) ctry=PLACES[i];
+    if(!ctry) return;
+    sel.innerHTML=ctry.cities.map(function(c){return '<option value="'+c[0]+'">'+esc(c[1])+'</option>'}).join('');
+    sel.value=selected||ctry.cities[0][0];
+  }
+  function render(){
+    var s=settings();
+    var today=dayTimes(new Date());
+    curTz=today.city.tz||'';
+    var now=Date.now();
+    var nx=nextPrayer(today,now);
+    var cityEl=$('jwPrCityName'); if(cityEl) cityEl.textContent=today.city.name+' · '+today.city.country;
+    var dateEl=$('jwPrDate');
+    if(dateEl){
+      try{dateEl.textContent=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'}).format(new Date())}catch(e){dateEl.textContent=''}
+    }
+    var list=$('jwPrList');
+    if(list){
+      list.innerHTML=ORDER.map(function(k){
+        var isNext=nx&&nx.key===k&&!nx.tomorrow;
+        return '<li class="jw-pr-row'+(isNext?' now':'')+(k==='sunrise'?' sunrise':'')+'">'+
+          '<span class="jw-pr-name">'+NAMES[k]+'</span>'+
+          '<span class="jw-pr-time">'+hhmm(today[k])+'</span>'+
+          (isNext?'<span class="jw-pr-badge">اللي جاي</span>':'')+
+        '</li>';
+      }).join('');
+    }
+    var nn=$('jwPrNextName'), ni=$('jwPrNextIn');
+    if(nn) nn.textContent=nx?(NAMES[nx.key]+(nx.tomorrow?' (بكرة)':'')):'—';
+    if(ni) ni.textContent=nx?untilText(nx.at.getTime()-now):'—';
+    var note=$('jwPrNote');
+    if(note){
+      var missing=ORDER.filter(function(k){return !today[k]});
+      note.textContent=missing.length
+        ? 'الشمس في المدينة دي مش بتوصل لزاوية '+missing.map(function(k){return NAMES[k]}).join(' و')+' النهارده، فبنكتب «—» بدل ما نخترع وقت. جرّب طريقة حساب تانية من الإعدادات.'
+        : 'الحساب بيتم على جهازك من إحداثيات '+today.city.name+'، من غير إنترنت ومن غير صلاحية موقع. الأوقات بتوقيت المدينة نفسها.';
+    }
+    var mSel=$('jwPrMethod'), aSel=$('jwPrAsr'), rCb=$('jwPrRemind'), lSel=$('jwPrLead');
+    if(mSel){mSel.innerHTML=Object.keys(METHODS).map(function(k){return '<option value="'+k+'">'+esc(METHODS[k].name)+'</option>'}).join('');mSel.value=s.method}
+    if(aSel) aSel.value=String(Number(s.asr)||1);
+    if(rCb) rCb.checked=!!s.remind;
+    if(lSel) lSel.value=String(Number(s.lead)||15);
+    var cSel=$('jwPrCountry'); if(cSel&&cSel.value!==s.country) cSel.value=s.country;
+    var ctSel=$('jwPrCity'); if(ctSel&&ctSel.value!==s.city) ctSel.value=s.city;
+  }
+  function prayerReminders(days){
+    var s=settings();
+    if(!s.remind) return [];
+    var out=[], base=new Date(); base.setHours(0,0,0,0);
+    for(var i=0;i<(days||2);i++){
+      var d=new Date(base); d.setDate(d.getDate()+i);
+      var t=dayTimes(d);
+      ['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){
+        if(!t[k]) return;
+        var at=new Date(t[k].getTime()-(Number(s.lead)||15)*60000);
+        if(at.getTime()<Date.now()-25*60000) return;
+        out.push({at:at,title:'قرب أذان '+NAMES[k],body:'أذان '+NAMES[k]+' الساعة '+hhmm(t[k])+' · '+t.city.name,key:'prayer|'+k+'|'+d.toDateString()});
+      });
+    }
+    return out;
+  }
+  window.jadwalyPrayerReminders=prayerReminders;
+  function wire(){
+    var c=$('jwPrCountry');
+    if(c) c.onchange=function(){saveSettings({country:c.value,city:''});fillCities(null);render()};
+    var ct=$('jwPrCity');
+    if(ct) ct.onchange=function(){saveSettings({city:ct.value});render()};
+    var m=$('jwPrMethod');
+    if(m) m.onchange=function(){saveSettings({method:m.value});render()};
+    var a=$('jwPrAsr');
+    if(a) a.onchange=function(){saveSettings({asr:Number(a.value)});render()};
+    var r=$('jwPrRemind');
+    if(r) r.onchange=function(){
+      saveSettings({remind:!!r.checked});
+      if(r.checked&&('Notification' in window)&&Notification.permission==='default'){try{Notification.requestPermission()}catch(e){}}
+      render();
+    };
+    var l=$('jwPrLead');
+    if(l) l.onchange=function(){saveSettings({lead:Number(l.value)});render()};
+    if(timer) clearInterval(timer);
+    timer=setInterval(function(){
+      var sec=$('prayer');
+      if(sec&&sec.classList.contains('active')) render();
+    },20000);
+  }
+  function boot(){ fillCountries(); wire(); render(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  window.jadwalyPrayerRender=render;
 })();
 </script>
 
