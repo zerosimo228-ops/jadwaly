@@ -4186,14 +4186,21 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     }
     // No owner recorded yet (first sign-in on this device, or an app updated
     // from a build that did not record one). The device's work belongs to this
-    // account only when the account is still empty; an account that already has
-    // data is never fed another device's leftovers.
+    // account only when the account is still empty AND this device has never
+    // synced anything: a device that has synced once is holding some account's
+    // data, and a new account must not be fed it.
     var serverHasData = false;
     try {
       var probe = await api('/data', { method: 'GET' });
-      serverHasData = !!(probe && probe.records && Object.keys(probe.records).length);
+      // Device flags are not the student's work; an account holding only those
+      // is still an empty account.
+      serverHasData = !!(probe && probe.records && Object.keys(probe.records).filter(function (k) {
+        return DEVICE_KEYS.indexOf(k) < 0 && k !== OWNER_KEY && k !== BACKUP_KEY;
+      }).length);
     } catch (e) { serverHasData = false; }
-    if (serverHasData && studyKeys().length) archiveLocal('account_not_empty');
+    var everSynced = false;
+    try { everSynced = Object.keys(readJSON(TS_KEY, {})).length > 0; } catch (e) { everSynced = false; }
+    if ((serverHasData || everSynced) && studyKeys().length) archiveLocal('account_not_empty');
     setOwner(s.user_id);
   }
 
