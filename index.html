@@ -3121,5 +3121,13 @@ body[data-zg="celebrate"] .jw-hero-bear img{animation:zgPop 1s ease-out 2}
 }
 </style>
 
+<style id="jw2-week-desktop">
+/* desktop week card: one line per day, chips hugging the day label, card sized to its content */
+@media(min-width:901px){
+  .panel:has(#weekGrid){width:max-content!important;max-width:100%!important;justify-self:start!important}
+  .week .day{gap:14px!important}
+  .week .day-lessons{flex:0 1 auto!important;justify-content:flex-start!important}
+}
+</style>
 </body>
 </html>
