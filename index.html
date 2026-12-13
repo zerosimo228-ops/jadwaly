@@ -775,6 +775,18 @@ button.secondary.wide, .panel-head .secondary{min-height:38px!important;padding:
 .jw-dl-chip b{color:#fff!important;font-weight:800}
 .jw-dl-cta{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(100deg,#c6bcff,#eeeaff);color:#221d4f!important;text-decoration:none;box-shadow:0 10px 26px #05071a33;min-height:56px}
 .jw-dl-cta svg{width:24px;height:24px;flex:0 0 24px;color:#3a2fa0}
+.jw-dl-pc{margin-top:14px;padding:14px 15px;border-radius:16px;border:1.5px dashed #cdc4f5;background:#f7f4ff}
+.jw-dl-pc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.jw-dl-pc-head b{font-size:14px;color:#2a2350}
+.jw-dl-pc-chip{font-size:10.5px;font-weight:800;color:#4a3bd0;background:#e7e1ff;border-radius:9px;padding:4px 8px;white-space:nowrap}
+.jw-dl-pc p{margin:7px 0 0;font-size:11.5px;line-height:1.85;color:#5a5480}
+.jw-dl-pc-btn{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:10px 14px;border-radius:12px;background:#fff;border:1.5px solid #cdc4f5;color:#3f2f8f!important;font-size:12.5px;font-weight:800;text-decoration:none}
+.jw-dl-pc-btn:hover{background:#efeaff}
+body.dark .jw-dl-pc{background:#1b1f3a;border-color:#3a3f68}
+body.dark .jw-dl-pc-head b{color:#eceefb}
+body.dark .jw-dl-pc-chip{background:#2a2a52;color:#c3bcff}
+body.dark .jw-dl-pc p{color:#a2a7c2}
+body.dark .jw-dl-pc-btn{background:#20244a;border-color:#3a3f68;color:#d8d2ff!important}
 .jw-dl-cta b{display:block;font-size:15px;font-weight:800;color:#221d4f!important}
 /* dark mode: the download CTA keeps dark ink on its light gradient */
 body.dark .jw-dl-cta{color:#221d4f!important}
@@ -1074,7 +1086,7 @@ body.dark .jw-dl-cta svg{color:#3a2fa0!important}
       <div class="settings-grid">
         <div class="settings-option"><div><b>حفظ البيانات</b><small>تُحفظ بياناتك محليًا تلقائيًا على هذا الجهاز.</small></div><span class="pill">تلقائي</span></div>
         <div class="settings-option"><div><b>إعادة تحميل التطبيق</b><small>استخدمها بعد تحديث ملفات التطبيق.</small></div><button class="secondary" type="button" id="reloadAppBtn">إعادة تحميل</button></div>
-        <div class="settings-option"><div><b>إصدار التطبيق</b><small>جدولي بلس</small></div><span class="pill" data-app-version>2.5</span></div>
+        <div class="settings-option"><div><b>إصدار التطبيق</b><small>جدولي بلس</small></div><span class="pill" data-app-version>2.6</span></div>
       </div>
     </div>
   </section>
@@ -1088,7 +1100,7 @@ body.dark .jw-dl-cta svg{color:#3a2fa0!important}
       </div>
     </div>
     <div class="jw-dl-chips">
-      <span class="jw-dl-chip">الإصدار <b data-app-version>2.5</b></span>
+      <span class="jw-dl-chip">الإصدار <b data-app-version>2.6</b></span>
       <span class="jw-dl-chip">≈ 5 ميجابايت</span>
       <span class="jw-dl-chip">أندرويد 5.1 وأحدث</span>
     </div>
@@ -1096,7 +1108,7 @@ body.dark .jw-dl-cta svg{color:#3a2fa0!important}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M7.5 10 12 14.5 16.5 10"/><path d="M4.5 19.5h15"/></svg>
       <span><b>تحميل التطبيق</b><small>ملف APK · آخر إصدار</small></span>
     </a>
-    <div class="jw-dl-alt" id="downloadStandaloneRow" style="display:none"><a href="download.html" target="_blank" rel="noopener noreferrer">افتح صفحة التحميل المستقلة ↗</a></div>
+    <div class="jw-dl-pc" id="downloadStandaloneRow"><div class="jw-dl-pc-head"><b>عايزها على الكمبيوتر؟</b><span class="jw-dl-pc-chip">ويندوز 10 و 11 · ZIP · 147 ميجا</span></div><p>نسخة الويندوز موجودة في صفحة التحميل المستقلة. افتح الصفحة من الكمبيوتر، وهتلاقي زر تحميل النسخة وخطوات التثبيت.</p><a class="jw-dl-pc-btn" href="download.html" target="_blank" rel="noopener noreferrer">افتح صفحة التحميل للكمبيوتر ↗</a></div>
   </div>
   <div class="jw-dl-feats">
     <div class="jw-dl-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h9.5a3.5 3.5 0 0 0 .4-6.98A5 5 0 0 0 7.3 10.2 4.15 4.15 0 0 0 7 18.5z"/></svg></i><b>مزامنة</b><small>بياناتك مع حسابك</small></div>
@@ -2481,13 +2493,13 @@ $('reloadAppBtn')?.addEventListener('click',()=>location.reload());
 </script>
 <script>
 (()=>{
- const VERSION='2.5';
+ const VERSION='2.6';
  document.querySelectorAll('[data-app-version]').forEach(el=>{el.textContent=VERSION});
  const hint=document.getElementById('downloadHint');
  if(hint)hint.dataset.version=VERSION;
  const nativeApp=!!(window.Capacitor||location.protocol==='file:'||location.protocol==='capacitor:');
  const standalone=document.getElementById('downloadStandaloneRow');
- if(standalone&&!nativeApp)standalone.style.display='';
+ if(standalone)standalone.style.display='';
 })();
 </script>
 
