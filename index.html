@@ -2858,7 +2858,7 @@ body[data-zg="celebrate"] .jw-hero-bear img{animation:zgPop 1s ease-out 2}
   setTimeout(refreshHome,600);
 
   /* ============ 5. onboarding ============ */
-  function onboard(){
+  function onboard(){ return; /* replaced by the first-run flow */
     if(localStorage.getItem('jadwaly_onboard_v2')==='1') return;
     if(doc.getElementById('jwOnboard')) return;
     var wel=doc.getElementById('welcomeScreen');
@@ -3833,5 +3833,332 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
     </details>
   </div>
 </section>
+<script id="jw-first-run">
+// Jadwaly Plus — first-run flow (replaces the old three onboarding slides).
+// One card, four frames, no account, nothing leaves the device.
+(function () {
+  var FLAG = 'jadwaly_flow_v1';
+  var PROFILE = 'jadwaly_profile';
+  try {
+    if (localStorage.getItem(FLAG) === '1') return;
+  } catch (e) {
+    return;
+  }
+  if (document.getElementById('jwFlow')) return;
+
+  var CSS =
+    '#jwFlow{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:26px 18px;' +
+    'font-family:Tajawal,Tahoma,Arial,sans-serif;background:#070B16;overflow:hidden;direction:rtl}' +
+    '#jwFlow::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:' +
+    'radial-gradient(78% 52% at 50% -6%,#2A3A78 0%,rgba(42,58,120,0) 62%),' +
+    'radial-gradient(60% 45% at 8% 104%,#2B1F5C 0%,rgba(43,31,92,0) 70%),' +
+    'radial-gradient(45% 40% at 96% 88%,#10254A 0%,rgba(16,37,74,0) 70%),' +
+    'linear-gradient(180deg,#080C18 0%,#0B1024 48%,#0A0A1A 100%)}' +
+    '#jwFlow .fw-shell{position:relative;z-index:2;width:100%;max-width:400px}' +
+    '#jwFlow .fw-brand{display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:18px}' +
+    '#jwFlow .fw-brand i{width:5px;height:5px;border-radius:50%;background:#5B68D8;box-shadow:0 0 12px #5B68D8}' +
+    '#jwFlow .fw-brand span{font-size:11.5px;font-weight:700;letter-spacing:.2em;color:#7E88B4}' +
+    '#jwFlow .fw-card{position:relative;background:#fff;border-radius:28px;padding:30px 24px 24px;color:#0E1226;' +
+    'box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(255,255,255,.14),0 70px 120px -50px rgba(2,5,18,.95),0 30px 60px -40px rgba(20,30,80,.65)}' +
+    '#jwFlow .fw-steps{display:flex;gap:6px;justify-content:center;margin:0 0 16px}' +
+    '#jwFlow .fw-steps i{width:22px;height:3px;border-radius:99px;background:#E3E5F0;display:block}' +
+    '#jwFlow .fw-steps i.on{background:#2F3BD6}#jwFlow .fw-steps i.done{background:#B9BEF3}' +
+    '#jwFlow .fw-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.14em;color:#8890B0;margin-bottom:11px}' +
+    '#jwFlow .fw-eyebrow b{color:#2F3BD6;font-weight:800}' +
+    '#jwFlow h2{font-size:28px;line-height:1.28;font-weight:800;letter-spacing:-.5px;color:#0B0F22;margin:0 0 10px}' +
+    '#jwFlow .fw-sub{font-size:13.5px;line-height:1.9;color:#6C7294;margin:0 0 22px;max-width:32ch}' +
+    '#jwFlow .fw-field{margin-bottom:14px}' +
+    '#jwFlow .fw-field label{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#6C7294;margin:0 2px 7px}' +
+    '#jwFlow .fw-field label em{font-style:normal;color:#A7ADC6;font-size:10px}' +
+    '#jwFlow .fw-box{min-height:52px;border-radius:15px;border:1px solid #E6E8F3;background:#FAFAFE;display:flex;align-items:center;padding:0 15px}' +
+    '#jwFlow .fw-box input{flex:1;min-width:0;border:0;background:transparent;font-family:inherit;font-size:14px;color:#242A44;' +
+    'direction:rtl;text-align:right;outline:none;height:50px}' +
+    '#jwFlow .fw-box input::placeholder{color:#A7ADC6;text-align:right;direction:rtl}' +
+    '#jwFlow .fw-chips{display:flex;flex-wrap:wrap;gap:8px}' +
+    '#jwFlow .fw-chip{font-family:inherit;font-size:12px;font-weight:700;color:#4A5070;background:#F5F6FC;border:1px solid #E6E8F3;' +
+    'border-radius:11px;padding:9px 13px;cursor:pointer}' +
+    '#jwFlow .fw-chip.on{background:#EDEEFE;border-color:#C3C7F7;color:#2430B8}' +
+    '#jwFlow .fw-choices{display:grid;gap:9px;margin-bottom:4px}' +
+    '#jwFlow .fw-choice{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid #E6E8F3;border-radius:15px;' +
+    'background:#FBFBFE;cursor:pointer;font-family:inherit;text-align:right;width:100%}' +
+    '#jwFlow .fw-choice .ico{width:34px;height:34px;border-radius:11px;background:#F0F1F8;display:grid;place-items:center;font-size:15px;flex:0 0 auto;color:#5A608A}' +
+    '#jwFlow .fw-choice .t{flex:1;min-width:0}' +
+    '#jwFlow .fw-choice .t b{display:block;font-size:13px;font-weight:800;color:#171C33}' +
+    '#jwFlow .fw-choice .t small{display:block;font-size:11px;color:#8288A8;margin-top:3px}' +
+    '#jwFlow .fw-choice .mark{width:19px;height:19px;border-radius:50%;border:1.6px solid #D6D9E8;flex:0 0 auto}' +
+    '#jwFlow .fw-choice.on{border-color:#B9BEF3;background:#F7F8FF;box-shadow:0 10px 24px -18px rgba(47,59,214,.9)}' +
+    '#jwFlow .fw-choice.on .ico{background:#EDEEFE;color:#2430B8}' +
+    '#jwFlow .fw-choice.on .mark{border-color:#2F3BD6;background:#2F3BD6;box-shadow:0 0 0 3px rgba(47,59,214,.14) inset}' +
+    '#jwFlow .fw-primary{width:100%;height:52px;border:0;border-radius:15px;margin-top:8px;font-family:inherit;font-size:15px;font-weight:700;' +
+    'background:linear-gradient(180deg,#3A46E2 0%,#2F3BD6 100%);color:#fff;' +
+    'box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 14px 26px -18px rgba(47,59,214,.55);cursor:pointer}' +
+    '#jwFlow .fw-divider{height:1px;background:linear-gradient(90deg,rgba(231,232,242,0),#E7E8F2 18%,#E7E8F2 82%,rgba(231,232,242,0));margin:18px 0 2px}' +
+    '#jwFlow .fw-quiet{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px}' +
+    '#jwFlow .fw-quiet button{background:none;border:0;font-family:inherit;font-size:12.5px;font-weight:700;color:#5A608A;padding:8px 0;cursor:pointer}' +
+    '#jwFlow .fw-summary{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}' +
+    '#jwFlow .fw-summary span{font-size:11.5px;font-weight:700;color:#3A4160;background:#F4F6FF;border-radius:10px;padding:8px 11px}' +
+    '#jwFlow .fw-state{display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 12px;border-radius:12px;background:#F4F6FF;font-size:11.5px;color:#3A4160}' +
+    '#jwFlow .fw-state .dot{width:7px;height:7px;border-radius:50%;background:#1F9D62;box-shadow:0 0 0 3px rgba(31,157,98,.16);flex:0 0 auto}' +
+    '#jwFlow .fw-state b{font-weight:800;color:#1B7F51}' +
+    '#jwFlow .fw-foot{margin-top:18px;text-align:center;font-size:10.5px;line-height:1.9;color:#5A6390}' +
+    '@media(min-width:760px){#jwFlow .fw-shell{max-width:470px}#jwFlow .fw-card{padding:42px 38px 34px;border-radius:30px}' +
+    '#jwFlow h2{font-size:33px;letter-spacing:-.7px}#jwFlow .fw-sub{font-size:14px}}';
+
+  var style = document.createElement('style');
+  style.id = 'jwFlowCss';
+  style.textContent = CSS;
+  document.head.appendChild(style);
+
+  var root = document.createElement('div');
+  root.id = 'jwFlow';
+  root.setAttribute('role', 'dialog');
+  root.setAttribute('aria-modal', 'true');
+  root.setAttribute('aria-label', 'بداية استخدام جدولي بلس');
+  document.body.appendChild(root);
+
+  // nothing behind the flow may scroll while it is open
+  var prevHtmlOverflow = document.documentElement.style.overflow;
+  var prevBodyOverflow = document.body.style.overflow;
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+
+  var state = { step: 0, mode: 'new', name: '', system: 'عام', year: 'تانية ثانوي' };
+  var systems = ['عام', 'أزهري', 'خاص'];
+  var years = ['أولى ثانوي', 'تانية ثانوي', 'تالتة ثانوي'];
+
+  function stepsHtml() {
+    var d = state.step;
+    return (
+      '<div class="fw-steps">' +
+      [0, 1, 2].map(function (i) {
+        var cls = i < d ? 'done' : i === d ? 'on' : '';
+        return '<i class="' + cls + '"></i>';
+      }).join('') +
+      '</div>'
+    );
+  }
+
+  function chips(list, active, kind) {
+    return list.map(function (v) {
+      return '<button type="button" class="fw-chip' + (v === active ? ' on' : '') + '" data-' + kind + '="' + v + '">' + v + '</button>';
+    }).join('');
+  }
+
+  function screen() {
+    var s = state.step;
+    if (s === 0) {
+      return (
+        stepsHtml() +
+        '<div class="fw-eyebrow"><b>١</b> من ٣</div>' +
+        '<h2>جدولك بيبدأ من هنا</h2>' +
+        '<p class="fw-sub">دروسك ومهامك وامتحاناتك في مكان واحد، ويفتح من غير إنترنت.</p>' +
+        '<div class="fw-choices">' +
+        '<button type="button" class="fw-choice' + (state.mode === 'new' ? ' on' : '') + '" data-mode="new">' +
+        '<div class="ico">✦</div><div class="t"><b>أول مرة أستخدم جدولي</b><small>نظّم جدولك في دقيقتين</small></div><span class="mark"></span></button>' +
+        '<button type="button" class="fw-choice' + (state.mode === 'restore' ? ' on' : '') + '" data-mode="restore">' +
+        '<div class="ico">⤓</div><div class="t"><b>عندي نسخة احتياطية</b><small>استرجع بياناتك من ملف</small></div><span class="mark"></span></button>' +
+        '</div>' +
+        '<button type="button" class="fw-primary" data-go="next">' + (state.mode === 'restore' ? 'اختار ملف النسخة' : 'يلا نبدأ') + '</button>' +
+        '<div class="fw-divider"></div>' +
+        '<div class="fw-quiet"><button type="button" data-go="skip">مش عايز أظبط دلوقتي</button>' +
+        '<button type="button" data-go="sync">إعداد المزامنة</button></div>' +
+        '<div class="fw-foot">مفيش حساب ولا تسجيل. بياناتك على جهازك.</div>'
+      );
+    }
+    if (s === 1) {
+      return (
+        stepsHtml() +
+        '<div class="fw-eyebrow"><b>٢</b> من ٣</div>' +
+        '<h2>نعرّف بيك</h2>' +
+        '<p class="fw-sub">سؤالين بس، عشان نظبّط الجدول على سنتك ونظامك.</p>' +
+        '<div class="fw-field"><label>اسمك <em>اختياري</em></label>' +
+        '<div class="fw-box"><input id="fwName" type="text" placeholder="اكتب اسمك" value="' + (state.name || '').replace(/"/g, '&quot;') + '" maxlength="40"></div></div>' +
+        '<div class="fw-field"><label>النظام التعليمي</label><div class="fw-chips">' + chips(systems, state.system, 'system') + '</div></div>' +
+        '<div class="fw-field"><label>السنة الدراسية</label><div class="fw-chips">' + chips(years, state.year, 'year') + '</div></div>' +
+        '<button type="button" class="fw-primary" data-go="next">التالي</button>' +
+        '<div class="fw-divider"></div>' +
+        '<div class="fw-quiet"><button type="button" data-go="back">رجوع</button><button type="button" data-go="skip">تخطي</button></div>'
+      );
+    }
+    if (s === 2) {
+      return (
+        stepsHtml() +
+        '<div class="fw-eyebrow"><b>٣</b> من ٣</div>' +
+        '<h2>أول جدول</h2>' +
+        '<p class="fw-sub">اختار نقطة البداية، وتقدر تغيّرها في أي وقت.</p>' +
+        '<div class="fw-choices">' +
+        '<button type="button" class="fw-choice' + (state.start === 'template' ? ' on' : '') + '" data-start="template">' +
+        '<div class="ico">▦</div><div class="t"><b>قالب أسبوعي جاهز</b><small>أبدأ من تصميم جاهز وأعدّله</small></div><span class="mark"></span></button>' +
+        '<button type="button" class="fw-choice' + (state.start === 'blank' ? ' on' : '') + '" data-start="blank">' +
+        '<div class="ico">＋</div><div class="t"><b>أبدأ من الصفر</b><small>أضيف حصصي بنفسي</small></div><span class="mark"></span></button>' +
+        '<button type="button" class="fw-choice' + (state.start === 'print' ? ' on' : '') + '" data-start="print">' +
+        '<div class="ico">🖨</div><div class="t"><b>أطبع جدولي الأول</b><small>أظبطه على الورق وأكتبه بإيدي</small></div><span class="mark"></span></button>' +
+        '</div>' +
+        '<button type="button" class="fw-primary" data-go="next">كمّل</button>' +
+        '<div class="fw-divider"></div>' +
+        '<div class="fw-quiet"><button type="button" data-go="back">رجوع</button><button type="button" data-go="skip">تخطي</button></div>'
+      );
+    }
+    return (
+      stepsHtml() +
+      '<div class="fw-eyebrow"><b>✓</b> خلاص</div>' +
+      '<h2>جدولك جاهز</h2>' +
+      '<p class="fw-sub">افتح دروسك وضيف أول حصة، وبعدها المهام والامتحانات هتلاقيها مستنياك.</p>' +
+      '<div class="fw-summary"><span>حفظ تلقائي</span><span>من غير إنترنت</span><span>' + (state.system || 'عام') + '</span></div>' +
+      '<button type="button" class="fw-primary" data-go="finish">افتح جدولي</button>' +
+      '<div class="fw-state"><span class="dot"></span><span><b>حفظ تلقائي</b> · على جهازك، من غير إنترنت</span></div>' +
+      '<div class="fw-divider"></div>' +
+      '<div class="fw-quiet"><button type="button" data-go="back">رجوع</button><button type="button" data-go="sync">إعداد المزامنة</button></div>' +
+      '<div class="fw-foot">المزامنة بين الأجهزة اختيارية من الإعدادات.</div>'
+    );
+  }
+
+  function paint() {
+    root.innerHTML =
+      '<div class="fw-shell"><div class="fw-brand"><i></i><span>جدولي بلس</span></div>' +
+      '<div class="fw-card">' + screen() + '</div></div>';
+  }
+
+  function saveProfile() {
+    try {
+      localStorage.setItem(PROFILE, JSON.stringify({ name: state.name || '', system: state.system || '', year: state.year || '' }));
+    } catch (e) {}
+  }
+
+  function finish(goSync) {
+    saveProfile();
+    try {
+      localStorage.setItem(FLAG, '1');
+      localStorage.setItem('jadwaly_onboard_v2', '1');
+    } catch (e) {}
+    document.documentElement.style.overflow = prevHtmlOverflow;
+    document.body.style.overflow = prevBodyOverflow;
+    root.style.transition = 'opacity .28s ease';
+    root.style.opacity = '0';
+    setTimeout(function () {
+      if (root.parentNode) root.parentNode.removeChild(root);
+    }, 300);
+    var enter = document.getElementById('enterApp');
+    if (enter) enter.click();
+    var welcome = document.getElementById('welcomeScreen');
+    if (welcome) {
+      welcome.hidden = true;
+      welcome.classList.remove('show');
+    }
+    if (goSync) {
+      setTimeout(function () {
+        var open = document.getElementById('jadwalyCloudOpen');
+        if (open) open.click();
+      }, 420);
+      return;
+    }
+    var target = state.start === 'print' ? 'printStudioPage' : 'lessons';
+    setTimeout(function () {
+      var tab = document.querySelector('[data-tab="' + target + '"]');
+      if (tab) tab.click();
+    }, 380);
+  }
+
+  root.addEventListener('click', function (e) {
+    var t = e.target;
+    var go = t.closest('[data-go]');
+    if (go) {
+      var action = go.getAttribute('data-go');
+      if (action === 'next') {
+        if (state.step === 0 && state.mode === 'restore') {
+          var input = document.getElementById('importBackup');
+          finish(false);
+          if (input) setTimeout(function () { input.click(); }, 420);
+          return;
+        }
+        if (state.step < 3) {
+          state.step++;
+          paint();
+        }
+        return;
+      }
+      if (action === 'back') {
+        if (state.step > 0) {
+          state.step--;
+          paint();
+        }
+        return;
+      }
+      if (action === 'skip') {
+        finish(false);
+        return;
+      }
+      if (action === 'sync') {
+        finish(true);
+        return;
+      }
+      if (action === 'finish') {
+        finish(false);
+        return;
+      }
+    }
+    var mode = t.closest('[data-mode]');
+    if (mode) {
+      state.mode = mode.getAttribute('data-mode');
+      paint();
+      return;
+    }
+    var chipSystem = t.closest('[data-system]');
+    if (chipSystem) {
+      state.system = chipSystem.getAttribute('data-system');
+      saveProfile();
+      paint();
+      return;
+    }
+    var chipYear = t.closest('[data-year]');
+    if (chipYear) {
+      state.year = chipYear.getAttribute('data-year');
+      saveProfile();
+      paint();
+      return;
+    }
+    var start = t.closest('[data-start]');
+    if (start) {
+      state.start = start.getAttribute('data-start');
+      paint();
+    }
+  });
+
+  root.addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'fwName') {
+      state.name = e.target.value;
+      saveProfile();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.getElementById('jwFlow')) finish(false);
+  });
+
+  paint();
+})();
+
+</script>
+
+<style id="jw-sync-skin">
+#jwSyncBackdrop{background:rgba(7,11,22,.82)!important;backdrop-filter:blur(6px)}
+#jadwalyCloudPanel{border-radius:28px!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 70px 120px -50px rgba(2,5,18,.95)!important;background:#fff!important}
+#jadwalyCloudPanel .cloud-head{background:#fff!important;padding:28px 26px 0!important;display:block!important;color:#0E1226!important}
+#jadwalyCloudPanel .cloud-head .cloud-avatar{display:none!important}
+#jadwalyCloudPanel .cloud-head h3{font-size:26px!important;font-weight:800!important;letter-spacing:-.5px!important;color:#0B0F22!important;margin:0 0 9px!important;line-height:1.28!important}
+#jadwalyCloudPanel .cloud-head h3::before{content:"المزامنة السحابية";display:block;font-size:11px;font-weight:700;letter-spacing:.14em;color:#8890B0;margin-bottom:10px}
+#jadwalyCloudPanel .cloud-head h3{font-size:0!important}
+#jadwalyCloudPanel .cloud-head h3::after{content:"بياناتك معاك في كل جهاز";font-size:26px;font-weight:800;letter-spacing:-.5px;color:#0B0F22;line-height:1.3}
+#jadwalyCloudPanel .cloud-head p{font-size:13px!important;line-height:1.85!important;color:#6C7294!important;margin:9px 0 0!important}
+#jadwalyCloudPanel .jw-sync-close{position:absolute!important;top:16px!important;left:16px!important;background:#F0F1F8!important;border:0!important;color:#5A608A!important;border-radius:11px!important;width:32px!important;height:32px!important;font-size:13px!important}
+#jadwalyCloudPanel .cloud-body{padding:22px 26px 26px!important}
+#jadwalyCloudPanel .cloud-field>label{font-size:11px!important;font-weight:700!important;color:#6C7294!important;margin:0 2px 7px!important}
+#jadwalyCloudPanel .cloud-field input{border-radius:15px!important;border:1px solid #E6E8F3!important;background:#FAFAFE!important;min-height:52px!important;font-size:12.5px!important;color:#242A44!important}
+#jadwalyCloudPanel button.action{background:linear-gradient(180deg,#3A46E2,#2F3BD6)!important;border-radius:15px!important;height:52px!important;font-size:15px!important;font-weight:700!important;box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 14px 26px -18px rgba(47,59,214,.55)!important}
+#jadwalyCloudPanel button.action.alt{background:#F4F5FB!important;color:#4A5070!important;box-shadow:none!important;font-weight:700!important}
+#jadwalyCloudPanel #jadwalyCloudStatus{background:#F4F6FF!important;border-radius:12px!important;padding:10px 12px!important;color:#3A4160!important;font-size:11.5px!important}
+#jadwalyCloudPanel .cloud-note{font-size:10.5px!important;line-height:1.85!important;color:#8B90AC!important}
+#jadwalyCloudPanel .jw-sync-legacy summary{font-size:12px!important;color:#5A608A!important}
+</style>
 </body>
 </html>
