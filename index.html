@@ -2313,13 +2313,14 @@ $('reloadAppBtn')?.addEventListener('click',()=>location.reload());
    return Math.round(bottom-bh());};
  const place=(x,y)=>{const yy=(vw()<=650?laneY():y);b.style.setProperty('left',Math.round(x)+'px','important');b.style.setProperty('top',yy+'px','important');b.style.setProperty('right','auto','important');b.style.setProperty('bottom','auto','important')};
  const rect=()=>b.getBoundingClientRect();
- const keepVisible=Math.min(30,Math.round(bw()*0.42));
- const clampX=x=>Math.min(Math.max(x,-(bw()-keepVisible)),vw()-keepVisible);
+ const peekVisible=()=>Math.max(26,Math.round(bw()*0.62));
+ const peekX=side=>side==='right'?(vw()-peekVisible()):(-(bw()-peekVisible()));
+ const clampX=x=>Math.min(Math.max(x,peekX('left')),peekX('right'));
  const clampY=y=>{if(vw()<=650)return laneY();return Math.min(Math.max(y,0),vh()-bh())};
  const isPeek=()=>b.classList.contains('peek-right')||b.classList.contains('peek-left');
  const clearPeek=()=>b.classList.remove('peek-right','peek-left');
- function persist(){const r=rect();try{localStorage.setItem(POS_KEY,JSON.stringify({x:r.left,y:r.top,peek:b.classList.contains('peek-right')?'right':b.classList.contains('peek-left')?'left':''}))}catch(e){}}
- function applyPeek(side){clearPeek();b.classList.add(side==='right'?'peek-right':'peek-left');place(side==='right'?vw()-keepVisible:-(bw()-keepVisible),clampY(rect().top));persist()}
+ function persist(){if(!b.offsetWidth)return;const r=rect();try{localStorage.setItem(POS_KEY,JSON.stringify({x:r.left,y:r.top,peek:b.classList.contains('peek-right')?'right':b.classList.contains('peek-left')?'left':''}))}catch(e){}}
+ function applyPeek(side){clearPeek();b.classList.add(side==='right'?'peek-right':'peek-left');place(peekX(side),laneY());persist()}
  function goHome(){clearPeek();const h=homePos();place(h.x,h.y);persist()}
  function showTip(){bubble.textContent=tips[Math.floor(Math.random()*tips.length)];b.classList.remove('wave');void b.offsetWidth;b.classList.add('wave','show-message');clearTimeout(b._hide);b._hide=setTimeout(()=>b.classList.remove('show-message','wave'),4200)}
  function settle(){const r=rect();
@@ -2356,21 +2357,24 @@ $('reloadAppBtn')?.addEventListener('click',()=>location.reload());
    if(isPeek()){goHome();return}
    showTip();
  });
- addEventListener('resize',()=>{
+ function relayout(){
    if(b.classList.contains('mascot-hidden'))return;
-   if(b.classList.contains('peek-right')){place(vw()-bw(),clampY(rect().top));return}
-   if(b.classList.contains('peek-left')){place(0,clampY(rect().top));return}
-   const r=rect();place(clampX(r.left),clampY(r.top));persist();
- });
+   if(!b.offsetWidth)return;            // hidden (home tab) - nothing to measure yet
+   if(b.classList.contains('peek-right')){place(peekX('right'),laneY());return}
+   if(b.classList.contains('peek-left')){place(peekX('left'),laneY());return}
+   const r=rect();place(clampX(r.left),clampY(r.top));
+ }
+ addEventListener('resize',()=>{relayout();persist()});
+ addEventListener('load',relayout); setTimeout(relayout,200); setTimeout(relayout,700); setTimeout(relayout,1500);
+ // the bear is hidden on home; re-place the moment it becomes visible again
+ try{new MutationObserver(relayout).observe(document.body,{attributes:true,attributeFilter:['class']})}catch(e){}
+ setInterval(relayout,1200);
  // restore last place
  try{
    const saved=JSON.parse(localStorage.getItem(POS_KEY)||'null');
-   if(saved&&saved.peek==='right'){place(vw()-bw(),clampY(Number(saved.y)||0))}
-   else if(saved&&saved.peek==='left'){place(0,clampY(Number(saved.y)||0))}
+   if(saved&&(saved.peek==='right'||saved.peek==='left')){applyPeek(saved.peek)}
    else if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y)){place(clampX(saved.x),clampY(saved.y))}
    else{const h=homePos();place(h.x,h.y)}
-   if(saved&&saved.peek==='right')b.classList.add('peek-right');
-   if(saved&&saved.peek==='left')b.classList.add('peek-left');
  }catch(e){const h=homePos();place(h.x,h.y)}
  // hidden state
  let hidden=false;
@@ -3133,6 +3137,12 @@ body[data-zg="celebrate"] .jw-hero-bear img{animation:zgPop 1s ease-out 2}
   .week .day{gap:14px!important}
   .week .day-lessons{flex:0 1 auto!important;justify-content:flex-start!important}
 }
+</style>
+<style id="jw2-peek">
+/* peeking: show the head at the edge, same look after drag, reload and resize */
+#zaghloolFloat.peek-right .zaghlool-character{clip-path:ellipse(50% 24% at 50% 22%)!important;transform:rotate(-12deg)!important;animation:none!important}
+#zaghloolFloat.peek-left .zaghlool-character{clip-path:ellipse(50% 24% at 50% 22%)!important;transform:rotate(12deg)!important;animation:none!important}
+#zaghloolFloat.peek-right .zaghlool-wave-hand,#zaghloolFloat.peek-left .zaghlool-wave-hand{display:none!important}
 </style>
 </body>
 </html>
