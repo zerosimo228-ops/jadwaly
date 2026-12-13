@@ -776,6 +776,12 @@ button.secondary.wide, .panel-head .secondary{min-height:38px!important;padding:
 .jw-dl-cta{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(100deg,#c6bcff,#eeeaff);color:#221d4f!important;text-decoration:none;box-shadow:0 10px 26px #05071a33;min-height:56px}
 .jw-dl-cta svg{width:24px;height:24px;flex:0 0 24px;color:#3a2fa0}
 .jw-dl-cta b{display:block;font-size:15px;font-weight:800;color:#221d4f!important}
+/* dark mode: the download CTA keeps dark ink on its light gradient */
+body.dark .jw-dl-cta{color:#221d4f!important}
+body.dark .jw-dl-cta b{color:#221d4f!important}
+body.dark .jw-dl-cta small{color:#4a3bd0!important}
+body.dark .jw-dl-cta svg{color:#3a2fa0!important}
+
 .jw-dl-cta small{display:block;font-size:10.5px;font-weight:700;color:#4a3bd0!important;margin-top:2px}
 .jw-dl-alt{margin-top:10px;text-align:center}
 .jw-dl-alt a{font-size:11px;font-weight:700;color:#d6d0ff!important;text-decoration:underline}
@@ -1068,7 +1074,7 @@ button.secondary.wide, .panel-head .secondary{min-height:38px!important;padding:
       <div class="settings-grid">
         <div class="settings-option"><div><b>حفظ البيانات</b><small>تُحفظ بياناتك محليًا تلقائيًا على هذا الجهاز.</small></div><span class="pill">تلقائي</span></div>
         <div class="settings-option"><div><b>إعادة تحميل التطبيق</b><small>استخدمها بعد تحديث ملفات التطبيق.</small></div><button class="secondary" type="button" id="reloadAppBtn">إعادة تحميل</button></div>
-        <div class="settings-option"><div><b>إصدار التطبيق</b><small>جدولي بلس</small></div><span class="pill" data-app-version>2.1</span></div>
+        <div class="settings-option"><div><b>إصدار التطبيق</b><small>جدولي بلس</small></div><span class="pill" data-app-version>2.2</span></div>
       </div>
     </div>
   </section>
@@ -1082,7 +1088,7 @@ button.secondary.wide, .panel-head .secondary{min-height:38px!important;padding:
       </div>
     </div>
     <div class="jw-dl-chips">
-      <span class="jw-dl-chip">الإصدار <b data-app-version>2.1</b></span>
+      <span class="jw-dl-chip">الإصدار <b data-app-version>2.2</b></span>
       <span class="jw-dl-chip">≈ 5 ميجابايت</span>
       <span class="jw-dl-chip">أندرويد 5.1 وأحدث</span>
     </div>
@@ -2475,7 +2481,7 @@ $('reloadAppBtn')?.addEventListener('click',()=>location.reload());
 </script>
 <script>
 (()=>{
- const VERSION='2.1';
+ const VERSION='2.2';
  document.querySelectorAll('[data-app-version]').forEach(el=>{el.textContent=VERSION});
  const hint=document.getElementById('downloadHint');
  if(hint)hint.dataset.version=VERSION;
