@@ -1057,9 +1057,13 @@ body.dark .jw-dl-cta svg{color:#3a2fa0!important}
         <div class="settings-option"><div><b>إصدار التطبيق</b><small>جدولي بلس</small></div><span class="pill" data-app-version>2.6</span></div>
       </div>
     </div>
-    <div class="panel"><div class="panel-head"><div><h2>المزامنة السحابية ☁️</h2><p>اربط جدولي ببلس بقاعدة بياناتك على تورسو، وبياناتك تتزامن بين أجهزتك.</p></div></div>
-      <div class="settings-option"><div><b>إعداد المزامنة</b><small>تحط رابط قاعدة البيانات والتوكن مرة واحدة على كل جهاز.</small></div><button class="secondary" type="button" data-jw-sync-open>فتح الإعدادات</button></div>
-      <div class="settings-option"><div><b>الحالة</b><small id="jwSyncSettingsStatus">المزامنة مش مفعّلة. بياناتك محفوظة على هذا الجهاز.</small></div><span class="pill" id="jwSyncSettingsPill">مقفولة</span></div>
+    <div class="panel"><div class="panel-head"><div><h2>إعدادات متقدمة</h2><p>حاجات مش محتاجها في الاستخدام اليومي.</p></div></div>
+      <details class="jw-adv"><summary>إعدادات متقدمة</summary>
+        <div class="jw-adv-body">
+        <div class="settings-option"><div><b>المزامنة بين الأجهزة (تورسو)</b><small>لمين عنده قاعدة بيانات على تورسو وبيحب يزامن بنفسه. مش مطلوبة عشان تستخدم جدولي.</small></div><button class="secondary" type="button" id="jwAdvancedSync">فتح إعدادات المزامنة</button></div>
+        <div class="settings-option"><div><b>شوف التسجيل تاني</b><small>يعرض شاشات البداية من أول وجديد. بياناتك مش هتتأثر.</small></div><button class="secondary" type="button" id="jwReplayFlow">اعرض التسجيل</button></div>
+        </div>
+      </details>
     </div>
   </section>
   <section id="download" class="tab">
@@ -1116,7 +1120,6 @@ body.dark .jw-dl-cta svg{color:#3a2fa0!important}
     <button type="button" data-tab="helpGuide"><span>❔</span>شرح الموقع</button>
     <button type="button" data-tab="settings"><span>⚙️</span>الإعدادات</button>
     <button type="button" data-tab="download"><span>⬇️</span>تحميل التطبيق</button>
-    <button type="button" data-jw-proxy="jadwalyCloudOpen"><span>☁</span>المزامنة السحابية</button>
     <button type="button" data-jw-proxy="mobileAskJadwaly"><span>💬</span>اسأل جدولي</button>
     <button type="button" data-jw-proxy="supportOpen"><span>♥</span>دعم المطوّر</button>
   </div>
@@ -3173,7 +3176,7 @@ body.jw-on-home #jadwalyCloudWidget{display:flex!important}
           item('gear','الإعدادات','data-tab="settings"')+
         '</div></div>'+
         '<div class="jw3-group"><span>المزامنة</span><div class="jw3-grid">'+
-          item('cloud','المزامنة السحابية','data-jw-proxy="jadwalyCloudOpen"')+
+          
           item('ask','اسأل جدولي','data-jw-proxy="mobileAskJadwaly"')+
           item('heart','دعم المطوّر','data-jw-proxy="supportOpen"')+
           item('help','شرح الموقع','data-tab="helpGuide"')+
@@ -3906,6 +3909,13 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
     '#jwFlow .fw-primary.off{background:linear-gradient(180deg,#B9BEF3,#A9AEEA)!important;box-shadow:none!important}' +
     '#jwFlow .fw-warn{font-size:11px;line-height:1.7;color:#9A6B18;background:#FFF7E6;border:1px solid #F3E3BE;border-radius:11px;padding:9px 11px;margin:0 0 12px}' +
     '#jwFlow .fw-foot{margin-top:18px;text-align:center;font-size:10.5px;line-height:1.9;color:#5A6390}' +
+    '@media(max-height:620px){#jwFlow{align-items:flex-start;overflow-y:auto;padding:12px 16px}' +
+    '#jwFlow .fw-brand{display:none}#jwFlow .fw-card{padding:18px 20px 16px;border-radius:20px}' +
+    '#jwFlow h2{font-size:22px;margin-bottom:6px}#jwFlow .fw-sub{margin-bottom:12px;font-size:12px;line-height:1.7}' +
+    '#jwFlow .fw-eyebrow{margin-bottom:6px}#jwFlow .fw-steps{margin-bottom:10px}' +
+    '#jwFlow .fw-field{margin-bottom:9px}#jwFlow .fw-box{min-height:46px}#jwFlow .fw-box input{height:44px}' +
+    '#jwFlow .fw-chip{padding:7px 11px;font-size:11px}#jwFlow .fw-choice{padding:10px 12px}' +
+    '#jwFlow .fw-primary{height:46px;margin-top:6px}#jwFlow .fw-divider{margin:12px 0 2px}#jwFlow .fw-foot{display:none}}' +
     '@media(min-width:760px){#jwFlow .fw-shell{max-width:470px}#jwFlow .fw-card{padding:42px 38px 34px;border-radius:30px}' +
     '#jwFlow h2{font-size:33px;letter-spacing:-.7px}#jwFlow .fw-sub{font-size:14px}}';
 
@@ -3975,8 +3985,7 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
         '</div>' +
         '<button type="button" class="fw-primary" data-go="next">' + (state.mode === 'restore' ? 'اختار ملف النسخة' : 'يلا نبدأ') + '</button>' +
         '<div class="fw-divider"></div>' +
-        '<div class="fw-quiet"><button type="button" data-go="skip">مش عايز أظبط دلوقتي</button>' +
-        '<button type="button" data-go="sync">إعداد المزامنة</button></div>' +
+        '<div class="fw-quiet"><button type="button" data-go="skip">مش عايز أظبط دلوقتي</button></div>' +
         '<div class="fw-foot">مفيش حساب ولا تسجيل. بياناتك على جهازك.</div>'
       );
     }
@@ -4050,8 +4059,8 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
       '<button type="button" class="fw-primary" data-go="finish">افتح جدولي</button>' +
       '<div class="fw-state"><span class="dot"></span><span><b>حفظ تلقائي</b> · على جهازك، من غير إنترنت</span></div>' +
       '<div class="fw-divider"></div>' +
-      '<div class="fw-quiet"><button type="button" data-go="back">رجوع</button><button type="button" data-go="sync">إعداد المزامنة</button></div>' +
-      '<div class="fw-foot">المزامنة بين الأجهزة اختيارية من الإعدادات.</div>'
+      '<div class="fw-quiet"><button type="button" data-go="back">رجوع</button></div>' +
+      '<div class="fw-foot">المزامنة بين الأجهزة اختيارية، وموجودة في الإعدادات المتقدمة.</div>'
     );
   }
 
@@ -4073,7 +4082,7 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
     } catch (e) {}
   }
 
-  function finish(goSync) {
+  function finish() {
     saveProfile();
     try {
       localStorage.setItem(FLAG, '1');
@@ -4092,13 +4101,6 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
     if (welcome) {
       welcome.hidden = true;
       welcome.classList.remove('show');
-    }
-    if (goSync) {
-      setTimeout(function () {
-        var open = document.getElementById('jadwalyCloudOpen');
-        if (open) open.click();
-      }, 420);
-      return;
     }
     var target = state.start === 'print' ? 'printStudioPage' : 'lessons';
     setTimeout(function () {
@@ -4141,10 +4143,6 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
       }
       if (action === 'skip') {
         finish(false);
-        return;
-      }
-      if (action === 'sync') {
-        finish(true);
         return;
       }
       if (action === 'finish') {
@@ -4214,8 +4212,104 @@ body.dark #jadwalyCloudPanel #jadwalyCloudStatus[data-tone="error"]{color:#ff9db
 })();
 
 </script>
+<script id="jw-transitions">
+// Jadwaly Plus — page transitions.
+// The app is tab-based, not a stack, so there is no "back" to animate.
+// Three styles only, chosen by where you are going, all under 200ms:
+//   tab -> tab        fade + a 6px lift   (150ms)
+//   back to home      fade + settle down  (160ms)
+//   open a panel/sheet  a slight push in   (180ms)
+// Nothing runs on first paint, nothing re-runs for the tab you are already on,
+// and prefers-reduced-motion turns all of it into an instant swap.
+(function () {
+  var DUR = { lift: 150, settle: 160 };
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+  var css =
+    '@keyframes jwTrLift{from{opacity:0;transform:translate3d(0,6px,0)}to{opacity:1;transform:translate3d(0,0,0)}}' +
+    '@keyframes jwTrSettle{from{opacity:0;transform:translate3d(0,-5px,0)}to{opacity:1;transform:translate3d(0,0,0)}}' +
+    '@keyframes jwTrPush{from{opacity:0;transform:translate(-50%,-50%) scale(.985)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}' +
+    'section.tab.jw-tr-lift{animation:jwTrLift .15s cubic-bezier(.2,.8,.2,1) both}' +
+    'section.tab.jw-tr-settle{animation:jwTrSettle .16s cubic-bezier(.2,.8,.2,1) both}' +
+    '#jadwalyCloudPanel.show{animation:jwTrPush .18s cubic-bezier(.2,.8,.2,1) both}' +
+    '.modal-backdrop.show{animation:jwTrLift .18s cubic-bezier(.2,.8,.2,1) both}' +
+    '@media (prefers-reduced-motion: reduce){section.tab.jw-tr-lift,section.tab.jw-tr-settle,#jadwalyCloudPanel.show,.modal-backdrop.show{animation:none!important}}';
+
+  var style = document.createElement('style');
+  style.id = 'jwTrCss';
+  style.textContent = css;
+  document.head.appendChild(style);
+
+  function motionOK() {
+    return !(reduce && reduce.matches);
+  }
+
+  var sections = [].slice.call(document.querySelectorAll('section.tab'));
+  if (!sections.length) return;
+
+  var current = (document.querySelector('section.tab.active') || {}).id || '';
+  var booted = false;
+
+  function play(section) {
+    if (!section || !motionOK()) return;
+    var style = section.id === 'home' ? 'settle' : 'lift';
+    var cls = 'jw-tr-' + style;
+    section.classList.remove('jw-tr-lift', 'jw-tr-settle');
+    // force a reflow so the same class can animate again if it comes back
+    void section.offsetWidth;
+    section.classList.add(cls);
+    clearTimeout(section._jwTr);
+    section._jwTr = setTimeout(function () {
+      section.classList.remove(cls);
+    }, DUR[style] + 40);
+  }
+
+  var observer = new MutationObserver(function (records) {
+    for (var i = 0; i < records.length; i++) {
+      var el = records[i].target;
+      if (!el.classList || !el.classList.contains('tab') || !el.classList.contains('active')) continue;
+      if (el.id === current) continue; // already here: restoring a tab is not movement
+      var previous = current;
+      current = el.id;
+      if (!booted) continue; // first paint is not a transition
+      if (previous === el.id) continue;
+      play(el);
+    }
+  });
+
+  sections.forEach(function (s) {
+    observer.observe(s, { attributes: true, attributeFilter: ['class'] });
+  });
+
+  // the first activation the app performs on load is not a transition
+  setTimeout(function () {
+    booted = true;
+    current = (document.querySelector('section.tab.active') || {}).id || current;
+  }, 700);
+})();
+
+</script>
+<script id="jw-settings-extra">
+(function(){
+  var openSync=document.getElementById('jwAdvancedSync');
+  if(openSync) openSync.addEventListener('click',function(){
+    var b=document.getElementById('jadwalyCloudOpen');
+    if(b) b.click();
+  });
+  var replay=document.getElementById('jwReplayFlow');
+  if(replay) replay.addEventListener('click',function(){
+    if(!confirm('هيظهر لك تسجيل البداية من أول وجديد. بياناتك مش هتتأثر. تحب تكمل؟')) return;
+    try{ localStorage.removeItem('jadwaly_flow_v1'); localStorage.removeItem('jadwaly_onboard_v2'); }catch(e){}
+    location.reload();
+  });
+})();
+
+</script>
 
 <style id="jw-sync-skin">
+#jadwalyCloudPanel{--x:0}.jw-adv:not([open]) .jw-adv-body{display:none!important}
+.jw-adv summary{cursor:pointer;font-size:12.5px;font-weight:700;color:#5A608A;padding:6px 0}
+.jw-adv[open] summary{margin-bottom:6px}
 #jwSyncBackdrop{background:rgba(7,11,22,.82)!important;backdrop-filter:blur(6px)}
 #jadwalyCloudPanel{border-radius:28px!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 70px 120px -50px rgba(2,5,18,.95)!important;background:#fff!important}
 #jadwalyCloudPanel .cloud-head{background:#fff!important;padding:28px 26px 0!important;display:block!important;color:#0E1226!important}
