@@ -890,6 +890,7 @@ button.secondary.wide, .panel-head .secondary{min-height:38px!important;padding:
 
     <div class="panel" id="zaghloolPanel"><div class="zaghlool-card"><img src="zaghlool.png" alt="زغلول"><div class="zaghlool-copy"><span class="intro-kicker">رفيق المذاكرة</span><h2>زغلول</h2><p id="zaghloolMessage">أهلًا! خلّينا نبدأ بمهمة واحدة وننجزها.</p><div class="tool-row"><button class="primary" type="button" id="zaghloolTip">نصيحة من زغلول</button><button class="secondary" type="button" id="zaghloolCheer">شجّعني</button></div></div></div></div>
     <div class="panel"><div class="panel-head"><div><h2>إنجازاتك</h2><p>بتتفتح مع تقدمك في المهام والدروس وجلسات التركيز.</p></div></div><div id="achievementsGrid" class="achievements-grid"></div></div>
+    <div class="jw-mid">
     <div class="panel">
       <div class="panel-head"><div><h2>جدول الأسبوع</h2><p>نظرة سريعة على مواعيد دروسك</p></div><button class="secondary" id="addLessonWeek">＋ درس جديد</button></div>
       <div class="week" id="weekGrid"></div>
@@ -897,6 +898,7 @@ button.secondary.wide, .panel-head .secondary{min-height:38px!important;padding:
     <div class="bottom-grid">
       <div class="panel"><div class="panel-head"><div><h2>دروس النهارده</h2><p>مواعيدك خلال اليوم</p></div></div><div id="todayLessons" class="list"></div></div>
       <div class="panel"><div class="panel-head"><div><h2>الأوقات المتاحة</h2><p>الفترات الفاضية بين دروسك اليوم</p></div></div><div id="freeTimes"></div></div>
+    </div>
     </div>
   <div class="panel"><div class="panel-head"><div><h2>متابعة الإنجاز 📈</h2><p>الأرقام مبنية على مهامك وجلسات التركيز المسجلة على هذا الجهاز.</p></div></div><div id="fullProgress"></div></div>
     </section>
@@ -3124,7 +3126,10 @@ body[data-zg="celebrate"] .jw-hero-bear img{animation:zgPop 1s ease-out 2}
 <style id="jw2-week-desktop">
 /* desktop week card: one line per day, chips hugging the day label, card sized to its content */
 @media(min-width:901px){
-  .panel:has(#weekGrid){width:max-content!important;max-width:100%!important;justify-self:start!important}
+  .panel:has(#weekGrid){width:auto!important;max-width:100%!important}
+  .jw-mid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:20px;align-items:start}
+  .jw-mid>.panel{margin-bottom:20px}
+  .jw-mid>.bottom-grid{margin:0;grid-template-columns:1fr 1fr;gap:16px}
   .week .day{gap:14px!important}
   .week .day-lessons{flex:0 1 auto!important;justify-content:flex-start!important}
 }
