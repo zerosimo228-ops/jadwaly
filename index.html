@@ -6346,6 +6346,13 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
 #zaghloolFloat .zaghlool-wave-hand{display:none!important}
 #zaghloolFloat.peek-right canvas.zaghlool-character,
 #zaghloolFloat.peek-left canvas.zaghlool-character{clip-path:inset(16% 0 46% 0)!important}
+/* bigger زغلول on phones: the widget grows, and the shelf and the tab padding grow with it
+   so he still stands in his own empty band and never sits over page text */
+@media(max-width:650px){
+  #zaghloolFloat{width:88px!important;height:128px!important;max-width:88px!important;max-height:none!important}
+  #zaghloolDock{height:136px!important}
+  .tab{padding-bottom:224px!important}
+}
 </style>
 <script>
 /* three.js r160 (UMD build, inlined so the mascot works offline) */
@@ -8160,7 +8167,7 @@ function createRig(bear) {
 
   var scene = new T.Scene();
   var cam = new T.PerspectiveCamera(30, 88 / 132, 0.1, 60);
-  cam.position.set(0, 1.34, 9.25);
+  cam.position.set(0, 1.34, 9.90);
   cam.lookAt(0, 1.22, 0);
 
   scene.add(new T.HemisphereLight(0xfff6ea, 0x8f9cc0, 0.95));
@@ -8242,6 +8249,8 @@ function createRig(bear) {
   var bub = host.querySelector('.zaghlool-bubble');
   function textRects() {
     var out = [], all = document.body.getElementsByTagName('*');
+    var dk = document.getElementById('zaghloolDock');
+    var dr = dk ? dk.getBoundingClientRect() : null;
     for (var i = 0; i < all.length && out.length < 180; i++) {
       var e = all[i];
       if (e === host || host.contains(e)) continue;
@@ -8256,6 +8265,7 @@ function createRig(bear) {
       if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.05) continue;
       var r = e.getBoundingClientRect();
       if (r.width < 4 || r.height < 4 || r.bottom < 0 || r.top > innerHeight) continue;
+      if (dr && r.top >= dr.top - 2 && r.bottom <= dr.bottom + 2) continue;
       out.push([r.left, r.top, r.right, r.bottom]);
     }
     return out;
@@ -8278,44 +8288,51 @@ function createRig(bear) {
     }
     var vw = document.documentElement.clientWidth || innerWidth;
     var vh = window.innerHeight || innerHeight;
-    var w = Math.min(230, Math.round(vw * 0.70));
-    bub.style.setProperty('width', w + 'px', 'important');
-    var h = bub.offsetHeight || 42;
     var r = host.getBoundingClientRect();
     var nav = document.querySelector('.mobile-nav');
     var navTop = nav ? nav.getBoundingClientRect().top : vh;
-    var minX = 8, maxX = vw - w - 8;
-    var minY = 8, maxY = Math.min(vh - 8, navTop - 8) - h;
-    if (maxY < minY) maxY = minY;
+    var maxY = Math.min(vh - 8, navTop - 8);
+    var full = Math.min(230, Math.round(vw * 0.70));
+    var sideR = Math.floor(vw - 8 - (r.right + 8));
+    var sideL = Math.floor((r.left - 8) - 8);
+    var sideW = Math.max(sideR, sideL);
+    var useSide = sideW >= 150;
+    var wSide = Math.min(full, sideW);
+    function measure(w) { bub.style.setProperty('width', w + 'px', 'important'); return bub.offsetHeight || 42; }
+    var hFull = measure(full);
+    var hSide = useSide ? measure(wSide) : hFull;
+    measure(full);
     var cx = r.left + r.width / 2;
-    var raw = [
-      [cx - w / 2, r.top - h - 8],            // above his head
-      [r.left, r.top - h - 8],                // above, flush left
-      [r.right - w, r.top - h - 8],           // above, flush right
-      [r.right + 8, r.top],                   // beside him, to the right
-      [r.left - w - 8, r.top],                // beside him, to the left
-      [cx - w / 2, r.top - h * 2 - 16],       // further above
-      [r.right + 8, r.top - h - 8],           // diagonal
-      [r.left - w - 8, r.top - h - 8]
-    ];
+    var cands = [];
+    cands.push({ w: full, h: hFull, x: cx - full / 2, y: r.top - hFull - 8 });
+    if (useSide) {
+      if (sideR >= sideL) cands.push({ w: wSide, h: hSide, x: r.right + 8, y: r.bottom - hSide - 8 });
+      else cands.push({ w: wSide, h: hSide, x: r.left - 8 - wSide, y: r.bottom - hSide - 8 });
+    }
+    cands.push({ w: full, h: hFull, x: r.left, y: r.top - hFull - 8 });
+    cands.push({ w: full, h: hFull, x: r.right - full, y: r.top - hFull - 8 });
+    cands.push({ w: full, h: hFull, x: cx - full / 2, y: r.top - hFull * 2 - 16 });
     var texts = textRects();
     var best = null, bestScore = 1e9;
-    for (var i = 0; i < raw.length; i++) {
-      var x = Math.min(Math.max(raw[i][0], minX), maxX);
-      var y = Math.min(Math.max(raw[i][1], minY), maxY);
-      var box = [x, y, x + w, y + h];
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i];
+      var x = Math.min(Math.max(c.x, 8), vw - 8 - c.w);
+      var y = Math.min(Math.max(c.y, 8), maxY - c.h);
+      var box = [x, y, x + c.w, y + c.h];
       var ov = overlapArea(box, texts);
-      var dy = Math.abs(y - (r.top - h - 8)) + Math.abs(x - (cx - w / 2)) * 0.35;
+      if (overlapArea(box, [[r.left, r.top, r.right, r.bottom]]) > 0) ov += 1e6;
+      var dy = Math.abs(y - (r.top - c.h - 8)) + Math.abs(x - (cx - c.w / 2)) * 0.35;
       var score = ov * 40 + dy + i * 2;
-      if (score < bestScore) { bestScore = score; best = box; }
-      if (ov === 0 && i === 0) { best = box; break; }
+      if (score < bestScore) { bestScore = score; best = { box: box, w: c.w }; }
+      if (ov === 0 && i === 0) { best = { box: box, w: c.w }; break; }
     }
     if (!best) return;
+    bub.style.setProperty('width', best.w + 'px', 'important');
     bub.style.setProperty('position', 'absolute', 'important');
     bub.style.setProperty('right', 'auto', 'important');
     bub.style.setProperty('bottom', 'auto', 'important');
-    bub.style.setProperty('left', Math.round(best[0] - r.left) + 'px', 'important');
-    bub.style.setProperty('top', Math.round(best[1] - r.top) + 'px', 'important');
+    bub.style.setProperty('left', Math.round(best.box[0] - r.left) + 'px', 'important');
+    bub.style.setProperty('top', Math.round(best.box[1] - r.top) + 'px', 'important');
   }
   window.__zgBubble = placeBubble;
   try {
@@ -8357,7 +8374,7 @@ function createRig(bear) {
 
     var r = host.getBoundingClientRect();
     var cx = r.left + r.width / 2;
-    var tgtTilt = -((cx - innerWidth / 2) / (innerWidth / 2)) * 0.16;
+    var tgtTilt = -((cx - innerWidth / 2) / (innerWidth / 2)) * 0.07;
     tiltNow += (tgtTilt - tiltNow) * Math.min(1, dt * 5);
 
     rig.pose(now, {
