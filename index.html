@@ -520,6 +520,23 @@ body.dark .primary,body.dark button.primary{background:#6a53e8!important;color:#
 body.dark .planner-empty p{color:#a2a7c2!important}
 </style>
 <style>#zaghloolFloat,#zaghloolFloat.peek-left,#zaghloolFloat.peek-right,#zaghloolFloat.dragging,#zaghloolFloat.mascot-hidden{transform:none!important}</style>
+<style>
+#zaghloolDock{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));height:104px;background:var(--bg,#f6f6fb);border-top:1px solid var(--line,#e9e9f4);box-shadow:0 -8px 18px rgba(26,30,57,.05);z-index:29;pointer-events:none}
+@media(min-width:651px){#zaghloolDock{display:none}}
+@media(max-width:650px){.tab{padding-bottom:212px!important}#zaghloolFloat{z-index:31}}
+.planner-fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:13.5px;color:var(--dp-ink,#1a1e39);padding:12px 14px;border:1px solid #e6e4f5;border-radius:12px;background:#faf9ff}
+.planner-fold>summary::-webkit-details-marker{display:none}
+.planner-fold>summary::after{content:"▾";font-size:12px;color:#7564dc;transition:transform .2s}
+.planner-fold[open]>summary::after{transform:rotate(180deg)}
+.planner-fold[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.settings-fold{margin:12px 0}
+#generatePlan{display:block!important;width:100%!important;margin:12px 0!important}
+.settings-fold .fold-body{padding:0}
+.settings-fold[open] .fold-body{padding:12px}
+.manual-fold{margin-top:10px}
+.manual-fold .manual-plan-box{margin-top:10px;border:1px solid #e6e4f5;border-radius:0 0 12px 12px;padding:12px;background:#fff}
+body.dark #zaghloolDock{background:#171b2e;border-top-color:#2a2f49}
+</style>
 </head>
 <body>
 <div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
@@ -663,16 +680,16 @@ body.dark .planner-empty p{color:#a2a7c2!important}
     <div class="page-intro"><div><span class="intro-kicker">تخطيط اليوم</span><h2>جدول مذاكرتك الذكي</h2><p>نظّم جلسات مذاكرتك وراحتك فقط، من غير إدخال مواعيد الدروس أو الحصص.</p></div><span class="intro-icon">🧭</span></div>
     <div class="panel">
       <div class="panel-head"><div><h2>منظّم المذاكرة الذكي ✨</h2><p>هنرتّب جلسات مذاكرة وراحات مناسبة للوقت اللي تحدده، بعيدًا تمامًا عن جدول الدروس.</p></div></div>
-      <div class="notice good">الخطة اقتراح قابل للتعديل. اشرب مياه بانتظام، وخد استراحة أو ادخل الحمام وقت ما تحتاج؛ مش لازم تلتزم بوقت ثابت للحاجات دي.</div>
-      <div class="form-grid">
+      <div class="notice">اشرب مياه وخد استراحة وقت ما تحتاج — الخطة اقتراح تقدر تعدّله.</div>
+      <details class="planner-fold settings-fold"><summary>إعدادات الجدول · الوقت وعدد الجلسات</summary><div class="fold-body"><div class="form-grid">
         <div class="field"><label for="planPeriod">مدة الجدول</label><select id="planPeriod"><option value="daily">يومي · يوم واحد</option><option value="weekly" selected>أسبوعي · 7 أيام</option><option value="monthly">شهري · شهر كامل</option></select></div>
         <div class="field"><label for="planStartDate">تاريخ بداية الجدول</label><input id="planStartDate" type="date"></div>
         <div class="field"><label for="planStart">بداية المذاكرة</label><input id="planStart" type="time" value="07:00"></div>
         <div class="field"><label for="planEnd">نهاية المذاكرة</label><input id="planEnd" type="time" value="22:00"></div>
         <div class="field"><label for="studyLength">مدة جلسة المذاكرة</label><select id="studyLength"><option value="40">40 دقيقة</option><option value="50" selected>50 دقيقة</option><option value="60">ساعة</option><option value="90">ساعة ونصف</option></select></div>
-      </div>
+      </div></div></details>
       <button class="primary" id="generatePlan">✨ أنشئ جدول مذاكرة</button>
-      <div class="manual-plan-box"><h3>إضافة جلسة يدويًا</h3><div class="form-grid"><div class="field"><label for="manualPlanTitle">اسم الجلسة</label><input id="manualPlanTitle" maxlength="70" placeholder="مثلاً: مراجعة الكيمياء"></div><div class="field"><label for="manualPlanType">نوع الجلسة</label><select id="manualPlanType"><option value="study">مذاكرة</option><option value="break">راحة</option></select></div><div class="field"><label for="manualPlanStart">من</label><input id="manualPlanStart" type="time" value="16:00"></div><div class="field"><label for="manualPlanEnd">إلى</label><input id="manualPlanEnd" type="time" value="17:00"></div></div><button class="secondary" id="addManualPlan" type="button">＋ إضافة للجلسة المحددة</button></div>
+      <details class="planner-fold manual-fold"><summary>إضافة جلسة يدويًا</summary><div class="manual-plan-box"><div class="form-grid"><div class="field"><label for="manualPlanTitle">اسم الجلسة</label><input id="manualPlanTitle" maxlength="70" placeholder="مثلاً: مراجعة الكيمياء"></div><div class="field"><label for="manualPlanType">نوع الجلسة</label><select id="manualPlanType"><option value="study">مذاكرة</option><option value="break">راحة</option></select></div><div class="field"><label for="manualPlanStart">من</label><input id="manualPlanStart" type="time" value="16:00"></div><div class="field"><label for="manualPlanEnd">إلى</label><input id="manualPlanEnd" type="time" value="17:00"></div></div><button class="secondary" id="addManualPlan" type="button">＋ إضافة للجلسة المحددة</button></div></details>
       <p class="date">الجدول ده للمذاكرة فقط. تقدر تضغط «أنشئ جدولًا جديدًا» في أي وقت علشان يطلع لك توزيع مختلف للجلسات والمواد.</p>
     </div>
     <div class="panel">
@@ -762,7 +779,7 @@ body.dark .planner-empty p{color:#a2a7c2!important}
       <div class="settings-grid">
         <div class="settings-option"><div><b>حفظ البيانات</b><small>تُحفظ بياناتك محليًا تلقائيًا على هذا الجهاز.</small></div><span class="pill">تلقائي</span></div>
         <div class="settings-option"><div><b>إعادة تحميل التطبيق</b><small>استخدمها بعد تحديث ملفات التطبيق.</small></div><button class="secondary" type="button" id="reloadAppBtn">إعادة تحميل</button></div>
-        <div class="settings-option"><div><b>إصدار التطبيق</b><small>جدولي بلس</small></div><span class="pill" data-app-version>1.7</span></div>
+        <div class="settings-option"><div><b>إصدار التطبيق</b><small>جدولي بلس</small></div><span class="pill" data-app-version>1.8</span></div>
       </div>
     </div>
   </section>
@@ -771,11 +788,11 @@ body.dark .planner-empty p{color:#a2a7c2!important}
     <div class="panel">
       <div class="panel-head"><div><h2>إصدار الأندرويد</h2><p>ملف التثبيت المتاح حاليًا، وحجمه حوالي 5.4 ميجابايت.</p></div></div>
       <div class="settings-grid">
-        <div class="settings-option"><div><b>إصدار جدولي بلس</b><small>رقم إصدار الموقع والتطبيق</small></div><span class="pill" data-app-version>1.7</span></div>
+        <div class="settings-option"><div><b>إصدار جدولي بلس</b><small>رقم إصدار الموقع والتطبيق</small></div><span class="pill" data-app-version>1.8</span></div>
         <div class="settings-option"><div><b>النظام</b><small>يعمل على أندرويد</small></div><span class="pill">Android</span></div>
         <div class="settings-option"><div><b>ملف التطبيق</b><small>ملف تثبيت تجريبي، والحجم بيظهر عند بدء التحميل</small></div><span class="pill">تجريبي</span></div>
       </div>
-      <a class="download-cta" id="downloadApk" href="https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.7/jadwaly-plus-1.7.apk" target="_blank" rel="noopener noreferrer">⬇️ تحميل ملف التطبيق (APK)</a>
+      <a class="download-cta" id="downloadApk" href="https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.8/jadwaly-plus-1.8.apk" target="_blank" rel="noopener noreferrer">⬇️ تحميل ملف التطبيق (APK)</a>
       <p class="download-hint">ده ملف تثبيت أندرويد تجريبي. لو التثبيت اتوقف، فعّل «تثبيت التطبيقات من مصادر غير معروفة» لهاتفك، وبعدين افتح الملف تاني.</p>
       <div class="download-alt"><span class="download-badge">📱 أندرويد</span><span class="download-badge">☁️ مزامنة مع حسابك</span><span class="download-badge">📶 يفتح بدون إنترنت بعد أول مرة</span></div>
       <div class="download-alt" id="downloadStandaloneRow" style="display:none"><a class="download-badge" href="download.html" target="_blank" rel="noopener noreferrer">افتح صفحة التحميل المستقلة ↗</a></div>
@@ -840,6 +857,7 @@ body.dark .planner-empty p{color:#a2a7c2!important}
     <div class="support-status" id="supportStatus" role="status" aria-live="polite"></div>
   </div>
 </div>
+<div id="zaghloolDock" aria-hidden="true"></div>
 <nav class="mobile-nav" aria-label="التنقل الرئيسي">
   <button class="active" type="button" data-tab="home"><span>▦</span>الرئيسية</button>
   <button type="button" data-tab="lessons"><span>◷</span>دروسي</button>
@@ -1999,13 +2017,15 @@ $('reloadAppBtn')?.addEventListener('click',()=>location.reload());
  let drag=null,moved=false;
  const vw=()=>document.documentElement.clientWidth||innerWidth;
  const vh=()=>window.innerHeight;
+ const dockTop=()=>{const d=document.getElementById('zaghloolDock');if(!d)return vh()-170;const r=d.getBoundingClientRect();return r.height?r.top:vh()-170};
  const bw=()=>b.offsetWidth||84, bh=()=>b.offsetHeight||124;
  const homePos=()=>{const mobile=vw()<=650;const w=rect().width||bw(),h=rect().height||bh();return {x:Math.max(6,vw()-w-12),y:Math.max(8,vh()-h-(mobile?82:88))}};
- const place=(x,y)=>{b.style.setProperty('left',Math.round(x)+'px','important');b.style.setProperty('top',Math.round(y)+'px','important');b.style.setProperty('right','auto','important');b.style.setProperty('bottom','auto','important')};
+ const laneY=()=>Math.round(dockTop()+Math.max(0,104-bh()));
+ const place=(x,y)=>{const yy=(vw()<=650?laneY():y);b.style.setProperty('left',Math.round(x)+'px','important');b.style.setProperty('top',yy+'px','important');b.style.setProperty('right','auto','important');b.style.setProperty('bottom','auto','important')};
  const rect=()=>b.getBoundingClientRect();
  const keepVisible=Math.min(30,Math.round(bw()*0.42));
  const clampX=x=>Math.min(Math.max(x,-(bw()-keepVisible)),vw()-keepVisible);
- const clampY=y=>Math.min(Math.max(y,0),vh()-bh());
+ const clampY=y=>{if(vw()<=650)return laneY();return Math.min(Math.max(y,0),vh()-bh())};
  const isPeek=()=>b.classList.contains('peek-right')||b.classList.contains('peek-left');
  const clearPeek=()=>b.classList.remove('peek-right','peek-left');
  function persist(){const r=rect();try{localStorage.setItem(POS_KEY,JSON.stringify({x:r.left,y:r.top,peek:b.classList.contains('peek-right')?'right':b.classList.contains('peek-left')?'left':''}))}catch(e){}}
@@ -2089,7 +2109,7 @@ $('reloadAppBtn')?.addEventListener('click',()=>location.reload());
 </script>
 <script>
 (()=>{
- const VERSION='1.7';
+ const VERSION='1.8';
  document.querySelectorAll('[data-app-version]').forEach(el=>{el.textContent=VERSION});
  const hint=document.getElementById('downloadHint');
  if(hint)hint.dataset.version=VERSION;
