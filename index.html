@@ -9823,11 +9823,12 @@ function createRig(bear) {
         peeked=true;
       }
     }
-    d.y=Math.min(Math.max(d.y,8),Math.max(8,vh()-z.h-8));
+    var dockH=(p.dock==='left'||p.dock==='right')?PEEKH:z.h;
+    d.y=Math.min(Math.max(d.y,8),Math.max(8,vh()-dockH-8));
     if(!p.dock) d.x=Math.min(Math.max(d.x,4),Math.max(4,vw()-z.w-4));
     else if(wantPeek) d.x=Math.min(Math.max(d.x,INSET),Math.max(INSET,ceEdge().r-PEEKW-INSET));
     /* ممنوع يقف على زرار أو توغل أو إنبت: أقرب مكان فاضي منهم */
-    if(!peeked){
+    if(!peeked&&p.dock!=='left'&&p.dock!=='right'){
       var ctr=controlRects();
       if(hitsControl(d.x,d.y,z.w,z.h,ctr)){
         var best=null,steps=[0,-14,-28,-42,-56,-70,-84,-98,-112,14,28,42];
@@ -9922,7 +9923,7 @@ function createRig(bear) {
     if(c.x<=ceD.l+SNAP) dock='left';
     else if(c.x+z.w>=ceD.r-SNAP) dock='right';
     else if(c.y+z.h>=vh()-EDGE) dock='bottom';
-    if(dock==='left'||dock==='right'){ c.y=Math.min(Math.max(c.y,8),navTop()-z.h-6); }
+    if(dock==='left'||dock==='right'){ c.y=Math.min(Math.max(c.y,8),navTop()-headH()-6); }
     else if(dock==='bottom'){ c.x=Math.min(Math.max(c.x,4),vw()-z.w-4); }
     else { var g=clamp(c.x,c.y); c.x=g.x; c.y=g.y; }
     save(c.x,c.y,dock);
@@ -9968,8 +9969,7 @@ function createRig(bear) {
     if(!force&&Date.now()-lastTouch<65000)return;
     lastTouch=Date.now();
     var origin=cur(), z=box(), pts=[], i;
-    var laneY=origin.y, laneCap=laneTop()-z.h;
-    if(laneCap>8&&origin.y>laneCap)laneY=laneCap;
+    var laneY=origin.y;
     var span=Math.max(70,Math.round(vw()*0.42));
     var dir=Math.random()<0.5?-1:1;
     function busyAt(x,y){
@@ -9983,11 +9983,17 @@ function createRig(bear) {
       }catch(e){}
       return false;
     }
-    for(i=1;i<=3;i++){
-      var x=Math.round(origin.x+dir*span*(i/3));
-      x=Math.min(Math.max(x,4),Math.max(4,vw()-z.w-4));
-      if(Math.abs(x-origin.x)>34&&!busyAt(x,laneY))pts.push({x:x,y:laneY});
+    var cands=[];
+    for(var d2=0;d2<2;d2++){
+      var dd=(d2===0)?dir:-dir;
+      for(i=1;i<=3;i++){
+        var x=Math.round(origin.x+dd*span*(i/3));
+        x=Math.min(Math.max(x,4),Math.max(4,vw()-z.w-4));
+        if(Math.abs(x-origin.x)>34)cands.push(x);
+      }
     }
+    for(i=0;i<cands.length;i++){ if(!busyAt(cands[i],laneY)){ pts.push({x:cands[i],y:laneY}); } }
+    if(!pts.length&&cands.length) pts.push({x:cands[0],y:laneY});
     if(!pts.length)return;
     pts.push(origin); wandering=true;
     function next(){
