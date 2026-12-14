@@ -9606,34 +9606,42 @@ function createRig(bear) {
     speech.style.width=sw+'px'; sh=speech.offsetHeight||44;
     var headTop=headTopY(),headH=Math.max(30,Math.round(r.height*(b.classList.contains('zg-peeking')?1:0.62)));
     /* الكلام ملزوق في رأسه: فوقه بالظبط، وجنبه وهو متعلّق على الحرف */
-    /* الفقاعة فوق راسه على طول، والديل لوحده هو اللي بيوصّل للراس */
-    var x=(r.left+r.right-sw)/2, y=Math.round(r.top-sh-14);
+    /* الفقاعة لازقة فيه: فوقه بمسافة 12px، ولو في زرار تحت مكانها بتزحف لجنبه
+       على نفس مستوى راسه، والديل هو اللي بيوصّل له. مش بتطلع لفوق عشان تتجنب زرار. */
+    var GAP=12, x, y, tailSide='bottom', limT=lim;
+    if(d==='left'||d==='right'){
+      /* متعلّق على الحرف: الفقاعة جنبه تحت/فوق شريط التنقّل، فمش بنقصّها على حافة الشريط */
+      limT=vh()-8;
+      /* متعلّق على حرف: الكلام جنبه على مستوى راسه بالظبط، والديل شاور عليه */
+      var hy=Math.max(8,Math.min(limT-sh,Math.round(r.top+r.height/2-sh/2)));
+      if(d==='left'){ x=Math.round(r.right+GAP); tailSide='left'; }
+      else { x=Math.round(r.left-sw-GAP); tailSide='right'; }
+      y=hy;
+    } else {
+      x=Math.round((r.left+r.right-sw)/2);
+      y=Math.round(r.top-sh-GAP);
+    }
+    x=Math.max(8,Math.min(w-sw-8,Math.round(x)));
     x=Math.max(8,Math.min(w-sw-8,Math.round(x)));
     if(y<8)y=8;
-    if(y+sh>lim)y=Math.max(8,lim-sh);
-    /* ما يغطيش وشه: مسافة واضحة فوق الصندوق كله، والديل هو اللي بيوصّل */
-    if(y+sh>r.top-10) y=Math.round(r.top-sh-10);
-    if(x<r.right+6&&x+sw>r.left-6&&y+sh>headTop+2&&y<headTop+headH){y=Math.max(8,Math.round(headTop-sh-6));}
+    if(y+sh>limT)y=Math.max(8,limT-sh);
+    /* مسافة ثابتة 12px من صندوقه، والديل بس هو اللي في الفراغ ده */
+    if(tailSide==='bottom'&&y+sh>r.top-GAP+1) y=Math.round(r.top-sh-GAP);
+    if(y<8)y=8;
     try{
-      var ctr=controlRects(),i;
-      /* لو وقع على زرار: يزحف لجوّه الشاشة الأول، وبعدين يطلع لفوق شوية */
-      for(i=0;i<2&&hitsControl(x,y,sw,sh,ctr);i++){
-        var inward=(x+sw/2<w/2)?x+16:x-16;
-        if(inward>=8&&inward<=w-sw-8){x=inward;}else break;
-      }
-      for(i=0;i<6&&hitsControl(x,y,sw,sh,ctr);i++){y-=8;if(y<8){y=8;break;}}
-      window.__zgSpeechClear=!hitsControl(x,y,sw,sh,ctr);
+      window.__zgSpeechClear=!hitsControl(x,y,sw,sh,controlRects());
     }catch(e){window.__zgSpeechClear=false;}
     /* آخر ضمانة: الكلام كله جوه الشاشة، مش بس مش على زرار */
     x=Math.max(8,Math.min(w-sw-8,x));
     if(y<8)y=8;
     /* ديل الفقاعة بيشاور على راسه مهما كان واقف فين */
     try{
+      speech.setAttribute('data-tail',tailSide);
       var hx=Math.round((r.left+r.right)/2-x);
       speech.style.setProperty('--ztail',Math.max(16,Math.min(sw-16,hx))+'px');
     }catch(e){}
-    if(y+sh>lim)y=Math.max(8,lim-sh);
-    window.__zgSpeechRect={l:x,t:y,w:sw,h:sh,vw:w,inView:(x>=8&&x+sw<=w-8&&y>=0&&y+sh<=lim)};
+    if(y+sh>limT)y=Math.max(8,limT-sh);
+    window.__zgSpeechRect={l:x,t:y,w:sw,h:sh,vw:w,inView:(x>=8&&x+sw<=w-8&&y>=0&&y+sh<=limT)};
     speech.style.left=x+'px'; speech.style.top=y+'px';
   }
   var TIPS={tap:['أهلًا! جاهز نبدأ خطوة صغيرة؟','خد دقيقة ترتّب أولوياتك وبعدها ابدأ.','قسّم المهمة الكبيرة لأجزاء بسيطة.'],
@@ -9648,7 +9656,11 @@ function createRig(bear) {
     while(l.length>1&&t===lastTip&&i<8){t=l[Math.floor(Math.random()*l.length)];i++;}
     lastTip=t;return t;
   }
-  function say(kind){var tip=pick(kind||'tap'); speech.setAttribute('data-tip',tip); speech.textContent=tip; speech.hidden=false;placeSpeech();clearTimeout(speechTimer);speechTimer=setTimeout(closeSpeech,4500);}
+  function say(kind){var tip=pick(kind||'tap'); speech.setAttribute('data-tip',tip); speech.textContent=tip; speech.hidden=false;placeSpeech();
+    /* الماسكوت بيرتاح في مكانه بعد السحب، فالفقاعة بتتابعه لحد ما يثبت */
+    var followT0=Date.now();
+    (function follow(){ if(speech.hidden)return; placeSpeech(); if(Date.now()-followT0<5200) requestAnimationFrame(follow); })();
+    clearTimeout(speechTimer);speechTimer=setTimeout(closeSpeech,4500);}
   b.removeAttribute('style');
   b.classList.remove('peek-left','peek-right','dragging');
   b.style.setProperty('position','fixed','important');
@@ -10492,7 +10504,15 @@ body main .global-search input::placeholder,#globalSearch::placeholder{color:var
 </style>
 <style id="jw-mascot-render-fix">
 #zaghloolDock{display:none!important}
-#jwZagSpeech::after{content:'';position:absolute;left:var(--ztail,50%);bottom:-7px;width:12px;height:12px;background:inherit;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateX(-6px) rotate(-45deg);border-bottom-left-radius:3px;pointer-events:none}
+#jwZagSpeech::before,#jwZagSpeech::after{content:'';position:absolute;width:0;height:0;border:solid transparent;pointer-events:none}
+#jwZagSpeech::before{border-width:8px}
+#jwZagSpeech::after{border-width:7px}
+#jwZagSpeech[data-tail="bottom"]::before{left:var(--ztail,50%);bottom:-16px;transform:translateX(-8px);border-top-color:var(--line);border-bottom:0}
+#jwZagSpeech[data-tail="bottom"]::after{left:var(--ztail,50%);bottom:-13px;transform:translateX(-7px);border-top-color:var(--card);border-bottom:0}
+#jwZagSpeech[data-tail="left"]::before{left:-16px;top:50%;margin-top:-8px;border-right-color:var(--line);border-left:0}
+#jwZagSpeech[data-tail="left"]::after{left:-13px;top:50%;margin-top:-7px;border-right-color:var(--card);border-left:0}
+#jwZagSpeech[data-tail="right"]::before{right:-16px;top:50%;margin-top:-8px;border-left-color:var(--line);border-right:0}
+#jwZagSpeech[data-tail="right"]::after{right:-13px;top:50%;margin-top:-7px;border-left-color:var(--card);border-right:0}
 #jwZagSpeech{position:fixed;z-index:96;box-sizing:border-box;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);box-shadow:var(--shadow);font:700 12px/1.55 system-ui,sans-serif;pointer-events:none}
 #jwZagSpeech[hidden],html.jw-welcome #jwZagSpeech,body:has(.modal-backdrop.show,#jwAchBack.show) #jwZagSpeech{display:none!important}
 @media(prefers-reduced-motion:no-preference){#zaghloolFloat.jw-walking img.zaghlool-character{animation:zaghloolHello .5s ease-in-out infinite!important}}
