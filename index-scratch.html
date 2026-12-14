@@ -9919,7 +9919,9 @@ function createRig(bear) {
       pi.style.setProperty('display',tt>=0.97?'block':'none','important');
       pi.style.setProperty('width',PEEKW+'px','important');
       pi.style.setProperty('height',PEEKH+'px','important');
-      pi.style.setProperty('left',Math.round((bw-PEEKW)/2)+'px','important');
+      var bl=b.getBoundingClientRect().left, pl=Math.round((bw-PEEKW)/2);
+      pl=Math.min(Math.max(pl,Math.round(4-bl)),Math.round(vw()-PEEKW-4-bl));
+      pi.style.setProperty('left',pl+'px','important');
       pi.style.setProperty('top','0px','important');
       pi.style.setProperty('transform',(side==='left'?'scaleX(-1) rotate(-9deg)':'rotate(-9deg)'),'important');
     }
