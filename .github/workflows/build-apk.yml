@@ -88,6 +88,25 @@ jobs:
           bash scripts/copy-android-icons.sh
           bash scripts/apply-android-signing.sh
 
+          # The app compares the versionCode it was packaged with against the
+          # one in /version.json to decide whether to show an update banner.
+          # Read it from the same place gradle reads it, after the signing
+          # script has written it, and stamp it into the packaged copy only.
+          # The repository copy keeps the placeholder, so the hosted page
+          # claims nothing about its version.
+          VCODE="$(sed -n 's/^ *versionCode \([0-9][0-9]*\).*/\1/p' android/app/build.gradle | head -1)"
+          if [ -n "$VCODE" ]; then
+            echo "stamping the packaged index.html with versionCode $VCODE"
+            for f in www/index.html android/app/src/main/assets/public/index.html; do
+              [ -f "$f" ] && sed -i "s/__JW_VERSION_CODE__/$VCODE/g" "$f"
+            done
+            if grep -q "__JW_VERSION_CODE__" android/app/src/main/assets/public/index.html; then
+              echo "::warning::placeholder still present in the packaged index.html"
+            fi
+          else
+            echo "::warning::versionCode not found in android/app/build.gradle; leaving the placeholder so the app shows no update notice"
+          fi
+
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
