@@ -10139,6 +10139,7 @@ function createRig(bear) {
   if(visibleSetting)visibleSetting.addEventListener('change',function(){setVisible(visibleSetting.checked,true)});
   /* مفيش تحريك تلقائي عند تغيير الصفحة: بيفضل مكانه زي ما هو */
 ;
+  setTimeout(function(){try{draw()}catch(e){}},900);setTimeout(function(){try{draw()}catch(e){}},2200);
   document.getElementById('zaghloolResetPos')?.addEventListener('click',function(){window.jadwalyMascot.reset()});
   window.jadwalyZaghlool={show:function(){setVisible(true,true)},hide:function(){setVisible(false,true)},isVisible:function(){return !b.classList.contains('mascot-hidden')},toggle:function(){setVisible(!this.isVisible(),true);return this.isVisible()},reset:function(){window.jadwalyMascot.reset()}};
   window.jadwalyMascot={dock:function(side,x,y){save(x==null?cur().x:x,y==null?cur().y:y,side);draw();},save:save,pos:function(){return cur()},draw:draw,wander:wander,reveal:reveal,react:react,celebrate:function(){react('celebrate')},reducedMotion:function(){return RM},
