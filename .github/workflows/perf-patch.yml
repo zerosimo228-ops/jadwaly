@@ -1,0 +1,102 @@
+name: Apply perf and desktop patch
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply patch to index.html
+        run: |
+          set -e
+          python3 - <<'PY'
+          import sys
+          p = 'index.html'
+          t = open(p, encoding='utf-8').read()
+          orig = t
+          done = []
+
+          def sub(old, new, label):
+              global t
+              if new in t and old not in t:
+                  done.append(label + ' (already applied)')
+                  return
+              n = t.count(old)
+              if n != 1:
+                  print('FAIL', label, 'occurrences', n)
+                  sys.exit(1)
+              t = t.replace(old, new)
+              done.append(label)
+
+          sub('<img src="zaghlool.png" alt="زغلول">',
+              '<img src="zaghlool.png" alt="زغلول" loading="lazy" decoding="async">',
+              'lazy zaghlool.png')
+
+          sub('  var now = 0, last = 0;',
+              '  var now = 0, last = 0, lastDraw = 0;',
+              'declare lastDraw')
+
+          sub('    rig.pose(now, {',
+              '    window.__zgFrames = (window.__zgFrames || 0) + 1;\n'
+              '    if (!isWave && !host.classList.contains("jw-walking") && (now - tapStart) > 1.5 && (ms - lastDraw) < 32) return;\n'
+              '    lastDraw = ms;\n'
+              '    rig.pose(now, {',
+              'idle frame cap')
+
+          css = '''<style id="jw-desktop-layout">
+          @media (min-width:1100px){
+            /* the phone bottom-nav clearance is dead space on a desktop */
+            .tab{padding-bottom:48px!important}
+            /* the hero action is a button, not a full-width bar */
+            .jw-hero-cta{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important}
+            .jw-hero-btn{flex:0 0 auto!important;width:340px!important;max-width:340px!important}
+            /* keep card rows level instead of leaving ragged gaps under short cards */
+            .jw-mid{align-items:stretch!important}
+            .jw-mid>.bottom-grid{grid-template-rows:1fr!important;align-items:stretch!important}
+            .jw-mid>.bottom-grid>.panel{height:100%!important}
+            #study{align-items:stretch!important}
+            /* the mascot floats clear of the sidebar navigation */
+            #zaghloolFloat:not(.mascot-hidden){left:22px!important;right:auto!important}
+            #zaghloolFloat .zaghlool-bubble{right:auto!important;left:0!important}
+          }
+          </style>
+          '''
+          if 'id="jw-desktop-layout"' not in t:
+              if t.count('</body>') != 1:
+                  print('FAIL body tag')
+                  sys.exit(1)
+              t = t.replace('</body>', css + '</body>')
+              done.append('desktop css')
+          else:
+              done.append('desktop css (already applied)')
+
+          if t != orig:
+              open(p, 'w', encoding='utf-8').write(t)
+          print('applied:', done)
+          print('bytes:', len(t.encode()))
+          PY
+
+      - name: Remove test files
+        run: |
+          set -e
+          git rm -q --ignore-unmatch size-test-tiny.txt size-test-200k.txt preview.html || true
+
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A index.html
+          git status --short
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "perf: lighter first load (lazy 460KB mascot poster, 30fps idle mascot) + desktop layout fixes"
+          git push
