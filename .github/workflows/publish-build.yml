@@ -44,6 +44,10 @@ jobs:
           n6 = base64.b64decode('ICAgIGRyYWdnaW5nPWZhbHNlOyBzdGFydD1udWxsOwogICAgYi5zdHlsZS5yZW1vdmVQcm9wZXJ0eSgnY2xpcC1wYXRoJyk7CiAgICBiLnN0eWxlLnNldFByb3BlcnR5KCdjdXJzb3InLCdncmFiJywnaW1wb3J0YW50Jyk7').decode()
           assert s.count(o6) == 1, 'anchor 6 not found'
           s = s.replace(o6, n6)
+          o7 = base64.b64decode('ICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnemFnaGxvb2xSZXNldFBvcycpPy5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsZnVuY3Rpb24oKXt3aW5kb3cuamFkd2FseU1hc2NvdC5yZXNldCgpfSk7').decode()
+          n7 = base64.b64decode('ICBzZXRUaW1lb3V0KGZ1bmN0aW9uKCl7dHJ5e2RyYXcoKX1jYXRjaChlKXt9fSw5MDApO3NldFRpbWVvdXQoZnVuY3Rpb24oKXt0cnl7ZHJhdygpfWNhdGNoKGUpe319LDIyMDApOwogIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd6YWdobG9vbFJlc2V0UG9zJyk/LmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJyxmdW5jdGlvbigpe3dpbmRvdy5qYWR3YWx5TWFzY290LnJlc2V0KCl9KTs=').decode()
+          assert s.count(o7) == 1, 'anchor 7 not found'
+          s = s.replace(o7, n7)
           open(p, 'w').write(s)
           PY
           sha256sum index-scratch.html
