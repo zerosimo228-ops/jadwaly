@@ -828,6 +828,7 @@ html.jw-welcome #zaghloolFloat, html.jw-welcome .jw3-top, html.jw-welcome .top-a
 <style id="zg-big-mascot">#zaghloolFloat{width:108px!important;height:162px!important;max-width:108px!important;max-height:none!important}
 #zaghloolFloat .zaghlool-bubble{bottom:calc(100% + 6px)!important}
 </style>
+<style id="zg-floor-css">#zaghloolFloat{isolation:isolate}#zg-floor{position:absolute!important;left:0!important;top:0!important;width:108px!important;height:162px!important;object-fit:contain!important;pointer-events:none!important;z-index:0!important;animation:zgBob 3.4s ease-in-out infinite}@keyframes zgBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1.5deg)}}#zaghloolFloat canvas.zaghlool-character{position:relative!important;z-index:1!important;background:transparent!important}</style>
 </head>
 <body>
 <div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
@@ -10805,5 +10806,6 @@ html.jw-welcome #jwUpdateNotice,body:has(.modal-backdrop.show,#jwAchBack.show) #
     if(broken) showFallback(true); else if(img&&img.style.display!=="none") showFallback(false);
   }catch(e){} },400);
 }catch(e){}})();</script>
+<script id="zg-floor-js">(function(){try{var b=document.getElementById("zaghloolFloat");if(!b)return;if(b.querySelector("#zg-floor"))return;var i=document.createElement("img");i.id="zg-floor";i.alt="";i.setAttribute("aria-hidden","true");i.src="data:image/png;base64,"+B64;b.insertBefore(i,b.firstChild);}catch(e){}})();</script>
 </body>
 </html>
