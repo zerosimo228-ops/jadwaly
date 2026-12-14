@@ -9776,44 +9776,22 @@ function createRig(bear) {
     if(p.dock==='bottom')return {x:p.x, y:navTop()-hh};
     return {x:p.x,y:p.y};
   }
-  function textAtPoint(px,py){
-    try{
-      var r=document.caretRangeFromPoint?document.caretRangeFromPoint(px,py):null;
-      if(r&&r.startContainer&&r.startContainer.nodeType===3){
-        var t=r.startContainer.nodeValue||'';
-        var ch=t.charAt(r.startOffset)||t.charAt(Math.max(0,r.startOffset-1))||'';
-        if(ch&&/\S/.test(ch)) return true;
+  var obstacles=[];
+  function readObstacles(){
+    var list=[], area=document.querySelector('.tab.active');
+    function add(r){if(r.width&&r.height&&r.bottom>0&&r.top<navTop()&&r.right>0&&r.left<vw())list.push(r)}
+    function visible(n){return getComputedStyle(n).visibility==='visible'&&n.getClientRects().length}
+    if(area){
+      var walk=document.createTreeWalker(area,NodeFilter.SHOW_TEXT), t, range=document.createRange();
+      while((t=walk.nextNode())){if(!t.textContent.trim()||t.parentElement.closest('script,style,textarea,select,button')||!visible(t.parentElement))continue;
+        range.selectNodeContents(t); Array.prototype.forEach.call(range.getClientRects(),add);
       }
-    }catch(e){}
-    return false;
-  }
-  var TEXT_SEL='h1,h2,h3,h4,h5,h6,p,b,strong,small,span,li,td,th,label,summary,a,button,input,select,textarea';
-  function isText(el){
-    if(!el||el===b||b.contains(el)) return false;
-    var t=el;
-    if(t.closest&&t.closest('#zaghloolFloat')) return false;
-    if(!t.matches||!t.matches(TEXT_SEL)){
-      var c=t.closest?t.closest(TEXT_SEL):null;
-      if(!c) return false;
-      t=c;
     }
-    var txt=(t.textContent||'').replace(/\s+/g,' ').trim();
-    if(txt.length<2) return false;
-    return true;
+    Array.prototype.forEach.call(document.querySelectorAll('button,a,input,select,textarea,summary,.jw3-top,.topbar,.mobile-nav'),function(e){if(visible(e)) add(e.getBoundingClientRect())});
+    obstacles=list;
   }
   function areaClear(x,y,w,h){
-    var pts=[[0.5,0.2],[0.5,0.5],[0.5,0.8],[0.2,0.5],[0.8,0.5],[0.2,0.2],[0.8,0.2],[0.2,0.8],[0.8,0.8]];
-    var i,px,py,el;
-    try{ b.style.setProperty('pointer-events','none','important'); }catch(e){}
-    try{
-      for(i=0;i<pts.length;i++){
-        px=Math.round(x+w*pts[i][0]); py=Math.round(y+h*pts[i][1]);
-        el=document.elementFromPoint(px,py);
-        if(isText(el)) return false;
-        if(textAtPoint(px,py)) return false;
-      }
-    }catch(e){ return true; } finally { try{ b.style.setProperty('pointer-events','auto','important'); }catch(e){} }
-    return true;
+    return !obstacles.some(function(r){return x-6<r.right&&x+w+6>r.left&&y-6<r.bottom&&y+h+6>r.top});
   }
   /* لو راسه وهو متعلّق وقع على عنوان أو زرار، بنزحلقه على نفس الحرف لمكان فاضي */
   function dockClear(p){
@@ -9832,7 +9810,7 @@ function createRig(bear) {
         if(areaClear(xx,yy,z.w,hh)) return {x:xx,y:d.y};
       }
     }
-    return d;
+    return null;
   }
   /* مكانه الحر: لو وقع على نص أو زرار، بندوّر على أقرب مكان فاضي حواليه */
   function clearSpot(x,y){
@@ -9846,12 +9824,21 @@ function createRig(bear) {
       var ny=Math.min(Math.max(y+pts[j][1],8),Math.max(8,navTop()-z.h-6));
       if(areaClear(nx,ny,z.w,z.h)) return {x:nx,y:ny};
     }
-    return {x:x,y:y};
+    var maxY=Math.max(8,navTop()-z.h-6),maxX=Math.max(4,vw()-z.w-4),best=null,dist=Infinity;
+    for(var yy=8;yy<=maxY;yy+=14) for(var xx=4;xx<=maxX;xx+=14){
+      var dd=(xx-x)*(xx-x)+(yy-y)*(yy-y);
+      if(dd<dist&&areaClear(xx,yy,z.w,z.h)){dist=dd;best={x:xx,y:yy}}
+    }
+    return best;
   }
   function draw(){
+    if(dragging)return;
+    readObstacles();
     var p=saved||{x:vw()-box().w-12,y:navTop()-box().h-14,dock:null};
     var z=box(), hh=headH(), d=dockPos(p);
     if(p.dock) d=dockClear(p); else d=clearSpot(d.x,d.y);
+    b.classList.toggle('jw-mascot-no-space',!d);
+    if(!d)return;
     b.style.setProperty('z-index','95','important');
     if(p.dock){
       /* راسه بس اللي بيبان: مقصوص من تحت، والباقي بره الشاشة أو مخفي */
@@ -9861,7 +9848,7 @@ function createRig(bear) {
       b.style.removeProperty('clip-path');
       b.dataset.mode='visible';
     }
-    put(d.x,d.y,true);
+    put(d.x,d.y,false);
     lastDraw={x:d.x,y:d.y};
     assertLater();          /* سكربت الماسكوت القديم بيعيد مكانه؛ بنأكد مكاننا بعده */
   }
@@ -9949,7 +9936,7 @@ function createRig(bear) {
     function step(){
       if(!wandering) return;
       if(k>=steps.length){ wandering=false; draw(); return; }
-      var t=steps[k++]; put(t.x,t.y,true);
+      var t=steps[k++], z=box(); readObstacles(); if(areaClear(t.x,t.y,z.w,z.h)){put(t.x,t.y,false);lastDraw=t;}
       wanderTimer=setTimeout(step,1500);
     }
     step();
@@ -9963,7 +9950,10 @@ function createRig(bear) {
   ['pointerdown','keydown','touchstart'].forEach(function(ev){
     window.addEventListener(ev,touched,{passive:true,capture:true});
   });
-  window.addEventListener('resize',function(){ draw(); });
+  var redraw=0; function queueDraw(){if(!redraw)redraw=requestAnimationFrame(function(){redraw=0;draw()})}
+  window.addEventListener('resize',queueDraw);
+  document.addEventListener('scroll',queueDraw,{capture:true,passive:true});
+  if(window.MutationObserver){new MutationObserver(function(rows){if(rows.some(function(r){return r.type==='childList'?r.target.closest&&r.target.closest('.tab.active'):r.target.matches&&r.target.matches('.tab')}))queueDraw()}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});}
   document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.mobile-nav button,.nav button,[data-tab]')) setTimeout(draw,120); },true);
 
   draw(); setTimeout(draw,400); setTimeout(draw,1200);
@@ -10005,7 +9995,7 @@ function createRig(bear) {
     clearTimeout(beatTimer);
     beatTimer=setTimeout(function(){ b.classList.remove(cls); }, ms||1400);
   }
-  function out(){ show(); b.style.removeProperty('clip-path'); }     /* يطلع من غير ما يغيّر مكانه */
+  function out(){ show(); if(!saved||!saved.dock) b.style.removeProperty('clip-path'); }     /* يطلع من غير ما يغيّر مكانه */
   function home(ms){ clearTimeout(backTimer); backTimer=setTimeout(function(){ if(!dragging) draw(); }, ms||1500); }
   function react(kind){
     if(RM){ out(); home(1500); return; }  /* تقليل الحركة: بيطلع ويبان، من غير أي حركة */
@@ -10438,6 +10428,7 @@ body.dark #jwPrList .jw-pr-badge{background:#8fd0e8!important;color:#08263a!impo
 body:has(#lessonModal.show) #zaghloolFloat{visibility:hidden!important;pointer-events:none!important}
 html body #zaghloolDock,html body.dark #zaghloolDock{height:0!important;min-height:0!important;background:transparent!important;border:0!important;box-shadow:none!important;pointer-events:none!important}
 body main .global-search input::placeholder,#globalSearch::placeholder{color:var(--muted)!important;opacity:1!important}
+#zaghloolFloat.jw-mascot-no-space{visibility:hidden!important;pointer-events:none!important}
 </style>
 </body>
 </html>
