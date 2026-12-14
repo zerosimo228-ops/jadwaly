@@ -8445,6 +8445,9 @@ function createRig(bear) {
     window.__zgFrames = (window.__zgFrames || 0) + 1;
     if (!isWave && !host.classList.contains("jw-walking") && (now - tapStart) > 1.5 && (ms - lastDraw) < 32) return;
     lastDraw = ms;
+    window.__zgFrames = (window.__zgFrames || 0) + 1;
+    if (!isWave && !host.classList.contains("jw-walking") && (now - tapStart) > 1.5 && (ms - lastDraw) < 32) return;
+    lastDraw = ms;
     rig.pose(now, {
       look: { x: lookX, y: lookY },
       tapAge: now - tapStart,
@@ -10436,7 +10439,7 @@ function createRig(bear) {
   }
   function boot(){
     mount();
-    setTimeout(mount,600); setTimeout(mount,1500);
+    setTimeout(mount,0); setTimeout(mount,1500);
     window.addEventListener('jadwaly:bank-ready',function(){ render() });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
