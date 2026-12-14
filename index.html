@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="jw-app-version-code" content="__JW_VERSION_CODE__">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#171b3b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1293,6 +1294,11 @@ body.dark #jwDailyQ .dq-note{color:#8e94b8}
       <span><b>تحميل التطبيق</b><small>ملف APK · آخر إصدار</small></span>
     </a>
     <div class="jw-dl-pc" id="downloadStandaloneRow"><div class="jw-dl-pc-head"><b>عايزها على الكمبيوتر؟</b><span class="jw-dl-pc-chip">ويندوز 10 و 11 · ZIP · 147 ميجا</span></div><p>نسخة الويندوز موجودة في صفحة التحميل المستقلة. افتح الصفحة من الكمبيوتر، وهتلاقي زر تحميل النسخة وخطوات التثبيت.</p><a class="jw-dl-pc-btn" href="download.html" target="_blank" rel="noopener noreferrer">افتح صفحة التحميل للكمبيوتر ↗</a></div>
+  </div>
+  <div class="jw-update" id="jwUpdateBox" aria-live="polite">
+    <div class="jw-update-head"><b id="jwUpdateTitle">التحديثات</b><span id="jwUpdateChip" class="jw-update-chip"></span></div>
+    <p id="jwUpdateNote"></p>
+    <a id="jwUpdateBtn" class="jw-update-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>تحميل التحديث</a>
   </div>
   <div class="jw-dl-feats">
     <div class="jw-dl-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h9.5a3.5 3.5 0 0 0 .4-6.98A5 5 0 0 0 7.3 10.2 4.15 4.15 0 0 0 7 18.5z"/></svg></i><b>مزامنة</b><small>بياناتك مع حسابك</small></div>
@@ -10315,5 +10321,115 @@ body main .global-search input::placeholder,#globalSearch::placeholder{color:var
 #zaghloolFloat.jw-celebrate img.zaghlool-character{animation:zgPop 1s ease-out 2!important}
 }
 </style>
+<style id="jw-update-css">
+.jw-update{margin:12px 0 4px;padding:14px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.jw-update-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.jw-update-head b{font-size:15px}
+.jw-update-chip{font-size:11px;font-weight:700;color:var(--muted);background:color-mix(in srgb,var(--muted) 12%,transparent);padding:3px 9px;border-radius:999px}
+.jw-update p{margin:7px 0 0;font-size:12.5px;line-height:1.8;color:var(--muted)}
+.jw-update-btn{display:block;margin-top:11px;padding:12px 14px;border-radius:13px;text-align:center;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,#6a53e8,#8f6bff);text-decoration:none}
+#jwUpdateNotice{position:fixed;z-index:94;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 66px);display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:15px;background:var(--card);border:1px solid var(--line);box-shadow:0 12px 30px #171b3b33;cursor:pointer;opacity:0;transform:translateY(-8px);transition:opacity .28s ease,transform .28s ease}
+#jwUpdateNotice.on{opacity:1;transform:none}
+#jwUpdateNotice:not(.on){pointer-events:none}
+#jwUpdateNotice .jw-un-ico{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,#6a53e8,#8f6bff);color:#fff;font-size:16px}
+#jwUpdateNotice .jw-un-txt{flex:1 1 auto;min-width:0}
+#jwUpdateNotice .jw-un-txt b{display:block;font-size:13.5px}
+#jwUpdateNotice .jw-un-txt small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+#jwUpdateNotice .jw-un-x{flex:0 0 auto;width:30px;height:30px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:18px;line-height:1;cursor:pointer}
+html.jw-welcome #jwUpdateNotice,body:has(.modal-backdrop.show,#jwAchBack.show) #jwUpdateNotice{display:none!important}
+@media(prefers-reduced-motion:reduce){#jwUpdateNotice{transition:opacity .2s ease;transform:none!important}}
+</style>
+<script id="jw-update-js">
+/* تحديث التطبيق: بنقارن كود النسخة اللي التطبيق اتبني بيها بكود النسخة اللي على السيرفر.
+   لو الرقم مش موجود (زي المتصفح) مبنقولش أي حاجة، ومبنوعدش بحاجة مش متأكدين منها. */
+(function(){
+  'use strict';
+  var KEY='jadwaly_update_known_v1', DISMISS='jadwaly_update_dismiss_v1', SEEN='jadwaly_update_seen_v1';
+  var CHECK_MS=6*60*60*1000, SHOW_MS=20000;
+  function runningCode(){
+    var m=document.querySelector('meta[name="jw-app-version-code"]');
+    var v=m?parseInt((m.getAttribute('content')||'').trim(),10):NaN;
+    return (Number.isFinite(v)&&v>0)?v:null;
+  }
+  function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+  function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function known(){var k=read(KEY);return (k&&typeof k.code==='number')?k:null}
+  function dismissedFor(code){var d=read(DISMISS);return !!(d&&d.code===code&&Date.now()-(d.at||0)<24*60*60*1000)}
+  var box=document.getElementById('jwUpdateBox'),title=document.getElementById('jwUpdateTitle'),chip=document.getElementById('jwUpdateChip'),note=document.getElementById('jwUpdateNote'),btn=document.getElementById('jwUpdateBtn');
+  var notice=null,noticeTimer=0,hiddenByUser=false;
+  function render(){
+    if(!box)return;
+    var run=runningCode(), k=known();
+    btn.hidden=true; btn.removeAttribute('href'); chip.textContent='';
+    if(!k){
+      title.textContent='التحديثات';
+      note.textContent=run?'تعذّر التحقق من التحديث الآن. جرّب تفتح الصفحة والنت شغال.':'محتاج نت عشان نعرف إذا فيه تحديث جديد.';
+      return;
+    }
+    chip.textContent='v'+k.version;
+    if(!run){
+      title.textContent='التحديثات';
+      note.textContent='آخر إصدار معروف: '+k.version+'. افتح التطبيق عشان نتأكد إنك على آخر إصدار.';
+      return;
+    }
+    if(k.code>run){
+      title.textContent='التحديث لآخر إصدار';
+      note.textContent=(k.notes?k.notes+' · ':'')+'الإصدار الجديد '+k.version+'.';
+      if(k.apk){btn.href=k.apk;btn.hidden=false;}
+    } else {
+      title.textContent='انت على آخر إصدار';
+      note.textContent='ترقّبوا التحديث الجاي.';
+    }
+  }
+  function hideNotice(){clearTimeout(noticeTimer);if(!notice)return;notice.classList.remove('on');var n=notice;setTimeout(function(){if(n&&!n.classList.contains('on')){n.remove();if(notice===n)notice=null;}},420);}
+  function removeNotice(){hideNotice();if(notice){notice.remove();notice=null;}}
+  function buildNotice(){
+    var n=document.createElement('div'); n.id='jwUpdateNotice'; n.setAttribute('role','button'); n.setAttribute('tabindex','0');
+    n.innerHTML='<span class="jw-un-ico">⬇️</span><span class="jw-un-txt"><b>فيه تحديث جديد</b><small></small></span><button type="button" class="jw-un-x" aria-label="إغلاق">×</button>';
+    n.querySelector('.jw-un-x').addEventListener('click',function(e){e.stopPropagation();e.preventDefault();dismiss();});
+    n.addEventListener('click',function(){openUpdate();});
+    n.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openUpdate();}});
+    return n;
+  }
+  function dismiss(){
+    var k=known(); if(k)write(DISMISS,{code:k.code,at:Date.now()});
+    hiddenByUser=true; removeNotice();
+  }
+  function openUpdate(){
+    hideNotice();
+    try{ if(typeof openTab==='function')openTab('download'); }catch(e){}
+    setTimeout(function(){ try{box&&box.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){} },60);
+  }
+  function maybeNotice(){
+    var run=runningCode(), k=known();
+    if(!run||!k||k.code<=run||hiddenByUser||dismissedFor(k.code))return;
+    var seen=read(SEEN); if(seen&&seen.code===k.code)return;
+    write(SEEN,{code:k.code,at:Date.now()});
+    if(!notice){notice=buildNotice();document.body.appendChild(notice);}
+    var small=notice.querySelector('small');
+    if(small)small.textContent='الإصدار '+k.version+' جاهز · اضغط تشوف التفاصيل';
+    requestAnimationFrame(function(){notice.classList.add('on')});
+    clearTimeout(noticeTimer); noticeTimer=setTimeout(function(){hideNotice();},SHOW_MS);
+  }
+  function check(force){
+    var k=known();
+    if(!force&&k&&Date.now()-(k.at||0)<CHECK_MS){render();maybeNotice();return;}
+    fetch('version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){
+      if(!r.ok)throw new Error('http '+r.status);
+      return r.json();
+    }).then(function(j){
+      if(!j||typeof j.versionCode!=='number')throw new Error('bad json');
+      write(KEY,{code:j.versionCode,version:String(j.version||''),apk:String(j.apk||''),notes:String(j.notes||''),at:Date.now()});
+      render();maybeNotice();
+    }).catch(function(){render();});
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target; if(t&&t.closest&&t.closest('[data-tab="download"]')){setTimeout(render,50);}
+  },true);
+  function start(){render();check(false);setInterval(function(){check(true);},CHECK_MS);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+  window.jwUpdate={check:function(){check(true);},state:function(){return {run:runningCode(),known:known()};},open:openUpdate};
+})();
+</script>
 </body>
 </html>
