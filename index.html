@@ -9736,7 +9736,7 @@ function createRig(bear) {
   b.style.setProperty('touch-action','none','important');
   b.style.setProperty('display','block','important');
   b.style.setProperty('transition','left .35s ease, top .35s ease, opacity .2s ease','important');
-  b.style.setProperty('z-index','4','important');   /* تحت الكروت: ده اللي بيخليه يستخبى */
+  b.style.setProperty('z-index','20','important');   /* تحت الكروت: ده اللي بيخليه يستخبى */
   b.style.setProperty('cursor','grab','important');
 
   var saved=null;
@@ -10763,5 +10763,6 @@ html.jw-welcome #jwUpdateNotice,body:has(.modal-backdrop.show,#jwAchBack.show) #
 <style id="zg-big-mascot2">#zaghloolFloat{width:108px!important;height:162px!important;max-width:108px!important;max-height:none!important}
 #zaghloolFloat .zaghlool-bubble{bottom:calc(100% + 6px)!important}
 </style>
+<style id="zg-z20">#zaghloolFloat{z-index:20!important}</style>
 </body>
 </html>
