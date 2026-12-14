@@ -9503,27 +9503,41 @@ function createRig(bear) {
   speech.id='jwZagSpeech'; speech.dir='rtl'; speech.hidden=true; document.body.appendChild(speech);
   b.setAttribute('aria-label','زغلول: اضغط لعرض نصيحة أو اسحب لتحريكه');
   function closeSpeech(){clearTimeout(speechTimer);speech.hidden=true;}
+  /* أول بكسل مرسوم جوه صندوق زغلول (الرسم فيه فراغ فوق الراس): مقيس 0.33 من الارتفاع */
+  var CT=0.33;
+  function headTopY(){
+    var r=b.getBoundingClientRect(),ct=r.height*CT,d=saved&&saved.dock;
+    if(d==='left'||d==='right'){
+      var oy=r.height*0.12,sc=1.5,th=13*Math.PI/180;
+      return r.top+oy+sc*(ct-oy)*Math.cos(th);
+    }
+    return r.top+ct;
+  }
   function placeSpeech(){
     if(speech.hidden)return;
     var r=b.getBoundingClientRect(),w=vw(),lim=navTop()-8,d=saved&&saved.dock;
     if(getComputedStyle(b).visibility!=='visible'||document.body.classList.contains('auth-open')||document.querySelector('#jwAchBack.show,.modal-backdrop.show')){closeSpeech();return;}
     var sw=Math.min(220,w-16),sh;
     speech.style.width=sw+'px'; sh=speech.offsetHeight||44;
-    var headH=Math.max(30,Math.round(r.height*0.46));
-    /* الكلام جنبه وقريب منه: فوق رأسه وهو متعلّق تحت، وجنبه وهو متعلّق على الحرف، وداخل الشاشة وفوق الشريط */
-    var x,y,above=r.top-sh-10;
+    var headTop=headTopY(),headH=Math.max(30,Math.round(r.height*0.62));
+    /* الكلام ملزوق في رأسه: فوقه بالظبط، وجنبه وهو متعلّق على الحرف */
+    var x,y,above=Math.round(headTop-sh-8);
     if(d==='left'){x=r.right+10;y=above;}
     else if(d==='right'){x=r.left-sw-10;y=above;}
     else {x=(r.left+r.right-sw)/2;y=above;}
     x=Math.max(8,Math.min(w-sw-8,Math.round(x)));
     if(y<8)y=8;
     if(y+sh>lim)y=Math.max(8,lim-sh);
-    /* ما يغطيش وشه: لو نزل على منطقته، بنطلعه لفوق الراس */
-    if(x<r.right+4&&x+sw>r.left-4&&y+sh>r.top+2&&y<r.top+headH){y=Math.max(8,r.top-sh-6);}
+    /* ما يغطيش وشه */
+    if(x<r.right+4&&x+sw>r.left-4&&y+sh>headTop+2&&y<headTop+headH){y=Math.max(8,Math.round(headTop-sh-6));}
     try{
       var ctr=controlRects(),i;
-      for(i=0;i<10&&hitsControl(x,y,sw,sh,ctr);i++){ y-=10; if(y<8){y=8;break;} }
-      for(i=0;i<8&&hitsControl(x,y,sw,sh,ctr);i++){ x=(x+14<=w-sw-8)?x+14:8; }
+      /* لو وقع على زرار: يزحف لجوّه الشاشة الأول، وبعدين يطلع لفوق شوية */
+      for(i=0;i<2&&hitsControl(x,y,sw,sh,ctr);i++){
+        var inward=(x+sw/2<w/2)?x+16:x-16;
+        if(inward>=8&&inward<=w-sw-8){x=inward;}else break;
+      }
+      for(i=0;i<6&&hitsControl(x,y,sw,sh,ctr);i++){y-=8;if(y<8){y=8;break;}}
       window.__zgSpeechClear=!hitsControl(x,y,sw,sh,ctr);
     }catch(e){window.__zgSpeechClear=false;}
     if(y+sh>lim)y=Math.max(8,lim-sh);
