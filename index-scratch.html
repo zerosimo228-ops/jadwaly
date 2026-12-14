@@ -9912,6 +9912,7 @@ function createRig(bear) {
     var tt=Math.max(progL,progR);
     var side=(progL>=progR)?'left':'right';
     var slide=Math.round(tt*bw);
+    if(tt>=0.97){var hl=c.x+(bw-PEEKW)/2, hr=hl+PEEKW; if(hr>vw()-4){c.x-=(hr-(vw()-4));} if(hl<4){c.x+=(4-hl);} }
     var cv=b.querySelector('canvas.zaghlool-character')||b;
     cv.style.translate=tt>0?((side==='left'?-slide:slide)+'px 0'):'';
     var pi=b.querySelector('.zg-peek');
