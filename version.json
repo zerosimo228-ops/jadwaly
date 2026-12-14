@@ -1,7 +1,7 @@
 {
-  "version": "3.5",
-  "versionCode": 28,
-  "apk": "https://github.com/zerosimo228-ops/jadwaly/releases/download/v3.5/jadwaly-plus.apk",
+  "version": "3.6",
+  "versionCode": 29,
+  "apk": "https://github.com/zerosimo228-ops/jadwaly/releases/download/v3.6/jadwaly-plus.apk",
   "desktop": "https://github.com/zerosimo228-ops/jadwaly/releases/download/v2.5/Jadwaly-Plus-Desktop-2.5.0-win-x64.zip",
-  "notes": "التطبيق بقى يقولك إن فيه نسخة أحدث، والسحب بإصبع واحد لفوق وتحت بقى شغال، وزغلول بقى في الركن وتقدر تسحبه وتحركه."
+  "notes": "زغلول بقى راسه طالعه من برا الصفحه زي ما طلبت، والفقاعه بقت فوق راسه، وإشعار التحديث بقى بيظهر جوه التطبيق."
 }
