@@ -49,7 +49,7 @@ jobs:
           assert s.count(o7) == 1, 'anchor 7 not found'
           s = s.replace(o7, n7)
           o8 = base64.b64decode('ICAgICAgZnVuY3Rpb24gZnJhbWUobXMpewogICAgICAgIGlmKCF3YW5kZXJpbmcpcmV0dXJuOw==').decode()
-          n8 = base64.b64decode('ICAgICAgZnVuY3Rpb24gZnJhbWUobXMpewogICAgICAgIGlmKCF3YW5kZXJpbmcpcmV0dXJuOwogICAgICAgIGlmKHdpbmRvdy5fX3pnU2Nyb2xsVHMmJkRhdGUubm93KCktd2luZG93Ll9femdTY3JvbGxUczw2MDApe3N0YXJ0Kz0xNjtyZXF1ZXN0QW5pbWF0aW9uRnJhbWUoZnJhbWUpO3JldHVybjt9').decode()
+          n8 = base64.b64decode('ICAgICAgZnVuY3Rpb24gZnJhbWUobXMpewogICAgICAgIGlmKCF3YW5kZXJpbmcpcmV0dXJuOwogICAgICAgIGlmKHdpbmRvdy5fX3pnU2Nyb2xsVHMmJkRhdGUubm93KCktd2luZG93Ll9femdTY3JvbGxUczw2MDApe2lmKCF3aW5kb3cuX196Z1BhdXNlQXQpd2luZG93Ll9femdQYXVzZUF0PW1zO3JlcXVlc3RBbmltYXRpb25GcmFtZShmcmFtZSk7cmV0dXJuO30KICAgICAgICBpZih3aW5kb3cuX196Z1BhdXNlQXQpe3N0YXJ0Kz0obXMtd2luZG93Ll9femdQYXVzZUF0KTt3aW5kb3cuX196Z1BhdXNlQXQ9MDt9').decode()
           assert s.count(o8) == 1, 'anchor 8 not found'
           s = s.replace(o8, n8)
           open(p, 'w').write(s)
