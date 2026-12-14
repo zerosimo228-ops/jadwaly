@@ -9906,17 +9906,17 @@ function createRig(bear) {
     if(!dragMoved){dragMoved=true;closeSpeech();try{setPeek(false);b.dataset.mode='visible';}catch(e){}b.style.removeProperty('clip-path');}
     var rawX=start.x+(e.clientX-start.px), rawY=start.y+(e.clientY-start.py);
     var c=clamp(rawX,rawY), bw=box().w, bh=box().h;
-    var overL=Math.max(0,-rawX), overR=Math.max(0,rawX-(vw()-bw));
-    var over=Math.max(overL,overR);
-    var tt=Math.min(1,over/Math.max(30,Math.round(bw*0.8)));
-    var side=(overL>=overR)?'left':'right';
-    var cp=Math.round(tt*bw);
-    var hh3=Math.max(30,Math.round(bh*HEAD));
+    var zone=Math.max(70,Math.round(bw*0.75));
+    var progL=Math.max(0,Math.min(1,1-(c.x-4)/zone));
+    var progR=Math.max(0,Math.min(1,1-((vw()-bw-4)-c.x)/zone));
+    var tt=Math.max(progL,progR);
+    var side=(progL>=progR)?'left':'right';
+    var slide=Math.round(tt*bw);
     var cv=b.querySelector('canvas.zaghlool-character')||b;
-    cv.style.setProperty('clip-path',cp>0?('inset('+hh3+'px '+(side==='left'?0:cp)+'px 0 '+(side==='left'?cp:0)+'px)'):'none','important');
+    cv.style.translate=tt>0?((side==='left'?-slide:slide)+'px 0'):'';
     var pi=b.querySelector('.zg-peek');
     if(pi){
-      pi.style.setProperty('display',tt>0?'block':'none','important');
+      pi.style.setProperty('display',tt>=0.97?'block':'none','important');
       pi.style.setProperty('width',PEEKW+'px','important');
       pi.style.setProperty('height',PEEKH+'px','important');
       pi.style.setProperty('left',Math.round((bw-PEEKW)/2)+'px','important');
@@ -9930,7 +9930,7 @@ function createRig(bear) {
     if(!dragging) return;
     dragging=false; start=null;
     b.style.removeProperty('clip-path');
-    (function(){var cv=b.querySelector('canvas.zaghlool-character');if(cv)cv.style.removeProperty('clip-path')})();
+    (function(){var cv=b.querySelector('canvas.zaghlool-character');if(cv){cv.style.removeProperty('clip-path');cv.style.translate=''}})();
     (function(){var pi=b.querySelector('.zg-peek');if(pi){['width','height','left','top','transform','display'].forEach(function(k){pi.style.removeProperty(k)})}})();
     b.style.setProperty('cursor','grab','important');
     if(!dragMoved){draw();return;}
