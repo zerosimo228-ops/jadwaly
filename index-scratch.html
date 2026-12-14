@@ -9911,7 +9911,8 @@ function createRig(bear) {
     var tt=Math.min(1,over/Math.max(30,Math.round(bw*0.8)));
     var side=(overL>=overR)?'left':'right';
     var cp=Math.round(tt*bw);
-    b.style.setProperty('clip-path',cp>0?('inset(0 '+(side==='left'?0:cp)+'px 0 '+(side==='left'?cp:0)+'px)'):'none','important');
+    var hh3=Math.max(30,Math.round(bh*HEAD));
+    b.style.setProperty('clip-path',cp>0?('inset('+hh3+'px '+(side==='left'?0:cp)+'px 0 '+(side==='left'?cp:0)+'px)'):'none','important');
     var pi=b.querySelector('.zg-peek');
     if(pi){
       pi.style.setProperty('display',tt>0?'block':'none','important');
