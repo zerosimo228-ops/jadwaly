@@ -1,1 +1,32 @@
-{name: publish-build, 'on': {workflow_dispatch: null}, permissions: {contents: write}, jobs: {publish: {runs-on: ubuntu-latest, steps: [{name: checkout, uses: actions/checkout@v4, with: {ref: main}}, {name: download, run: 'curl -fsSL -o index.html "https://github.com/zerosimo228-ops/jadwaly/releases/download/build-2026-12-14j/index-dock-v1.html" && ls -l index.html && sha256sum index.html && printf "%s index.html\n" be0e5e9c16a5eb8d87f133fc1cf86089 | md5sum -c -'}, {name: commit, run: 'git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" && git add -- index.html && git commit -m "Publish index.html: head faces the page at both edges" && git push origin HEAD:main'}]}}}
+name: publish-build
+on: {workflow_dispatch: null}
+permissions: {contents: write}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: download
+        run: curl -fsSL -o index.html "https://github.com/zerosimo228-ops/jadwaly/releases/download/build-2026-12-14j/index-dock-v1.html" && ls -l index.html
+      - name: patch
+        run: |
+          python3 - <<'PY'
+          import base64
+          p = 'index.html'
+          s = open(p).read()
+          o = base64.b64decode('dmFyIG9yaWdpbj1jdXIoKSwgej1ib3goKSwgcHRzPVtdLCBpOwogICAgZm9yKGk9MDtpPDM7aSsrKXsKICAgICAgdmFyIHg9TWF0aC5yb3VuZChvcmlnaW4ueCsoTWF0aC5yYW5kb20oKS0uNSkqMTEwKTsKICAgICAgeD1NYXRoLm1pbihNYXRoLm1heCh4LDQpLE1hdGgubWF4KDQsdncoKS16LnctNCkpOwogICAgICBpZihNYXRoLmFicyh4LW9yaWdpbi54KT4yNilwdHMucHVzaCh7eDp4LHk6b3JpZ2luLnl9KTsKICAgIH0KICAgIGlmKCFwdHMubGVuZ3RoKXJldHVybg==').decode()
+          n = base64.b64decode('dmFyIG9yaWdpbj1jdXIoKSwgej1ib3goKSwgcHRzPVtdLCBpOwogICAgLyog2YXYtNmKINmH2KfYr9mKINmB2Yog2YbZgdizINin2YTYtNix2YrYtyDYp9mE2YTZiiDZh9mIINmI2KfZgtmBINmB2YrZh9iMINmI2YXYtCDZgdmI2YIg2LLYsdin2LEg2YjZhNinINmE2YrZhtmDICovCiAgICB2YXIgbGFuZVk9b3JpZ2luLnksIGxhbmVDYXA9bGFuZVRvcCgpLXouaDsKICAgIGlmKGxhbmVDYXA+OCYmb3JpZ2luLnk+bGFuZUNhcClsYW5lWT1sYW5lQ2FwOwogICAgdmFyIHNwYW49TWF0aC5tYXgoNzAsTWF0aC5yb3VuZCh2dygpKjAuNDIpKTsKICAgIHZhciBkaXI9TWF0aC5yYW5kb20oKTwwLjU/LTE6MTsKICAgIGZ1bmN0aW9uIGJ1c3lBdCh4LHkpewogICAgICB0cnl7CiAgICAgICAgdmFyIGVsPWRvY3VtZW50LmVsZW1lbnRGcm9tUG9pbnQoTWF0aC5taW4odncoKS0yLE1hdGgubWF4KDIseCt6LncvMikpLE1hdGgubWluKHZoKCktMixNYXRoLm1heCgyLHkrei5oLTYpKSk7CiAgICAgICAgZm9yKHZhciBuPTA7bjw0JiZlbDtuKyspewogICAgICAgICAgaWYoL14oQXxCVVRUT058SU5QVVR8U0VMRUNUfFRFWFRBUkVBKSQvLnRlc3QoZWwudGFnTmFtZSkpcmV0dXJuIHRydWU7CiAgICAgICAgICBpZihlbC5nZXRBdHRyaWJ1dGUmJmVsLmdldEF0dHJpYnV0ZSgicm9sZSIpPT09ImJ1dHRvbiIpcmV0dXJuIHRydWU7CiAgICAgICAgICBlbD1lbC5wYXJlbnRFbGVtZW50OwogICAgICAgIH0KICAgICAgfWNhdGNoKGUpe30KICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgZm9yKGk9MTtpPD0zO2krKyl7CiAgICAgIHZhciB4PU1hdGgucm91bmQob3JpZ2luLngrZGlyKnNwYW4qKGkvMykpOwogICAgICB4PU1hdGgubWluKE1hdGgubWF4KHgsNCksTWF0aC5tYXgoNCx2dygpLXoudy00KSk7CiAgICAgIGlmKE1hdGguYWJzKHgtb3JpZ2luLngpPjM0JiYhYnVzeUF0KHgsbGFuZVkpKXB0cy5wdXNoKHt4OngseTpsYW5lWX0pOwogICAgfQogICAgaWYoIXB0cy5sZW5ndGgpcmV0dXJuOw==').decode()
+          assert s.count(o) == 1, 'anchor not found'
+          open(p, 'w').write(s.replace(o, n))
+          PY
+          sha256sum index.html
+          md5sum index.html
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- index.html
+          git commit -m "Publish index.html: Zaghloul walks his lane and comes back"
+          git push origin HEAD:main
