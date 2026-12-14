@@ -9811,7 +9811,7 @@ function createRig(bear) {
   }
   b.addEventListener('pointerup',drop);
   b.addEventListener('pointercancel',drop);
-  b.addEventListener('click',function(e){ e.stopPropagation(); reveal(); },true);
+  b.addEventListener('click',function(e){ e.stopPropagation(); react('tap'); },true);
 
   /* دبّة صغيرة حوالين مكانه ويرجع */
   function stopWander(){
@@ -9854,7 +9854,85 @@ function createRig(bear) {
   draw(); setTimeout(draw,400); setTimeout(draw,1200);
   /* سكربت قديم في الصفحة بيحاول يرجّعه لمكانه؛ بنأكد مكاننا كام مرة وبعدها بطلنا */
   [120,420,900,1600,2600].forEach(function(t){setTimeout(assert,t)});
-  window.jadwalyMascot={save:save,pos:function(){return cur()},draw:draw,wander:wander,reveal:reveal,
+
+  /* ---------- الحركات: ردود فعل بسيطة على اللي بيحصل في الصفحة ----------
+     كلها بتغيّر transform أو كلاس بس. مفيش حاجة هنا بتلمس left/top المحفوظين،
+     ومفيش أي نص جديد على الشاشة. ومع prefers-reduced-motion مفيش حركة خالص. */
+  var RM=false; try{ RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  var css=document.createElement('style'); css.id='jw-mascot-anim';
+  css.textContent=
+    '@keyframes jwSympathy{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(6px) rotate(-3deg)}65%{transform:translateY(3px) rotate(2deg)}}'+
+    '#zaghloolFloat.jw-sympathy{animation:jwSympathy 1.2s ease-in-out 1}'+
+    '@keyframes jwStretch{0%,100%{transform:scale(1)}40%{transform:scaleY(1.07) scaleX(.97)}70%{transform:scaleY(.99) scaleX(1.01)}}'+
+    '#zaghloolFloat.jw-stretch{animation:jwStretch 1.7s ease-in-out 1}'+
+    '@media (prefers-reduced-motion: reduce){#zaghloolFloat.jw-sympathy,#zaghloolFloat.jw-stretch{animation:none!important}}';
+  if(!document.getElementById('jw-mascot-anim')) document.head.appendChild(css);
+
+  var moodTimer=null, beatTimer=null, backTimer=null;
+  function mood(name,ms){
+    if(RM) return;
+    try{document.body.setAttribute('data-zg',name)}catch(e){}
+    clearTimeout(moodTimer);
+    moodTimer=setTimeout(function(){ try{document.body.removeAttribute('data-zg')}catch(e){} }, ms||1800);
+  }
+  function beat(cls,ms){
+    if(RM) return;
+    b.classList.add(cls);
+    clearTimeout(beatTimer);
+    beatTimer=setTimeout(function(){ b.classList.remove(cls); }, ms||1400);
+  }
+  function out(){ show(); b.style.removeProperty('clip-path'); }     /* يطلع من غير ما يغيّر مكانه */
+  function home(ms){ clearTimeout(backTimer); backTimer=setTimeout(function(){ if(!dragging) draw(); }, ms||1500); }
+  function react(kind){
+    if(RM){ out(); home(1500); return; }  /* تقليل الحركة: بيطلع ويبان، من غير أي حركة */
+    if(kind==='tap'){
+      out();
+      if(Math.random()<0.5){ b.classList.add('wave'); beatTimer=setTimeout(function(){b.classList.remove('wave')},1450); }
+      else { mood('happy',1100); }
+      home(1500); return;
+    }
+    if(kind==='right'){                  /* جاوب صح */
+      out(); mood('celebrate',1900); b.classList.add('wave');
+      clearTimeout(beatTimer); beatTimer=setTimeout(function(){b.classList.remove('wave')},1900);
+      home(2000); return;
+    }
+    if(kind==='wrong'){                  /* مش عرف: بيتنحّ شوية ويهدّي */
+      out(); beat('jw-sympathy',1300);
+      home(1400); return;
+    }
+    if(kind==='celebrate'){              /* خلّص السلسلة أو فتح إنجاز */
+      out(); mood('celebrate',2600); b.classList.add('wave');
+      clearTimeout(beatTimer); beatTimer=setTimeout(function(){b.classList.remove('wave')},2600);
+      home(2700); return;
+    }
+  }
+  /* إجابات سؤال اليوم: بنقرا النتيجة من تخزين الصفحة نفسها بدل ما نخمّن */
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    if(t.closest('#jwDailyOk')){ setTimeout(function(){ react('right'); },90); }
+    else if(t.closest('#jwDailyNo')){ setTimeout(function(){ react('wrong'); },90); }
+  },true);
+  /* الإنجازات: أول ما عدد المفتوح يزيد */
+  (function(){
+    var grid=document.getElementById('achievementsGrid'); if(!grid) return;
+    var prev=grid.querySelectorAll('.achievement.unlocked').length;
+    try{
+      new MutationObserver(function(){
+        var n=grid.querySelectorAll('.achievement.unlocked').length;
+        if(n>prev) react('celebrate');
+        prev=n;
+      }).observe(grid,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+    }catch(e){}
+  })();
+  /* تمطيط وهو قاعد براحته (مش وهو مستخبي ورا كارت) */
+  setInterval(function(){
+    if(RM||dragging) return;
+    if(b.dataset.mode!=='clear') return;
+    if(Date.now()-lastTouch<12000) return;
+    beat('jw-stretch',1800);
+  },15000);
+
+  window.jadwalyMascot={save:save,pos:function(){return cur()},draw:draw,wander:wander,reveal:reveal,react:react,celebrate:function(){react('celebrate')},reducedMotion:function(){return RM},
     reset:function(){try{localStorage.removeItem(POS)}catch(e){}saved=null;draw()}};
 })();
 </script>
