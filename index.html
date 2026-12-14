@@ -9704,7 +9704,7 @@ function createRig(bear) {
   b.style.setProperty('transition','left .9s ease, top .9s ease','important');
   b.style.setProperty('touch-action','none','important');
   b.style.setProperty('display','block','important');
-  b.style.setProperty('z-index','31','important');
+  b.style.setProperty('z-index','95','important');
 
   var saved=null;
   try{ var s=JSON.parse(localStorage.getItem(POS)||'null'); if(s&&typeof s.x==='number') saved=s; }catch(e){}
@@ -9744,7 +9744,7 @@ function createRig(bear) {
       b.style.setProperty('pointer-events','auto','important');
     }
     if(!el||el===b||b.contains(el)) return false;
-    var hit=el.closest&&el.closest('button,a,input,select,textarea,[role=button],p,h1,h2,h3,h4,b,strong,small,li,label,td,th,summary');
+    var hit=el.closest&&el.closest('button,a,input,select,textarea,[role=button],p,h1,h2,h3,h4,b,strong,small,li,label,td,th,summary,.panel,.jw-hero,.page-intro,.list-item');
     return !!hit;
   }
   // مش بنسيب زغلول فوق كلام أو زرار: بنجرّب لفوق شوية، وبعدها على الجنب
