@@ -143,8 +143,8 @@ button.support-action{border:0;cursor:pointer}
 .top-actions{flex-wrap:wrap;align-items:center}
 @media(max-width:650px){#zaghloolFloat{width:88px;height:132px;bottom:calc(82px + env(safe-area-inset-bottom))}#zaghloolFloat .zaghlool-bubble{bottom:126px}}
 
-#zaghloolFloat[data-mode="dock-left"] .zaghlool-character{transform:rotate(-13deg)!important;transform-origin:50% 100%}
-#zaghloolFloat[data-mode="dock-right"] .zaghlool-character{transform:rotate(13deg)!important;transform-origin:50% 100%}
+#zaghloolFloat[data-mode="dock-left"] .zaghlool-character{transform:rotate(-13deg) scale(1.5)!important;transform-origin:50% 12%}
+#zaghloolFloat[data-mode="dock-right"] .zaghlool-character{transform:rotate(13deg) scale(1.5)!important;transform-origin:50% 12%}
 </style>
 
 <style id="jadwaly-update-130">
@@ -9520,8 +9520,14 @@ function createRig(bear) {
     if(y+sh>lim)y=Math.max(8,lim-sh);
     /* ما يغطيش وشه: لو نزل على منطقته، بنطلعه لفوق الراس */
     if(x<r.right+4&&x+sw>r.left-4&&y+sh>r.top+2&&y<r.top+headH){y=Math.max(8,r.top-sh-6);}
+    try{
+      var ctr=controlRects(),i;
+      for(i=0;i<10&&hitsControl(x,y,sw,sh,ctr);i++){ y-=10; if(y<8){y=8;break;} }
+      for(i=0;i<8&&hitsControl(x,y,sw,sh,ctr);i++){ x=(x+14<=w-sw-8)?x+14:8; }
+      window.__zgSpeechClear=!hitsControl(x,y,sw,sh,ctr);
+    }catch(e){window.__zgSpeechClear=false;}
+    if(y+sh>lim)y=Math.max(8,lim-sh);
     speech.style.left=x+'px'; speech.style.top=y+'px';
-    window.__zgSpeechClear=true;
   }
   var TIPS={tap:['أهلًا! جاهز نبدأ خطوة صغيرة؟','خد دقيقة ترتّب أولوياتك وبعدها ابدأ.','قسّم المهمة الكبيرة لأجزاء بسيطة.'],
     right:['برافو! كمّل كده.','إجابة صح، عاش.','تمام كده، خطوة كمان.'],
@@ -9589,7 +9595,7 @@ function createRig(bear) {
   }
   /* مكانه هو مكانه. لو سابه عند حرف الشاشة (شمال/يمين/تحت) بيتعلّق هناك ورأسه بس اللي بيبان،
      ولو سحبه جوّه الصفحة بيرجع يبان كله. مفيش استخباء ورا الكروت خالص. */
-  var EDGE=34, HEAD=0.46, LANE=224;                 /* اللي بيبان وهو متعلّق: راسه وأول كتفه */
+  var EDGE=34, HEAD=0.62, LANE=224;                 /* اللي بيبان وهو متعلّق: راسه وأول كتفه */
   function headH(){ return Math.max(30,Math.round(box().h*HEAD)) }
   function dockPos(p){
     var z=box(), hh=headH();
@@ -9611,6 +9617,22 @@ function createRig(bear) {
     }
     Array.prototype.forEach.call(document.querySelectorAll('button,a,input,select,textarea,summary,.jw3-top,.topbar,.mobile-nav'),function(e){if(e!==b&&!b.contains(e)&&visible(e)) add(e.getBoundingClientRect())});
     obstacles=list;
+  }
+  function controlRects(){
+    var out=[],q='button,a[href],input,select,textarea,[role=button],.mobile-nav';
+    Array.prototype.forEach.call(document.querySelectorAll(q),function(e){
+      if(e===b||b.contains(e))return;
+      var cs;try{cs=getComputedStyle(e)}catch(_){return}
+      if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity<0.05)return;
+      var r=e.getBoundingClientRect();
+      if(r.width>2&&r.height>2&&r.bottom>0&&r.top<vh())out.push(r);
+    });
+    return out;
+  }
+  function hitsControl(x,y,w,h,list){
+    for(var i=0;i<list.length;i++){var r=list[i];
+      if(x<r.right+4&&x+w>r.left-4&&y<r.bottom+4&&y+h>r.top-4)return true;}
+    return false;
   }
   function areaClear(x,y,w,h){
     return !obstacles.some(function(r){return x-6<r.right&&x+w+6>r.left&&y-6<r.bottom&&y+h+6>r.top});
@@ -9668,6 +9690,19 @@ function createRig(bear) {
        الكلام هو اللي مش بيغطي نص، أما هو فماشي فوق الصفحة زي أي ماسكوت عايم. */
     d.y=Math.min(Math.max(d.y,8),Math.max(8,vh()-z.h-8));
     if(!p.dock) d.x=Math.min(Math.max(d.x,4),Math.max(4,vw()-z.w-4));
+    /* ممنوع يقف على زرار أو توغل أو إنبت: أقرب مكان فاضي منهم */
+    var ctr=controlRects();
+    if(hitsControl(d.x,d.y,z.w,z.h,ctr)){
+      var best=null,steps=[0,-14,-28,-42,-56,-70,-84,-98,-112,14,28,42];
+      for(var si=0;si<steps.length&&!best;si++){
+        for(var sj=0;sj<steps.length&&!best;sj++){
+          var nx=Math.min(Math.max(d.x+steps[sj],4),Math.max(4,vw()-z.w-4));
+          var ny=Math.min(Math.max(d.y+steps[si],8),Math.max(8,vh()-z.h-8));
+          if(!hitsControl(nx,ny,z.w,z.h,ctr))best={x:nx,y:ny};
+        }
+      }
+      if(best)d=best;
+    }
     b.classList.remove('jw-mascot-no-space');
     b.style.setProperty('transform','','important');
     b.style.setProperty('z-index','95','important');
