@@ -90,6 +90,15 @@ jobs:
               print('FAIL mascot script not found')
               sys.exit(1)
 
+          early = '<script id="jw-early-render">(function(){function go(){try{if(window.jadwalyBank)window.dispatchEvent(new Event("jadwaly:bank-ready"))}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(go,0)});else setTimeout(go,0);})();</script>'
+          if 'id="jw-early-render"' not in t:
+              if t.count('</body>') != 1:
+                  print('FAIL body tag'); sys.exit(1)
+              t = t.replace('</body>', early + '</body>')
+              done.append('first paint: fire bank-ready as soon as the DOM is ready')
+          else:
+              done.append('early render (already applied)')
+
           if t != orig:
               open(p, 'w', encoding='utf-8').write(t)
           print('applied:', done)
@@ -112,5 +121,5 @@ jobs:
             echo "nothing to commit"
             exit 0
           fi
-          git commit -m "fix: keep the mascot off the desktop sidebar"
+          git commit -m "fix: render the home blocks at first paint"
           git push
