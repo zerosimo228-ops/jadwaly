@@ -5936,7 +5936,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
       } catch (e4) {}
       // A phone that already holds a timetable is never locked out of it: the
       // account is the door for a new device, not a lock on someone's own data.
-      needsAccount = !ls().getItem('jadwaly_flow_v1') && !session() && !hasProfile && !ls().getItem('jadwaly_local_only');
+      needsAccount = false; /* zg-nogate: the app opens on the app; the account sheet opens only from the account button */
     } catch (e) {}
     if (needsAccount && !deepView) {
       setGate(true);
