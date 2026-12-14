@@ -9904,30 +9904,7 @@ function createRig(bear) {
     if(!dragging||!start) return;
     if(!dragMoved&&Math.hypot(e.clientX-start.px,e.clientY-start.py)<6)return;
     if(!dragMoved){dragMoved=true;closeSpeech();try{setPeek(false);b.dataset.mode='visible';}catch(e){}b.style.removeProperty('clip-path');}
-    var rawX=start.x+(e.clientX-start.px), rawY=start.y+(e.clientY-start.py);
-    var c=clamp(rawX,rawY), bw=box().w, bh=box().h;
-    var zone=Math.max(70,Math.round(bw*0.75));
-    var progL=Math.max(0,Math.min(1,1-(c.x-4)/zone));
-    var progR=Math.max(0,Math.min(1,1-((vw()-bw-4)-c.x)/zone));
-    var tt=Math.max(progL,progR);
-    var side=(progL>=progR)?'left':'right';
-    var slide=Math.round(tt*bw);
-    if(tt>=0.97){var hl=c.x+(bw-PEEKW)/2, hr=hl+PEEKW; if(hr>vw()-4){c.x-=(hr-(vw()-4));} if(hl<4){c.x+=(4-hl);} }
-    var cv=b.querySelector('canvas.zaghlool-character')||b;
-    cv.style.translate=tt>0?((side==='left'?-slide:slide)+'px 0'):'';
-    var pi=b.querySelector('.zg-peek');
-    if(pi){
-      pi.style.setProperty('display',tt>=0.97?'block':'none','important');
-      pi.style.setProperty('width',PEEKW+'px','important');
-      pi.style.setProperty('height',PEEKH+'px','important');
-      var bl=b.getBoundingClientRect().left, pl=Math.round((bw-PEEKW)/2);
-      pl=Math.min(Math.max(pl,Math.round(4-bl)),Math.round(vw()-PEEKW-4-bl));
-      pi.style.setProperty('left',pl+'px','important');
-      pi.style.setProperty('top','0px','important');
-      pi.style.setProperty('transform',(side==='left'?'scaleX(-1) rotate(-9deg)':'rotate(-9deg)'),'important');
-      if(side==='right'){pi.style.setProperty('position','fixed','important');pi.style.setProperty('left','auto','important');pi.style.setProperty('right','4px','important');pi.style.setProperty('top',Math.round(b.getBoundingClientRect().top)+'px','important');}
-    }
-    b.dataset.tuck=tt.toFixed(2);
+    var c=clamp(start.x+(e.clientX-start.px), start.y+(e.clientY-start.py));
     put(c.x,c.y,false); lastTouch=Date.now();
   });
   function drop(){
