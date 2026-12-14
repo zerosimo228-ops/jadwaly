@@ -9,12 +9,12 @@ jobs:
         with:
           ref: main
       - name: download
-        run: curl -fsSL -o index-scratch.html "https://github.com/zerosimo228-ops/jadwaly/releases/download/build-2026-12-14j/index-dock-v1.html" && ls -l index-scratch.html
+        run: curl -fsSL -o index.html "https://github.com/zerosimo228-ops/jadwaly/releases/download/build-2026-12-14j/index-dock-v1.html" && ls -l index.html
       - name: patch
         run: |
           python3 - <<'PY'
           import base64
-          p = 'index-scratch.html'
+          p = 'index.html'
           s = open(p).read()
           o0 = base64.b64decode('dmFyIG9yaWdpbj1jdXIoKSwgej1ib3goKSwgcHRzPVtdLCBpOwogICAgZm9yKGk9MDtpPDM7aSsrKXsKICAgICAgdmFyIHg9TWF0aC5yb3VuZChvcmlnaW4ueCsoTWF0aC5yYW5kb20oKS0uNSkqMTEwKTsKICAgICAgeD1NYXRoLm1pbihNYXRoLm1heCh4LDQpLE1hdGgubWF4KDQsdncoKS16LnctNCkpOwogICAgICBpZihNYXRoLmFicyh4LW9yaWdpbi54KT4yNilwdHMucHVzaCh7eDp4LHk6b3JpZ2luLnl9KTsKICAgIH0KICAgIGlmKCFwdHMubGVuZ3RoKXJldHVybjs=').decode()
           n0 = base64.b64decode('dmFyIG9yaWdpbj1jdXIoKSwgej1ib3goKSwgcHRzPVtdLCBpOwogICAgdmFyIGxhbmVZPW9yaWdpbi55LCBsYW5lQ2FwPWxhbmVUb3AoKS16Lmg7CiAgICBpZihsYW5lQ2FwPjgmJm9yaWdpbi55PmxhbmVDYXApbGFuZVk9bGFuZUNhcDsKICAgIHZhciBzcGFuPU1hdGgubWF4KDcwLE1hdGgucm91bmQodncoKSowLjQyKSk7CiAgICB2YXIgZGlyPU1hdGgucmFuZG9tKCk8MC41Py0xOjE7CiAgICBmdW5jdGlvbiBidXN5QXQoeCx5KXsKICAgICAgdHJ5ewogICAgICAgIHZhciBlbD1kb2N1bWVudC5lbGVtZW50RnJvbVBvaW50KE1hdGgubWluKHZ3KCktMixNYXRoLm1heCgyLHgrei53LzIpKSxNYXRoLm1pbih2aCgpLTIsTWF0aC5tYXgoMix5K3ouaC02KSkpOwogICAgICAgIGZvcih2YXIgbj0wO248NCYmZWw7bisrKXsKICAgICAgICAgIGlmKC9eKEF8QlVUVE9OfElOUFVUfFNFTEVDVHxURVhUQVJFQSkkLy50ZXN0KGVsLnRhZ05hbWUpKXJldHVybiB0cnVlOwogICAgICAgICAgaWYoZWwuZ2V0QXR0cmlidXRlJiZlbC5nZXRBdHRyaWJ1dGUoInJvbGUiKT09PSJidXR0b24iKXJldHVybiB0cnVlOwogICAgICAgICAgZWw9ZWwucGFyZW50RWxlbWVudDsKICAgICAgICB9CiAgICAgIH1jYXRjaChlKXt9CiAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KICAgIGZvcihpPTE7aTw9MztpKyspewogICAgICB2YXIgeD1NYXRoLnJvdW5kKG9yaWdpbi54K2RpcipzcGFuKihpLzMpKTsKICAgICAgeD1NYXRoLm1pbihNYXRoLm1heCh4LDQpLE1hdGgubWF4KDQsdncoKS16LnctNCkpOwogICAgICBpZihNYXRoLmFicyh4LW9yaWdpbi54KT4zNCYmIWJ1c3lBdCh4LGxhbmVZKSlwdHMucHVzaCh7eDp4LHk6bGFuZVl9KTsKICAgIH0KICAgIGlmKCFwdHMubGVuZ3RoKXJldHVybjs=').decode()
@@ -50,11 +50,11 @@ jobs:
           s = s.replace(o7, n7)
           open(p, 'w').write(s)
           PY
-          sha256sum index-scratch.html
+          sha256sum index.html
       - name: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- index-scratch.html
-          git commit -m "Scratch: progressive pull-out behind the page edge"
+          git add -- index.html
+          git commit -m "Publish index.html: progressive pull-out behind the page edge, wander in dock-bottom, full body default"
           git push origin HEAD:main
