@@ -9905,12 +9905,20 @@ function createRig(bear) {
     if(!dragging||!start) return;
     if(!dragMoved&&Math.hypot(e.clientX-start.px,e.clientY-start.py)<6)return;
     if(!dragMoved){dragMoved=true;closeSpeech();b.style.removeProperty('clip-path');}
-    var c=clamp(start.x+(e.clientX-start.px), start.y+(e.clientY-start.py));
+    var rawX=start.x+(e.clientX-start.px), rawY=start.y+(e.clientY-start.py);
+    var c=clamp(rawX,rawY), bw=box().w, bh=box().h;
+    var over=Math.max(Math.max(0,-rawX),Math.max(0,rawX-(vw()-bw)));
+    var tt=Math.min(1,over/Math.max(24,bw*0.5));
+    var hh2=Math.max(30,Math.round(bh*HEAD));
+    var clipNow=Math.round(tt*Math.max(0,bh-hh2));
+    b.style.setProperty('clip-path',clipNow>0?('inset(0 0 '+clipNow+'px 0)'):'none','important');
+    b.dataset.tuck=tt.toFixed(2);
     put(c.x,c.y,false); lastTouch=Date.now();
   });
   function drop(){
     if(!dragging) return;
     dragging=false; start=null;
+    b.style.removeProperty('clip-path');
     b.style.setProperty('cursor','grab','important');
     if(!dragMoved){draw();return;}
     suppressTap=true;setTimeout(function(){suppressTap=false},350);
@@ -10131,6 +10139,7 @@ function createRig(bear) {
   if(visibleSetting)visibleSetting.addEventListener('change',function(){setVisible(visibleSetting.checked,true)});
   /* مفيش تحريك تلقائي عند تغيير الصفحة: بيفضل مكانه زي ما هو */
 ;
+  setTimeout(function(){try{draw()}catch(e){}},900);setTimeout(function(){try{draw()}catch(e){}},2200);
   document.getElementById('zaghloolResetPos')?.addEventListener('click',function(){window.jadwalyMascot.reset()});
   window.jadwalyZaghlool={show:function(){setVisible(true,true)},hide:function(){setVisible(false,true)},isVisible:function(){return !b.classList.contains('mascot-hidden')},toggle:function(){setVisible(!this.isVisible(),true);return this.isVisible()},reset:function(){window.jadwalyMascot.reset()}};
   window.jadwalyMascot={dock:function(side,x,y){save(x==null?cur().x:x,y==null?cur().y:y,side);draw();},save:save,pos:function(){return cur()},draw:draw,wander:wander,reveal:reveal,react:react,celebrate:function(){react('celebrate')},reducedMotion:function(){return RM},
