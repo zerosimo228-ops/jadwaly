@@ -16,10 +16,15 @@ jobs:
           import base64
           p = 'index.html'
           s = open(p).read()
-          o = base64.b64decode('dmFyIG9yaWdpbj1jdXIoKSwgej1ib3goKSwgcHRzPVtdLCBpOwogICAgZm9yKGk9MDtpPDM7aSsrKXsKICAgICAgdmFyIHg9TWF0aC5yb3VuZChvcmlnaW4ueCsoTWF0aC5yYW5kb20oKS0uNSkqMTEwKTsKICAgICAgeD1NYXRoLm1pbihNYXRoLm1heCh4LDQpLE1hdGgubWF4KDQsdncoKS16LnctNCkpOwogICAgICBpZihNYXRoLmFicyh4LW9yaWdpbi54KT4yNilwdHMucHVzaCh7eDp4LHk6b3JpZ2luLnl9KTsKICAgIH0KICAgIGlmKCFwdHMubGVuZ3RoKXJldHVybg==').decode()
-          n = base64.b64decode('dmFyIG9yaWdpbj1jdXIoKSwgej1ib3goKSwgcHRzPVtdLCBpOwogICAgLyog2YXYtNmKINmH2KfYr9mKINmB2Yog2YbZgdizINin2YTYtNix2YrYtyDYp9mE2YTZiiDZh9mIINmI2KfZgtmBINmB2YrZh9iMINmI2YXYtCDZgdmI2YIg2LLYsdin2LEg2YjZhNinINmE2YrZhtmDICovCiAgICB2YXIgbGFuZVk9b3JpZ2luLnksIGxhbmVDYXA9bGFuZVRvcCgpLXouaDsKICAgIGlmKGxhbmVDYXA+OCYmb3JpZ2luLnk+bGFuZUNhcClsYW5lWT1sYW5lQ2FwOwogICAgdmFyIHNwYW49TWF0aC5tYXgoNzAsTWF0aC5yb3VuZCh2dygpKjAuNDIpKTsKICAgIHZhciBkaXI9TWF0aC5yYW5kb20oKTwwLjU/LTE6MTsKICAgIGZ1bmN0aW9uIGJ1c3lBdCh4LHkpewogICAgICB0cnl7CiAgICAgICAgdmFyIGVsPWRvY3VtZW50LmVsZW1lbnRGcm9tUG9pbnQoTWF0aC5taW4odncoKS0yLE1hdGgubWF4KDIseCt6LncvMikpLE1hdGgubWluKHZoKCktMixNYXRoLm1heCgyLHkrei5oLTYpKSk7CiAgICAgICAgZm9yKHZhciBuPTA7bjw0JiZlbDtuKyspewogICAgICAgICAgaWYoL14oQXxCVVRUT058SU5QVVR8U0VMRUNUfFRFWFRBUkVBKSQvLnRlc3QoZWwudGFnTmFtZSkpcmV0dXJuIHRydWU7CiAgICAgICAgICBpZihlbC5nZXRBdHRyaWJ1dGUmJmVsLmdldEF0dHJpYnV0ZSgicm9sZSIpPT09ImJ1dHRvbiIpcmV0dXJuIHRydWU7CiAgICAgICAgICBlbD1lbC5wYXJlbnRFbGVtZW50OwogICAgICAgIH0KICAgICAgfWNhdGNoKGUpe30KICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgZm9yKGk9MTtpPD0zO2krKyl7CiAgICAgIHZhciB4PU1hdGgucm91bmQob3JpZ2luLngrZGlyKnNwYW4qKGkvMykpOwogICAgICB4PU1hdGgubWluKE1hdGgubWF4KHgsNCksTWF0aC5tYXgoNCx2dygpLXoudy00KSk7CiAgICAgIGlmKE1hdGguYWJzKHgtb3JpZ2luLngpPjM0JiYhYnVzeUF0KHgsbGFuZVkpKXB0cy5wdXNoKHt4OngseTpsYW5lWX0pOwogICAgfQogICAgaWYoIXB0cy5sZW5ndGgpcmV0dXJuOw==').decode()
-          assert s.count(o) == 1, 'anchor not found'
-          open(p, 'w').write(s.replace(o, n))
+          o0 = base64.b64decode('dmFyIG9yaWdpbj1jdXIoKSwgej1ib3goKSwgcHRzPVtdLCBpOwogICAgZm9yKGk9MDtpPDM7aSsrKXsKICAgICAgdmFyIHg9TWF0aC5yb3VuZChvcmlnaW4ueCsoTWF0aC5yYW5kb20oKS0uNSkqMTEwKTsKICAgICAgeD1NYXRoLm1pbihNYXRoLm1heCh4LDQpLE1hdGgubWF4KDQsdncoKS16LnctNCkpOwogICAgICBpZihNYXRoLmFicyh4LW9yaWdpbi54KT4yNilwdHMucHVzaCh7eDp4LHk6b3JpZ2luLnl9KTsKICAgIH0KICAgIGlmKCFwdHMubGVuZ3RoKXJldHVybjs=').decode()
+          n0 = base64.b64decode('dmFyIG9yaWdpbj1jdXIoKSwgej1ib3goKSwgcHRzPVtdLCBpOwogICAgdmFyIGxhbmVZPW9yaWdpbi55LCBsYW5lQ2FwPWxhbmVUb3AoKS16Lmg7CiAgICBpZihsYW5lQ2FwPjgmJm9yaWdpbi55PmxhbmVDYXApbGFuZVk9bGFuZUNhcDsKICAgIHZhciBzcGFuPU1hdGgubWF4KDcwLE1hdGgucm91bmQodncoKSowLjQyKSk7CiAgICB2YXIgZGlyPU1hdGgucmFuZG9tKCk8MC41Py0xOjE7CiAgICBmdW5jdGlvbiBidXN5QXQoeCx5KXsKICAgICAgdHJ5ewogICAgICAgIHZhciBlbD1kb2N1bWVudC5lbGVtZW50RnJvbVBvaW50KE1hdGgubWluKHZ3KCktMixNYXRoLm1heCgyLHgrei53LzIpKSxNYXRoLm1pbih2aCgpLTIsTWF0aC5tYXgoMix5K3ouaC02KSkpOwogICAgICAgIGZvcih2YXIgbj0wO248NCYmZWw7bisrKXsKICAgICAgICAgIGlmKC9eKEF8QlVUVE9OfElOUFVUfFNFTEVDVHxURVhUQVJFQSkkLy50ZXN0KGVsLnRhZ05hbWUpKXJldHVybiB0cnVlOwogICAgICAgICAgaWYoZWwuZ2V0QXR0cmlidXRlJiZlbC5nZXRBdHRyaWJ1dGUoInJvbGUiKT09PSJidXR0b24iKXJldHVybiB0cnVlOwogICAgICAgICAgZWw9ZWwucGFyZW50RWxlbWVudDsKICAgICAgICB9CiAgICAgIH1jYXRjaChlKXt9CiAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KICAgIGZvcihpPTE7aTw9MztpKyspewogICAgICB2YXIgeD1NYXRoLnJvdW5kKG9yaWdpbi54K2RpcipzcGFuKihpLzMpKTsKICAgICAgeD1NYXRoLm1pbihNYXRoLm1heCh4LDQpLE1hdGgubWF4KDQsdncoKS16LnctNCkpOwogICAgICBpZihNYXRoLmFicyh4LW9yaWdpbi54KT4zNCYmIWJ1c3lBdCh4LGxhbmVZKSlwdHMucHVzaCh7eDp4LHk6bGFuZVl9KTsKICAgIH0KICAgIGlmKCFwdHMubGVuZ3RoKXJldHVybjs=').decode()
+          assert s.count(o0) == 1, 'anchor 0 not found'
+          s = s.replace(o0, n0)
+          o1 = base64.b64decode('I3phZ2hsb29sRmxvYXQuemctcGVla2luZyAuemctcGVla3t0cmFuc2Zvcm06cm90YXRlKDlkZWcpIWltcG9ydGFudH0=').decode()
+          n1 = base64.b64decode('I3phZ2hsb29sRmxvYXQuemctcGVla2luZyAuemctcGVla3t0cmFuc2Zvcm06c2NhbGVYKC0xKSByb3RhdGUoLTlkZWcpIWltcG9ydGFudH0=').decode()
+          assert s.count(o1) == 1, 'anchor 1 not found'
+          s = s.replace(o1, n1)
+          open(p, 'w').write(s)
           PY
           sha256sum index.html
           md5sum index.html
@@ -28,5 +33,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- index.html
-          git commit -m "Publish index.html: Zaghloul walks his lane and comes back"
+          git commit -m "Publish index.html: head mirrored at the left edge, wander along his lane"
           git push origin HEAD:main
