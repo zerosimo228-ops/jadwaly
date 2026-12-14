@@ -9727,6 +9727,8 @@ function createRig(bear) {
   function clamp(x,y){var g=bounds();return {x:Math.min(Math.max(x,g.minX),g.maxX),y:Math.min(Math.max(y,g.minY),g.maxY)}}
   function put(x,y,anim){
     b.style.setProperty('transition',anim?'left .35s ease, top .35s ease':'none','important');
+    b.style.setProperty('right','auto','important');
+    b.style.setProperty('bottom','auto','important');
     b.style.setProperty('left',Math.round(x)+'px','important');
     b.style.setProperty('top',Math.round(y)+'px','important');
   }
@@ -9827,10 +9829,24 @@ function createRig(bear) {
     }
     return d;
   }
+  /* مكانه الحر: لو وقع على نص أو زرار، بندوّر على أقرب مكان فاضي حواليه */
+  function clearSpot(x,y){
+    var z=box(), ring=[0,26,52,78,104,130,156], i, j, pts=[[0,0]];
+    for(i=1;i<ring.length;i++){
+      var d=ring[i];
+      pts.push([d,0],[-d,0],[0,d],[0,-d],[d,d],[-d,-d],[d,-d],[-d,d],[d,Math.round(d/2)],[-d,Math.round(d/2)]);
+    }
+    for(j=0;j<pts.length;j++){
+      var nx=Math.min(Math.max(x+pts[j][0],4),Math.max(4,vw()-z.w-4));
+      var ny=Math.min(Math.max(y+pts[j][1],8),Math.max(8,navTop()-z.h-6));
+      if(areaClear(nx,ny,z.w,z.h)) return {x:nx,y:ny};
+    }
+    return {x:x,y:y};
+  }
   function draw(){
     var p=saved||{x:vw()-box().w-12,y:navTop()-box().h-14,dock:null};
     var z=box(), hh=headH(), d=dockPos(p);
-    if(p.dock) d=dockClear(p);
+    if(p.dock) d=dockClear(p); else d=clearSpot(d.x,d.y);
     b.style.setProperty('z-index','95','important');
     if(p.dock){
       /* راسه بس اللي بيبان: مقصوص من تحت، والباقي بره الشاشة أو مخفي */
@@ -9847,12 +9863,16 @@ function createRig(bear) {
   function show(){ b.style.setProperty('z-index','95','important'); }
   function assert(){ if(dragging||!lastDraw) return; b.style.setProperty('left',Math.round(lastDraw.x)+'px','important'); b.style.setProperty('top',Math.round(lastDraw.y)+'px','important'); }
   function assertLater(){ [60,250,600,1200,2400].forEach(function(t){ setTimeout(assert,t); }); }
-  /* السكربت القديم بيرجّعه لمكانه كل شوية؛ بنراقب ونرجّع مكاننا احنا */
-  setInterval(function(){
+  /* السكربت القديم بيرجّعه لمكانه كل شوية؛ بنراقب كل فريم ونرجّع مكاننا احنا */
+  (function hold(){
+    requestAnimationFrame(hold);
     if(dragging||!lastDraw) return;
+    try{ if(b.parentNode!==document.body) document.body.appendChild(b); }catch(e){}
+    try{ if(b.style.getPropertyValue('right')&&b.style.getPropertyValue('right')!=='auto') b.style.setProperty('right','auto','important'); }catch(e){}
+    try{ if(getComputedStyle(b).transform!=='none') b.style.setProperty('transform','none','important'); }catch(e){}
     var c=cur();
     if(Math.abs(c.x-lastDraw.x)>1||Math.abs(c.y-lastDraw.y)>1) assert();
-  },500);
+  })();
   function save(x,y,dock){ saved={x:x,y:y,dock:dock||null}; try{localStorage.setItem(POS,JSON.stringify(saved))}catch(e){} }
 
   var lastDraw=null;
@@ -9958,6 +9978,19 @@ function createRig(bear) {
     '@media (prefers-reduced-motion: reduce){#zaghloolFloat.jw-sympathy,#zaghloolFloat.jw-stretch{animation:none!important}}';
   if(!document.getElementById('jw-mascot-anim')) document.head.appendChild(css);
 
+  /* شاشة الترحيب: لو هي اللي ظاهرة، مفيش هيدر ولا ترس ولا ماسكوت فوقها */
+  var wcss=document.createElement('style'); wcss.id='jw-welcome-css';
+  wcss.textContent='html.jw-welcome .jw3-top{display:none!important}html.jw-welcome #zaghloolFloat{display:none!important}';
+  if(!document.getElementById('jw-welcome-css')) document.head.appendChild(wcss);
+  function welcomeUp(){
+    var w=document.getElementById('welcomeScreen');
+    if(w&&!w.hidden){ try{ if(getComputedStyle(w).display!=='none') return true; }catch(e){ return true; } }
+    return document.body.classList.contains('welcome-open');
+  }
+  function syncWelcome(){
+    try{ document.documentElement.classList.toggle('jw-welcome', welcomeUp()); }catch(e){}
+  }
+  setInterval(syncWelcome,350); syncWelcome();
   var moodTimer=null, beatTimer=null, backTimer=null;
   function mood(name,ms){
     if(RM) return;
