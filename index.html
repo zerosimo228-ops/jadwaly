@@ -9683,154 +9683,159 @@ function createRig(bear) {
 })();
 </script>
 <script id="jw-mascot-ctl">
-/* زغلول: سحب حر في الاتجاهين، المكان اللي المستخدم بيسيبه هو اللي بيتحفظ،
-   وكل شوية بيدب دب صغيرة حوالي مكانه وبيرجع لنفس النقطة. */
+/* زغلول: بيستخبى ورا الكروت ويطلّ منها، بيتسحب من أي جزء ظاهر، ومكانه اللي المستخدم
+   بيسيبه هو اللي بيتحفظ. الرسم جوه الصفحة، مفيش أي ملفات برا. */
 (function(){
   'use strict';
-  var POS='jadwaly_zaghlool_pos2', IDLE=(window.__zgIdle||30000), RANGE=80;
+  var POS='jadwaly_zaghlool_pos2', IDLE=30000, RANGE=80;
+  var CARD='.panel,.jw-hero,.paper-box,.card,.list-item,.modal .box';
   var old=document.getElementById('zaghloolFloat');
   if(!old) return;
   var b=old.cloneNode(true);
-  // الرسمة على canvas، والنسخ مش بينقل البكسلات: ننقلها بنفسنا
-  // الرسمة على canvas بيتعاد رسمها باستمرار، فبننقل الـ canvas نفسه بدل ما ننسخ بكسلاته
   try{var oc=old.querySelector('canvas'), nc=b.querySelector('canvas');
-    if(oc){ if(nc&&nc.parentNode){nc.parentNode.replaceChild(oc,nc);} else {b.appendChild(oc);} }
-  }catch(e){}
+    if(oc){ if(nc&&nc.parentNode){nc.parentNode.replaceChild(oc,nc);} else {b.appendChild(oc);} }}catch(e){}
   old.parentNode.replaceChild(b,old);
   b.removeAttribute('style');
   b.classList.remove('peek-left','peek-right','dragging','mascot-hidden');
   b.style.setProperty('position','fixed','important');
   b.style.setProperty('right','auto','important');
-  b.style.setProperty('transition','left .9s ease, top .9s ease','important');
   b.style.setProperty('touch-action','none','important');
   b.style.setProperty('display','block','important');
-  b.style.setProperty('z-index','95','important');
+  b.style.setProperty('transition','left .35s ease, top .35s ease, opacity .2s ease','important');
+  b.style.setProperty('z-index','4','important');   /* تحت الكروت: ده اللي بيخليه يستخبى */
+  b.style.setProperty('cursor','grab','important');
 
   var saved=null;
   try{ var s=JSON.parse(localStorage.getItem(POS)||'null'); if(s&&typeof s.x==='number') saved=s; }catch(e){}
 
   function vw(){return document.documentElement.clientWidth||innerWidth}
   function vh(){return window.innerHeight||document.documentElement.clientHeight}
-  function size(){var r=b.getBoundingClientRect();return {w:r.width||52,h:r.height||72}}
-  function navTop(){
-    var n=document.querySelector('.mobile-nav');
-    var t=n?n.getBoundingClientRect().top:vh();
-    return Math.min(t||vh(), vh());
-  }
-  function bounds(){
-    var z=size();
-    return {minX:6,maxX:Math.max(6,vw()-z.w-6),minY:8,maxY:Math.max(8,navTop()-z.h-10)};
-  }
-  function clamp(x,y){
-    var g=bounds();
-    return {x:Math.min(Math.max(x,g.minX),g.maxX), y:Math.min(Math.max(y,g.minY),g.maxY)};
-  }
-  function put(x,y,animate){
-    b.style.setProperty('transition',animate?'left .9s ease, top .9s ease':'none','important');
+  function box(){var r=b.getBoundingClientRect();return {w:r.width||52,h:r.height||72}}
+  function navTop(){var n=document.querySelector('.mobile-nav');var t=n?n.getBoundingClientRect().top:vh();return Math.min(t||vh(),vh())}
+  function bounds(){var z=box();return {minX:6,maxX:Math.max(6,vw()-z.w-6),minY:8,maxY:Math.max(8,navTop()-z.h-6)}}
+  function clamp(x,y){var g=bounds();return {x:Math.min(Math.max(x,g.minX),g.maxX),y:Math.min(Math.max(y,g.minY),g.maxY)}}
+  function put(x,y,anim){
+    b.style.setProperty('transition',anim?'left .35s ease, top .35s ease':'none','important');
     b.style.setProperty('left',Math.round(x)+'px','important');
     b.style.setProperty('top',Math.round(y)+'px','important');
   }
-  function current(){
-    var r=b.getBoundingClientRect();
-    return {x:r.left,y:r.top};
-  }
-  function blockedAt(x,y){
-    var z=size();
-    var el=null;
-    try{
-      b.style.setProperty('pointer-events','none','important');
+  function cur(){var r=b.getBoundingClientRect();return {x:r.left,y:r.top}}
+  function under(x,y){
+    var z=box(), el=null;
+    try{ b.style.setProperty('pointer-events','none','important');
       el=document.elementFromPoint(Math.round(x+z.w/2),Math.round(y+z.h/2));
-    }catch(e){}finally{
-      b.style.setProperty('pointer-events','auto','important');
+    }catch(e){}finally{ b.style.setProperty('pointer-events','auto','important'); }
+    return el;
+  }
+  function cardCovering(x,y){
+    var z=box();
+    var rect={l:x,t:y,r:x+z.w,b:y+z.h};
+    var list=document.querySelectorAll(CARD), best=null, bestArea=0, i;
+    for(i=0;i<list.length;i++){
+      var el=list[i];
+      if(el===b||el.contains(b)) continue;
+      var r=el.getBoundingClientRect();
+      if(r.width<24||r.height<24) continue;
+      var ix=Math.min(rect.r,r.right)-Math.max(rect.l,r.left);
+      var iy=Math.min(rect.b,r.bottom)-Math.max(rect.t,r.top);
+      if(ix>6&&iy>6){ var a=ix*iy; if(a>bestArea){bestArea=a;best=el} }
     }
+    return best;
+  }
+  function textAt(x,y){
+    var el=under(x,y);
     if(!el||el===b||b.contains(el)) return false;
-    var hit=el.closest&&el.closest('button,a,input,select,textarea,[role=button],p,h1,h2,h3,h4,b,strong,small,li,label,td,th,summary,.panel,.jw-hero,.page-intro,.list-item');
-    return !!hit;
+    return !!(el.closest&&el.closest('button,a,input,select,textarea,[role=button],p,h1,h2,h3,h4,b,strong,small,li,label,td,th,summary'));
   }
-  // مش بنسيب زغلول فوق كلام أو زرار: بنجرّب لفوق شوية، وبعدها على الجنب
-  function clearOfControls(x,y){
-    var g=bounds(), z=size(), i;
-    if(!blockedAt(x,y)) return {x:x,y:y};
-    for(i=1;i<=8;i++){ var ny=y-i*16; if(ny<g.minY) break; if(!blockedAt(x,ny)) return {x:x,y:ny}; }
-    var leftX=g.minX, rightX=g.maxX;
-    for(i=0;i<=10;i++){
-      var ty=Math.max(g.minY, Math.min(g.maxY, y-i*14));
-      if(!blockedAt(leftX,ty)) return {x:leftX,y:ty};
-      if(!blockedAt(rightX,ty)) return {x:rightX,y:ty};
+  /* يرسمه: لو مكانه جوّه كارت، بيطلّ راسه من حرف الكارت والباقي مقصوص (مش فوق المحتوى) */
+  function draw(){
+    var p=saved||{x:vw()-box().w-12,y:navTop()-box().h-14};
+    var g=clamp(p.x,p.y), z=box();
+    b.style.setProperty('z-index','4','important');
+    var card=cardCovering(g.x,g.y);
+    if(!card){
+      b.style.removeProperty('clip-path');
+      put(g.x,g.y,true); lastDraw={x:g.x,y:g.y}; b.dataset.mode='clear'; return;
     }
-    return {x:x,y:y};
+    var r=card.getBoundingClientRect();
+    var vis=Math.max(26,Math.round(z.h*0.34));      /* قد إيه منه يبان */
+    var x=Math.min(Math.max(g.x,r.left),Math.max(r.left,r.right-z.w));
+    var y=r.top-vis, clip='inset(0 0 '+Math.max(0,z.h-vis)+'px 0)';
+    if(y<8){ y=r.bottom-z.h+vis; clip='inset('+Math.max(0,z.h-vis)+'px 0 0 0)'; }
+    var c=clamp(x,y);
+    b.style.setProperty('clip-path',clip,'important');
+    put(c.x,c.y,true);
+    lastDraw={x:c.x,y:c.y};
+    b.dataset.mode='peek';
   }
+  function show(){ b.style.setProperty('z-index','95','important'); }
+  function assert(){ if(dragging||!lastDraw) return; b.style.setProperty('left',Math.round(lastDraw.x)+'px','important'); b.style.setProperty('top',Math.round(lastDraw.y)+'px','important'); }
   function save(x,y){ saved={x:x,y:y}; try{localStorage.setItem(POS,JSON.stringify(saved))}catch(e){} }
-  function restore(){
-    var p=saved||{x:vw()-size().w-12, y:navTop()-size().h-14};
-    var c=clamp(p.x,p.y);
-    if(!saved) saved={x:c.x,y:c.y};
-    put(c.x,c.y,false);
+
+  var lastDraw=null;
+  var lastTouch=Date.now(), dragging=false, wanderTimer=null, wandering=false, revealTimer=null;
+  function touched(){ lastTouch=Date.now(); if(wandering) stopWander(); }
+  function reveal(){
+    show(); b.style.removeProperty('clip-path'); b.classList.add('wave');
+    clearTimeout(revealTimer);
+    revealTimer=setTimeout(function(){
+      b.classList.remove('wave');
+      if(!dragging) draw();          /* يرجع يستخبى لو لسه ورا حاجة */
+    },1600);
   }
 
-  var lastTouch=Date.now(), dragging=false, wanderTimer=null, wandering=false;
-  function touched(){ lastTouch=Date.now(); if(wandering) stopWander(); }
-
-  // drag
+  /* سحب من أي جزء ظاهر، حتى لو رأسه بس */
   var start=null;
   b.addEventListener('pointerdown',function(e){
-    touched();
-    dragging=true;
-    var c=current();
-    start={px:e.clientX,py:e.clientY,x:c.x,y:c.y};
+    touched(); dragging=true; clearTimeout(revealTimer);
+    show();
+    var c=cur(); start={px:e.clientX,py:e.clientY,x:c.x,y:c.y};
     b.style.setProperty('transition','none','important');
+    b.style.setProperty('cursor','grabbing','important');
     try{b.setPointerCapture(e.pointerId)}catch(err){}
     e.preventDefault();
   },{passive:false});
   b.addEventListener('pointermove',function(e){
     if(!dragging||!start) return;
-    var nx=start.x+(e.clientX-start.px), ny=start.y+(e.clientY-start.py);
-    var c=clamp(nx,ny);
-    put(c.x,c.y,false);
-    lastTouch=Date.now();
+    var c=clamp(start.x+(e.clientX-start.px), start.y+(e.clientY-start.py));
+    put(c.x,c.y,false); lastTouch=Date.now();
   });
-  function drop(e){
+  function drop(){
     if(!dragging) return;
     dragging=false; start=null;
-    var c=current();
-    var clear=clearOfControls(c.x,c.y);
-    clear=clamp(clear.x,clear.y);
-    put(clear.x,clear.y,true);
-    save(clear.x,clear.y);
+    b.style.setProperty('cursor','grab','important');
+    var c=cur(); var g=clamp(c.x,c.y);
+    save(g.x,g.y);
     lastTouch=Date.now();
+    draw();
   }
   b.addEventListener('pointerup',drop);
   b.addEventListener('pointercancel',drop);
-  b.addEventListener('click',function(e){ e.stopPropagation(); },true);
+  b.addEventListener('click',function(e){ e.stopPropagation(); reveal(); },true);
 
-  // idle wander: small shuffles around the saved spot, always returning
+  /* دبّة صغيرة حوالين مكانه ويرجع */
   function stopWander(){
     if(!wandering) return;
     wandering=false;
     if(wanderTimer){clearTimeout(wanderTimer);wanderTimer=null}
-    var p=saved||current();
-    var c=clamp(p.x,p.y);
-    put(c.x,c.y,true);
+    draw();
   }
   function wander(force){
     if(dragging||wandering) return;
     if(!force && Date.now()-lastTouch<IDLE) return;
     if(!saved) return;
+    if(b.dataset.mode==='peek') return;         /* وهو مستخبي مش بيتنطط */
     wandering=true;
-    var steps=[], i;
+    var steps=[],i;
     for(i=0;i<3;i++){
-      var dx=(Math.random()*2-1)*RANGE, dy=(Math.random()*2-1)*RANGE*0.6;
-      var c=clamp(saved.x+dx, saved.y+dy);
-      var clear=clearOfControls(c.x,c.y);
-      steps.push(clamp(clear.x,clear.y));
+      var c=clamp(saved.x+(Math.random()*2-1)*RANGE, saved.y+(Math.random()*2-1)*RANGE*0.6);
+      steps.push(c);
     }
-    window.__zgW={steps:steps.map(function(p){return [Math.round(p.x),Math.round(p.y)]}),saved:[Math.round(saved.x),Math.round(saved.y)]};
     var k=0;
     function step(){
       if(!wandering) return;
-      if(k>=steps.length){ wandering=false; var p=clamp(saved.x,saved.y); put(p.x,p.y,true); return; }
-      var t=steps[k++];
-      put(t.x,t.y,true);
+      if(k>=steps.length){ wandering=false; draw(); return; }
+      var t=steps[k++]; put(t.x,t.y,true);
       wanderTimer=setTimeout(step,1500);
     }
     step();
@@ -9843,12 +9848,14 @@ function createRig(bear) {
   ['pointerdown','keydown','touchstart'].forEach(function(ev){
     window.addEventListener(ev,touched,{passive:true,capture:true});
   });
-  window.addEventListener('resize',function(){ var c=current(); var g=clamp(c.x,c.y); put(g.x,g.y,false); });
+  window.addEventListener('resize',function(){ draw(); });
+  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.mobile-nav button,.nav button,[data-tab]')) setTimeout(draw,120); },true);
 
-  restore();
-  setTimeout(restore,300);
-  setTimeout(restore,1200);
-  window.jadwalyMascot={save:save,pos:function(){return current()},wander:wander,reset:function(){try{localStorage.removeItem(POS)}catch(e){}saved=null;restore()}};
+  draw(); setTimeout(draw,400); setTimeout(draw,1200);
+  /* سكربت قديم في الصفحة بيحاول يرجّعه لمكانه؛ بنأكد مكاننا كام مرة وبعدها بطلنا */
+  [120,420,900,1600,2600].forEach(function(t){setTimeout(assert,t)});
+  window.jadwalyMascot={save:save,pos:function(){return cur()},draw:draw,wander:wander,reveal:reveal,
+    reset:function(){try{localStorage.removeItem(POS)}catch(e){}saved=null;draw()}};
 })();
 </script>
 </body>
