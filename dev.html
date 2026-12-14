@@ -2,10 +2,13 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#05070a">
-<title>jadwaly · dev</title>
+<title>لوحة جدولي بلس</title>
 <style>
   :root{
     --bg:#05070a; --panel:#080d10; --line:#12331f; --line2:#1b4a2c;
@@ -14,10 +17,21 @@
     --sans:Tahoma,Arial,"Noto Sans Arabic",sans-serif;
   }
   *{box-sizing:border-box}
+  html{background:#05070a;min-height:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
+  body{min-height:100dvh;overflow-x:hidden;overscroll-behavior-y:none}
   *{letter-spacing:normal}
   body{margin:0;background:var(--bg);color:var(--green);font-family:var(--mono);font-size:14px;line-height:1.65;
        background-image:repeating-linear-gradient(0deg,rgba(57,255,156,.028) 0 1px,transparent 1px 3px)}
-  .wrap{max-width:640px;margin:0 auto;padding:18px 14px 40px}
+  .wrap{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+  .who{color:var(--green-dim);font-family:var(--sans);font-size:12.5px}
+  .plist{display:grid;gap:10px}
+  .pitem{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:60px;padding:14px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--green);font-family:var(--sans);font-size:15px;text-align:right;cursor:pointer}
+  .pitem:active{background:#0c1519}
+  .pitem .tag{font-size:11.5px;color:var(--grey);border:1px solid var(--line);border-radius:4px;padding:2px 7px}
+  .pitem .tag.off{color:var(--amber);border-color:#4a3c14}
+  .back{display:inline-block;width:auto;min-height:40px;margin:0 0 12px;padding:0 16px;font-size:13px;border-radius:8px}
+  .out{width:auto;min-height:44px;margin-top:16px;padding:0 18px;border-color:var(--line2);color:var(--grey);font-size:13px}
+  .empty{border:1px dashed var(--line2);border-radius:10px;padding:18px;font-family:var(--sans);font-size:13.5px;line-height:2;color:#bfe9d4}
   .ar{font-family:Tahoma,Arial,sans-serif;direction:rtl}
   .dim{color:var(--grey)}
   .amber{color:var(--amber)}
@@ -79,7 +93,7 @@
 <body>
 <div class="wrap">
 
-  <div class="prompt"><span>أرقام مباشرة</span><b> جدولي بلس</b><span class="cursor"></span>
+  <div class="prompt"><b>NOVA</b><span class="who">Islam.dev</span>
     <span class="badge" id="health">…</span></div>
 
   <section class="gate" id="gate">
@@ -104,6 +118,15 @@
   var SB_KEY = 'sb_publishable_pzpqGxg4IvftFdb4YvQwDw_8nwqftE4';
   var RELEASES = 'https://api.github.com/repos/zerosimo228-ops/jadwaly/releases?per_page=50';
   var KEY = 'jadwaly_dev_session';
+  var SESSION_HOURS = 24;                 // hard limit from sign-in, not a sliding window
+  // One entry per project. live:true means a backend actually reports numbers.
+  // live:false projects say so plainly and show nothing else.
+  var PROJECTS = [
+    { id: 'jadwaly', name: 'جدولي بلس', live: true },
+    { id: 'dream', name: 'حلم الحارة', live: false },
+    { id: 'legend', name: 'أسطورة الملعب', live: false }
+  ];
+  var current = '';
   var POLL = 20000;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -230,70 +253,121 @@
     if (el) el.textContent = value;
   }
 
+  function projectMeta(id) {
+    for (var i = 0; i < PROJECTS.length; i++) if (PROJECTS[i].id === id) return PROJECTS[i];
+    return null;
+  }
+
+  function bindFlip() {
+    Array.prototype.forEach.call(document.querySelectorAll('.flip'), function (b) {
+      b.addEventListener('click', function () { flipSwitch(b.getAttribute('data-project'), b); });
+    });
+    var back = $('back');
+    if (back) back.addEventListener('click', function () { current = ''; showList(); });
+    var rl = $('reload');
+    if (rl) rl.addEventListener('click', function () { load('', rl); });
+    var out = $('logout');
+    if (out) out.addEventListener('click', function () { if (window.confirm('تسجيل الخروج من اللوحة على الجهاز ده؟')) signOut(); });
+  }
+
+  function showList() {
+    var board = $('board');
+    var rows = PROJECTS.map(function (p) {
+      return '<button class="pitem" type="button" data-open="' + p.id + '">' +
+        '<span>' + esc(p.name) + '</span>' +
+        '<span class="tag' + (p.live ? '' : ' off') + '">' + (p.live ? 'بيوصل أرقام' : 'لسه مش متوصل') + '</span>' +
+        '</button>';
+    }).join('');
+    board.innerHTML = '<h2 class="sect">المشاريع</h2><div class="plist">' + rows + '</div>' +
+      '<div class="foot"><div class="ar" style="margin-top:10px">اختار مشروع عشان تشوف أرقامه ومفتاحه.</div>' +
+      '<button id="logout" type="button" class="ar out">خروج</button></div>';
+    board.setAttribute('data-view', 'list');
+    $('gate').classList.add('hidden');
+    board.classList.remove('hidden');
+    Array.prototype.forEach.call(board.querySelectorAll('[data-open]'), function (b) {
+      b.addEventListener('click', function () { openProject(b.getAttribute('data-open')); });
+    });
+    var out = $('logout');
+    if (out) out.addEventListener('click', function () { if (window.confirm('تسجيل الخروج من اللوحة على الجهاز ده؟')) signOut(); });
+  }
+
+  function openProject(id) {
+    var meta = projectMeta(id);
+    if (!meta) return;
+    current = id;
+    if (!meta.live) return showNotConnected(meta);
+    load('', null);
+  }
+
+  function showNotConnected(meta) {
+    var board = $('board');
+    board.innerHTML = '<button class="back" id="back" type="button">رجوع للمشاريع</button>' +
+      '<h2 class="sect">' + esc(meta.name) +
+      '<span class="state off">مش متوصل</span></h2>' +
+      '<div class="empty">المشروع ده لسه مش متوصل بلوحة الأرقام. مفيش أرقام بتتسجّل له دلوقتي، وعشان كده مش هتلاقي هنا أي عدد. لما يتوصل، الأرقام هتظهر في الصفحة دي لوحدها.</div>';
+    board.setAttribute('data-view', 'project');
+    $('gate').classList.add('hidden');
+    board.classList.remove('hidden');
+    bindFlip();
+  }
+
   function render(data) {
     lastStats = data;
-    var projects = data.projects || [];
-    var html = projects.map(projectPanel).join('');
+    var meta = projectMeta(current);
+    var projects = (data.projects || []).filter(function (p) { return p.id === current; });
+    if (!meta) { current = ''; return showList(); }
+    if (!projects.length) { return showNotConnected({ id: current, name: meta.name, live: false }); }
+    var p = projects[0];
     var board = $('board');
-    if (board.getAttribute('data-rendered') !== '1') {
-      board.innerHTML = html + '<div class="foot">' +
-        '<div id="meta">—</div>' +
-        '<div class="ar" style="margin-top:6px">العدّاد بيتبعت من التطبيق من غير ما يستنى رد، ولو النت قطع مفيش حاجة بتقف ولا رسالة بتظهر للطالب. الأرقام بتتجمّع على مستوى الجهاز في اليوم، والمفتاح بيتحقق على السيرفر بجلسة حسابك.</div>' +
-        '<button id="reload" type="button" class="ar">حدّث الأرقام</button></div>';
-      board.setAttribute('data-rendered', '1');
-      Array.prototype.forEach.call(board.querySelectorAll('.flip'), function (b) {
-        b.addEventListener('click', function () { flipSwitch(b.getAttribute('data-project'), b); });
-      });
-      var rl = $('reload');
-      if (rl) rl.addEventListener('click', function () { load('', rl); });
+    board.innerHTML = '<button class="back" id="back" type="button">رجوع للمشاريع</button>' + projectPanel(p) +
+      '<div class="foot"><div id="meta">—</div>' +
+      '<div class="ar" style="margin-top:6px">العدّاد بيتبعت من التطبيق من غير ما يستنى رد، ولو النت قطع مفيش حاجة بتقف ولا رسالة بتظهر للطالب. الأرقام بتتجمّع على مستوى الجهاز في اليوم، والمفتاح بيتحقق على السيرفر بجلسة حسابك.</div>' +
+      '<button id="reload" type="button" class="ar">حدّث الأرقام</button>' +
+      '<button id="logout" type="button" class="ar out">خروج</button></div>';
+    board.setAttribute('data-view', 'project');
+    bindFlip();
+    if (dlApk !== null) {
+      setNum(p.id, 'apk', dlApk); setNum(p.id, 'zip', dlZip);
+      var an0 = $('apkNote-' + p.id), zn0 = $('zipNote-' + p.id);
+      if (an0) an0.textContent = dlApkFiles ? dlApkFiles + ' ملف على صفحة الإصدارات · الرقم ده عدد تحميلات مش عدد أشخاص' : 'لسه مفيش ملف أندرويد على صفحة الإصدارات';
+      if (zn0) zn0.textContent = dlZipFiles ? dlZipFiles + ' ملف على صفحة الإصدارات · الرقم ده عدد تحميلات مش عدد أشخاص' : 'لسه مفيش ملف كمبيوتر على صفحة الإصدارات';
     }
+    setNum(p.id, 'today', p.opensToday);
+    setNum(p.id, 'devices', p.devicesLast7);
+    setNum(p.id, 'browser', p.browsers);
+    setNum(p.id, 'install', p.installed);
+    setNum(p.id, 'lesson', p.addedLesson);
+    setNum(p.id, 'ask', p.askedAssistant);
+    setNum(p.id, 'back', p.cameBack);
+    setNum(p.id, 'week', p.week.reduce(function (a, x) { return a + x.opens; }, 0));
+    setNum(p.id, 'hours', p.totalMinutes >= 60 ? (Math.round((p.totalMinutes / 60) * 10) / 10) + 'h' : p.totalMinutes + 'm');
+    setNum(p.id, 'avg', p.sessions ? p.avgMinutes + 'm' : '—');
+    setNum(p.id, 'stateNum', p.closed ? 'مقفول' : 'شغّال');
+    var note = $('stateNote-' + p.id);
+    if (note) note.textContent = p.closed ? 'مقفول دلوقتي، وأي حد يفتحه بيشوف «مقفول مؤقتاً».' : 'شغال عادي.';
+    var st = $('state-' + p.id);
+    if (st) { st.textContent = p.closed ? 'مقفول' : 'شغّال'; st.className = 'state ' + (p.closed ? 'off' : 'on'); }
+    var btn = $('flip-' + p.id);
+    if (btn) { btn.textContent = p.closed ? 'افتح ' + p.name + ' تاني' : 'اقفل ' + p.name + ' مؤقتاً'; btn.dataset.closed = p.closed ? '1' : '0'; btn.disabled = false; }
 
-    projects.forEach(function (p) {
-      var downloadsHere = downloads;
-      if (dlApk !== null) {
-        setNum(p.id, 'apk', dlApk); setNum(p.id, 'zip', dlZip);
-        var an0 = $('apkNote-' + p.id), zn0 = $('zipNote-' + p.id);
-        if (an0) an0.textContent = dlApkFiles ? dlApkFiles + ' ملف على صفحة الإصدارات · الرقم ده عدد تحميلات مش عدد أشخاص' : 'لسه مفيش ملف أندرويد على صفحة الإصدارات';
-        if (zn0) zn0.textContent = dlZipFiles ? dlZipFiles + ' ملف على صفحة الإصدارات · الرقم ده عدد تحميلات مش عدد أشخاص' : 'لسه مفيش ملف كمبيوتر على صفحة الإصدارات';
-      }
-      setNum(p.id, 'today', p.opensToday);
-      setNum(p.id, 'devices', p.devicesLast7);
-      setNum(p.id, 'browser', p.browsers);
-      setNum(p.id, 'install', p.installed);
-      setNum(p.id, 'lesson', p.addedLesson);
-      setNum(p.id, 'ask', p.askedAssistant);
-      setNum(p.id, 'back', p.cameBack);
-      setNum(p.id, 'week', p.week.reduce(function (a, x) { return a + x.opens; }, 0));
-      setNum(p.id, 'hours', p.totalMinutes >= 60 ? (Math.round((p.totalMinutes / 60) * 10) / 10) + 'h' : p.totalMinutes + 'm');
-      setNum(p.id, 'avg', p.sessions ? p.avgMinutes + 'm' : '—');
-      setNum(p.id, 'stateNum', p.closed ? 'مقفول' : 'شغّال');
-      var note = $('stateNote-' + p.id);
-      if (note) note.textContent = p.closed ? 'مقفول دلوقتي، وأي حد يفتحه بيشوف «مقفول مؤقتاً».' : 'شغال عادي.';
-      var st = $('state-' + p.id);
-      if (st) { st.textContent = p.closed ? 'مقفول' : 'شغّال'; st.className = 'state ' + (p.closed ? 'off' : 'on'); }
-      var btn = $('flip-' + p.id);
-      if (btn) { btn.textContent = p.closed ? 'افتح ' + p.name + ' تاني' : 'اقفل ' + p.name + ' مؤقتاً'; btn.dataset.closed = p.closed ? '1' : '0'; btn.disabled = false; }
+    var clickRate = p.openDevices7 > 0 ? pct(p.downloadClicks7, p.openDevices7) : null;
+    setNum(p.id, 'convert', clickRate === null ? 'لسه مفيش بيانات كفاية' : clickRate);
+    var cv = $('convert-' + p.id); if (cv) cv.className = 'num' + (clickRate === null ? ' txt' : '');
+    var cn = $('convertNote-' + p.id);
+    if (cn) cn.textContent = p.openDevices7 > 0
+      ? 'ضغطوا على التحميل: ' + p.downloadClicks7 + ' من ' + p.openDevices7 + ' فتحوا الموقع في آخر ٧ أيام'
+      : 'محدش فتح الموقع في آخر ٧ أيام، فمفيش نسبة تتحسب لسه';
 
-      // only from matched groups, and only when there is something to measure
-      var clickRate = p.openDevices7 > 0 ? pct(p.downloadClicks7, p.openDevices7) : null;
-      setNum(p.id, 'convert', clickRate === null ? 'لسه مفيش بيانات كفاية' : clickRate);
-      var cv = $('convert-' + p.id); if (cv) cv.className = 'num' + (clickRate === null ? ' txt' : '');
-      var cn = $('convertNote-' + p.id);
-      if (cn) cn.textContent = p.openDevices7 > 0
-        ? 'ضغطوا على التحميل: ' + p.downloadClicks7 + ' من ' + p.openDevices7 + ' فتحوا الموقع في آخر ٧ أيام'
-        : 'محدش فتح الموقع في آخر ٧ أيام، فمفيش نسبة تتحسب لسه';
+    var ret = p.cohortSize > 0 ? pct(p.cohortReturned, p.cohortSize) : null;
+    setNum(p.id, 'retain', ret === null ? 'لسه مفيش بيانات كفاية' : ret);
+    var rv = $('retain-' + p.id); if (rv) rv.className = 'num' + (ret === null ? ' txt' : '');
+    var rn = $('retainNote-' + p.id);
+    if (rn) rn.textContent = p.cohortSize > 0
+      ? 'رجّعوا تاني: ' + p.cohortReturned + ' من ' + p.cohortSize + ' بدأوا من ٧ أيام أو أكتر'
+      : 'مفيش جهاز عدّى عليه ٧ أيام، فالنسبة دي هتظهر لما يكون فيه مجموعة';
 
-      var ret = p.cohortSize > 0 ? pct(p.cohortReturned, p.cohortSize) : null;
-      setNum(p.id, 'retain', ret === null ? 'لسه مفيش بيانات كفاية' : ret);
-      var rv = $('retain-' + p.id); if (rv) rv.className = 'num' + (ret === null ? ' txt' : '');
-      var rn = $('retainNote-' + p.id);
-      if (rn) rn.textContent = p.cohortSize > 0
-        ? 'رجّعوا تاني: ' + p.cohortReturned + ' من ' + p.cohortSize + ' بدأوا من ٧ أيام أو أكتر'
-        : 'مفيش جهاز عدّى عليه ٧ أيام، فالنسبة دي هتظهر لما يكون فيه مجموعة';
-    });
-
-    var meta = $('meta');
-    if (meta) meta.textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + ' · يوم ' + dayName(data.day);
+    var meta2 = $('meta');
+    if (meta2) meta2.textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + ' · يوم ' + dayName(data.day);
     $('gate').classList.add('hidden');
     board.classList.remove('hidden');
     startPolling();
@@ -308,8 +382,69 @@
     }, POLL);
   }
 
+  function stored() {
+    try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+  }
+
+  function saveStored(raw) {
+    var old = stored() || {};
+    var s = {
+      access_token: raw.access_token,
+      refresh_token: raw.refresh_token || old.refresh_token || '',
+      expires_at: raw.expires_at || Math.floor(Date.now() / 1000) + (raw.expires_in || 3600),
+      email: (raw.user && raw.user.email) || raw.email || old.email || '',
+      // set once at sign-in and never moved by a refresh: 24 hours from then, full stop
+      started_at: old.started_at || Date.now()
+    };
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+    return s;
+  }
+
+  function clearStored() {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  }
+
+  // a fresh access token, silently renewed from the refresh token
+  function lapsed(s) {
+    return !!(s && s.started_at && (Date.now() - s.started_at) > SESSION_HOURS * 3600 * 1000);
+  }
+
   function token() {
-    try { var s = JSON.parse(sessionStorage.getItem(KEY) || 'null'); return s && s.access_token ? s.access_token : ''; } catch (e) { return ''; }
+    var s = stored();
+    if (!s) return '';
+    if (lapsed(s)) return '';
+    if (s.access_token && s.expires_at && s.expires_at - 60 > Math.floor(Date.now() / 1000)) return s.access_token;
+    return '';
+  }
+
+  function renew(btn) {
+    var s = stored();
+    if (!s || !s.refresh_token) return Promise.resolve('');
+    if (lapsed(s)) { clearStored(); return Promise.resolve(''); }
+    return fetch(SB + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: SB_KEY },
+      body: JSON.stringify({ refresh_token: s.refresh_token }),
+      cache: 'no-store'
+    })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (b) {
+        if (!b || !b.access_token) { clearStored(); return ''; }
+        return saveStored(b).access_token;
+      })
+      .catch(function () { return ''; });
+  }
+
+  function signOut() {
+    clearStored();
+    current = '';
+    if (pollTimer) { window.clearInterval(pollTimer); pollTimer = null; }
+    var board = $('board');
+    board.classList.add('hidden');
+    board.innerHTML = '';
+    $('gate').classList.remove('hidden');
+    var m = $('gateMsg');
+    if (m) { m.textContent = ''; m.classList.add('hidden'); }
   }
 
   function signIn(email, password) {
@@ -324,13 +459,7 @@
       .then(function (r) { return r.json().then(function (b) { return { status: r.status, body: b }; }); })
       .then(function (res) {
         if (res.status === 200 && res.body.access_token) {
-          try {
-            sessionStorage.setItem(KEY, JSON.stringify({
-              access_token: res.body.access_token,
-              refresh_token: res.body.refresh_token,
-              expires_at: Math.floor(Date.now() / 1000) + (res.body.expires_in || 3600),
-            }));
-          } catch (e) {}
+          saveStored(res.body);
           load('', $('go'));
           return;
         }
@@ -348,17 +477,34 @@
     if (btn) { btn.disabled = true; btn.textContent = '…'; }
     if (!quiet) loadDownloads();
     var t = token();
-    if (!t) { msg($('gateMsg'), 'سجّل دخولك الأول.', 'bad'); return; }
+    if (!t) {
+      renew(btn).then(function (fresh) {
+        if (fresh) { load(pass, null, quiet); return; }
+        var s = stored();
+        if (lapsed(s) || !s) {
+          clearStored();
+          current = '';
+          var board = $('board');
+          board.classList.add('hidden');
+          board.innerHTML = '';
+          $('gate').classList.remove('hidden');
+          msg($('gateMsg'), 'انتهت الجلسة. سجّل دخولك تاني عشان تكمل.', 'bad');
+        } else {
+          msg($('gateMsg'), 'سجّل دخولك الأول.', 'bad');
+        }
+      });
+      return;
+    }
     fetch(API + '/stats', { cache: 'no-store', headers: { Authorization: 'Bearer ' + t } })
       .then(function (r) { return r.json().then(function (b) { return { status: r.status, body: b }; }); })
       .then(function (res) {
         if (res.status === 200 && res.body.ok) {
-          try { sessionStorage.setItem(KEY, pass); } catch (e) {}
+          // the session itself is already saved on the device by saveStored()
           render(res.body);
           return;
         }
         if (res.status === 401) {
-          try { sessionStorage.removeItem(KEY); } catch (e) {}
+          clearStored();
           msg($('gateMsg'), 'الحساب ده مش مسموح له، أو الجلسة انتهت. ضيف الـ user id بتاعك في سر DEV_USER_IDS وسجّل دخول تاني.', 'bad');
           return;
         }
@@ -406,9 +552,7 @@
     });
 
   try {
-    var raw = sessionStorage.getItem(KEY);
-    var saved = raw ? JSON.parse(raw) : null;
-    if (saved && saved.access_token) load('', null);
+    if (stored()) load('', null);
   } catch (e) {}
 })();
 </script>
