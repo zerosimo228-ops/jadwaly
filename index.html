@@ -10079,6 +10079,34 @@ function createRig(bear) {
   'use strict';
   var ST='jadwaly_ladder_v1', SEEN='jadwaly_ladder_seen_v1', DAY=86400000;
   var ORDER=['سهل','متوسط','صعب','ممتاز'];
+  /* النقاط والمستوى: مفيش XP كان في التطبيق قبل كده، فده المصدر الوحيد للنقاط دلوقتي.
+     الإجابة الصح بس هي اللي بتضيف، والمستويات الأصعب بتدي أكتر. */
+  var XP='jadwaly_xp_v1';
+  var LV=[{n:'مبتدئ',at:0},{n:'متعلم',at:40},{n:'متمرس',at:120},{n:'متقدم',at:260},{n:'متمكن',at:480}];
+  var PTS={'سهل':2,'متوسط':3,'صعب':4,'ممتاز':5};
+  function xp(){ var v=rd(XP,null); if(!v||typeof v!=='object') v={total:0,streak:{}}; if(!v.streak) v.streak={}; return v }
+  function levelIdx(total){ var i=LV.length-1; while(i>0&&total<LV[i].at) i--; return i }
+  /* سلسلة غلط على نفس المستوى بتنزّل المستوى اللي بيتعرض درجة، والنقاط مبتقلش */
+  function standing(){
+    var x=xp(), total=Number(x.total)||0, base=levelIdx(total);
+    var st=Number(x.streak[ORDER[base]])||0;
+    var shown=base;
+    if(st>=2 && shown>0) shown=base-1;
+    return {total:total, base:base, shown:shown, name:LV[shown].n, next:LV[shown+1]||null, need:LV[shown+1]?Math.max(0,LV[shown+1].at-total):0, down:shown<base};
+  }
+  function addPoints(lvl, ok){
+    var x=xp();
+    if(ok){ x.total=(Number(x.total)||0)+(PTS[lvl]||2); x.streak[lvl]=0; }
+    else { x.streak[lvl]=(Number(x.streak[lvl])||0)+1; }
+    wr(XP,x);
+  }
+  function statusHtml(){
+    var s=standing(), x=localStorage.getItem(XP)!=null;
+    var line='<p class="dq-note">مستواك: <b>'+s.name+'</b> · '+s.total+' نقطة'+
+      (s.next?(' — باقي '+s.need+' نقطة لمستوى '+s.next.n):' — أعلى مستوى')+
+      (s.down?' (نزلت درجة بعد غلط متكرر)':'')+'</p>';
+    return line;
+  }
   function $(id){return document.getElementById(id)}
   function rd(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d } }
   function wr(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} }
@@ -10168,7 +10196,7 @@ function createRig(bear) {
     if(idx>=total){
       var right=(s.ans||[]).filter(function(a){return a.ok}).length;
       box.innerHTML=head+'<div class="dq-done">خلصت سلسلة النهارده: '+right+' من '+total+'</div>'+
-        '<p class="dq-note">سلسلة جديدة بكرة إن شاء الله.</p>';
+        statusHtml()+'<p class="dq-note">سلسلة جديدة بكرة إن شاء الله.</p>';
       return;
     }
     var bi=s.items[idx], it=b.items[bi];
@@ -10179,7 +10207,9 @@ function createRig(bear) {
     box.innerHTML=head+
       '<div class="dq-q">'+esc(it[3])+'</div>'+
       '<div class="dq-row" style="flex-wrap:wrap;gap:8px">'+opts+'</div>'+
-      '<p class="dq-note">'+esc(sub)+' · '+esc(lvl)+'</p>';
+      '<p class="dq-note">'+esc(sub)+' · '+esc(lvl)+'</p>'+
+      '<p class="dq-note">النهارده: '+(s.ans||[]).filter(function(a){return a&&a.ok}).length+' من '+total+' صح</p>'+
+      statusHtml();
     Array.prototype.forEach.call(box.querySelectorAll('.jw-lad-opt'),function(btn){
       btn.addEventListener('click',function(){ answer(parseInt(btn.getAttribute('data-k'),10)) });
     });
@@ -10193,6 +10223,7 @@ function createRig(bear) {
     s.ans=s.ans||[]; s.ans[idx]={ok:ok,pick:k};
     s.i=idx+1;
     save(s);
+    addPoints(b.levels[it[2]], ok);
     /* تسجيل إن السؤال اتقدّم عشان ميتكررش */
     var seen=rd(SEEN,[]); if(!Array.isArray(seen)) seen=[];
     var kk=itemKey(it,bi);
@@ -10202,6 +10233,8 @@ function createRig(bear) {
       box.innerHTML='<div class="dq-head"><span class="dq-title">🎯 سلسلة اليوم</span><span class="dq-chip">'+(s.i)+' من '+s.items.length+'</span></div>'+
         '<div class="dq-done">'+(ok?'صح ✓':'الإجابة الصح: '+esc(it[4][it[5]]))+'</div>'+
         '<p class="dq-note">'+esc(it[6]||'')+'</p>'+
+        '<p class="dq-note">النهارده: '+(s.ans||[]).filter(function(a){return a&&a.ok}).length+' من '+s.items.length+' صح</p>'+
+        statusHtml()+
         '<div class="dq-row"><button type="button" class="primary" id="jwLadNext">'+(s.i>=s.items.length?'شوف النتيجة':'السؤال اللي بعده')+'</button></div>';
       var nx=$('jwLadNext'); if(nx) nx.addEventListener('click',render);
     }
