@@ -1,0 +1,181 @@
+name: Update Jadwaly Plus and Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'Jadwaly_Plus_1.3.2_Reviewed.zip'
+      - 'Jadwaly_Plus_Update_1.3.2.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  update-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Apply Android build inputs
+        run: |
+          set -e
+          # Launcher icon assets, the signing key and the icon/signing scripts
+          # travel as a release asset so they can be updated without a local
+          # toolchain. Unpacked over the checkout before anything is generated.
+          curl -fsSL -o /tmp/android-inputs.zip \
+            https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.1/jadwaly-1.1-inputs-v2.zip
+          unzip -o /tmp/android-inputs.zip -d .
+
+      - name: Select and Extract Update ZIP
+        run: |
+          set -e
+
+          if [ -f "Jadwaly_Plus_1.3.2_Reviewed.zip" ]; then
+            UPDATE_ZIP="Jadwaly_Plus_1.3.2_Reviewed.zip"
+          elif [ -f "Jadwaly_Plus_Update_1.3.2.zip" ]; then
+            UPDATE_ZIP="Jadwaly_Plus_Update_1.3.2.zip"
+          else
+            echo "ERROR: Update ZIP not found"
+            exit 1
+          fi
+
+          mkdir -p extracted
+          unzip -q "$UPDATE_ZIP" -d extracted
+
+          if [ ! -d "extracted/www" ]; then
+            echo "ERROR: www folder not found"
+            exit 1
+          fi
+
+          mkdir -p www
+          cp -a extracted/www/. www/
+
+          # The repository is the source of truth for the web app.
+          # Files from the repo always win over whatever the ZIP carried, so a
+          # build can never roll the site back to an older index.html.
+          for f in index.html download.html jadwaly-sw.js manifest.webmanifest; do
+            if [ -f "$f" ]; then cp "$f" www/; fi
+          done
+          if [ -d icons ]; then mkdir -p www/icons && cp -a icons/. www/icons/; fi
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install and Build Android APK
+        run: |
+          set -e
+
+          node -e "const fs=require('fs');const f='package.json';const p=JSON.parse(fs.readFileSync(f,'utf8'));p.dependencies=p.dependencies||{};p.dependencies['@capacitor/local-notifications']='6.0.5';fs.writeFileSync(f,JSON.stringify(p,null,2));"
+          npm install
+
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+
+          npx cap sync android
+
+          # 3.8: versionCode 31 / versionName 3.8, and the notification permission
+          sed -i -E 's/versionCode [0-9]+/versionCode 31/' android/app/build.gradle
+          sed -i -E 's/versionName "[^"]*"/versionName "3.8"/' android/app/build.gradle
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          if ! grep -q "POST_NOTIFICATIONS" "$MANIFEST"; then
+            sed -i 's|<application|<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <application|' "$MANIFEST"
+          fi
+          grep -n "POST_NOTIFICATIONS" "$MANIFEST" || true
+          grep -n "versionCode\|versionName" android/app/build.gradle | head -4
+
+          bash scripts/copy-android-icons.sh
+          bash scripts/apply-android-signing.sh
+
+          # The app compares the versionCode it was packaged with against the
+          # one in /version.json to decide whether to show an update banner.
+          # Read it from the same place gradle reads it, after the signing
+          # script has written it, and stamp it into the packaged copy only.
+          # The repository copy keeps the placeholder, so the hosted page
+          # claims nothing about its version.
+          VCODE="$(sed -n 's/^ *versionCode \([0-9][0-9]*\).*/\1/p' android/app/build.gradle | head -1)"
+          if [ -n "$VCODE" ]; then
+            echo "stamping the packaged index.html with versionCode $VCODE"
+            for f in www/index.html android/app/src/main/assets/public/index.html; do
+              [ -f "$f" ] && sed -i "s/__JW_VERSION_CODE__/$VCODE/g" "$f"
+            done
+            if grep -q "__JW_VERSION_CODE__" android/app/src/main/assets/public/index.html; then
+              echo "::warning::placeholder still present in the packaged index.html"
+            fi
+          else
+            echo "::warning::versionCode not found in android/app/build.gradle; leaving the placeholder so the app shows no update notice"
+          fi
+
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Point the download links at the release
+        run: |
+          set -e
+          NEW="https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.2/jadwaly-plus-1.2.apk"
+          OLD="https://www.mediafire.com/file/l4qr1w8mljvcmhc/app-debug.apk/file"
+          PREV="https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.1/app-debug.apk"
+          changed=0
+          for f in index.html download.html; do
+            if grep -q "$OLD" "$f"; then
+              sed -i "s|$OLD|$NEW|g" "$f"
+              changed=1
+            fi
+            if grep -q "$PREV" "$f"; then
+              sed -i "s|$PREV|$NEW|g" "$f"
+              changed=1
+            fi
+          done
+          if [ "$changed" = "1" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html download.html
+            git commit -m "Point the APK download at release v1.2"
+            git push
+          else
+            echo "download links already point at the release"
+          fi
+
+      - name: Verify APK signature
+        run: |
+          set -e
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          SIGNER=""
+          for bt in "$ANDROID_HOME"/build-tools/*/apksigner; do [ -x "$bt" ] && SIGNER="$bt"; done
+          [ -n "$SIGNER" ] || { echo "::error::apksigner not found"; exit 1; }
+          CERT=$("$SIGNER" verify --print-certs "$APK" | grep 'SHA-256 digest' | head -1 | awk '{print $NF}' | tr 'A-F' 'a-f')
+          EXPECTED=$(tr -d ':[:space:]' < android-signing/cert-sha256.txt | tr 'A-F' 'a-f')
+          echo "APK certificate SHA-256: $CERT"
+          echo "expected:                $EXPECTED"
+          if [ "$CERT" != "$EXPECTED" ]; then
+            echo "::error::APK is signed with an unexpected key; publishing would break updates."
+            exit 1
+          fi
+
+      - name: Publish the 3.8 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          cp android/app/build/outputs/apk/debug/app-debug.apk jadwaly-plus.apk
+          gh release view v3.8 >/dev/null 2>&1 || gh release create v3.8 --title "جدولي بلس 3.8" --notes "3.8: إشعارات التطبيق شغالة (إذن + زر تجربة)، وأداء أخف وشكل أحسن على الكمبيوتر."
+          gh release upload v3.8 jadwaly-plus.apk --clobber
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Jadwaly-Plus-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
