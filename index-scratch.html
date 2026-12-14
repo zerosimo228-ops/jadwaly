@@ -9815,10 +9815,10 @@ function createRig(bear) {
     if(wantPeek){
       var edge=cardEdgeAt(Math.round((p.y||0)+PEEKH/2),p.dock);
       if(edge!=null){
-        d.x=(p.dock==='left')?(edge-(PEEKW-TUCK)):(edge-TUCK);
+        d.x=(p.dock==='left')?INSET:(vw()-PEEKW-INSET);
         /* الراس كلها لازم تبان: مسافة صغيرة عن طرف الشاشة عشان الميل ما يقصّهاش */
         d.x=Math.min(Math.max(d.x,INSET),Math.max(INSET,vw()-PEEKW-INSET));
-        d.y=Math.min(Math.max(p.y,8),Math.max(8,navTop()-PEEKH-6));
+        d.y=Math.min(Math.max(p.y,8),Math.max(8,vh()-PEEKH-8));
         peeked=true;
       }
     }
