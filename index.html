@@ -8786,6 +8786,9 @@ function createRig(bear) {
   function render(){
     var box=$('jwDailyQ'); if(!box) return;
     var t=today();
+    /* الإجابة تفضل مكشوفة لو الكارت اتعاد بناؤه (زي الرندر المتأخر بعد التحميل)،
+       وبترجع مستخبية لما السؤال نفسه يتغير */
+    if(t&&revealedFor!==t.q){revealedFor=t.q;revealed=false;}
     if(!t){
       box.className='';
       box.innerHTML='<div class="dq-head"><span class="dq-title">🎯 سؤال اليوم</span></div>'+
@@ -8808,8 +8811,8 @@ function createRig(bear) {
     }else{
       body=head+
         '<div class="dq-q">'+esc(t.q)+'</div>'+
-        '<div class="dq-a" id="jwDailyA" hidden>'+esc(t.a)+'</div>'+
-        '<div class="dq-row" id="jwDailyRow1"><button class="primary" id="jwDailyShow">شوف الإجابة</button></div>'+
+        '<div class="dq-a" id="jwDailyA"'+(revealed?'':' hidden')+'>'+esc(t.a)+'</div>'+
+        '<div class="dq-row" id="jwDailyRow1"'+(revealed?' hidden':'')+'><button class="primary" id="jwDailyShow">شوف الإجابة</button></div>'+
         '<div class="dq-row" id="jwDailyRow2" hidden><button class="ok" id="jwDailyOk">عرفتها</button><button class="no" id="jwDailyNo">مش عرفت</button></div>'+
         (t.src==='base'?'<div class="dq-row" style="margin-top:8px"><button id="jwDailyAdded">ضيفها لبطاقاتي</button></div>':'')+
         '<p class="dq-note">'+(t.src==='card'?'السؤال ده من بطاقاتك، وإجابتك بتحدّد إمتى يرجعلك.':'دي أسئلة أساسيات مش من كتاب وزارة. تقدر تضيفها لبطاقاتك وتعدّل عليها.')+'</p>';
@@ -8822,6 +8825,7 @@ function createRig(bear) {
     box.innerHTML=body+when;
 
     var show=$('jwDailyShow'); if(show) show.onclick=function(){
+      revealed=true;
       var a=$('jwDailyA'); if(a) a.hidden=false;
       var r1=$('jwDailyRow1'); if(r1) r1.hidden=true;
       var r2=$('jwDailyRow2'); if(r2) r2.hidden=false;
@@ -8848,6 +8852,7 @@ function createRig(bear) {
     return out;
   };
 
+  var revealed=false,revealedFor=null;
   function mount(){
     var sec=document.getElementById('cards'); if(!sec) return;
     if(document.getElementById('jwDailyQ')) return;
@@ -9540,7 +9545,11 @@ function createRig(bear) {
       for(i=0;i<6&&hitsControl(x,y,sw,sh,ctr);i++){y-=8;if(y<8){y=8;break;}}
       window.__zgSpeechClear=!hitsControl(x,y,sw,sh,ctr);
     }catch(e){window.__zgSpeechClear=false;}
+    /* آخر ضمانة: الكلام كله جوه الشاشة، مش بس مش على زرار */
+    x=Math.max(8,Math.min(w-sw-8,x));
+    if(y<8)y=8;
     if(y+sh>lim)y=Math.max(8,lim-sh);
+    window.__zgSpeechRect={l:x,t:y,w:sw,h:sh,vw:w,inView:(x>=8&&x+sw<=w-8&&y>=0&&y+sh<=lim)};
     speech.style.left=x+'px'; speech.style.top=y+'px';
   }
   var TIPS={tap:['أهلًا! جاهز نبدأ خطوة صغيرة؟','خد دقيقة ترتّب أولوياتك وبعدها ابدأ.','قسّم المهمة الكبيرة لأجزاء بسيطة.'],
@@ -9840,6 +9849,11 @@ function createRig(bear) {
   });
   var redraw=0; function queueDraw(){if(!redraw)redraw=requestAnimationFrame(function(){redraw=0;if(wandering)stopWander();else draw()})}
   window.addEventListener('resize',queueDraw);
+  /* شريط التمرير بياخد من العرض من غير ما يحصل resize؛ بنراقب عرض المستند نفسه */
+  var lastCW=vw();
+  function watchWidth(){var w=vw();if(w!==lastCW){lastCW=w;queueDraw();}}
+  setInterval(watchWidth,700);
+  if(window.ResizeObserver){try{new ResizeObserver(watchWidth).observe(document.documentElement)}catch(e){}}
   document.addEventListener('scroll',queueDraw,{capture:true,passive:true});
   if(window.MutationObserver){new MutationObserver(function(rows){if(rows.some(function(r){return r.type==='childList'?r.target.closest&&r.target.closest('.tab.active'):r.target.matches&&r.target.matches('.tab')}))queueDraw()}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});}
   document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.mobile-nav button,.nav button,[data-tab]')) setTimeout(draw,120); },true);
@@ -10442,13 +10456,18 @@ html.jw-welcome #jwUpdateNotice,body:has(.modal-backdrop.show,#jwAchBack.show) #
     requestAnimationFrame(function(){notice.classList.add('on')});
     clearTimeout(noticeTimer); noticeTimer=setTimeout(function(){hideNotice();},SHOW_MS);
   }
+  /* نسخة الاستضافة المطلقة الأول: في التطبيق الملف المحلي مش موجود (localhost / file://) */
+  var VJSON='https://zerosimo228-ops.github.io/jadwaly/version.json';
+  function getJson(url){
+    return fetch(url+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){
+      if(!r.ok)throw new Error('http '+r.status);
+      return r.json();
+    });
+  }
   function check(force){
     var k=known();
     if(!force&&k&&Date.now()-(k.at||0)<CHECK_MS){render();maybeNotice();return;}
-    fetch('version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){
-      if(!r.ok)throw new Error('http '+r.status);
-      return r.json();
-    }).then(function(j){
+    getJson(VJSON).catch(function(){return getJson('version.json');}).then(function(j){
       if(!j||typeof j.versionCode!=='number')throw new Error('bad json');
       write(KEY,{code:j.versionCode,version:String(j.version||''),apk:String(j.apk||''),notes:String(j.notes||''),at:Date.now()});
       render();maybeNotice();
