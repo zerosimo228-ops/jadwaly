@@ -9808,7 +9808,7 @@ function createRig(bear) {
   }
   function draw(){
     if(dragging||popping)return;
-    var p=saved||{x:0,y:navTop()-PEEKH-8,dock:'left'};
+    var p=saved||{x:Math.max(8,vw()-box().w-14),y:Math.max(8,navTop()-box().h-14),dock:'bottom'};
     var wantPeek=(p.dock==='left'||p.dock==='right');
     setPeek(wantPeek);
     var z=box(), hh=headH(), d=dockPos(p), peeked=false;
