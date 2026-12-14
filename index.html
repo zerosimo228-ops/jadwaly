@@ -9713,12 +9713,11 @@ function createRig(bear) {
     window.__zgSpeechRect={l:x,t:y,w:sw,h:sh,vw:w,inView:(x>=8&&x+sw<=w-8&&y>=0&&y+sh<=limT)};
     speech.style.left=x+'px'; speech.style.top=y+'px';
   }
-  var TIPS={tap:['أهلًا! جاهز نبدأ خطوة صغيرة؟','خد دقيقة ترتّب أولوياتك وبعدها ابدأ.','قسّم المهمة الكبيرة لأجزاء بسيطة.'],
-    right:['برافو! كمّل كده.','إجابة صح، عاش.','تمام كده، خطوة كمان.'],
-    wrong:['معلش، جرّب تاني بهدوء.','مش مشكلة، بص في السؤال تاني.','قربت، فكّر شوية وجاوب.'],
-    wander:['تعالى نراجع سؤالين ونرجع.','فاضل شوية مذاكرة، نبدأ؟','نفتكر اللي ذاكرناه؟'],
-    peek:['أنا هنا لو احتجتني.','نده عليّ لما تحتاج.','موجود على الطرف لو حبيت.','أنا في الجنب هنا، اسحبني لو عايزني في النص.','قاعد على الحرف ومستنيك.','لسه على الطرف، تحت أمرك.'],
-    celebrate:['خلّصت السلسلة، عاش!','إنجاز جديد، كمّل.']};
+  var TIPS={tap:['أهلًا! نبدأ خطوة صغيرة؟','خد نفسك وابدأ بأسهل حاجة.','قسم المهمة وابدأ بواحدة.','أنا معاك، يلا نبدأ.'],right:['برافو! كمّل كده.','إجابة صح، عاش.','تمام كده، خطوة كمان.','صح عليك، كمّل.'],wrong:['معلش، جرّب تاني بهدوء.','مش مشكلة، اقرا السؤال تاني.','قربت، فكّر شوية.'],wander:['تعالى نراجع سؤالين ونرجع.','فاضل شوية مذاكرة، نبدأ؟','نفتكر اللي ذاكرناه؟','أنا رايح أجيب حاجة وأرجع.'],peek:['أنا هنا لو احتجتني.','نده عليّ لما تحتاج.','موجود على الطرف لو حبيت.','اسحبني لو عايزني في النص.','قاعد على الحرف ومستنيك.','تحت أمرك على الطرف.'],celebrate:['خلّصت السلسلة، عاش!','إنجاز جديد، كمّل.','عاش! سلسلتك بتكبر.'],drag:['سحبتني؟ تمام، أنا هنا.','حطّيتني في مكان جديد.','ماشي، هقف هنا.'],question:['خد وقتك وفكّر.','اقرا السؤال مرتين قبل ما تجاوب.','ركّز، أنا معاك.'],finish:['خلصت! ارتاح شوية.','شغل حلو النهاردة.','خلّصت، راجع بكرة.'],streak:['سلسلتك بتكبر، كمّل!','يوم ورا يوم، عاش.','متسيبهاش توقف.']};
+  doc.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest) return;
+    if(t.closest('#startSession,.start-session,#openQuiz,.quiz-start,.planner-empty button')) setTimeout(function(){ try{say('question');}catch(err){} },140);
+    else if(t.closest('#endSession,.end-session,#finishSession,.session-end')) setTimeout(function(){ try{say('finish');}catch(err){} },140);
+  },true);
   var lastTip='';
   function pick(kind){
     var l=TIPS[kind]||TIPS.tap, t=l[Math.floor(Math.random()*l.length)], i=0;
@@ -9991,7 +9990,7 @@ function createRig(bear) {
     if(dock==='left'||dock==='right'){ c.y=Math.min(Math.max(c.y,8),navTop()-headH()-6); }
     else if(dock==='bottom'){ c.x=Math.min(Math.max(c.x,4),vw()-z.w-4); }
     else { var g=clamp(c.x,c.y); c.x=g.x; c.y=Math.min(g.y,Math.max(8,navTop()-z.h-6)); }
-    save(c.x,c.y,dock); if(dock){ edgePeekSet(dock); edgePeekPlace(); } else { edgePeekSet(null); }
+    save(c.x,c.y,dock); if(dock){ edgePeekSet(dock); edgePeekPlace(); } else { edgePeekSet(null); } try{ say(dock?'peek':'drag'); }catch(e){}
     lastTouch=Date.now();
     draw();
   }
@@ -10031,7 +10030,7 @@ function createRig(bear) {
   }
   function wander(force){
     if(RM||dragging||wandering||!speech.hidden||document.hidden||(b.dataset.mode!=='visible'&&b.dataset.mode!=='dock-bottom')||getComputedStyle(b).visibility!=='visible'||document.querySelector('.modal-backdrop.show,#jwAchBack.show'))return;
-    if(!force&&Date.now()-lastTouch<65000)return;
+    if(!force&&Date.now()-lastTouch<65000)return; try{ edgePeekSet(null); }catch(e){}
     lastTouch=Date.now();
     var origin=cur(), z=box(), pts=[], i;
     var laneY=origin.y;
@@ -10144,6 +10143,7 @@ function createRig(bear) {
   function out(){ show(); if(!saved||!saved.dock) b.style.removeProperty('clip-path'); }     /* يطلع من غير ما يغيّر مكانه */
   function home(ms){ clearTimeout(backTimer); backTimer=setTimeout(function(){ if(!dragging&&!wandering) draw(); }, ms||1500); }
   function react(kind){
+    if(kind==='drag'||kind==='question'||kind==='finish'||kind==='streak'){ say(kind); }
     if(wandering)stopWander();
     if(kind==='tap')say((b.dataset.mode||'').indexOf('dock')===0?'peek':'tap');
     if(kind==='right'||kind==='celebrate')say(kind==='celebrate'?'celebrate':'right');
