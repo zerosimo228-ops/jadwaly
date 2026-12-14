@@ -139,11 +139,12 @@ button.support-action{border:0;cursor:pointer}
 /* زغلول: شخصية PNG مدمجة داخل الملف بدون خلفية أو بطاقة */
 #zaghloolFloat{width:112px;height:164px;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;overflow:visible!important;display:flex;align-items:flex-end;justify-content:center}
 #zaghloolFloat .zaghlool-character{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 7px #171b3b35);pointer-events:none}
-#zaghloolFloat.peek-right{transform:translateX(78px)}#zaghloolFloat.peek-left{transform:translateX(-78px)}
 #zaghloolFloat .zaghlool-bubble{bottom:154px;right:4px;background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow);font-size:13px}.dark #zaghloolFloat .zaghlool-bubble:not(.jw-custom *){background:var(--card);color:var(--text);border-color:var(--line)}
 .top-actions{flex-wrap:wrap;align-items:center}
 @media(max-width:650px){#zaghloolFloat{width:88px;height:132px;bottom:calc(82px + env(safe-area-inset-bottom))}#zaghloolFloat .zaghlool-bubble{bottom:126px}}
 
+#zaghloolFloat[data-mode="dock-left"] .zaghlool-character{transform:rotate(-13deg)!important;transform-origin:50% 100%}
+#zaghloolFloat[data-mode="dock-right"] .zaghlool-character{transform:rotate(13deg)!important;transform-origin:50% 100%}
 </style>
 
 <style id="jadwaly-update-130">
@@ -189,10 +190,6 @@ button.support-action{border:0;cursor:pointer}
 }
 #zaghloolFloat.wave .zaghlool-wave-hand{opacity:1;animation:zaghloolHandWave .58s ease-in-out 5}
 #zaghloolFloat.wave .zaghlool-character{animation:zaghloolHello .58s ease-in-out 5}
-#zaghloolFloat.peek-right,#zaghloolFloat.peek-left{transform:none!important}
-#zaghloolFloat.peek-left{transform:translateX(-70%)!important}
-#zaghloolFloat.peek-right .zaghlool-character,
-#zaghloolFloat.peek-left .zaghlool-character{clip-path:inset(0 0 64% 0);animation:none}
 #zaghloolFloat.peek-right .zaghlool-wave-hand,
 #zaghloolFloat.peek-left .zaghlool-wave-hand{display:none}
 #zaghloolFloat .zaghlool-bubble{
@@ -264,7 +261,7 @@ button.support-action{border:0;cursor:pointer}
 }
 html,body{background:var(--dp-bg)!important;color:var(--dp-ink)}
 body{font-family:"Segoe UI",Tahoma,Arial,sans-serif!important;-webkit-font-smoothing:antialiased}
-.tab{padding:0 16px 104px!important;max-width:560px;margin:0 auto}
+.tab{padding:0 16px 224px!important;max-width:560px;margin:0 auto}
 
 /* page intro becomes a compact header */
 .page-intro{
@@ -416,8 +413,6 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif!important;-webkit-font-smoot
     height:110px!important;
   }
   #zaghloolFloat .zaghlool-bubble{bottom:104px!important;right:auto!important;left:0!important}
-  #zaghloolFloat.peek-right{transform:translateX(-64%)!important}
-  #zaghloolFloat.peek-left{transform:translateX(64%)!important}
 }
 
 /* ---- planner: schedule first, compact rows, real empty state ---- */
@@ -484,7 +479,7 @@ body.dark .paper-preview:not(.jw-custom),body.dark .paper-preview:not(.jw-custom
 <style>
 #zaghloolDock{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));height:0;background:none;border:0;box-shadow:none;z-index:29;pointer-events:none}
 @media(min-width:651px){#zaghloolDock{display:none}}
-@media(max-width:650px){.tab{padding-bottom:104px!important}#zaghloolFloat{z-index:31}}
+@media(max-width:650px){.tab{padding-bottom:224px!important}#zaghloolFloat{z-index:31}}
 .planner-fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:13.5px;color:var(--dp-ink,#1a1e39);padding:12px 14px;border:1px solid #e6e4f5;border-radius:12px;background:#faf9ff}
 .planner-fold>summary::-webkit-details-marker{display:none}
 .planner-fold>summary::after{content:"▾";font-size:12px;color:#7564dc;transition:transform .2s}
@@ -1419,8 +1414,6 @@ body.dark #jwDailyQ .dq-note{color:#8e94b8}
 #zaghloolFloat{position:fixed;z-index:30;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));width:64px;height:68px;border:0;border-radius:22px;background:linear-gradient(145deg,#fff,#f0eaff);box-shadow:0 8px 24px #171b3b30;display:grid;place-items:center;font-size:42px;touch-action:none;user-select:none;cursor:grab;transition:transform .18s ease,box-shadow .18s ease}
 #zaghloolFloat:active{cursor:grabbing;box-shadow:0 12px 28px #171b3b45}
 #zaghloolFloat.dragging{transition:none}
-#zaghloolFloat.peek-right{transform:translateX(48px)}
-#zaghloolFloat.peek-left{transform:translateX(-48px)}
 #zaghloolFloat .zaghlool-bubble{position:absolute;bottom:74px;right:0;width:min(230px,70vw);padding:10px 12px;background:var(--navy);color:#fff;border-radius:13px;font:12px/1.7 Tahoma,Arial,sans-serif;box-shadow:0 8px 24px #171b3b35;display:none;text-align:right}
 #zaghloolFloat.show-message .zaghlool-bubble{display:block}
 @media(max-width:650px){#zaghloolFloat{bottom:calc(82px + env(safe-area-inset-bottom))}}
@@ -1443,9 +1436,6 @@ body.dark #jwDailyQ .dq-note{color:#8e94b8}
   transition:transform .26s ease,clip-path .26s ease;
   animation:none!important;
 }
-#zaghloolFloat.peek-right,#zaghloolFloat.peek-left{transform:none!important}
-#zaghloolFloat.peek-right .zaghlool-character{clip-path:ellipse(33px 21px at 54% 18%);transform:translateX(34px) rotate(-15deg)}
-#zaghloolFloat.peek-left .zaghlool-character{clip-path:ellipse(33px 21px at 54% 18%);transform:translateX(-37px) rotate(15deg)}
 #zaghloolFloat.peek-right .zaghlool-wave-hand,#zaghloolFloat.peek-left .zaghlool-wave-hand{display:none}
 #zaghloolFloat.dragging{cursor:grabbing}
 #zaghloolFloat.dragging .zaghlool-character{transition:none}
@@ -4081,7 +4071,7 @@ body[data-zg="celebrate"] .jw-hero-bear img{animation:zgPop 1s ease-out 2}
 
 <style id="jw2-desktop">
 @media(min-width:901px){
-  .tab{max-width:1060px!important;padding:0 2px 46px!important}
+  .tab{max-width:1060px!important;padding:0 2px 224px!important}
   main{padding:24px 30px 44px!important}
   .topbar{margin-bottom:18px!important}
   .sidebar{width:236px!important;position:sticky!important;top:0;height:100vh;overflow-y:auto;padding:16px 12px 14px!important;gap:12px!important}
@@ -4167,8 +4157,6 @@ body[data-zg="celebrate"] .jw-hero-bear img{animation:zgPop 1s ease-out 2}
 </style>
 <style id="jw2-peek">
 /* peeking: show the head at the edge, same look after drag, reload and resize */
-#zaghloolFloat.peek-right .zaghlool-character{clip-path:ellipse(50% 24% at 50% 22%)!important;transform:rotate(-12deg)!important;animation:none!important}
-#zaghloolFloat.peek-left .zaghlool-character{clip-path:ellipse(50% 24% at 50% 22%)!important;transform:rotate(12deg)!important;animation:none!important}
 #zaghloolFloat.peek-right .zaghlool-wave-hand,#zaghloolFloat.peek-left .zaghlool-wave-hand{display:none!important}
 </style>
 <style id="jw2-cloud-visible">
@@ -4256,19 +4244,24 @@ body.jw-on-home #jadwalyCloudWidget{display:flex!important}
     function close(){ drawer.hidden=true; var b=doc.getElementById('jw3Burger'); if(b) b.setAttribute('aria-expanded','false'); }
     var burger=doc.getElementById('jw3Burger');
     if(burger) burger.addEventListener('click',function(){ drawer.hidden?open():close(); });
-    var gear=doc.getElementById('jw3Gear');
-    if(gear) gear.addEventListener('click',function(e){
-      if(e&&e.preventDefault){ try{e.preventDefault()}catch(_){} }
-      /* الإعدادات لازم تفتح مهما حصل: لو openTab رمى أو مش موجود، بنضغط زرار التبويب نفسه */
+    /* زرار الإعدادات: بنفتح التبويب ونتأكد إنه فتح فعلًا، ولو ما فتحش بنجرّب نفس زرار الشريط السفلي */
+    function tabOpen(id){var t=doc.getElementById(id);return !!(t&&t.classList.contains('active')&&getComputedStyle(t).display!=='none');}
+    function goSettings(){
       try{ close(); }catch(_){}
-      var done=false;
-      try{ if(typeof window.openTab==='function'){ window.openTab('settings'); done=true; } }catch(_){ done=false; }
-      if(!done){
-        var t=doc.querySelector('#jw3Drawer [data-tab="settings"]')||doc.querySelector('.sidebar .nav button[data-tab="settings"]')||doc.querySelector('button[data-tab="settings"]');
-        if(t){ try{ t.click(); done=true; }catch(_){ done=false; } }
-      }
-      if(!done){ try{ doc.querySelectorAll('.tab').forEach(function(x){ x.classList.toggle('active', x.id==='settings'); }); }catch(_){} }
-    });
+      try{ if(typeof window.openTab==='function') window.openTab('settings'); }catch(_){}
+      if(tabOpen('settings')) return true;
+      var btn=doc.querySelector('.mobile-nav [data-tab="settings"]')||doc.querySelector('button[data-tab="settings"]');
+      if(btn){ try{ btn.click(); }catch(_){} }
+      if(tabOpen('settings')) return true;
+      try{ doc.querySelectorAll('.tab').forEach(function(x){ x.classList.toggle('active', x.id==='settings'); }); }catch(_){}
+      return tabOpen('settings');
+    }
+    doc.addEventListener('click',function(e){
+      var t=e.target;
+      if(t&&t.closest&&t.closest('#jw3Gear')){ if(e.preventDefault){try{e.preventDefault()}catch(_){}} goSettings(); }
+    },true);
+    var gear=doc.getElementById('jw3Gear');
+    if(gear) gear.addEventListener('click',function(){ goSettings(); });
     drawer.addEventListener('click',function(e){
       if(e.target===drawer||e.target.id==='jw3Close'){ close(); return; }
       if(e.target.closest('[data-tab],[data-jw-proxy]')){
@@ -6471,8 +6464,6 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
 /* 3D زغلول: the canvas replaces the cutout image inside the existing widget */
 #zaghloolFloat canvas.zaghlool-character{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill!important;filter:none!important;animation:none!important;transform:none!important;clip-path:none!important;transition:none!important;pointer-events:none}
 #zaghloolFloat .zaghlool-wave-hand{display:none!important}
-#zaghloolFloat.peek-right canvas.zaghlool-character,
-#zaghloolFloat.peek-left canvas.zaghlool-character{clip-path:inset(16% 0 46% 0)!important}
 /* bigger زغلول on phones: the widget grows, and the shelf and the tab padding grow with it
    so he still stands in his own empty band and never sits over page text */
 @media(max-width:650px){
@@ -9516,37 +9507,30 @@ function createRig(bear) {
     if(speech.hidden)return;
     var r=b.getBoundingClientRect(),w=vw(),lim=navTop()-8,d=saved&&saved.dock;
     if(getComputedStyle(b).visibility!=='visible'||document.body.classList.contains('auth-open')||document.querySelector('#jwAchBack.show,.modal-backdrop.show')){closeSpeech();return;}
-    readObstacles();
-    var full=speech.getAttribute('data-tip')||speech.textContent||'';
-    var short=full.split(/[.؟!]/)[0].trim();
-    if(short.length>52)short=short.slice(0,50).trim();
-    var variants=short&&short!==full?[full,short]:[full];
-    var widths=[220,196,172,150,128,110,96,84];
-    function ov(x,y,sw,sh){var sum=0;for(var i=0;i<obstacles.length;i++){var o=obstacles[i];var ow=Math.min(x+sw,o.right+2)-Math.max(x,o.left-2),oh=Math.min(y+sh,o.bottom+2)-Math.max(y,o.top-2);if(ow>0&&oh>0)sum+=ow*oh;}return sum}
-    var mc={x:(r.left+r.right)/2,y:(r.top+r.bottom)/2};
-    for(var vi=0;vi<variants.length;vi++){
-      for(var wi=0;wi<widths.length;wi++){
-        var sw=Math.min(widths[wi],w-16);
-        speech.textContent=variants[vi]; speech.style.width=sw+'px';
-        var sh=speech.offsetHeight||40;
-        var best=null,bestD=Infinity;
-        for(var y=8;y+sh<=lim;y+=8){
-          for(var x=8;x+sw<=w-8;x+=8){
-            if(x<r.right+4&&x+sw>r.left-4&&y<r.bottom+4&&y+sh>r.top-4)continue;
-            if(ov(x,y,sw,sh)>0)continue;
-            var dd=Math.hypot(x+sw/2-mc.x,y+sh/2-mc.y);
-            if(dd<bestD){bestD=dd;best={x:x,y:y};}
-          }
-        }
-        if(best){
-          speech.style.left=best.x+'px'; speech.style.top=best.y+'px'; window.__zgSpeechClear=true; return;
-        }
-      }
-    }
-    window.__zgSpeechClear=false;
-    closeSpeech();
+    var sw=Math.min(220,w-16),sh;
+    speech.style.width=sw+'px'; sh=speech.offsetHeight||44;
+    var headH=Math.max(30,Math.round(r.height*0.46));
+    /* الكلام جنبه وقريب منه: فوق رأسه وهو متعلّق تحت، وجنبه وهو متعلّق على الحرف، وداخل الشاشة وفوق الشريط */
+    var x,y,above=r.top-sh-10;
+    if(d==='left'){x=r.right+10;y=above;}
+    else if(d==='right'){x=r.left-sw-10;y=above;}
+    else {x=(r.left+r.right-sw)/2;y=above;}
+    x=Math.max(8,Math.min(w-sw-8,Math.round(x)));
+    if(y<8)y=8;
+    if(y+sh>lim)y=Math.max(8,lim-sh);
+    /* ما يغطيش وشه: لو نزل على منطقته، بنطلعه لفوق الراس */
+    if(x<r.right+4&&x+sw>r.left-4&&y+sh>r.top+2&&y<r.top+headH){y=Math.max(8,r.top-sh-6);}
+    speech.style.left=x+'px'; speech.style.top=y+'px';
+    window.__zgSpeechClear=true;
   }
-  function say(){var tips=window.jwZagTips||[];if(!tips.length)return; var tip=tips[Math.floor(Math.random()*tips.length)]; speech.setAttribute('data-tip',tip); speech.textContent=tip; speech.hidden=false;placeSpeech();clearTimeout(speechTimer);speechTimer=setTimeout(closeSpeech,4500);}
+  var TIPS={tap:['أهلًا! جاهز نبدأ خطوة صغيرة؟','خد دقيقة ترتّب أولوياتك وبعدها ابدأ.','قسّم المهمة الكبيرة لأجزاء بسيطة.'],
+    right:['برافو! كمّل كده.','إجابة صح، عاش.','تمام كده، خطوة كمان.'],
+    wrong:['معلش، جرّب تاني بهدوء.','مش مشكلة، بص في السؤال تاني.','قربت، فكّر شوية وجاوب.'],
+    wander:['تعالى نراجع سؤالين ونرجع.','فاضل شوية مذاكرة، نبدأ؟','نفتكر اللي ذاكرناه؟'],
+    peek:['أنا هنا لو احتجتني.','نده عليّ لما تحتاج.','موجود على الطرف لو حبيت.'],
+    celebrate:['خلّصت السلسلة، عاش!','إنجاز جديد، كمّل.']};
+  function pick(kind){var l=TIPS[kind]||TIPS.tap;return l[Math.floor(Math.random()*l.length)]}
+  function say(kind){var tip=pick(kind||'tap'); speech.setAttribute('data-tip',tip); speech.textContent=tip; speech.hidden=false;placeSpeech();clearTimeout(speechTimer);speechTimer=setTimeout(closeSpeech,4500);}
   b.removeAttribute('style');
   b.classList.remove('peek-left','peek-right','dragging');
   b.style.setProperty('position','fixed','important');
@@ -9563,6 +9547,7 @@ function createRig(bear) {
   function vw(){return document.documentElement.clientWidth||innerWidth}
   function vh(){return window.innerHeight||document.documentElement.clientHeight}
   function box(){var r=b.getBoundingClientRect();return {w:r.width||52,h:r.height||72}}
+  function laneTop(){var n=document.querySelector('.mobile-nav');var nh=n?n.getBoundingClientRect().height:0;var v=window.innerHeight||document.documentElement.clientHeight;return Math.max(8,Math.round(v-nh-LANE));}
   function navTop(){var n=document.querySelector('.mobile-nav');var t=n?n.getBoundingClientRect().top:vh();return Math.min(t||vh(),vh())}
   function bounds(){var z=box();return {minX:-z.w,maxX:Math.max(6,vw()-z.w-6),minY:8,maxY:Math.max(8,vh()-12)}}
   function clamp(x,y){var g=bounds();return {x:Math.min(Math.max(x,g.minX),g.maxX),y:Math.min(Math.max(y,g.minY),g.maxY)}}
@@ -9604,12 +9589,12 @@ function createRig(bear) {
   }
   /* مكانه هو مكانه. لو سابه عند حرف الشاشة (شمال/يمين/تحت) بيتعلّق هناك ورأسه بس اللي بيبان،
      ولو سحبه جوّه الصفحة بيرجع يبان كله. مفيش استخباء ورا الكروت خالص. */
-  var EDGE=34, HEAD=0.54;                 /* اللي بيبان وهو متعلّق: راسه وأول كتفه */
+  var EDGE=34, HEAD=0.46, LANE=224;                 /* اللي بيبان وهو متعلّق: راسه وأول كتفه */
   function headH(){ return Math.max(30,Math.round(box().h*HEAD)) }
   function dockPos(p){
     var z=box(), hh=headH();
-    if(p.dock==='left')  return {x:-Math.round(z.w*0.10), y:p.y};
-    if(p.dock==='right') return {x:vw()-z.w+Math.round(z.w*0.10), y:p.y};
+    if(p.dock==='left')  return {x:-Math.round(z.w*0.26), y:p.y};
+    if(p.dock==='right') return {x:vw()-z.w+Math.round(z.w*0.26), y:p.y};
     if(p.dock==='bottom')return {x:p.x, y:navTop()-hh-8};
     return {x:p.x,y:p.y};
   }
@@ -9677,16 +9662,16 @@ function createRig(bear) {
   }
   function draw(){
     if(dragging)return;
-    readObstacles();
     var p=saved||{x:vw()-box().w-12,y:navTop()-box().h-14,dock:null};
     var z=box(), hh=headH(), d=dockPos(p);
-    /* مش بيتخبى أبدًا: لو مفيش مكان فاضي بيفضل في حارته عند الحرف اللي هو متعلّق بيه، وبعدها بيفضل مكانه */
-    if(p.dock) d=dockClear(p)||dockPos(p);
-    else d=clearSpot(d.x,d.y)||{x:Math.min(Math.max(p.x,4),Math.max(4,vw()-z.w-4)),y:Math.min(Math.max(p.y,8),Math.max(8,navTop()-z.h-6))};
+    /* بيفضل مكانه زي ما هو: مفيش دور على مكان فاضي ومفيش استخباء.
+       الكلام هو اللي مش بيغطي نص، أما هو فماشي فوق الصفحة زي أي ماسكوت عايم. */
+    d.y=Math.min(Math.max(d.y,8),Math.max(8,vh()-z.h-8));
+    if(!p.dock) d.x=Math.min(Math.max(d.x,4),Math.max(4,vw()-z.w-4));
     b.classList.remove('jw-mascot-no-space');
+    b.style.setProperty('transform','','important');
     b.style.setProperty('z-index','95','important');
     if(p.dock){
-      /* راسه بس اللي بيبان: مقصوص من تحت، والباقي بره الشاشة أو مخفي */
       b.style.setProperty('clip-path','inset(0 0 '+Math.max(0,z.h-hh)+'px 0)','important');
       b.dataset.mode='dock-'+p.dock;
     } else {
@@ -9696,7 +9681,7 @@ function createRig(bear) {
     put(d.x,d.y,false);
     lastDraw={x:d.x,y:d.y};
     placeSpeech();
-    assertLater();          /* سكربت الماسكوت القديم بيعيد مكانه؛ بنأكد مكاننا بعده */
+    assertLater();
   }
   function show(){ b.style.setProperty('z-index','95','important'); }
   function assert(){ if(dragging||!lastDraw) return; b.style.setProperty('left',Math.round(lastDraw.x)+'px','important'); b.style.setProperty('top',Math.round(lastDraw.y)+'px','important'); }
@@ -9774,33 +9759,26 @@ function createRig(bear) {
   function wander(force){
     if(RM||dragging||wandering||!speech.hidden||document.hidden||b.dataset.mode!=='visible'||getComputedStyle(b).visibility!=='visible'||document.querySelector('.modal-backdrop.show,#jwAchBack.show'))return;
     if(!force&&Date.now()-lastTouch<65000)return;
-    lastTouch=Date.now(); readObstacles();
-    var origin=cur(), z=box(), points=[], current=origin;
-    function fits(p){return p.x>=6&&p.y>=8&&p.x+z.w<=vw()-6&&p.y+z.h<=navTop()-6&&areaClear(p.x,p.y,z.w,z.h)}
-    function path(a,b){for(var i=0;i<=12;i++)if(!fits({x:a.x+(b.x-a.x)*i/12,y:a.y+(b.y-a.y)*i/12}))return false;return true}
-    if(!fits(origin))return;
-    /* لو المكان زحمة بنصغّر مسافة المشي لحد ما نلاقي خطوة آمنة، وبعدها بيفضل واقف مكانه */
-    var radii=[160,120,90,64,44,28];
-    for(var ri=0;ri<radii.length&&points.length<2;ri++){
-      for(var k=0;k<40&&points.length<2;k++){
-        var x=Math.round(origin.x+(Math.random()-.5)*radii[ri]),y=Math.round(origin.y+(Math.random()-.5)*radii[ri]*0.55),p={x:x,y:y};
-        if(Math.hypot(x-origin.x,y-origin.y)>=Math.max(18,radii[ri]*0.5)&&fits(p)&&path(origin,p)){points.push(p);}
-      }
+    lastTouch=Date.now();
+    var origin=cur(), z=box(), pts=[], i;
+    for(i=0;i<3;i++){
+      var x=Math.round(origin.x+(Math.random()-.5)*110);
+      x=Math.min(Math.max(x,4),Math.max(4,vw()-z.w-4));
+      if(Math.abs(x-origin.x)>26)pts.push({x:x,y:origin.y});
     }
-    if(!points.length)return;
-    if(!points.length)return;
-    points.push(origin);wandering=true;
+    if(!pts.length)return;
+    pts.push(origin); wandering=true;
     function next(){
       if(!wandering)return;
-      if(!points.length){stopWander();return;}
-      var to=points.shift(),from=cur(),start=performance.now();
+      if(!pts.length){stopWander();return;}
+      var to=pts.shift(), from=cur(), start=performance.now();
       b.classList.add('jw-walking');
       function frame(ms){
         if(!wandering)return;
-        var t=Math.max(0,Math.min(1,(ms-start)/790)),x=from.x+(to.x-from.x)*t,y=from.y+(to.y-from.y)*t;
-        if(!fits({x:x,y:y})){stopWander();return;}
-        lastDraw={x:x,y:y};put(x,y,false);
-        if(t<1)requestAnimationFrame(frame);else{b.classList.remove('jw-walking');wanderTimer=setTimeout(next,240);}
+        var t=Math.max(0,Math.min(1,(ms-start)/760));
+        lastDraw={x:from.x+(to.x-from.x)*t,y:from.y};
+        put(lastDraw.x,lastDraw.y,false);
+        if(t<1)requestAnimationFrame(frame);else{b.classList.remove('jw-walking');wanderTimer=setTimeout(next,260);}
       }
       requestAnimationFrame(frame);
     }
@@ -9865,7 +9843,9 @@ function createRig(bear) {
   function home(ms){ clearTimeout(backTimer); backTimer=setTimeout(function(){ if(!dragging&&!wandering) draw(); }, ms||1500); }
   function react(kind){
     if(wandering)stopWander();
-    if(kind==='tap')say();
+    if(kind==='tap')say((b.dataset.mode||'').indexOf('dock')===0?'peek':'tap');
+    if(kind==='right'||kind==='celebrate')say(kind==='celebrate'?'celebrate':'right');
+    if(kind==='wrong')say('wrong');
     if(RM){ out(); home(1500); return; }  /* تقليل الحركة: بيطلع ويبان، من غير أي حركة */
     if(kind==='tap'){
       out();
@@ -9921,6 +9901,8 @@ function createRig(bear) {
   }
   try{setVisible(localStorage.getItem('jadwaly_zaghlool_hidden')!=='1',false)}catch(e){}
   if(visibleSetting)visibleSetting.addEventListener('change',function(){setVisible(visibleSetting.checked,true)});
+  /* مفيش تحريك تلقائي عند تغيير الصفحة: بيفضل مكانه زي ما هو */
+;
   document.getElementById('zaghloolResetPos')?.addEventListener('click',function(){window.jadwalyMascot.reset()});
   window.jadwalyZaghlool={show:function(){setVisible(true,true)},hide:function(){setVisible(false,true)},isVisible:function(){return !b.classList.contains('mascot-hidden')},toggle:function(){setVisible(!this.isVisible(),true);return this.isVisible()},reset:function(){window.jadwalyMascot.reset()}};
   window.jadwalyMascot={dock:function(side,x,y){save(x==null?cur().x:x,y==null?cur().y:y,side);draw();},save:save,pos:function(){return cur()},draw:draw,wander:wander,reveal:reveal,react:react,celebrate:function(){react('celebrate')},reducedMotion:function(){return RM},
