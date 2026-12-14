@@ -124,7 +124,10 @@
   var SB_KEY = 'sb_publishable_pzpqGxg4IvftFdb4YvQwDw_8nwqftE4';
   var RELEASES = 'https://api.github.com/repos/zerosimo228-ops/jadwaly/releases?per_page=50';
   var KEY = 'jadwaly_dev_session';
-  var SESSION_HOURS = 24;                 // hard limit from sign-in, not a sliding window
+  var APP_HOURS = 24;                     // only inside the app: 24 hours from sign-in, hard
+  // Inside the Android app the build sets one of these; a normal browser sets neither.
+  var APP_MODE = /JadwalyApp/i.test(navigator.userAgent || '') ||
+    /(?:^|[?&#])app=1(?:$|[&#])/.test(String(location.search || '') + String(location.hash || ''));
   // One entry per project. live:true means a backend actually reports numbers.
   // live:false projects say so plainly and show nothing else.
   var PROJECTS = [
@@ -388,7 +391,12 @@
     }, POLL);
   }
 
+  // App mode keeps the session on the device for 24 hours from sign-in.
+  // Browser mode keeps it in this page's memory only and writes nothing.
+  var mem = null;
+
   function stored() {
+    if (!APP_MODE) return mem;
     try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
   }
 
@@ -399,20 +407,20 @@
       refresh_token: raw.refresh_token || old.refresh_token || '',
       expires_at: raw.expires_at || Math.floor(Date.now() / 1000) + (raw.expires_in || 3600),
       email: (raw.user && raw.user.email) || raw.email || old.email || '',
-      // set once at sign-in and never moved by a refresh: 24 hours from then, full stop
-      started_at: old.started_at || Date.now()
+      started_at: old.started_at || Date.now()   // set once, never moved by a refresh
     };
-    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+    mem = s;
+    if (APP_MODE) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
     return s;
   }
 
   function clearStored() {
+    mem = null;
     try { localStorage.removeItem(KEY); } catch (e) {}
   }
 
-  // a fresh access token, silently renewed from the refresh token
   function lapsed(s) {
-    return !!(s && s.started_at && (Date.now() - s.started_at) > SESSION_HOURS * 3600 * 1000);
+    return !!(APP_MODE && s && s.started_at && (Date.now() - s.started_at) > APP_HOURS * 3600 * 1000);
   }
 
   function token() {
@@ -511,18 +519,8 @@
     if (!t) {
       renew(btn).then(function (fresh) {
         if (fresh) { load(pass, null, quiet); return; }
-        var s = stored();
-        if (lapsed(s) || !s) {
-          clearStored();
-          current = '';
-          var board = $('board');
-          board.classList.add('hidden');
-          board.innerHTML = '';
-          $('gate').classList.remove('hidden');
-          msg($('gateMsg'), 'انتهت الجلسة. سجّل دخولك تاني عشان تكمل.', 'bad');
-        } else {
-          msg($('gateMsg'), 'سجّل دخولك الأول.', 'bad');
-        }
+        signOut();
+        msg($('gateMsg'), 'سجّل دخولك تاني عشان تكمل.', 'bad');
       });
       return;
     }
@@ -592,7 +590,12 @@
       eye.textContent = show ? 'إخفاء' : 'إظهار';
       eye.setAttribute('aria-label', show ? 'إخفاء الباسورد' : 'إظهار الباسورد');
     });
-    if (stored()) load('', null);
+    if (APP_MODE) {
+      if (stored()) load('', null);
+    } else {
+      // a browser keeps nothing: wipe whatever an older version left behind
+      try { localStorage.removeItem(KEY); } catch (e) {}
+    }
   } catch (e) {}
 })();
 </script>
