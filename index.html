@@ -5048,6 +5048,12 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     'jadwaly_prev_owner_backup', 'jadwaly_sync_owner',
     SESS_KEY, FP_KEY, TS_KEY
   ];
+  // the only keys that are a student's own schoolwork. Everything else the app
+  // writes by itself (theme, onboarding, profile, mascot, daily-question state)
+  // is not "data on the phone" and must not block an old account's import.
+  var DATA_KEYS = ['jadwaly_lessons', 'jadwaly_exams', 'jadwaly_exam_date', 'jadwaly_subjects',
+    'jadwaly_grades', 'jadwaly_tasks', 'jadwaly_cards', 'jadwaly_track',
+    'jadwaly_plan_start_date', 'jadwaly_plan_period', 'jadwaly_print_date_plans'];
   // Keys that belong to the device, not to a student's account.
   var DEVICE_KEYS = [
     'jadwaly_theme', 'jadwaly_flow_v1', 'jadwaly_onboard_v2', 'jadwaly_local_only',
@@ -5509,7 +5515,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
         // using the app offline must not have months of work replaced by an old
         // account's older copy.
         var serverEmpty = !Object.keys(readJSON(TS_KEY, {})).length;
-        var localEmpty = Object.keys(collect()).filter(function (k) { return k !== 'jadwaly_theme'; }).length === 0;
+        var localEmpty = !Object.keys(collect()).some(function (k) { return DATA_KEYS.indexOf(k) >= 0; });
         if (serverEmpty && localEmpty) hadEmptyServer = await importLegacy(true);
       }
       await push(false);
@@ -5550,7 +5556,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
       });
       if (!keys.length) return false;
       if (!silent) {
-        var hasLocal = Object.keys(collect()).some(function (k) { return k !== 'jadwaly_theme'; });
+        var hasLocal = Object.keys(collect()).some(function (k) { return DATA_KEYS.indexOf(k) >= 0; });
         if (hasLocal && !window.confirm('في بيانات على الجهاز. بيانات الحساب القديم هتستبدلها. تحب تكمل؟')) return false;
       }
       for (var i = 0; i < keys.length; i++) {
