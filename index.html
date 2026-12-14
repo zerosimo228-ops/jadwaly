@@ -9603,8 +9603,8 @@ function createRig(bear) {
     y=Math.min(Math.max(y,8),Math.max(8,navTop()-EPH-6));
     b.style.setProperty('right','auto','important');
     b.style.setProperty('bottom','auto','important');
-    b.style.setProperty('left',(side==='left'?0:Math.max(0,vw()-EPW))+'px','important');
-    b.style.setProperty('top',Math.round(y)+'px','important');
+    var _l=(side==='left'?0:Math.max(0,vw()-EPW)); b.style.setProperty('left',_l+'px','important');
+    b.style.setProperty('top',Math.round(y)+'px','important'); lastDraw={x:_l,y:Math.round(y)};
   }
   var peekImg=document.createElement('img');
   peekImg.className='zg-peek'; peekImg.alt=''; peekImg.setAttribute('aria-hidden','true'); peekImg.src=PEEKSRC_L;
