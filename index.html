@@ -825,6 +825,10 @@ body.dark .jw-dl-cta svg{color:#3a2fa0!important}
   body.printing-planner #printablePlanner .month-date{background-clip:padding-box}
 }
 </style>
+<style id="jw-welcome-css">
+html.jw-welcome #zaghloolFloat, html.jw-welcome .jw3-top, html.jw-welcome .top-actions {visibility:hidden!important;pointer-events:none!important}
+#welcomeScreen, #jwFlow {isolation:isolate}
+</style>
 </head>
 <body>
 <div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
@@ -9733,6 +9737,7 @@ function createRig(bear) {
     b.style.setProperty('top',Math.round(y)+'px','important');
   }
   function cur(){var r=b.getBoundingClientRect();return {x:r.left,y:r.top}}
+  function hostLeft(x,y){ b.style.setProperty('transition','left .25s ease, top .25s ease','important'); b.style.setProperty('right','auto','important'); b.style.setProperty('bottom','auto','important'); b.style.setProperty('left',Math.round(x)+'px','important'); b.style.setProperty('top',Math.round(y)+'px','important'); }
   function under(x,y){
     var z=box(), el=null;
     try{ b.style.setProperty('pointer-events','none','important');
@@ -9978,19 +9983,15 @@ function createRig(bear) {
     '@media (prefers-reduced-motion: reduce){#zaghloolFloat.jw-sympathy,#zaghloolFloat.jw-stretch{animation:none!important}}';
   if(!document.getElementById('jw-mascot-anim')) document.head.appendChild(css);
 
-  /* شاشة الترحيب: لو هي اللي ظاهرة، مفيش هيدر ولا ترس ولا ماسكوت فوقها */
-  var wcss=document.createElement('style'); wcss.id='jw-welcome-css';
-  wcss.textContent='html.jw-welcome .jw3-top{display:none!important}html.jw-welcome #zaghloolFloat{display:none!important}';
-  if(!document.getElementById('jw-welcome-css')) document.head.appendChild(wcss);
-  function welcomeUp(){
-    var w=document.getElementById('welcomeScreen');
-    if(w&&!w.hidden){ try{ if(getComputedStyle(w).display!=='none') return true; }catch(e){ return true; } }
-    return document.body.classList.contains('welcome-open');
-  }
   function syncWelcome(){
-    try{ document.documentElement.classList.toggle('jw-welcome', welcomeUp()); }catch(e){}
+    var w=document.getElementById('welcomeScreen'), f=document.getElementById('jwFlow'), g=document.getElementById('jwAcctBackdrop');
+    function up(el){return el&&!el.hidden&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden'}
+    document.documentElement.classList.toggle('jw-welcome',!!(up(w)||up(f)||(g&&g.classList.contains('show'))));
   }
-  setInterval(syncWelcome,350); syncWelcome();
+  new MutationObserver(function(rows){
+    if(rows.some(function(r){return r.type==='childList'?Array.prototype.some.call(r.addedNodes,function(n){return n.id==='jwFlow'||n.id==='jwAcctBackdrop'})||Array.prototype.some.call(r.removedNodes,function(n){return n.id==='jwFlow'||n.id==='jwAcctBackdrop'}):r.target.id==='welcomeScreen'||r.target.id==='jwFlow'||r.target.id==='jwAcctBackdrop'||r.target===document.body})) syncWelcome();
+  }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class','hidden']});
+  syncWelcome();
   var moodTimer=null, beatTimer=null, backTimer=null;
   function mood(name,ms){
     if(RM) return;
@@ -10102,7 +10103,7 @@ function createRig(bear) {
   }
   function statusHtml(){
     var s=standing(), x=localStorage.getItem(XP)!=null;
-    var line='<p class="dq-note">مستواك: <b>'+s.name+'</b> · '+s.total+' نقطة'+
+    var line='<p class="dq-note">مستواك: <b>'+s.name+'</b> · إجمالي النقاط: '+s.total+
       (s.next?(' — باقي '+s.need+' نقطة لمستوى '+s.next.n):' — أعلى مستوى')+
       (s.down?' (نزلت درجة بعد غلط متكرر)':'')+'</p>';
     return line;
@@ -10166,6 +10167,9 @@ function createRig(bear) {
   }
   function save(s){ wr(ST,s) }
 
+  function isLatin(t){ t=String(t||''); return /[A-Za-z]/.test(t) && !/[\u0600-\u06FF]/.test(t) }
+  function answerHtml(t){ var s=String(t==null?'':t); return isLatin(s)?('<bdi dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+esc(s)+'</bdi>'):esc(s) }
+  function blockDir(t){ return isLatin(t)?' dir="ltr" style="direction:ltr;text-align:left"':'' }
   function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}) }
 
   function mount(){
@@ -10195,24 +10199,30 @@ function createRig(bear) {
       '</div>';
     if(idx>=total){
       var right=(s.ans||[]).filter(function(a){return a.ok}).length;
-      box.innerHTML=head+'<div class="dq-done">خلصت سلسلة النهارده: '+right+' من '+total+'</div>'+
-        statusHtml()+'<p class="dq-note">سلسلة جديدة بكرة إن شاء الله.</p>';
+      box.innerHTML=head+'<div class="dq-done">خلصت سلسلة النهارده: '+right+' من 4</div>'+
+        scoreHtml(s)+statusHtml()+'<p class="dq-note">سلسلة جديدة بكرة إن شاء الله.</p>';
       return;
     }
     var bi=s.items[idx], it=b.items[bi];
     var lvl=b.levels[it[2]], sub=b.subjects[it[1]];
-    var opts=it[4].map(function(o,k){
-      return '<button type="button" class="jw-lad-opt" data-k="'+k+'">'+esc(o)+'</button>';
-    }).join('');
-    box.innerHTML=head+
-      '<div class="dq-q">'+esc(it[3])+'</div>'+
-      '<div class="dq-row" style="flex-wrap:wrap;gap:8px">'+opts+'</div>'+
+    box.innerHTML=head+questionHtml(it,sub)+
       '<p class="dq-note">'+esc(sub)+' · '+esc(lvl)+'</p>'+
-      '<p class="dq-note">النهارده: '+(s.ans||[]).filter(function(a){return a&&a.ok}).length+' من '+total+' صح</p>'+
+      scoreHtml(s)+
       statusHtml();
     Array.prototype.forEach.call(box.querySelectorAll('.jw-lad-opt'),function(btn){
       btn.addEventListener('click',function(){ answer(parseInt(btn.getAttribute('data-k'),10)) });
     });
+  }
+  function questionHtml(it,sub,selected){
+    var latin=isLatin(it[3])||/^إنجليزي/.test(sub), review=Number.isInteger(selected);
+    return '<div class="jw-lad-content"'+(latin?' dir="ltr" lang="en"':'')+'><div class="dq-q" dir="'+(latin?'ltr':'auto')+'">'+esc(it[3])+'</div><div class="dq-row" style="flex-wrap:wrap;gap:8px">'+it[4].map(function(o,k){
+      return '<button type="button" class="jw-lad-opt" dir="'+(latin?'ltr':'auto')+'" data-k="'+k+'"'+(review?' disabled':'')+(review&&k===it[5]?' data-correct="1"':'')+(review&&k===selected?' data-selected="1"':'')+'>'+esc(o)+'</button>';
+    }).join('')+'</div></div>';
+  }
+  function scoreHtml(s){
+    var good=(s.ans||[]).filter(function(a){return a&&a.ok}).length;
+    var earned=(s.ans||[]).reduce(function(sum,a,i){var it=bank().items[s.items[i]];return sum+(a&&a.ok&&it?(PTS[bank().levels[it[2]]]||0):0)},0);
+    return '<p class="dq-note">النهارده: '+good+' من 4 صح · نقاط النهارده: '+earned+'</p>';
   }
   function answer(k){
     var b=bank(); if(!b) return;
@@ -10238,9 +10248,10 @@ function createRig(bear) {
     var box=$('jwLadder');
     if(box){
       box.innerHTML='<div class="dq-head"><span class="dq-title">🎯 سلسلة اليوم</span><span class="dq-chip">'+(s.i)+' من '+s.items.length+'</span></div>'+
-        '<div class="dq-done">'+(ok?'صح ✓':'الإجابة الصح: '+esc(it[4][it[5]]))+'</div>'+
-        '<p class="dq-note">'+esc(it[6]||'')+'</p>'+
-        '<p class="dq-note">النهارده: '+(s.ans||[]).filter(function(a){return a&&a.ok}).length+' من '+s.items.length+' صح</p>'+
+        questionHtml(it,b.subjects[it[1]],k)+
+        '<div class="dq-done">'+(ok?'صح ✓':'<span>الإجابة الصح:</span> '+answerHtml(it[4][it[5]]))+'</div>'+
+        '<p class="dq-note"'+blockDir(it[6])+'>'+esc(it[6]||'')+'</p>'+
+        scoreHtml(s)+
         statusHtml()+
         '<div class="dq-row"><button type="button" class="primary" id="jwLadNext">'+(s.i>=s.items.length?'شوف النتيجة':'السؤال اللي بعده')+'</button></div>';
       var nx=$('jwLadNext'); if(nx) nx.addEventListener('click',render);
@@ -10260,6 +10271,8 @@ function createRig(bear) {
 #jwLadder{background:var(--card,#fff);border:1px solid var(--line,#e6e4f5);border-radius:16px;padding:14px;margin:0 0 14px}
 #jwLadder .jw-lad-opt{flex:1 1 46%;min-width:130px;border:1px solid var(--line,#e6e4f5);background:var(--surface,#fff);color:inherit;border-radius:12px;padding:10px 12px;font:inherit;cursor:pointer;text-align:right}
 #jwLadder .jw-lad-opt:active{transform:scale(.99)}
+#jwLadder .jw-lad-content[dir=ltr],#jwLadder .jw-lad-opt[dir=ltr]{text-align:left} #jwLadder .jw-lad-opt[data-correct]{border:2px solid #238455} #jwLadder .jw-lad-opt[data-selected]:not([data-correct]){border:2px solid #b74646}
+#jwLadder .dq-q[dir=ltr]{unicode-bidi:isolate}
 </style>
 <script id="jw-ach-js">
 /* إنجازات: كل واحدة ليها شرط واضح من حاجة التطبيق سجّلها فعلًا، ومفيش إنجاز بيتفتح بمجرد فتح الموقع. */
