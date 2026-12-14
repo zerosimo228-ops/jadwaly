@@ -85,7 +85,7 @@ jobs:
       - name: Remove test files
         run: |
           set -e
-          git rm -q --ignore-unmatch size-test-tiny.txt size-test-200k.txt preview.html || true
+          git rm -q --ignore-unmatch 3-size-test-tiny.txt size-test-tiny.txt size-test-200k.txt preview.html || true
 
       - name: Commit and push
         run: |
