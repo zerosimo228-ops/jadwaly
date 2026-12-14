@@ -20,8 +20,8 @@ jobs:
           n0 = base64.b64decode('dmFyIG9yaWdpbj1jdXIoKSwgej1ib3goKSwgcHRzPVtdLCBpOwogICAgdmFyIGxhbmVZPW9yaWdpbi55LCBsYW5lQ2FwPWxhbmVUb3AoKS16Lmg7CiAgICBpZihsYW5lQ2FwPjgmJm9yaWdpbi55PmxhbmVDYXApbGFuZVk9bGFuZUNhcDsKICAgIHZhciBzcGFuPU1hdGgubWF4KDcwLE1hdGgucm91bmQodncoKSowLjQyKSk7CiAgICB2YXIgZGlyPU1hdGgucmFuZG9tKCk8MC41Py0xOjE7CiAgICBmdW5jdGlvbiBidXN5QXQoeCx5KXsKICAgICAgdHJ5ewogICAgICAgIHZhciBlbD1kb2N1bWVudC5lbGVtZW50RnJvbVBvaW50KE1hdGgubWluKHZ3KCktMixNYXRoLm1heCgyLHgrei53LzIpKSxNYXRoLm1pbih2aCgpLTIsTWF0aC5tYXgoMix5K3ouaC02KSkpOwogICAgICAgIGZvcih2YXIgbj0wO248NCYmZWw7bisrKXsKICAgICAgICAgIGlmKC9eKEF8QlVUVE9OfElOUFVUfFNFTEVDVHxURVhUQVJFQSkkLy50ZXN0KGVsLnRhZ05hbWUpKXJldHVybiB0cnVlOwogICAgICAgICAgaWYoZWwuZ2V0QXR0cmlidXRlJiZlbC5nZXRBdHRyaWJ1dGUoInJvbGUiKT09PSJidXR0b24iKXJldHVybiB0cnVlOwogICAgICAgICAgZWw9ZWwucGFyZW50RWxlbWVudDsKICAgICAgICB9CiAgICAgIH1jYXRjaChlKXt9CiAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KICAgIGZvcihpPTE7aTw9MztpKyspewogICAgICB2YXIgeD1NYXRoLnJvdW5kKG9yaWdpbi54K2RpcipzcGFuKihpLzMpKTsKICAgICAgeD1NYXRoLm1pbihNYXRoLm1heCh4LDQpLE1hdGgubWF4KDQsdncoKS16LnctNCkpOwogICAgICBpZihNYXRoLmFicyh4LW9yaWdpbi54KT4zNCYmIWJ1c3lBdCh4LGxhbmVZKSlwdHMucHVzaCh7eDp4LHk6bGFuZVl9KTsKICAgIH0KICAgIGlmKCFwdHMubGVuZ3RoKXJldHVybjs=').decode()
           assert s.count(o0) == 1, 'anchor 0 not found'
           s = s.replace(o0, n0)
-          o1 = base64.b64decode('I3phZ2hsb29sRmxvYXQuemctcGVla2luZyAuemctcGVla3t0cmFuc2Zvcm06cm90YXRlKDlkZWcpIWltcG9ydGFudH0=').decode()
-          n1 = base64.b64decode('I3phZ2hsb29sRmxvYXQuemctcGVla2luZyAuemctcGVla3t0cmFuc2Zvcm06c2NhbGVYKC0xKSByb3RhdGUoLTlkZWcpIWltcG9ydGFudH0=').decode()
+          o1 = base64.b64decode('I3phZ2hsb29sRmxvYXQuemctcGVla2luZyAuemctcGVla3tkaXNwbGF5OmJsb2NrIWltcG9ydGFudDt0cmFuc2Zvcm06cm90YXRlKDlkZWcpIWltcG9ydGFudH0=').decode()
+          n1 = base64.b64decode('I3phZ2hsb29sRmxvYXQuemctcGVla2luZyAuemctcGVla3tkaXNwbGF5OmJsb2NrIWltcG9ydGFudDt0cmFuc2Zvcm06c2NhbGVYKC0xKSByb3RhdGUoLTlkZWcpIWltcG9ydGFudH0=').decode()
           assert s.count(o1) == 1, 'anchor 1 not found'
           s = s.replace(o1, n1)
           open(p, 'w').write(s)
