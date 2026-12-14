@@ -28,6 +28,10 @@ jobs:
           n2 = base64.b64decode('dmFyIHA9c2F2ZWR8fHt4Ok1hdGgubWF4KDgsdncoKS1ib3goKS53LTE0KSx5Ok1hdGgubWF4KDgsbmF2VG9wKCktYm94KCkuaC0xNCksZG9jazonYm90dG9tJ307').decode()
           assert s.count(o2) == 1, 'anchor 2 not found'
           s = s.replace(o2, n2)
+          o3 = base64.b64decode('Yi5kYXRhc2V0Lm1vZGUhPT0ndmlzaWJsZSd8fGdldENvbXB1dGVkU3R5bGUoYikudmlzaWJpbGl0eSE9PSd2aXNpYmxlJw==').decode()
+          n3 = base64.b64decode('KGIuZGF0YXNldC5tb2RlIT09J3Zpc2libGUnJiZiLmRhdGFzZXQubW9kZSE9PSdkb2NrLWJvdHRvbScpfHxnZXRDb21wdXRlZFN0eWxlKGIpLnZpc2liaWxpdHkhPT0ndmlzaWJsZSc=').decode()
+          assert s.count(o3) == 1, 'anchor 3 not found'
+          s = s.replace(o3, n3)
           open(p, 'w').write(s)
           PY
           sha256sum index.html
