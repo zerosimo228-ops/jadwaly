@@ -9736,7 +9736,13 @@ function createRig(bear) {
   }
   function blockedAt(x,y){
     var z=size();
-    var el=document.elementFromPoint(Math.round(x+z.w/2),Math.round(y+z.h/2));
+    var el=null;
+    try{
+      b.style.setProperty('pointer-events','none','important');
+      el=document.elementFromPoint(Math.round(x+z.w/2),Math.round(y+z.h/2));
+    }catch(e){}finally{
+      b.style.setProperty('pointer-events','auto','important');
+    }
     if(!el||el===b||b.contains(el)) return false;
     var hit=el.closest&&el.closest('button,a,input,select,textarea,[role=button],p,h1,h2,h3,h4,b,strong,small,li,label,td,th,summary');
     return !!hit;
