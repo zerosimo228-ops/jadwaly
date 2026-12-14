@@ -58,6 +58,9 @@
   .msg{margin-top:12px;font-size:12.5px;border:1px solid var(--line2);border-radius:8px;padding:10px 12px;color:var(--green)}
   .msg.bad{border-color:#4a1f26;color:var(--red)}
   .hidden{display:none!important}
+  .pwrap{position:relative}
+  .pwrap input{padding-left:74px}
+  .eye{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:auto;min-height:36px;margin:0;padding:0 10px;font-size:12px;border-color:var(--line2);color:var(--grey);font-family:var(--sans)}
   h2.sect{font-family:var(--sans);font-size:12.5px;font-weight:400;color:var(--grey);margin:26px 0 10px;padding-bottom:6px;
           border-bottom:1px dashed var(--line);letter-spacing:normal}
   h2.sect b{color:var(--green);font-weight:400}
@@ -102,7 +105,10 @@
     <label class="ar" for="email">الإيميل</label>
     <input id="email" type="email" autocomplete="username" placeholder="you@example.com" style="letter-spacing:0;font-size:15px">
     <label class="ar" for="pass" style="margin-top:10px">كلمة المرور</label>
-    <input id="pass" type="password" autocomplete="current-password" placeholder="••••••••">
+    <div class="pwrap">
+      <input id="pass" type="password" autocomplete="current-password" placeholder="••••••••">
+      <button id="eye" type="button" class="eye" aria-label="إظهار الباسورد" title="إظهار الباسورد">إظهار</button>
+    </div>
     <button id="go" type="button" class="ar">دخول</button>
     <div class="msg hidden" id="gateMsg"></div>
   </section>
@@ -447,6 +453,24 @@
     if (m) { m.textContent = ''; m.classList.add('hidden'); }
   }
 
+  // Each failure says what it was. Only a request that never reached the server
+  // is reported as a connection problem.
+  function signInProblem(status, body) {
+    var code = String((body && (body.error_code || body.error)) || '').toLowerCase();
+    var text = String((body && (body.msg || body.message || body.error_description)) || '').toLowerCase();
+    if (status === 429 || code.indexOf('over_') === 0 || text.indexOf('rate limit') > -1 || text.indexOf('too many') > -1) {
+      return 'جربت كتير. استنى دقيقة وجرب تاني.';
+    }
+    if (code === 'invalid_credentials' || text.indexOf('invalid login') > -1 || text.indexOf('invalid credentials') > -1 || status === 400 && !code) {
+      return 'الإيميل أو الباسورد غلط.';
+    }
+    if (code === 'email_not_confirmed' || text.indexOf('not confirmed') > -1) {
+      return 'الإيميل لسه مش متأكد. افتح الرسالة اللي جاتلك وجرب تاني.';
+    }
+    if (status >= 500) return 'السيرفر بيرد بخطأ دلوقتي. جرب تاني بعد شوية.';
+    return 'مقدرتش أدخّلك دلوقتي. جرب تاني بعد شوية.';
+  }
+
   function signIn(email, password) {
     var btn = $('go');
     btn.disabled = true; btn.textContent = '…';
@@ -456,18 +480,25 @@
       body: JSON.stringify({ email: email, password: password }),
       cache: 'no-store',
     })
-      .then(function (r) { return r.json().then(function (b) { return { status: r.status, body: b }; }); })
+      .then(function (r) {
+        return r.text().then(function (raw) {
+          var body = {};
+          try { body = raw ? JSON.parse(raw) : {}; } catch (e) { body = { raw: raw }; }
+          return { status: r.status, body: body };
+        });
+      })
       .then(function (res) {
         if (res.status === 200 && res.body.access_token) {
           saveStored(res.body);
           load('', $('go'));
           return;
         }
-        msg($('gateMsg'), 'الإيميل أو كلمة المرور مش مظبوطين.', 'bad');
+        msg($('gateMsg'), signInProblem(res.status, res.body), 'bad');
         btn.disabled = false; btn.textContent = 'دخول';
       })
-      .catch(function () {
-        msg($('gateMsg'), 'مفيش اتصال بسوبابيز. اتأكد من النت.', 'bad');
+      .catch(function (err) {
+        // the request never reached the server: this is the only case that blames the network
+        msg($('gateMsg'), 'مفيش اتصال بالسيرفر. اتأكد من النت وجرب تاني.', 'bad');
         btn.disabled = false; btn.textContent = 'دخول';
       });
   }
@@ -552,6 +583,15 @@
     });
 
   try {
+    var eye = $('eye');
+    if (eye) eye.addEventListener('click', function () {
+      var f = $('pass');
+      if (!f) return;
+      var show = f.type === 'password';
+      f.type = show ? 'text' : 'password';
+      eye.textContent = show ? 'إخفاء' : 'إظهار';
+      eye.setAttribute('aria-label', show ? 'إخفاء الباسورد' : 'إظهار الباسورد');
+    });
     if (stored()) load('', null);
   } catch (e) {}
 })();
