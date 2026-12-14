@@ -10004,7 +10004,8 @@ function createRig(bear) {
     }
     next();
   }
-  setInterval(function(){wander(false)},5000);
+  window.addEventListener('scroll',function(){window.__zgScrollTs=Date.now()},{passive:true,capture:true});
+  setInterval(function(){if(window.__zgScrollTs&&Date.now()-window.__zgScrollTs<1500)return;wander(false)},5000);
 
   ['pointerdown','keydown','touchstart'].forEach(function(ev){
     window.addEventListener(ev,touched,{passive:true,capture:true});
