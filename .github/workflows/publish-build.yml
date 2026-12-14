@@ -9,12 +9,12 @@ jobs:
         with:
           ref: main
       - name: download
-        run: curl -fsSL -o index.html "https://github.com/zerosimo228-ops/jadwaly/releases/download/build-2026-12-14j/index-dock-v1.html" && ls -l index.html
+        run: curl -fsSL -o index-scratch.html "https://github.com/zerosimo228-ops/jadwaly/releases/download/build-2026-12-14j/index-dock-v1.html" && ls -l index-scratch.html
       - name: patch
         run: |
           python3 - <<'PY'
           import base64
-          p = 'index.html'
+          p = 'index-scratch.html'
           s = open(p).read()
           o0 = base64.b64decode('dmFyIG9yaWdpbj1jdXIoKSwgej1ib3goKSwgcHRzPVtdLCBpOwogICAgZm9yKGk9MDtpPDM7aSsrKXsKICAgICAgdmFyIHg9TWF0aC5yb3VuZChvcmlnaW4ueCsoTWF0aC5yYW5kb20oKS0uNSkqMTEwKTsKICAgICAgeD1NYXRoLm1pbihNYXRoLm1heCh4LDQpLE1hdGgubWF4KDQsdncoKS16LnctNCkpOwogICAgICBpZihNYXRoLmFicyh4LW9yaWdpbi54KT4yNilwdHMucHVzaCh7eDp4LHk6b3JpZ2luLnl9KTsKICAgIH0KICAgIGlmKCFwdHMubGVuZ3RoKXJldHVybjs=').decode()
           n0 = base64.b64decode('dmFyIG9yaWdpbj1jdXIoKSwgej1ib3goKSwgcHRzPVtdLCBpOwogICAgdmFyIGxhbmVZPW9yaWdpbi55LCBsYW5lQ2FwPWxhbmVUb3AoKS16Lmg7CiAgICBpZihsYW5lQ2FwPjgmJm9yaWdpbi55PmxhbmVDYXApbGFuZVk9bGFuZUNhcDsKICAgIHZhciBzcGFuPU1hdGgubWF4KDcwLE1hdGgucm91bmQodncoKSowLjQyKSk7CiAgICB2YXIgZGlyPU1hdGgucmFuZG9tKCk8MC41Py0xOjE7CiAgICBmdW5jdGlvbiBidXN5QXQoeCx5KXsKICAgICAgdHJ5ewogICAgICAgIHZhciBlbD1kb2N1bWVudC5lbGVtZW50RnJvbVBvaW50KE1hdGgubWluKHZ3KCktMixNYXRoLm1heCgyLHgrei53LzIpKSxNYXRoLm1pbih2aCgpLTIsTWF0aC5tYXgoMix5K3ouaC02KSkpOwogICAgICAgIGZvcih2YXIgbj0wO248NCYmZWw7bisrKXsKICAgICAgICAgIGlmKC9eKEF8QlVUVE9OfElOUFVUfFNFTEVDVHxURVhUQVJFQSkkLy50ZXN0KGVsLnRhZ05hbWUpKXJldHVybiB0cnVlOwogICAgICAgICAgaWYoZWwuZ2V0QXR0cmlidXRlJiZlbC5nZXRBdHRyaWJ1dGUoInJvbGUiKT09PSJidXR0b24iKXJldHVybiB0cnVlOwogICAgICAgICAgZWw9ZWwucGFyZW50RWxlbWVudDsKICAgICAgICB9CiAgICAgIH1jYXRjaChlKXt9CiAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KICAgIGZvcihpPTE7aTw9MztpKyspewogICAgICB2YXIgeD1NYXRoLnJvdW5kKG9yaWdpbi54K2RpcipzcGFuKihpLzMpKTsKICAgICAgeD1NYXRoLm1pbihNYXRoLm1heCh4LDQpLE1hdGgubWF4KDQsdncoKS16LnctNCkpOwogICAgICBpZihNYXRoLmFicyh4LW9yaWdpbi54KT4zNCYmIWJ1c3lBdCh4LGxhbmVZKSlwdHMucHVzaCh7eDp4LHk6bGFuZVl9KTsKICAgIH0KICAgIGlmKCFwdHMubGVuZ3RoKXJldHVybjs=').decode()
@@ -32,29 +32,25 @@ jobs:
           n3 = base64.b64decode('KGIuZGF0YXNldC5tb2RlIT09J3Zpc2libGUnJiZiLmRhdGFzZXQubW9kZSE9PSdkb2NrLWJvdHRvbScpfHxnZXRDb21wdXRlZFN0eWxlKGIpLnZpc2liaWxpdHkhPT0ndmlzaWJsZSc=').decode()
           assert s.count(o3) == 1, 'anchor 3 not found'
           s = s.replace(o3, n3)
-          o4 = base64.b64decode('ICAgIHZhciBjPWNsYW1wKHN0YXJ0LngrKGUuY2xpZW50WC1zdGFydC5weCksIHN0YXJ0LnkrKGUuY2xpZW50WS1zdGFydC5weSkpOwogICAgcHV0KGMueCxjLnksZmFsc2UpOyBsYXN0VG91Y2g9RGF0ZS5ub3coKTs=').decode()
-          n4 = base64.b64decode('ICAgIHZhciByYXdYPXN0YXJ0LngrKGUuY2xpZW50WC1zdGFydC5weCksIHJhd1k9c3RhcnQueSsoZS5jbGllbnRZLXN0YXJ0LnB5KTsKICAgIHZhciBjPWNsYW1wKHJhd1gscmF3WSksIGJ3PWJveCgpLncsIGJoPWJveCgpLmg7CiAgICB2YXIgem9uZT1NYXRoLm1heCg3MCxNYXRoLnJvdW5kKGJ3KjAuNzUpKTsKICAgIHZhciBwcm9nTD1NYXRoLm1heCgwLE1hdGgubWluKDEsMS0oYy54LTQpL3pvbmUpKTsKICAgIHZhciBwcm9nUj1NYXRoLm1heCgwLE1hdGgubWluKDEsMS0oKHZ3KCktYnctNCktYy54KS96b25lKSk7CiAgICB2YXIgdHQ9TWF0aC5tYXgocHJvZ0wscHJvZ1IpOwogICAgdmFyIHNpZGU9KHByb2dMPj1wcm9nUik/J2xlZnQnOidyaWdodCc7CiAgICB2YXIgc2xpZGU9TWF0aC5yb3VuZCh0dCpidyk7CiAgICBpZih0dD49MC45Nyl7dmFyIGhsPWMueCsoYnctUEVFS1cpLzIsIGhyPWhsK1BFRUtXOyBpZihocj52dygpLTQpe2MueC09KGhyLSh2dygpLTQpKTt9IGlmKGhsPDQpe2MueCs9KDQtaGwpO30gfQogICAgdmFyIGN2PWIucXVlcnlTZWxlY3RvcignY2FudmFzLnphZ2hsb29sLWNoYXJhY3RlcicpfHxiOwogICAgY3Yuc3R5bGUudHJhbnNsYXRlPXR0PjA/KChzaWRlPT09J2xlZnQnPy1zbGlkZTpzbGlkZSkrJ3B4IDAnKTonJzsKICAgIHZhciBwaT1iLnF1ZXJ5U2VsZWN0b3IoJy56Zy1wZWVrJyk7CiAgICBpZihwaSl7CiAgICAgIHBpLnN0eWxlLnNldFByb3BlcnR5KCdkaXNwbGF5Jyx0dD49MC45Nz8nYmxvY2snOidub25lJywnaW1wb3J0YW50Jyk7CiAgICAgIHBpLnN0eWxlLnNldFByb3BlcnR5KCd3aWR0aCcsUEVFS1crJ3B4JywnaW1wb3J0YW50Jyk7CiAgICAgIHBpLnN0eWxlLnNldFByb3BlcnR5KCdoZWlnaHQnLFBFRUtIKydweCcsJ2ltcG9ydGFudCcpOwogICAgICB2YXIgYmw9Yi5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKS5sZWZ0LCBwbD1NYXRoLnJvdW5kKChidy1QRUVLVykvMik7CiAgICAgIHBsPU1hdGgubWluKE1hdGgubWF4KHBsLE1hdGgucm91bmQoNC1ibCkpLE1hdGgucm91bmQodncoKS1QRUVLVy00LWJsKSk7CiAgICAgIHBpLnN0eWxlLnNldFByb3BlcnR5KCdsZWZ0JyxwbCsncHgnLCdpbXBvcnRhbnQnKTsKICAgICAgcGkuc3R5bGUuc2V0UHJvcGVydHkoJ3RvcCcsJzBweCcsJ2ltcG9ydGFudCcpOwogICAgICBwaS5zdHlsZS5zZXRQcm9wZXJ0eSgndHJhbnNmb3JtJywoc2lkZT09PSdsZWZ0Jz8nc2NhbGVYKC0xKSByb3RhdGUoLTlkZWcpJzoncm90YXRlKC05ZGVnKScpLCdpbXBvcnRhbnQnKTsKICAgICAgaWYoc2lkZT09PSdyaWdodCcpe3BpLnN0eWxlLnNldFByb3BlcnR5KCdwb3NpdGlvbicsJ2ZpeGVkJywnaW1wb3J0YW50Jyk7cGkuc3R5bGUuc2V0UHJvcGVydHkoJ2xlZnQnLCdhdXRvJywnaW1wb3J0YW50Jyk7cGkuc3R5bGUuc2V0UHJvcGVydHkoJ3JpZ2h0JywnNHB4JywnaW1wb3J0YW50Jyk7cGkuc3R5bGUuc2V0UHJvcGVydHkoJ3RvcCcsTWF0aC5yb3VuZChiLmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpLnRvcCkrJ3B4JywnaW1wb3J0YW50Jyk7fQogICAgfQogICAgYi5kYXRhc2V0LnR1Y2s9dHQudG9GaXhlZCgyKTsKICAgIHB1dChjLngsYy55LGZhbHNlKTsgbGFzdFRvdWNoPURhdGUubm93KCk7').decode()
+          o4 = base64.b64decode('aWYoIWRyYWdNb3ZlZCl7ZHJhZ01vdmVkPXRydWU7Y2xvc2VTcGVlY2goKTtiLnN0eWxlLnJlbW92ZVByb3BlcnR5KCdjbGlwLXBhdGgnKTt9').decode()
+          n4 = base64.b64decode('aWYoIWRyYWdNb3ZlZCl7ZHJhZ01vdmVkPXRydWU7Y2xvc2VTcGVlY2goKTt0cnl7c2V0UGVlayhmYWxzZSk7Yi5kYXRhc2V0Lm1vZGU9J3Zpc2libGUnO31jYXRjaChlKXt9Yi5zdHlsZS5yZW1vdmVQcm9wZXJ0eSgnY2xpcC1wYXRoJyk7fQ==').decode()
           assert s.count(o4) == 1, 'anchor 4 not found'
           s = s.replace(o4, n4)
-          o5 = base64.b64decode('aWYoIWRyYWdNb3ZlZCl7ZHJhZ01vdmVkPXRydWU7Y2xvc2VTcGVlY2goKTtiLnN0eWxlLnJlbW92ZVByb3BlcnR5KCdjbGlwLXBhdGgnKTt9').decode()
-          n5 = base64.b64decode('aWYoIWRyYWdNb3ZlZCl7ZHJhZ01vdmVkPXRydWU7Y2xvc2VTcGVlY2goKTt0cnl7c2V0UGVlayhmYWxzZSk7Yi5kYXRhc2V0Lm1vZGU9J3Zpc2libGUnO31jYXRjaChlKXt9Yi5zdHlsZS5yZW1vdmVQcm9wZXJ0eSgnY2xpcC1wYXRoJyk7fQ==').decode()
+          o5 = base64.b64decode('ICAgIGRyYWdnaW5nPWZhbHNlOyBzdGFydD1udWxsOwogICAgYi5zdHlsZS5zZXRQcm9wZXJ0eSgnY3Vyc29yJywnZ3JhYicsJ2ltcG9ydGFudCcpOw==').decode()
+          n5 = base64.b64decode('ICAgIGRyYWdnaW5nPWZhbHNlOyBzdGFydD1udWxsOwogICAgYi5zdHlsZS5yZW1vdmVQcm9wZXJ0eSgnY2xpcC1wYXRoJyk7CiAgICAoZnVuY3Rpb24oKXt2YXIgY3Y9Yi5xdWVyeVNlbGVjdG9yKCdjYW52YXMuemFnaGxvb2wtY2hhcmFjdGVyJyk7aWYoY3Ype2N2LnN0eWxlLnJlbW92ZVByb3BlcnR5KCdjbGlwLXBhdGgnKTtjdi5zdHlsZS50cmFuc2xhdGU9Jyd9fSkoKTsKICAgIChmdW5jdGlvbigpe3ZhciBwaT1iLnF1ZXJ5U2VsZWN0b3IoJy56Zy1wZWVrJyk7aWYocGkpe1snd2lkdGgnLCdoZWlnaHQnLCdsZWZ0JywncmlnaHQnLCd0b3AnLCd0cmFuc2Zvcm0nLCdkaXNwbGF5JywncG9zaXRpb24nXS5mb3JFYWNoKGZ1bmN0aW9uKGspe3BpLnN0eWxlLnJlbW92ZVByb3BlcnR5KGspfSl9fSkoKTsKICAgIGIuc3R5bGUuc2V0UHJvcGVydHkoJ2N1cnNvcicsJ2dyYWInLCdpbXBvcnRhbnQnKTs=').decode()
           assert s.count(o5) == 1, 'anchor 5 not found'
           s = s.replace(o5, n5)
-          o6 = base64.b64decode('ICAgIGRyYWdnaW5nPWZhbHNlOyBzdGFydD1udWxsOwogICAgYi5zdHlsZS5zZXRQcm9wZXJ0eSgnY3Vyc29yJywnZ3JhYicsJ2ltcG9ydGFudCcpOw==').decode()
-          n6 = base64.b64decode('ICAgIGRyYWdnaW5nPWZhbHNlOyBzdGFydD1udWxsOwogICAgYi5zdHlsZS5yZW1vdmVQcm9wZXJ0eSgnY2xpcC1wYXRoJyk7CiAgICAoZnVuY3Rpb24oKXt2YXIgY3Y9Yi5xdWVyeVNlbGVjdG9yKCdjYW52YXMuemFnaGxvb2wtY2hhcmFjdGVyJyk7aWYoY3Ype2N2LnN0eWxlLnJlbW92ZVByb3BlcnR5KCdjbGlwLXBhdGgnKTtjdi5zdHlsZS50cmFuc2xhdGU9Jyd9fSkoKTsKICAgIChmdW5jdGlvbigpe3ZhciBwaT1iLnF1ZXJ5U2VsZWN0b3IoJy56Zy1wZWVrJyk7aWYocGkpe1snd2lkdGgnLCdoZWlnaHQnLCdsZWZ0JywncmlnaHQnLCd0b3AnLCd0cmFuc2Zvcm0nLCdkaXNwbGF5JywncG9zaXRpb24nXS5mb3JFYWNoKGZ1bmN0aW9uKGspe3BpLnN0eWxlLnJlbW92ZVByb3BlcnR5KGspfSl9fSkoKTsKICAgIGIuc3R5bGUuc2V0UHJvcGVydHkoJ2N1cnNvcicsJ2dyYWInLCdpbXBvcnRhbnQnKTs=').decode()
+          o6 = base64.b64decode('ICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnemFnaGxvb2xSZXNldFBvcycpPy5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsZnVuY3Rpb24oKXt3aW5kb3cuamFkd2FseU1hc2NvdC5yZXNldCgpfSk7').decode()
+          n6 = base64.b64decode('ICBzZXRUaW1lb3V0KGZ1bmN0aW9uKCl7dHJ5e2RyYXcoKX1jYXRjaChlKXt9fSw5MDApO3NldFRpbWVvdXQoZnVuY3Rpb24oKXt0cnl7ZHJhdygpfWNhdGNoKGUpe319LDIyMDApOwogIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd6YWdobG9vbFJlc2V0UG9zJyk/LmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJyxmdW5jdGlvbigpe3dpbmRvdy5qYWR3YWx5TWFzY290LnJlc2V0KCl9KTs=').decode()
           assert s.count(o6) == 1, 'anchor 6 not found'
           s = s.replace(o6, n6)
-          o7 = base64.b64decode('ICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnemFnaGxvb2xSZXNldFBvcycpPy5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsZnVuY3Rpb24oKXt3aW5kb3cuamFkd2FseU1hc2NvdC5yZXNldCgpfSk7').decode()
-          n7 = base64.b64decode('ICBzZXRUaW1lb3V0KGZ1bmN0aW9uKCl7dHJ5e2RyYXcoKX1jYXRjaChlKXt9fSw5MDApO3NldFRpbWVvdXQoZnVuY3Rpb24oKXt0cnl7ZHJhdygpfWNhdGNoKGUpe319LDIyMDApOwogIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd6YWdobG9vbFJlc2V0UG9zJyk/LmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJyxmdW5jdGlvbigpe3dpbmRvdy5qYWR3YWx5TWFzY290LnJlc2V0KCl9KTs=').decode()
-          assert s.count(o7) == 1, 'anchor 7 not found'
-          s = s.replace(o7, n7)
           open(p, 'w').write(s)
           PY
-          sha256sum index.html
+          sha256sum index-scratch.html
       - name: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- index.html
-          git commit -m "Publish index.html: body slides behind the edge, head stays out"
+          git add -- index-scratch.html
+          git commit -m "Publish index-scratch.html: full body while dragging, head-only when docked"
           git push origin HEAD:main
