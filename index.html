@@ -9543,6 +9543,8 @@ function createRig(bear) {
   function setPeek(on){
     var has=b.classList.contains('zg-peeking');
     if(on===has) return;
+    /* الحركة تبدأ قبل تغيير المقاس عشان الحجم نفسه يتحرّك بسلاسة مش ينطّ */
+    b.style.setProperty('transition','left .32s ease, top .32s ease, width .32s ease, height .32s ease','important');
     if(on){ b.classList.add('zg-peeking'); b.style.setProperty('width',PEEKW+'px','important'); b.style.setProperty('height',PEEKH+'px','important'); }
     else { b.classList.remove('zg-peeking'); b.style.removeProperty('width'); b.style.removeProperty('height'); }
   }
