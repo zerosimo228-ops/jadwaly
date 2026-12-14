@@ -9760,14 +9760,13 @@ function createRig(bear) {
   }
   /* مكانه هو مكانه. لو سابه عند حرف الشاشة (شمال/يمين/تحت) بيتعلّق هناك ورأسه بس اللي بيبان،
      ولو سحبه جوّه الصفحة بيرجع يبان كله. مفيش استخباء ورا الكروت خالص. */
-  var EDGE=34;
-  function visW(){ return Math.round(box().w*0.42) }
-  function visH(){ return Math.round(box().h*0.36) }
+  var EDGE=34, HEAD=0.54;                 /* اللي بيبان وهو متعلّق: راسه وأول كتفه */
+  function headH(){ return Math.max(30,Math.round(box().h*HEAD)) }
   function dockPos(p){
-    var z=box(), vis=visW(), vhH=visH();
-    if(p.dock==='left')  return {x:-(z.w-vis), y:p.y};
-    if(p.dock==='right') return {x:vw()-vis,   y:p.y};
-    if(p.dock==='bottom')return {x:p.x,        y:vh()-vhH};
+    var z=box(), hh=headH();
+    if(p.dock==='left')  return {x:-Math.round(z.w*0.10), y:p.y};
+    if(p.dock==='right') return {x:vw()-z.w+Math.round(z.w*0.10), y:p.y};
+    if(p.dock==='bottom')return {x:p.x, y:navTop()-hh};
     return {x:p.x,y:p.y};
   }
   function textAtPoint(px,py){
@@ -9811,35 +9810,49 @@ function createRig(bear) {
   }
   /* لو راسه وهو متعلّق وقع على عنوان أو زرار، بنزحلقه على نفس الحرف لمكان فاضي */
   function dockClear(p){
-    var z=box(), vis=visW(), vhH=visH(), i, offs=[0,44,-44,88,-88,132,-132];
+    var z=box(), hh=headH(), i, offs=[0,40,-40,80,-80,120,-120];
     var d=dockPos(p);
     if(p.dock==='left'||p.dock==='right'){
-      var x=(p.dock==='left')?0:vw()-vis;
+      var x=(p.dock==='left')?0:vw()-z.w;
       for(i=0;i<offs.length;i++){
-        var y=Math.min(Math.max(p.y+offs[i],8),navTop()-z.h-6);
-        if(areaClear(x,y,vis,z.h)) return {x:d.x,y:y};
+        var y=Math.min(Math.max(d.y+offs[i],8),navTop()-hh-6);
+        if(areaClear(x,y,z.w,hh)) return {x:d.x,y:y};
       }
     } else if(p.dock==='bottom'){
-      var yy=vh()-vhH;
+      var yy=navTop()-hh;
       for(i=0;i<offs.length;i++){
-        var xx=Math.min(Math.max(p.x+offs[i],4),vw()-z.w-4);
-        if(areaClear(xx,yy,z.w,vhH)) return {x:xx,y:d.y};
+        var xx=Math.min(Math.max(d.x+offs[i],4),vw()-z.w-4);
+        if(areaClear(xx,yy,z.w,hh)) return {x:xx,y:d.y};
       }
     }
     return d;
   }
   function draw(){
     var p=saved||{x:vw()-box().w-12,y:navTop()-box().h-14,dock:null};
-    var z=box(), d=dockPos(p);
+    var z=box(), hh=headH(), d=dockPos(p);
     if(p.dock) d=dockClear(p);
     b.style.setProperty('z-index','95','important');
-    b.style.removeProperty('clip-path');
+    if(p.dock){
+      /* راسه بس اللي بيبان: مقصوص من تحت، والباقي بره الشاشة أو مخفي */
+      b.style.setProperty('clip-path','inset(0 0 '+Math.max(0,z.h-hh)+'px 0)','important');
+      b.dataset.mode='dock-'+p.dock;
+    } else {
+      b.style.removeProperty('clip-path');
+      b.dataset.mode='visible';
+    }
     put(d.x,d.y,true);
     lastDraw={x:d.x,y:d.y};
-    b.dataset.mode=p.dock?('dock-'+p.dock):'visible';
+    assertLater();          /* سكربت الماسكوت القديم بيعيد مكانه؛ بنأكد مكاننا بعده */
   }
   function show(){ b.style.setProperty('z-index','95','important'); }
   function assert(){ if(dragging||!lastDraw) return; b.style.setProperty('left',Math.round(lastDraw.x)+'px','important'); b.style.setProperty('top',Math.round(lastDraw.y)+'px','important'); }
+  function assertLater(){ [60,250,600,1200,2400].forEach(function(t){ setTimeout(assert,t); }); }
+  /* السكربت القديم بيرجّعه لمكانه كل شوية؛ بنراقب ونرجّع مكاننا احنا */
+  setInterval(function(){
+    if(dragging||!lastDraw) return;
+    var c=cur();
+    if(Math.abs(c.x-lastDraw.x)>1||Math.abs(c.y-lastDraw.y)>1) assert();
+  },500);
   function save(x,y,dock){ saved={x:x,y:y,dock:dock||null}; try{localStorage.setItem(POS,JSON.stringify(saved))}catch(e){} }
 
   var lastDraw=null;
@@ -9858,7 +9871,7 @@ function createRig(bear) {
   var start=null;
   b.addEventListener('pointerdown',function(e){
     touched(); dragging=true; clearTimeout(revealTimer);
-    show();
+    show(); b.style.removeProperty('clip-path');
     var c=cur(); start={px:e.clientX,py:e.clientY,x:c.x,y:c.y};
     b.style.setProperty('transition','none','important');
     b.style.setProperty('cursor','grabbing','important');
