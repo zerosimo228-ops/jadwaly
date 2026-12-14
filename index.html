@@ -9678,6 +9678,7 @@ function createRig(bear) {
   function vh(){return window.innerHeight||document.documentElement.clientHeight}
   function box(){var r=b.getBoundingClientRect();return {w:r.width||52,h:r.height||72}}
   function laneTop(){var n=document.querySelector('.mobile-nav');var nh=n?n.getBoundingClientRect().height:0;var v=window.innerHeight||document.documentElement.clientHeight;return Math.max(8,Math.round(v-nh-LANE));}
+  function ceEdge(){var l=0,r=vw();try{var s=document.querySelector('.sidebar');if(s){var st=getComputedStyle(s);if(st.display!=='none'&&st.visibility!=='hidden'&&s.offsetWidth>60){var q=s.getBoundingClientRect();if(q.left>vw()*0.55)r=Math.min(r,q.left);else if(q.right<vw()*0.45)l=Math.max(l,q.right)}}}catch(e){}return {l:l,r:r}}
   function navTop(){var n=document.querySelector('.mobile-nav');var t=n?n.getBoundingClientRect().top:vh();return Math.min(t||vh(),vh())}
   function bounds(){var z=box();return {minX:0,maxX:Math.max(0,vw()-z.w),minY:8,maxY:Math.max(8,vh()-12)}}
   function clamp(x,y){var g=bounds();return {x:Math.min(Math.max(x,g.minX),g.maxX),y:Math.min(Math.max(y,g.minY),g.maxY)}}
@@ -9815,16 +9816,16 @@ function createRig(bear) {
     if(wantPeek){
       var edge=cardEdgeAt(Math.round((p.y||0)+PEEKH/2),p.dock);
       if(edge!=null){
-        d.x=(p.dock==='left')?INSET:(vw()-PEEKW-INSET);
+        var ce=ceEdge(); d.x=(p.dock==='left')?(ce.l+INSET):(ce.r-PEEKW-INSET);
         /* الراس كلها لازم تبان: مسافة صغيرة عن طرف الشاشة عشان الميل ما يقصّهاش */
-        d.x=Math.min(Math.max(d.x,INSET),Math.max(INSET,vw()-PEEKW-INSET));
+        d.x=Math.min(Math.max(d.x,INSET),Math.max(INSET,ceEdge().r-PEEKW-INSET));
         d.y=Math.min(Math.max(p.y,8),Math.max(8,vh()-PEEKH-8));
         peeked=true;
       }
     }
     d.y=Math.min(Math.max(d.y,8),Math.max(8,vh()-z.h-8));
     if(!p.dock) d.x=Math.min(Math.max(d.x,4),Math.max(4,vw()-z.w-4));
-    else if(wantPeek) d.x=Math.min(Math.max(d.x,INSET),Math.max(INSET,vw()-PEEKW-INSET));
+    else if(wantPeek) d.x=Math.min(Math.max(d.x,INSET),Math.max(INSET,ceEdge().r-PEEKW-INSET));
     /* ممنوع يقف على زرار أو توغل أو إنبت: أقرب مكان فاضي منهم */
     if(!peeked){
       var ctr=controlRects();
@@ -9917,8 +9918,9 @@ function createRig(bear) {
     if(!dragMoved){draw();return;}
     suppressTap=true;setTimeout(function(){suppressTap=false},350);
     var c=cur(), z=box(), dock=null, SNAP=56;
-    if(c.x<=SNAP) dock='left';
-    else if(c.x+z.w>=vw()-SNAP) dock='right';
+    var ceD=ceEdge();
+    if(c.x<=ceD.l+SNAP) dock='left';
+    else if(c.x+z.w>=ceD.r-SNAP) dock='right';
     else if(c.y+z.h>=vh()-EDGE) dock='bottom';
     if(dock==='left'||dock==='right'){ c.y=Math.min(Math.max(c.y,8),navTop()-z.h-6); }
     else if(dock==='bottom'){ c.x=Math.min(Math.max(c.x,4),vw()-z.w-4); }
