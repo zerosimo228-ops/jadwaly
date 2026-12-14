@@ -9844,7 +9844,7 @@ function createRig(bear) {
     b.style.setProperty('transform','','important');
     b.style.setProperty('z-index','95','important');
     if(peeked){
-      var want=(p.dock==='left')?PEEKSRC_L:PEEKSRC_R;
+      var want=(p.dock==='left')?PEEKSRC_R:PEEKSRC_L;
       if(peekImg.getAttribute('src')!==want) peekImg.setAttribute('src',want);
       b.style.removeProperty('clip-path');
       b.style.setProperty('z-index','95','important');   /* الراس فوق الكارت عشان تبان كاملة */
