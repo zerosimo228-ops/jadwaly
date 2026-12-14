@@ -9995,7 +9995,8 @@ function createRig(bear) {
       b.classList.add('jw-walking');
       function frame(ms){
         if(!wandering)return;
-        if(window.__zgScrollTs&&Date.now()-window.__zgScrollTs<600){start+=16;requestAnimationFrame(frame);return;}
+        if(window.__zgScrollTs&&Date.now()-window.__zgScrollTs<600){if(!window.__zgPauseAt)window.__zgPauseAt=ms;requestAnimationFrame(frame);return;}
+        if(window.__zgPauseAt){start+=(ms-window.__zgPauseAt);window.__zgPauseAt=0;}
         var t=Math.max(0,Math.min(1,(ms-start)/760));
         lastDraw={x:from.x+(to.x-from.x)*t,y:from.y};
         put(lastDraw.x,lastDraw.y,false);
