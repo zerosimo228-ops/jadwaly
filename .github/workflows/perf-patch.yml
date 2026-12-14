@@ -118,6 +118,16 @@ jobs:
           else:
               print('FAIL ladder timer not found'); sys.exit(1)
 
+          old_b = "  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();\n})();\n</script>\n\n\n<script id=\"jw-notify-js\">"
+          new_b = "  if(document.getElementById('home')) boot(); else if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();\n})();\n</script>\n\n\n<script id=\"jw-notify-js\">"
+          if old_b in t:
+              t = t.replace(old_b, new_b, 1)
+              done.append('daily card mounts during parse')
+          elif new_b in t:
+              done.append('daily card early mount (already applied)')
+          else:
+              print('FAIL daily boot not found'); sys.exit(1)
+
           if t != orig:
               open(p, 'w', encoding='utf-8').write(t)
           print('applied:', done)
@@ -140,5 +150,5 @@ jobs:
             echo "nothing to commit"
             exit 0
           fi
-          git commit -m "fix: mount the ladder card at first paint"
+          git commit -m "fix: mount the daily card during parse"
           git push
