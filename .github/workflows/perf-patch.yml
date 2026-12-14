@@ -90,14 +90,23 @@ jobs:
               print('FAIL mascot script not found')
               sys.exit(1)
 
-          early = '<script id="jw-early-render">(function(){function go(){try{if(window.jadwalyBank)window.dispatchEvent(new Event("jadwaly:bank-ready"))}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(go,0)});else setTimeout(go,0);})();</script>'
-          if 'id="jw-early-render"' not in t:
-              if t.count('</body>') != 1:
-                  print('FAIL body tag'); sys.exit(1)
-              t = t.replace('</body>', early + '</body>')
-              done.append('first paint: fire bank-ready as soon as the DOM is ready')
+          if 'id="jw-early-render"' in t:
+              import re as _re
+              t2 = _re.sub(r'<script id="jw-early-render">.*?</script>', '', t, count=1, flags=_re.S)
+              if t2 == t:
+                  print('FAIL early-render strip'); sys.exit(1)
+              t = t2
+              done.append('stripped the inert early-render script')
+
+          old_start = 'function start(){render();check(false);setInterval(function(){check(true);},CHECK_MS);}'
+          new_start = 'function start(){render();check(true);setInterval(function(){check(true);},CHECK_MS);}'
+          if old_start in t:
+              t = t.replace(old_start, new_start)
+              done.append('update check always fetches at startup')
+          elif new_start in t:
+              done.append('startup fetch (already applied)')
           else:
-              done.append('early render (already applied)')
+              print('FAIL start() not found'); sys.exit(1)
 
           if t != orig:
               open(p, 'w', encoding='utf-8').write(t)
@@ -121,5 +130,5 @@ jobs:
             echo "nothing to commit"
             exit 0
           fi
-          git commit -m "fix: render the home blocks at first paint"
+          git commit -m "fix: keep the mascot off the desktop sidebar"
           git push
