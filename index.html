@@ -8092,7 +8092,7 @@ function createBear() {
   const skinIndex = furGeo.attributes.skinIndex.array;
   const skinWeight = furGeo.attributes.skinWeight.array;
   const v = [0, 0, 0];
-  if (false) for (let i = 0; i < n; i++) {
+  if (true) for (let i = 0; i < n; i++) {
     v[0] = pos.getX(i); v[1] = pos.getY(i); v[2] = pos.getZ(i);
     const cand = [];
     const isArm = (n) => n === 'armL' || n === 'armR' || n === 'foreL' || n === 'foreR' || n === 'handL' || n === 'handR';
@@ -8173,6 +8173,7 @@ function createRig(bear) {
   const B = bear.bones;
   const eyes = bear.eyes || [];
   const set = (b, x, y, z) => { B[b].rotation.set(x, y, z); };
+  let faceYaw = 0;
 
   function blinkAmount(t) {
     let a = 0;
@@ -8203,7 +8204,20 @@ function createRig(bear) {
     set('footL', -0.01 * br, 0, -0.012 * sway);
     set('footR', -0.01 * br, 0, -0.012 * sway);
 
-    if(st.walking){const step=Math.sin(t*17);set('thighL',0.26*step,0,0);set('thighR',-0.26*step,0,0);B.hips.position.y+=0.012*Math.abs(step);}
+    var walkPhase = st.walking ? Math.sin(t*17) : 0;
+    var walkDir = st.dir || 0;
+    if(st.walking){
+      const step=walkPhase, back=Math.max(0,-step), fwd=Math.max(0,step);
+      set('thighL',0.40*step,0,-0.02*sway);
+      set('thighR',-0.40*step,0,-0.02*sway);
+      set('shinL',back*0.40,0,0.012*sway);
+      set('shinR',fwd*0.40,0,0.012*sway);
+      set('footL',-0.18*back,0,-0.012*sway);
+      set('footR',-0.18*fwd,0,-0.012*sway);
+      B.hips.position.y+=0.030*Math.abs(step);
+      B.hips.position.x+=0.012*Math.sin(t*8.5);
+      set('hips',0.006*br,0.07*Math.sin(t*8.5),-0.016*sway);
+    }
     const yaw = clamp(look.x, -1, 1) * 0.42;
     const pitch = clamp(look.y, -1, 1) * 0.24;
     set('neck', pitch * 0.35, yaw * 0.35, -0.02 * sway);
@@ -8216,6 +8230,7 @@ function createRig(bear) {
     let armRz = restArmR, armRx = 0.02 * br, foreRz = 0.06, foreRx = 0, handRz = 0;
     let armLz = restArmL, armLx = -0.02 * br, foreLz = -0.06;
     let handRx = 0, lift = 0, liftF = 0;
+    if (st.walking) { armRx += 0.42 * walkPhase; armLx -= 0.42 * walkPhase; foreRz += 0.10 * Math.max(0, walkPhase); foreLz -= 0.10 * Math.max(0, -walkPhase); }
 
     const W0 = 0.55, W1 = 1.15, W2 = 2.35, W3 = 2.85;
     if (waveAge < W3) {
@@ -8249,6 +8264,9 @@ function createRig(bear) {
       B.earR.rotation.z -= 0.22 * sq2;
       B.foreR.rotation.z += 0.20 * sq2;
       B.foreL.rotation.z -= 0.20 * sq2;
+    } else if (st.walking) {
+      var sq3 = 0.022 * Math.abs(walkPhase);
+      bear.group.scale.set(1 + sq3 * 0.6, 1 - sq3, 1 + sq3 * 0.6);
     } else {
       bear.group.scale.set(1, 1, 1);
     }
@@ -8256,8 +8274,10 @@ function createRig(bear) {
     const bl = (st.blink != null) ? st.blink : blinkAmount(t);
     for (const e of eyes) e.group.scale.y = 1 - 0.90 * bl;
 
-    bear.group.rotation.z = st.tilt || 0;
-    bear.group.rotation.y = st.yaw || 0;
+    bear.group.rotation.z = (st.tilt || 0) - (st.walking ? (walkDir || 0) * 0.10 : 0);
+    var targetYaw = (st.yaw || 0) + (st.walking ? (walkDir || 0) * 0.60 : 0);
+    faceYaw += (targetYaw - faceYaw) * 0.18;
+    bear.group.rotation.y = faceYaw;
   }
 
   return { pose, blinkAmount };
@@ -8337,6 +8357,7 @@ function createRig(bear) {
   var tapStart = -99, waveStart = -99;
   var lookX = 0, lookY = 0, tgtX = 0, tgtY = 0, lastPointer = -99, tiltNow = 0;
   var wasWave = false, staticPose = false, motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
+  var prevCx = null, dirNow = 0;
 
   addEventListener('pointermove', function (e) {
     var r = host.getBoundingClientRect();
@@ -8397,6 +8418,8 @@ function createRig(bear) {
 
     var r = host.getBoundingClientRect();
     var cx = r.left + r.width / 2;
+    if (prevCx != null && Math.abs(cx - prevCx) > 0.4) dirNow = cx > prevCx ? 1 : -1;
+    prevCx = cx;
     var tgtTilt = -((cx - innerWidth / 2) / (innerWidth / 2)) * 0.07;
     tiltNow += (tgtTilt - tiltNow) * Math.min(1, dt * 5);
 
@@ -8405,7 +8428,7 @@ function createRig(bear) {
       tapAge: now - tapStart,
       waveAge: now - waveStart < 1.43 ? (now - waveStart)*2 : 99,
       tilt: tiltNow,
-      blink: blink, walking: host.classList.contains('jw-walking')
+      blink: blink, walking: host.classList.contains('jw-walking'), dir: dirNow
     });
     renderer.render(scene, cam);
     window.__zgFrames = (window.__zgFrames || 0) + 1;
@@ -9817,9 +9840,9 @@ function createRig(bear) {
   }
   function draw(){
     if(dragging||popping)return;
-    var p=saved||{x:Math.max(8,vw()-box().w-14),y:Math.max(8,navTop()-box().h-14),dock:null};
-    var wantPeek=(p.dock==='left'||p.dock==='right');
-    setPeek(wantPeek);
+    var p=saved?{x:saved.x,y:saved.y,dock:null}:{x:Math.max(8,vw()-box().w-14),y:Math.max(8,navTop()-box().h-14),dock:null};
+    var wantPeek=false;
+    setPeek(false);
     var z=box(), hh=headH(), d=dockPos(p), peeked=false;
     if(wantPeek){
       var edge=cardEdgeAt(Math.round((p.y||0)+PEEKH/2),p.dock);
@@ -9860,11 +9883,6 @@ function createRig(bear) {
       b.style.removeProperty('clip-path');
       b.style.setProperty('z-index','95','important');   /* الراس فوق الكارت عشان تبان كاملة */
       b.dataset.mode='dock-'+p.dock;
-    } else if(p.dock){
-      if(wantPeek){ b.style.removeProperty('clip-path'); b.style.setProperty('z-index','95','important'); }
-      else if(p.dock==='left'||p.dock==='right') { b.style.setProperty('clip-path','inset(0 0 '+Math.max(0,z.h-hh)+'px 0)','important'); }
-      else { b.style.removeProperty('clip-path'); }
-      b.dataset.mode=(p.dock==='left'||p.dock==='right')?('dock-'+p.dock):'visible';
     } else {
       b.style.removeProperty('clip-path');
       b.dataset.mode='visible';
@@ -9928,14 +9946,10 @@ function createRig(bear) {
     b.style.setProperty('cursor','grab','important');
     if(!dragMoved){draw();return;}
     suppressTap=true;setTimeout(function(){suppressTap=false},350);
-    var c=cur(), z=box(), dock=null, SNAP=56;
-    var ceD=ceEdge();
-    if(c.x<=ceD.l+SNAP) dock='left';
-    else if(c.x+z.w>=ceD.r-SNAP) dock='right';
-    else if(c.y+z.h>=vh()-EDGE) dock='bottom';
+    var c=cur(), z=box(), dock=null;
     if(dock==='left'||dock==='right'){ c.y=Math.min(Math.max(c.y,8),navTop()-headH()-6); }
     else if(dock==='bottom'){ c.x=Math.min(Math.max(c.x,4),vw()-z.w-4); }
-    else { var g=clamp(c.x,c.y); c.x=g.x; c.y=g.y; }
+    else { var g=clamp(c.x,c.y); c.x=g.x; c.y=Math.min(g.y,Math.max(8,navTop()-z.h-6)); }
     save(c.x,c.y,dock);
     lastTouch=Date.now();
     draw();
