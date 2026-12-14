@@ -9692,8 +9692,10 @@ function createRig(bear) {
   if(!old) return;
   var b=old.cloneNode(true);
   // الرسمة على canvas، والنسخ مش بينقل البكسلات: ننقلها بنفسنا
+  // الرسمة على canvas بيتعاد رسمها باستمرار، فبننقل الـ canvas نفسه بدل ما ننسخ بكسلاته
   try{var oc=old.querySelector('canvas'), nc=b.querySelector('canvas');
-    if(oc&&nc){nc.width=oc.width;nc.height=oc.height;nc.getContext('2d').drawImage(oc,0,0);}}catch(e){}
+    if(oc){ if(nc&&nc.parentNode){nc.parentNode.replaceChild(oc,nc);} else {b.appendChild(oc);} }
+  }catch(e){}
   old.parentNode.replaceChild(b,old);
   b.removeAttribute('style');
   b.classList.remove('peek-left','peek-right','dragging','mascot-hidden');
