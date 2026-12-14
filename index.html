@@ -9507,7 +9507,7 @@ function createRig(bear) {
 <style id="jw-peek-css">
 #zaghloolFloat .zg-peek{position:absolute;inset:0;width:100%!important;height:100%!important;display:none;pointer-events:none;object-fit:contain;transform-origin:50% 50%}
 #zaghloolFloat.zg-peeking{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
-#zaghloolFloat.zg-peeking .zg-peek{display:block!important;transform:rotate(9deg)!important}
+#zaghloolFloat.zg-peeking .zg-peek{display:block!important;transform:scaleX(-1) rotate(-9deg)!important}
 #zaghloolFloat.zg-peeking[data-mode="dock-right"] .zg-peek{transform:rotate(-9deg)!important}
 #zaghloolFloat.zg-peeking .zaghlool-character{visibility:hidden!important}
 #zaghloolFloat.zg-peeking::after{content:'';position:absolute;inset:-9px;border-radius:12px}
@@ -9963,7 +9963,6 @@ function createRig(bear) {
     if(!force&&Date.now()-lastTouch<65000)return;
     lastTouch=Date.now();
     var origin=cur(), z=box(), pts=[], i;
-    /* مشي هادي في نفس الشريط اللي هو واقف فيه، ومش فوق زرار ولا لينك */
     var laneY=origin.y, laneCap=laneTop()-z.h;
     if(laneCap>8&&origin.y>laneCap)laneY=laneCap;
     var span=Math.max(70,Math.round(vw()*0.42));
@@ -9984,7 +9983,7 @@ function createRig(bear) {
       x=Math.min(Math.max(x,4),Math.max(4,vw()-z.w-4));
       if(Math.abs(x-origin.x)>34&&!busyAt(x,laneY))pts.push({x:x,y:laneY});
     }
-    if(!pts.length)return;;
+    if(!pts.length)return;
     pts.push(origin); wandering=true;
     function next(){
       if(!wandering)return;
