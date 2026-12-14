@@ -1386,7 +1386,7 @@ body.dark #jwDailyQ .dq-note{color:#8e94b8}
       <div class="field legacy-lesson-field"><label for="end">وقت النهاية</label><input id="end" type="time" required></div>
     </div>
     <div class="field"><label>أيام الدرس وأوقاته (يمكن اختيار أكثر من يوم)</label><div id="lessonDays" class="lesson-days"></div></div>
-    <div id="modalConflict"></div>
+    <div id="modalConflict" role="status" aria-live="polite"></div>
     <div class="modal-actions"><button class="primary" type="submit">حفظ الدرس</button><button class="secondary" type="button" id="cancelModal">إلغاء</button></div>
   </form>
 </div>
@@ -1538,7 +1538,7 @@ function render(){
  let gaps=[];let cursor=8*60;todayList.forEach(x=>{if(mins(x.start)>cursor)gaps.push([cursor,mins(x.start)]);cursor=Math.max(cursor,mins(x.end))});if(cursor<22*60)gaps.push([cursor,22*60]);
  $('freeTimes').innerHTML=gaps.length?gaps.map(([a,b])=>`<div class="list-item"><div><b>${fmt(`${String(Math.floor(a/60)).padStart(2,'0')}:${String(a%60).padStart(2,'0')}`)} – ${fmt(`${String(Math.floor(b/60)).padStart(2,'0')}:${String(b%60).padStart(2,'0')}`)}</b><small>وقت متاح</small></div></div>`).join(''):'<div class="empty">مفيش فترات فاضية واضحة</div>';
  let sorted=[...lessons].sort((a,b)=>a.day-b.day||a.start.localeCompare(b.start));
- $('allLessons').innerHTML=sorted.length?sorted.map(x=>`<div class="list-item"><div><b>${esc(x.subject)} <span style="color:#999;font-weight:normal">· ${DAYS[x.day]}</span></b><small>${fmt(x.start)} – ${fmt(x.end)}${x.teacher?' · '+esc(x.teacher):''}${x.location?' · '+esc(x.location):''}</small></div><div class="actions"><button class="mini" onclick="editLesson('${x.id}')">تعديل</button><button class="mini delete" onclick="deleteLesson('${x.id}')">حذف</button></div></div>`).join(''):'<div class="empty">لسه مفيش دروس مضافة. اضغط «إضافة درس» وابدأ.</div>';
+ $('allLessons').innerHTML=sorted.length?sorted.map(x=>`<div class="list-item"><div><b>${esc(x.subject)} <span class="jw-lesson-weekday">· ${DAYS[x.day]}</span></b><small>${fmt(x.start)} – ${fmt(x.end)}${x.teacher?' · '+esc(x.teacher):''}${x.location?' · '+esc(x.location):''}</small></div><div class="actions"><button class="mini" onclick="editLesson('${x.id}')">تعديل</button><button class="mini delete" onclick="deleteLesson('${x.id}')">حذف</button></div></div>`).join(''):'<div class="empty">لسه مفيش دروس مضافة. اضغط «إضافة درس» وابدأ.</div>';
  let conflicts=[];for(let i=0;i<lessons.length;i++)for(let j=i+1;j<lessons.length;j++)if(overlaps(lessons[i],lessons[j]))conflicts.push([lessons[i],lessons[j]]);
  $('conflictNotice').innerHTML=conflicts.length?`<div class="notice bad">⚠️ عندك ${conflicts.length} تعارض في المواعيد. راجع الدروس المتداخلة.</div>`:'<div class="notice good">✓ مواعيدك مفيهاش تعارض حاليًا.</div>';
  $('studyList').innerHTML=tasks.length?tasks.map(t=>`<div class="list-item"><label style="display:flex;align-items:center;gap:10px;flex:1"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')" style="width:18px;height:18px;accent-color:#7564dc"><span><b style="${t.done?'text-decoration:line-through;color:#999':''}">${esc(t.title)}</b><small>${esc(t.subject||'مهمة مذاكرة')}</small></span></label><button class="mini delete" onclick="deleteTask('${t.id}')">حذف</button></div>`).join(''):'<div class="empty">مفيش مهام لسه. اكتب أول مهمة مذاكرة ليك.</div>';
@@ -10380,5 +10380,64 @@ function createRig(bear) {
   window.jadwalyAchievements={open:open,list:function(){return LIST.map(function(a){return a.id})},earned:function(){return earned()}};
 })();
 </script>
+<style id="jw-theme-accessibility">
+/* Keep the weekly heading divider, but remove the spacer before Saturday. */
+#home .panel-head:has(+ #weekGrid){margin-bottom:0!important;padding-bottom:10px!important}
+#weekGrid .day-none{color:var(--muted)}
+#weekGrid .day.today .day-name{color:#3d2ca8!important}
+body.dark #weekGrid .day.today .day-name{color:#c9bcff!important}
+:root{--muted:#5e6382}
+body.dark{--muted:#adb3d0;color-scheme:dark}
+#todayDate{color:var(--muted)!important}
+.mobile-nav button:not(.active){color:var(--muted)!important}
+.mobile-nav button.active{color:#4b36a1!important}
+body.dark .mobile-nav button.active{color:#ddceff!important}
+#allLessons .jw-lesson-weekday{color:var(--muted);font-weight:normal}
+#lessonModal .lesson-day-row{color:var(--text);background:var(--surface-2)}
+#lessonModal .lesson-day-row label{color:var(--text)!important}
+#lessonModal .lesson-day-row input[type=time]{color-scheme:light}
+body.dark #lessonModal .lesson-day-row input[type=time]{color-scheme:dark}
+#lessonModal input[type=time]:disabled,#jwCardsStart:disabled,#jwLadder .jw-lad-opt:disabled{opacity:1!important;color:#555d7b!important;background:#efeff7!important;cursor:default}
+body.dark #lessonModal input[type=time]:disabled,body.dark #jwCardsStart:disabled,body.dark #jwLadder .jw-lad-opt:disabled{color:#b6bbd8!important;background:#252a46!important}
+#lessonModal input[type=time]:disabled{-webkit-text-fill-color:currentColor}
+#lessonModal input::placeholder,#jwAcctSheet input::placeholder{color:#59607d!important;opacity:1!important}
+body.dark #lessonModal input::placeholder,body.dark #jwAcctSheet input::placeholder{color:#b4b9d6!important}
+#lessonModal #modalConflict .notice.bad{color:#9d273e!important;background:#fff0f2!important}
+body.dark #lessonModal #modalConflict .notice.bad{color:#ffc2cc!important;background:#43232e!important}
+body.dark #home .panel-head button.secondary{background:#2c274e!important;color:#e2d5ff!important}
+#achievementsGrid .achievement.locked,#jwAchBox .jw-ach-row.off,#jwAchBox .jw-ach-row small,#jwAchBox .jw-ach-count{opacity:1!important}
+#jwAchBox .jw-ach-row.off{background:var(--surface-2)}
+#jwAchBox .jw-ach-row small,#jwAchBox .jw-ach-count{color:var(--muted)!important}
+.calendar-day.other{opacity:1!important}
+.calendar-day.other strong{color:var(--muted)!important}
+.jw-pr-row.sunrise{opacity:1!important}
+body.dark .jw-pr-badge{color:#08263a!important}
+body.dark #enableNotifications{background:#5141b6!important;color:#fff!important}
+body.dark #testNotification,body.dark .jw-adv summary{color:#d8caff!important}
+#jwAcctSheet .jw-acct-note{color:#59607d!important}
+#jwAcctSheet .jw-eye{color:#59607d!important}
+body.dark #jwAcctSheet :is(.jw-acct-link,.jw-acct-legacy summary,.jw-eye,.jw-acct-note,.jw-acct-state){color:#bfc3e3!important}
+body.dark #jwAcctSheet .jw-acct-link.danger{color:#ffabb9!important}
+body.dark #jwAcctSheet .jw-acct-secondary{background:#2c2a52!important;color:#e2d6ff!important}
+body.dark #jwAcctSheet .jw-acct-switch button{color:#d4cff8!important}
+body.dark #jwAcctSheet .jw-acct-switch button.sel{background:#3a3f66!important;color:#fff!important}
+#printStudioPage .thumb-paper{color-scheme:light}
+#printStudioPage .thumb-paper .mini-ribbon{background:color-mix(in srgb,var(--ta),#10152c 54%);color:#fff!important}
+body.dark #printStudioPage .thumb-paper :is(b,strong,small){color:var(--ti,#141936)!important}
+/* Explicit pairs for controls whose older styles override one side of the pair. */
+.mobile-nav button:not(.active){background:transparent!important;color:#5e6382!important}
+body.dark .mobile-nav button:not(.active){color:#b6bbd8!important}
+body.dark .mobile-nav button.active{color:#ddceff!important}
+body.dark #jwAchMore,body.dark #addLessonWeek,body.dark #jwLegacyImportBtn{background:#2c274e!important;color:#e2d5ff!important}
+body.dark #jwModeSignup:not(.sel),body.dark #jwModeLogin:not(.sel){color:#d4cff8!important}
+body.dark #jwPrList .jw-pr-badge{background:#8fd0e8!important;color:#08263a!important}
+#lessonModal .day-check{display:flex;align-items:center;gap:9px;min-height:32px;cursor:pointer}
+#lessonModal .day-check input[type=checkbox]{inline-size:22px!important;block-size:22px!important;min-inline-size:22px!important;min-block-size:22px!important;flex:none;margin:0!important;padding:0!important;accent-color:#5b45d1}
+/* Modal stays above the mobile header and the floating mascot. */
+#lessonModal.modal-backdrop{z-index:180!important}
+body:has(#lessonModal.show) #zaghloolFloat{visibility:hidden!important;pointer-events:none!important}
+html body #zaghloolDock,html body.dark #zaghloolDock{height:0!important;min-height:0!important;background:transparent!important;border:0!important;box-shadow:none!important;pointer-events:none!important}
+body main .global-search input::placeholder,#globalSearch::placeholder{color:var(--muted)!important;opacity:1!important}
+</style>
 </body>
 </html>
