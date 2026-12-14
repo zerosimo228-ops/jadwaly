@@ -481,9 +481,9 @@ body.dark .paper-preview:not(.jw-custom),body.dark .paper-preview:not(.jw-custom
 </style>
 <style>#zaghloolFloat,#zaghloolFloat.peek-left,#zaghloolFloat.peek-right,#zaghloolFloat.dragging,#zaghloolFloat.mascot-hidden{transform:none!important}</style>
 <style>
-#zaghloolDock{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));height:68px;background:var(--bg,#f6f6fb);border-top:1px solid var(--line,#e9e9f4);box-shadow:0 -8px 18px rgba(26,30,57,.05);z-index:29;pointer-events:none}
+#zaghloolDock{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));height:0;background:none;border:0;box-shadow:none;z-index:29;pointer-events:none}
 @media(min-width:651px){#zaghloolDock{display:none}}
-@media(max-width:650px){.tab{padding-bottom:172px!important}#zaghloolFloat{z-index:31}}
+@media(max-width:650px){.tab{padding-bottom:104px!important}#zaghloolFloat{z-index:31}}
 .planner-fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:13.5px;color:var(--dp-ink,#1a1e39);padding:12px 14px;border:1px solid #e6e4f5;border-radius:12px;background:#faf9ff}
 .planner-fold>summary::-webkit-details-marker{display:none}
 .planner-fold>summary::after{content:"▾";font-size:12px;color:#7564dc;transition:transform .2s}
@@ -611,7 +611,7 @@ body.dark .panel:not(.jw-custom *),body.dark .stat:not(.jw-custom *),body.dark .
 </style>
 <style id="jw2-dedupe">
 
-body.jw-on-home #zaghloolFloat,body.jw-on-home #zaghloolDock{display:none!important}
+/* mascot stays visible on every tab (see jw-fix2) */
 
 </style>
 <style id="jw2-polish">
@@ -1532,7 +1532,7 @@ function render(){
  $('weekGrid').innerHTML=DAYS.map((d,i)=>{let ls=lessons.filter(x=>x.day===i).sort((a,b)=>a.start.localeCompare(b.start));return `<div class="day ${i===today?'today':''}"><div class="day-name">${d}${i===today?' •':''}</div><div class="day-lessons">${ls.length?ls.map(lessonCard).join(''):'<span class="day-none" aria-label="مفيش دروس">—</span>'}</div></div>`}).join('');
  $('todayLessons').innerHTML=todayList.length?todayList.map(x=>`<div class="list-item"><div><b>${esc(x.subject)}</b><small>${fmt(x.start)} – ${fmt(x.end)}${x.teacher?' · '+esc(x.teacher):''}</small></div></div>`).join(''):'<div class="empty">مفيش دروس النهارده. يوم مناسب لترتيب مذاكرتك!</div>';
  let gaps=[];let cursor=8*60;todayList.forEach(x=>{if(mins(x.start)>cursor)gaps.push([cursor,mins(x.start)]);cursor=Math.max(cursor,mins(x.end))});if(cursor<22*60)gaps.push([cursor,22*60]);
- $('freeTimes').innerHTML=gaps.length?gaps.map(([a,b])=>`<div class="list-item"><div><b>${fmt(`${String(Math.floor(a/60)).padStart(2,'0')}:${String(a%60).padStart(2,'0')}`)} – ${fmt(`${String(Math.floor(b/60)).padStart(2,'0')}:${String(b%60).padStart(2,'0')}`)}</b><small>وقت متاح</small></div><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#8b7bf0;flex:0 0 14px" aria-hidden="true"><path d="M12 4.2l1.7 4.1 4.1 1.7-4.1 1.7L12 15.8l-1.7-4.1L6.2 10l4.1-1.7z"/></svg></div>`).join(''):'<div class="empty">مفيش فترات فاضية واضحة</div>';
+ $('freeTimes').innerHTML=gaps.length?gaps.map(([a,b])=>`<div class="list-item"><div><b>${fmt(`${String(Math.floor(a/60)).padStart(2,'0')}:${String(a%60).padStart(2,'0')}`)} – ${fmt(`${String(Math.floor(b/60)).padStart(2,'0')}:${String(b%60).padStart(2,'0')}`)}</b><small>وقت متاح</small></div></div>`).join(''):'<div class="empty">مفيش فترات فاضية واضحة</div>';
  let sorted=[...lessons].sort((a,b)=>a.day-b.day||a.start.localeCompare(b.start));
  $('allLessons').innerHTML=sorted.length?sorted.map(x=>`<div class="list-item"><div><b>${esc(x.subject)} <span style="color:#999;font-weight:normal">· ${DAYS[x.day]}</span></b><small>${fmt(x.start)} – ${fmt(x.end)}${x.teacher?' · '+esc(x.teacher):''}${x.location?' · '+esc(x.location):''}</small></div><div class="actions"><button class="mini" onclick="editLesson('${x.id}')">تعديل</button><button class="mini delete" onclick="deleteLesson('${x.id}')">حذف</button></div></div>`).join(''):'<div class="empty">لسه مفيش دروس مضافة. اضغط «إضافة درس» وابدأ.</div>';
  let conflicts=[];for(let i=0;i<lessons.length;i++)for(let j=i+1;j<lessons.length;j++)if(overlaps(lessons[i],lessons[j]))conflicts.push([lessons[i],lessons[j]]);
@@ -9651,5 +9651,186 @@ function createRig(bear) {
 })();
 </script>
 
+
+<style id="jw-fix2-css">
+@media(max-width:650px){.top-actions #topThemeToggle{display:none!important}}
+#jwHeaderTheme{font-size:0}
+#jwHeaderTheme svg{width:20px;height:20px;display:block}
+</style>
+<script id="jw-fix2-js">
+(function(){
+  'use strict';
+  var MOON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  var SUN='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>';
+  function place(){
+    var bar=document.querySelector('.jw3-top');
+    if(!bar||document.getElementById('jwHeaderTheme')) return;
+    var b=document.createElement('button');
+    b.type='button'; b.id='jwHeaderTheme'; b.className='jw3-icon';
+    b.setAttribute('aria-label','تغيير المظهر');
+    b.innerHTML=MOON;
+    b.onclick=function(){var t=document.getElementById('topThemeToggle'); if(t) t.click();};
+    bar.appendChild(b);
+    sync();
+  }
+  function sync(){
+    var b=document.getElementById('jwHeaderTheme'); if(!b) return;
+    var dark=document.body.classList.contains('dark');
+    b.innerHTML=dark?SUN:MOON;
+  }
+  place(); setTimeout(place,500); setTimeout(place,1500); setTimeout(sync,2500);
+  document.addEventListener('click',function(){setTimeout(sync,60)},true);
+})();
+</script>
+<script id="jw-mascot-ctl">
+/* زغلول: سحب حر في الاتجاهين، المكان اللي المستخدم بيسيبه هو اللي بيتحفظ،
+   وكل شوية بيدب دب صغيرة حوالي مكانه وبيرجع لنفس النقطة. */
+(function(){
+  'use strict';
+  var POS='jadwaly_zaghlool_pos2', IDLE=(window.__zgIdle||30000), RANGE=80;
+  var old=document.getElementById('zaghloolFloat');
+  if(!old) return;
+  var b=old.cloneNode(true);
+  old.parentNode.replaceChild(b,old);
+  b.removeAttribute('style');
+  b.classList.remove('peek-left','peek-right','dragging','mascot-hidden');
+  b.style.setProperty('position','fixed','important');
+  b.style.setProperty('right','auto','important');
+  b.style.setProperty('transition','left .9s ease, top .9s ease','important');
+  b.style.setProperty('touch-action','none','important');
+  b.style.setProperty('display','block','important');
+  b.style.setProperty('z-index','31','important');
+
+  var saved=null;
+  try{ var s=JSON.parse(localStorage.getItem(POS)||'null'); if(s&&typeof s.x==='number') saved=s; }catch(e){}
+
+  function vw(){return document.documentElement.clientWidth||innerWidth}
+  function vh(){return window.innerHeight||document.documentElement.clientHeight}
+  function size(){var r=b.getBoundingClientRect();return {w:r.width||52,h:r.height||72}}
+  function navTop(){
+    var n=document.querySelector('.mobile-nav');
+    var t=n?n.getBoundingClientRect().top:vh();
+    return Math.min(t||vh(), vh());
+  }
+  function bounds(){
+    var z=size();
+    return {minX:6,maxX:Math.max(6,vw()-z.w-6),minY:8,maxY:Math.max(8,navTop()-z.h-10)};
+  }
+  function clamp(x,y){
+    var g=bounds();
+    return {x:Math.min(Math.max(x,g.minX),g.maxX), y:Math.min(Math.max(y,g.minY),g.maxY)};
+  }
+  function put(x,y,animate){
+    b.style.setProperty('transition',animate?'left .9s ease, top .9s ease':'none','important');
+    b.style.setProperty('left',Math.round(x)+'px','important');
+    b.style.setProperty('top',Math.round(y)+'px','important');
+  }
+  function current(){
+    var r=b.getBoundingClientRect();
+    return {x:r.left,y:r.top};
+  }
+  function clearOfControls(x,y){
+    var z=size();
+    for(var i=0;i<8;i++){
+      var el=document.elementFromPoint(Math.round(x+z.w/2),Math.round(y+z.h/2));
+      if(!el||el===b||b.contains(el)) return {x:x,y:y};
+      var hit=el.closest&&el.closest('button,a,input,select,textarea,[role=button]');
+      if(!hit||hit===b) return {x:x,y:y};
+      y-=14;
+      if(y<bounds().minY) break;
+    }
+    return {x:x,y:y};
+  }
+  function save(x,y){ saved={x:x,y:y}; try{localStorage.setItem(POS,JSON.stringify(saved))}catch(e){} }
+  function restore(){
+    var p=saved||{x:vw()-size().w-12, y:navTop()-size().h-14};
+    var c=clamp(p.x,p.y);
+    if(!saved) saved={x:c.x,y:c.y};
+    put(c.x,c.y,false);
+  }
+
+  var lastTouch=Date.now(), dragging=false, wanderTimer=null, wandering=false;
+  function touched(){ lastTouch=Date.now(); if(wandering) stopWander(); }
+
+  // drag
+  var start=null;
+  b.addEventListener('pointerdown',function(e){
+    touched();
+    dragging=true;
+    var c=current();
+    start={px:e.clientX,py:e.clientY,x:c.x,y:c.y};
+    b.style.setProperty('transition','none','important');
+    try{b.setPointerCapture(e.pointerId)}catch(err){}
+    e.preventDefault();
+  },{passive:false});
+  b.addEventListener('pointermove',function(e){
+    if(!dragging||!start) return;
+    var nx=start.x+(e.clientX-start.px), ny=start.y+(e.clientY-start.py);
+    var c=clamp(nx,ny);
+    put(c.x,c.y,false);
+    lastTouch=Date.now();
+  });
+  function drop(e){
+    if(!dragging) return;
+    dragging=false; start=null;
+    var c=current();
+    var clear=clearOfControls(c.x,c.y);
+    clear=clamp(clear.x,clear.y);
+    put(clear.x,clear.y,true);
+    save(clear.x,clear.y);
+    lastTouch=Date.now();
+  }
+  b.addEventListener('pointerup',drop);
+  b.addEventListener('pointercancel',drop);
+  b.addEventListener('click',function(e){ e.stopPropagation(); },true);
+
+  // idle wander: small shuffles around the saved spot, always returning
+  function stopWander(){
+    if(!wandering) return;
+    wandering=false;
+    if(wanderTimer){clearTimeout(wanderTimer);wanderTimer=null}
+    var p=saved||current();
+    var c=clamp(p.x,p.y);
+    put(c.x,c.y,true);
+  }
+  function wander(force){
+    if(dragging||wandering) return;
+    if(!force && Date.now()-lastTouch<IDLE) return;
+    if(!saved) return;
+    wandering=true;
+    var steps=[], i;
+    for(i=0;i<3;i++){
+      var dx=(Math.random()*2-1)*RANGE, dy=(Math.random()*2-1)*RANGE*0.6;
+      var c=clamp(saved.x+dx, saved.y+dy);
+      var clear=clearOfControls(c.x,c.y);
+      steps.push(clamp(clear.x,clear.y));
+    }
+    window.__zgW={steps:steps.map(function(p){return [Math.round(p.x),Math.round(p.y)]}),saved:[Math.round(saved.x),Math.round(saved.y)]};
+    var k=0;
+    function step(){
+      if(!wandering) return;
+      if(k>=steps.length){ wandering=false; var p=clamp(saved.x,saved.y); put(p.x,p.y,true); return; }
+      var t=steps[k++];
+      put(t.x,t.y,true);
+      wanderTimer=setTimeout(step,1500);
+    }
+    step();
+  }
+  setInterval(function(){
+    if(dragging||wandering) return;
+    if(Date.now()-lastTouch>=IDLE) wander();
+  },1000);
+
+  ['pointerdown','keydown','touchstart'].forEach(function(ev){
+    window.addEventListener(ev,touched,{passive:true,capture:true});
+  });
+  window.addEventListener('resize',function(){ var c=current(); var g=clamp(c.x,c.y); put(g.x,g.y,false); });
+
+  restore();
+  setTimeout(restore,300);
+  setTimeout(restore,1200);
+  window.jadwalyMascot={save:save,pos:function(){return current()},wander:wander,reset:function(){try{localStorage.removeItem(POS)}catch(e){}saved=null;restore()}};
+})();
+</script>
 </body>
 </html>
