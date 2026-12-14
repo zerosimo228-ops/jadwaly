@@ -4,6 +4,7 @@ name: Update Jadwaly Plus and Build APK
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - 'Jadwaly_Plus_1.3.2_Reviewed.zip'
       - 'Jadwaly_Plus_Update_1.3.2.zip'
