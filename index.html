@@ -10781,5 +10781,29 @@ html.jw-welcome #jwUpdateNotice,body:has(.modal-backdrop.show,#jwAchBack.show) #
     if(document.body.classList.contains("auth-open") && !vis(sheet) && !vis(panel)) document.body.classList.remove("auth-open");
   }catch(e){}},1500);
 }catch(e){}})();</script>
+<script id="zg-canvas-guard">(function(){try{
+  var b=document.getElementById("zaghloolFloat"); if(!b) return;
+  var cv=b.querySelector("canvas.zaghlool-character"); if(!cv) return;
+  var img=null, snap=null;
+  function ensureImg(){ if(img) return img; img=document.createElement("img"); img.className="zg-fallback"; img.alt="";
+    img.setAttribute("aria-hidden","true");
+    img.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none;pointer-events:none;z-index:1";
+    b.appendChild(img); return img; }
+  function takeSnap(){ try{ if(snap) return; var u=cv.toDataURL("image/png"); if(u&&u.length>3000) snap=u; }catch(e){} }
+  function showFallback(on){ if(on&&!snap) takeSnap(); var i=ensureImg(); if(on&&!snap) return;
+    if(on){ if(i.src!==snap) i.src=snap; i.style.display="block"; cv.style.visibility="hidden"; }
+    else { i.style.display="none"; cv.style.visibility=""; } }
+  cv.addEventListener("webglcontextlost",function(e){ try{e.preventDefault()}catch(x){} showFallback(true); },false);
+  cv.addEventListener("webglcontextrestored",function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ showFallback(false); }); }); },false);
+  setTimeout(takeSnap,2500); setTimeout(takeSnap,6000);
+  setInterval(function(){ try{
+    if(document.hidden) return;
+    var gl=null; try{ gl=cv.getContext("webgl2")||cv.getContext("webgl")||cv.getContext("experimental-webgl"); }catch(e){}
+    var lost=!!(gl&&gl.isContextLost&&gl.isContextLost());
+    var r=cv.getBoundingClientRect(), st=getComputedStyle(cv);
+    var broken=lost||r.width<8||r.height<8||st.display==="none"||st.visibility==="hidden";
+    if(broken) showFallback(true); else if(img&&img.style.display!=="none") showFallback(false);
+  }catch(e){} },400);
+}catch(e){}})();</script>
 </body>
 </html>
