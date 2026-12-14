@@ -9925,6 +9925,7 @@ function createRig(bear) {
       pi.style.setProperty('left',pl+'px','important');
       pi.style.setProperty('top','0px','important');
       pi.style.setProperty('transform',(side==='left'?'scaleX(-1) rotate(-9deg)':'rotate(-9deg)'),'important');
+      if(side==='right'){pi.style.setProperty('position','fixed','important');pi.style.setProperty('left','auto','important');pi.style.setProperty('right','4px','important');pi.style.setProperty('top',Math.round(b.getBoundingClientRect().top)+'px','important');}
     }
     b.dataset.tuck=tt.toFixed(2);
     put(c.x,c.y,false); lastTouch=Date.now();
@@ -9934,7 +9935,7 @@ function createRig(bear) {
     dragging=false; start=null;
     b.style.removeProperty('clip-path');
     (function(){var cv=b.querySelector('canvas.zaghlool-character');if(cv){cv.style.removeProperty('clip-path');cv.style.translate=''}})();
-    (function(){var pi=b.querySelector('.zg-peek');if(pi){['width','height','left','top','transform','display'].forEach(function(k){pi.style.removeProperty(k)})}})();
+    (function(){var pi=b.querySelector('.zg-peek');if(pi){['width','height','left','right','top','transform','display','position'].forEach(function(k){pi.style.removeProperty(k)})}})();
     b.style.setProperty('cursor','grab','important');
     if(!dragMoved){draw();return;}
     suppressTap=true;setTimeout(function(){suppressTap=false},350);
