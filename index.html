@@ -9714,7 +9714,7 @@ function createRig(bear) {
     speech.style.left=x+'px'; speech.style.top=y+'px';
   }
   var TIPS={tap:['أهلًا! نبدأ خطوة صغيرة؟','خد نفسك وابدأ بأسهل حاجة.','قسم المهمة وابدأ بواحدة.','أنا معاك، يلا نبدأ.'],right:['برافو! كمّل كده.','إجابة صح، عاش.','تمام كده، خطوة كمان.','صح عليك، كمّل.'],wrong:['معلش، جرّب تاني بهدوء.','مش مشكلة، اقرا السؤال تاني.','قربت، فكّر شوية.'],wander:['تعالى نراجع سؤالين ونرجع.','فاضل شوية مذاكرة، نبدأ؟','نفتكر اللي ذاكرناه؟','أنا رايح أجيب حاجة وأرجع.'],peek:['أنا هنا لو احتجتني.','نده عليّ لما تحتاج.','موجود على الطرف لو حبيت.','اسحبني لو عايزني في النص.','قاعد على الحرف ومستنيك.','تحت أمرك على الطرف.'],celebrate:['خلّصت السلسلة، عاش!','إنجاز جديد، كمّل.','عاش! سلسلتك بتكبر.'],drag:['سحبتني؟ تمام، أنا هنا.','حطّيتني في مكان جديد.','ماشي، هقف هنا.'],question:['خد وقتك وفكّر.','اقرا السؤال مرتين قبل ما تجاوب.','ركّز، أنا معاك.'],finish:['خلصت! ارتاح شوية.','شغل حلو النهاردة.','خلّصت، راجع بكرة.'],streak:['سلسلتك بتكبر، كمّل!','يوم ورا يوم، عاش.','متسيبهاش توقف.']};
-  doc.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest) return;
+  document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest) return;
     if(t.closest('#startSession,.start-session,#openQuiz,.quiz-start,.planner-empty button')) setTimeout(function(){ try{say('question');}catch(err){} },140);
     else if(t.closest('#endSession,.end-session,#finishSession,.session-end')) setTimeout(function(){ try{say('finish');}catch(err){} },140);
   },true);
