@@ -9980,6 +9980,7 @@ function createRig(bear) {
     lastTouch=Date.now();
     var origin=cur(), z=box(), pts=[], i;
     var laneY=origin.y;
+    var EDGEKEEP=Math.min(Math.round(vw()*0.22),96);
     var span=Math.max(70,Math.round(vw()*0.42));
     var dir=Math.random()<0.5?-1:1;
     function busyAt(x,y){
@@ -9998,7 +9999,7 @@ function createRig(bear) {
       var dd=(d2===0)?dir:-dir;
       for(i=1;i<=3;i++){
         var x=Math.round(origin.x+dd*span*(i/3));
-        x=Math.min(Math.max(x,4),Math.max(4,vw()-z.w-4));
+        x=Math.min(Math.max(x,EDGEKEEP),Math.max(EDGEKEEP,vw()-z.w-EDGEKEEP));
         if(Math.abs(x-origin.x)>34)cands.push(x);
       }
     }
