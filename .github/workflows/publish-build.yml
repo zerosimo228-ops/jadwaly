@@ -9,12 +9,12 @@ jobs:
         with:
           ref: main
       - name: download
-        run: curl -fsSL -o index.html "https://github.com/zerosimo228-ops/jadwaly/releases/download/build-2026-12-14j/index-dock-v1.html" && ls -l index.html
+        run: curl -fsSL -o index-scratch.html "https://github.com/zerosimo228-ops/jadwaly/releases/download/build-2026-12-14j/index-dock-v1.html" && ls -l index-scratch.html
       - name: patch
         run: |
           python3 - <<'PY'
           import base64
-          p = 'index.html'
+          p = 'index-scratch.html'
           s = open(p).read()
           o0 = base64.b64decode('dmFyIG9yaWdpbj1jdXIoKSwgej1ib3goKSwgcHRzPVtdLCBpOwogICAgZm9yKGk9MDtpPDM7aSsrKXsKICAgICAgdmFyIHg9TWF0aC5yb3VuZChvcmlnaW4ueCsoTWF0aC5yYW5kb20oKS0uNSkqMTEwKTsKICAgICAgeD1NYXRoLm1pbihNYXRoLm1heCh4LDQpLE1hdGgubWF4KDQsdncoKS16LnctNCkpOwogICAgICBpZihNYXRoLmFicyh4LW9yaWdpbi54KT4yNilwdHMucHVzaCh7eDp4LHk6b3JpZ2luLnl9KTsKICAgIH0KICAgIGlmKCFwdHMubGVuZ3RoKXJldHVybjs=').decode()
           n0 = base64.b64decode('dmFyIG9yaWdpbj1jdXIoKSwgej1ib3goKSwgcHRzPVtdLCBpOwogICAgdmFyIGxhbmVZPW9yaWdpbi55LCBsYW5lQ2FwPWxhbmVUb3AoKS16Lmg7CiAgICBpZihsYW5lQ2FwPjgmJm9yaWdpbi55PmxhbmVDYXApbGFuZVk9bGFuZUNhcDsKICAgIHZhciBzcGFuPU1hdGgubWF4KDcwLE1hdGgucm91bmQodncoKSowLjQyKSk7CiAgICB2YXIgZGlyPU1hdGgucmFuZG9tKCk8MC41Py0xOjE7CiAgICBmdW5jdGlvbiBidXN5QXQoeCx5KXsKICAgICAgdHJ5ewogICAgICAgIHZhciBlbD1kb2N1bWVudC5lbGVtZW50RnJvbVBvaW50KE1hdGgubWluKHZ3KCktMixNYXRoLm1heCgyLHgrei53LzIpKSxNYXRoLm1pbih2aCgpLTIsTWF0aC5tYXgoMix5K3ouaC02KSkpOwogICAgICAgIGZvcih2YXIgbj0wO248NCYmZWw7bisrKXsKICAgICAgICAgIGlmKC9eKEF8QlVUVE9OfElOUFVUfFNFTEVDVHxURVhUQVJFQSkkLy50ZXN0KGVsLnRhZ05hbWUpKXJldHVybiB0cnVlOwogICAgICAgICAgaWYoZWwuZ2V0QXR0cmlidXRlJiZlbC5nZXRBdHRyaWJ1dGUoInJvbGUiKT09PSJidXR0b24iKXJldHVybiB0cnVlOwogICAgICAgICAgZWw9ZWwucGFyZW50RWxlbWVudDsKICAgICAgICB9CiAgICAgIH1jYXRjaChlKXt9CiAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KICAgIGZvcihpPTE7aTw9MztpKyspewogICAgICB2YXIgeD1NYXRoLnJvdW5kKG9yaWdpbi54K2RpcipzcGFuKihpLzMpKTsKICAgICAgeD1NYXRoLm1pbihNYXRoLm1heCh4LDQpLE1hdGgubWF4KDQsdncoKS16LnctNCkpOwogICAgICBpZihNYXRoLmFicyh4LW9yaWdpbi54KT4zNCYmIWJ1c3lBdCh4LGxhbmVZKSlwdHMucHVzaCh7eDp4LHk6bGFuZVl9KTsKICAgIH0KICAgIGlmKCFwdHMubGVuZ3RoKXJldHVybjs=').decode()
@@ -36,14 +36,21 @@ jobs:
           n4 = base64.b64decode('ICAgICAgICBkLng9TWF0aC5taW4oTWF0aC5tYXgoZC54LElOU0VUKSxNYXRoLm1heChJTlNFVCx2dygpLVBFRUtXLUlOU0VUKSk7CiAgICAgICAgZC54PShwLmRvY2s9PT0nbGVmdCcpPyhkLngtTWF0aC5yb3VuZChQRUVLVyowLjI4KSk6KGQueCtNYXRoLnJvdW5kKFBFRUtXKjAuMjgpKTs=').decode()
           assert s.count(o4) == 1, 'anchor 4 not found'
           s = s.replace(o4, n4)
+          o5 = base64.b64decode('ICAgIHZhciBjPWNsYW1wKHN0YXJ0LngrKGUuY2xpZW50WC1zdGFydC5weCksIHN0YXJ0LnkrKGUuY2xpZW50WS1zdGFydC5weSkpOwogICAgcHV0KGMueCxjLnksZmFsc2UpOyBsYXN0VG91Y2g9RGF0ZS5ub3coKTs=').decode()
+          n5 = base64.b64decode('ICAgIHZhciByYXdYPXN0YXJ0LngrKGUuY2xpZW50WC1zdGFydC5weCksIHJhd1k9c3RhcnQueSsoZS5jbGllbnRZLXN0YXJ0LnB5KTsKICAgIHZhciBjPWNsYW1wKHJhd1gscmF3WSksIGJ3PWJveCgpLncsIGJoPWJveCgpLmg7CiAgICB2YXIgb3Zlcj1NYXRoLm1heChNYXRoLm1heCgwLC1yYXdYKSxNYXRoLm1heCgwLHJhd1gtKHZ3KCktYncpKSk7CiAgICB2YXIgdHQ9TWF0aC5taW4oMSxvdmVyL01hdGgubWF4KDI0LGJ3KjAuNSkpOwogICAgdmFyIGhoMj1NYXRoLm1heCgzMCxNYXRoLnJvdW5kKGJoKkhFQUQpKTsKICAgIHZhciBjbGlwTm93PU1hdGgucm91bmQodHQqTWF0aC5tYXgoMCxiaC1oaDIpKTsKICAgIGIuc3R5bGUuc2V0UHJvcGVydHkoJ2NsaXAtcGF0aCcsY2xpcE5vdz4wPygnaW5zZXQoMCAwICcrY2xpcE5vdysncHggMCknKTonbm9uZScsJ2ltcG9ydGFudCcpOwogICAgYi5kYXRhc2V0LnR1Y2s9dHQudG9GaXhlZCgyKTsKICAgIHB1dChjLngsYy55LGZhbHNlKTsgbGFzdFRvdWNoPURhdGUubm93KCk7').decode()
+          assert s.count(o5) == 1, 'anchor 5 not found'
+          s = s.replace(o5, n5)
+          o6 = base64.b64decode('ICAgIGRyYWdnaW5nPWZhbHNlOyBzdGFydD1udWxsOwogICAgYi5zdHlsZS5zZXRQcm9wZXJ0eSgnY3Vyc29yJywnZ3JhYicsJ2ltcG9ydGFudCcpOw==').decode()
+          n6 = base64.b64decode('ICAgIGRyYWdnaW5nPWZhbHNlOyBzdGFydD1udWxsOwogICAgYi5zdHlsZS5yZW1vdmVQcm9wZXJ0eSgnY2xpcC1wYXRoJyk7CiAgICBiLnN0eWxlLnNldFByb3BlcnR5KCdjdXJzb3InLCdncmFiJywnaW1wb3J0YW50Jyk7').decode()
+          assert s.count(o6) == 1, 'anchor 6 not found'
+          s = s.replace(o6, n6)
           open(p, 'w').write(s)
           PY
-          sha256sum index.html
-          md5sum index.html
+          sha256sum index-scratch.html
       - name: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- index.html
-          git commit -m "Publish index.html: full body by default, mirrored head at the left edge, wander along his lane"
+          git add -- index-scratch.html
+          git commit -m "Scratch: progressive pull-out behind the page edge"
           git push origin HEAD:main
