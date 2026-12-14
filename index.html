@@ -10565,16 +10565,33 @@ html.jw-welcome #jwUpdateNotice,body:has(.modal-backdrop.show,#jwAchBack.show) #
     try{ if(typeof openTab==='function')openTab('download'); }catch(e){}
     setTimeout(function(){ try{box&&box.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){} },60);
   }
+  /* الإشعار مش بيبدأ عدّاده غير لما يبان فعلاً على الشاشة: لو شاشة الترحيب أو الدخول
+     لسه مفتوحة بنستنى، وبنعلّمه "اتشاف" في اللحظة اللي يظهر فيها مش وقت إنشائه. */
+  function noticeBlocked(){
+    if(document.documentElement.classList.contains('jw-welcome')) return true;
+    if(document.querySelector('.modal-backdrop.show,#jwAchBack.show')) return true;
+    return false;
+  }
+  function armNotice(){
+    if(!notice||hiddenByUser) return;
+    var k=known(); if(!k) return;
+    if(noticeBlocked()){ clearTimeout(noticeTimer); noticeTimer=setTimeout(armNotice,600); return; }
+    notice.classList.add('on');
+    if(notice.offsetHeight<4){            /* لسه متغطّي بحاجة: استنى شوية كمان */
+      notice.classList.remove('on');
+      clearTimeout(noticeTimer); noticeTimer=setTimeout(armNotice,600); return;
+    }
+    write(SEEN,{code:k.code,at:Date.now()});
+    clearTimeout(noticeTimer); noticeTimer=setTimeout(function(){hideNotice();},SHOW_MS);
+  }
   function maybeNotice(){
     var run=runningCode(), k=known();
     if(!run||!k||k.code<=run||hiddenByUser||dismissedFor(k.code))return;
     var seen=read(SEEN); if(seen&&seen.code===k.code)return;
-    write(SEEN,{code:k.code,at:Date.now()});
     if(!notice){notice=buildNotice();document.body.appendChild(notice);}
     var small=notice.querySelector('small');
     if(small)small.textContent='الإصدار '+k.version+' جاهز · اضغط تشوف التفاصيل';
-    requestAnimationFrame(function(){notice.classList.add('on')});
-    clearTimeout(noticeTimer); noticeTimer=setTimeout(function(){hideNotice();},SHOW_MS);
+    armNotice();
   }
   /* نسخة الاستضافة المطلقة الأول: في التطبيق الملف المحلي مش موجود (localhost / file://) */
   var VJSON='https://zerosimo228-ops.github.io/jadwaly/version.json';
