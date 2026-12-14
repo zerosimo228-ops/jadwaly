@@ -10029,7 +10029,7 @@ function createRig(bear) {
     draw();
   }
   function wander(force){
-    if(RM||dragging||wandering||!speech.hidden||document.hidden||(b.dataset.mode!=='visible'&&b.dataset.mode!=='dock-bottom')||getComputedStyle(b).visibility!=='visible'||document.querySelector('.modal-backdrop.show,#jwAchBack.show'))return;
+    if(RM||dragging||wandering||!speech.hidden||document.hidden||(b.dataset.mode!=='visible'&&b.dataset.mode!=='dock-bottom'&&!b.dataset.edgepeek)||getComputedStyle(b).visibility!=='visible'||document.querySelector('.modal-backdrop.show,#jwAchBack.show'))return;
     if(!force&&Date.now()-lastTouch<65000)return; try{ edgePeekSet(null); }catch(e){}
     lastTouch=Date.now();
     var origin=cur(), z=box(), pts=[], i;
