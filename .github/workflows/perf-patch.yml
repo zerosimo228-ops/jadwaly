@@ -76,6 +76,20 @@ jobs:
           else:
               done.append('desktop css (already applied)')
 
+          i = t.find('<script id="jw-mascot-ctl">')
+          j = t.find('</script>', i)
+          if i > 0 and j > i:
+              seg = t[i:j]
+              if 'ceEdge().r-z.w' in seg:
+                  done.append('mascot bounds (already applied)')
+              else:
+                  n = seg.count('vw()-z.w')
+                  t = t[:i] + seg.replace('vw()-z.w', 'ceEdge().r-z.w') + t[j:]
+                  done.append('mascot stays clear of the sidebar (%d places)' % n)
+          else:
+              print('FAIL mascot script not found')
+              sys.exit(1)
+
           if t != orig:
               open(p, 'w', encoding='utf-8').write(t)
           print('applied:', done)
@@ -98,5 +112,5 @@ jobs:
             echo "nothing to commit"
             exit 0
           fi
-          git commit -m "perf: lighter first load (lazy 460KB mascot poster, 30fps idle mascot) + desktop layout fixes"
+          git commit -m "fix: keep the mascot off the desktop sidebar"
           git push
