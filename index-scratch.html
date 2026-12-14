@@ -825,10 +825,10 @@ body.dark .jw-dl-cta svg{color:#3a2fa0!important}
 html.jw-welcome #zaghloolFloat, html.jw-welcome .jw3-top, html.jw-welcome .top-actions {visibility:hidden!important;pointer-events:none!important}
 #welcomeScreen, #jwFlow {isolation:isolate}
 </style>
-<style id="zg-big-mascot">#zaghloolFloat{width:108px!important;height:162px!important;max-width:108px!important;max-height:none!important}
+<style id="zg-big-mascot">#zaghloolFloat{width:88px!important;height:132px!important;max-width:88px!important;max-height:none!important}/*zg-size88*/
 #zaghloolFloat .zaghlool-bubble{bottom:calc(100% + 6px)!important}
 </style>
-<style id="zg-floor-css">#zaghloolFloat{isolation:isolate}#zg-floor{position:absolute!important;left:0!important;top:0!important;width:108px!important;height:162px!important;object-fit:contain!important;pointer-events:none!important;z-index:0!important;animation:zgBob 3.4s ease-in-out infinite}@keyframes zgBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1.5deg)}}#zaghloolFloat canvas.zaghlool-character{position:relative!important;z-index:1!important;background:transparent!important}</style>
+<style id="zg-floor-css">#zaghloolFloat{isolation:isolate}#zg-floor{position:absolute!important;left:0!important;top:0!important;width:88px!important;height:132px!important;object-fit:contain!important;pointer-events:none!important;z-index:0!important;animation:zgBob 3.4s ease-in-out infinite}@keyframes zgBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1.5deg)}}#zaghloolFloat canvas.zaghlool-character{position:relative!important;z-index:1!important;background:transparent!important}</style>
 </head>
 <body>
 <div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
@@ -9752,7 +9752,7 @@ function createRig(bear) {
   function laneTop(){var n=document.querySelector('.mobile-nav');var nh=n?n.getBoundingClientRect().height:0;var v=window.innerHeight||document.documentElement.clientHeight;return Math.max(8,Math.round(v-nh-LANE));}
   function ceEdge(){var l=0,r=vw();try{var s=document.querySelector('.sidebar');if(s){var st=getComputedStyle(s);if(st.display!=='none'&&st.visibility!=='hidden'&&s.offsetWidth>60){var q=s.getBoundingClientRect();if(q.left>vw()*0.55)r=Math.min(r,q.left);else if(q.right<vw()*0.45)l=Math.max(l,q.right)}}}catch(e){}return {l:l,r:r}}
   function navTop(){var n=document.querySelector('.mobile-nav');var t=n?n.getBoundingClientRect().top:vh();return Math.min(t||vh(),vh())}
-  function bounds(){var z=box(),mg=Math.round(vw()*0.10);return {minX:Math.min(mg,Math.max(0,vw()-z.w)),maxX:Math.max(0,vw()-z.w),minY:8,maxY:Math.max(8,vh()-12)}}
+  function bounds(){var z=box();return {minX:0,maxX:Math.max(0,vw()-z.w),minY:8,maxY:Math.max(8,vh()-12)}}
   function clamp(x,y){var g=bounds();return {x:Math.min(Math.max(x,g.minX),g.maxX),y:Math.min(Math.max(y,g.minY),g.maxY)}}
   function put(x,y,anim){
     b.style.setProperty('transition',anim?'left .32s ease, top .32s ease, width .32s ease, height .32s ease':'none','important');
@@ -9900,7 +9900,7 @@ function createRig(bear) {
     var dockH=(p.dock==='left'||p.dock==='right')?PEEKH:z.h;
     d.y=Math.min(Math.max(d.y,8),Math.max(8,vh()-dockH-8));
     if(p.dock!=='left'&&p.dock!=='right') d.y=Math.min(d.y,Math.max(8,navTop()-z.h-6));
-    if(!p.dock){var mgx=Math.round(vw()*0.10);d.x=Math.min(Math.max(d.x,Math.min(mgx,Math.max(4,vw()-z.w-4))),Math.max(4,vw()-z.w-4));}
+    if(!p.dock) d.x=Math.min(Math.max(d.x,0),Math.max(0,vw()-z.w));
     else if(wantPeek) d.x=Math.min(Math.max(d.x,INSET),Math.max(INSET,ceEdge().r-PEEKW-INSET));
     /* ممنوع يقف على زرار أو توغل أو إنبت: أقرب مكان فاضي منهم */
     if(!peeked&&p.dock!=='left'&&p.dock!=='right'){
@@ -10764,7 +10764,7 @@ html.jw-welcome #jwUpdateNotice,body:has(.modal-backdrop.show,#jwAchBack.show) #
 })();
 </script>
 <script src="jw-runtime.js"></script>
-<style id="zg-big-mascot2">#zaghloolFloat{width:108px!important;height:162px!important;max-width:108px!important;max-height:none!important}
+<style id="zg-big-mascot2">#zaghloolFloat{width:88px!important;height:132px!important;max-width:88px!important;max-height:none!important}/*zg-size88*/
 #zaghloolFloat .zaghlool-bubble{bottom:calc(100% + 6px)!important}
 </style>
 <style id="zg-z20">#zaghloolFloat{z-index:20!important}</style>
