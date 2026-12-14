@@ -9818,6 +9818,7 @@ function createRig(bear) {
         d.x=(p.dock==='left')?(edge-(PEEKW-TUCK)):(edge-TUCK);
         /* الراس كلها لازم تبان: مسافة صغيرة عن طرف الشاشة عشان الميل ما يقصّهاش */
         d.x=Math.min(Math.max(d.x,INSET),Math.max(INSET,vw()-PEEKW-INSET));
+        d.x=(p.dock==='left')?(d.x-Math.round(PEEKW*0.28)):(d.x+Math.round(PEEKW*0.28));
         d.y=Math.min(Math.max(p.y,8),Math.max(8,navTop()-PEEKH-6));
         peeked=true;
       }
