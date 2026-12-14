@@ -9734,15 +9734,23 @@ function createRig(bear) {
     var r=b.getBoundingClientRect();
     return {x:r.left,y:r.top};
   }
-  function clearOfControls(x,y){
+  function blockedAt(x,y){
     var z=size();
-    for(var i=0;i<8;i++){
-      var el=document.elementFromPoint(Math.round(x+z.w/2),Math.round(y+z.h/2));
-      if(!el||el===b||b.contains(el)) return {x:x,y:y};
-      var hit=el.closest&&el.closest('button,a,input,select,textarea,[role=button]');
-      if(!hit||hit===b) return {x:x,y:y};
-      y-=14;
-      if(y<bounds().minY) break;
+    var el=document.elementFromPoint(Math.round(x+z.w/2),Math.round(y+z.h/2));
+    if(!el||el===b||b.contains(el)) return false;
+    var hit=el.closest&&el.closest('button,a,input,select,textarea,[role=button],p,h1,h2,h3,h4,b,strong,small,li,label,td,th,summary');
+    return !!hit;
+  }
+  // مش بنسيب زغلول فوق كلام أو زرار: بنجرّب لفوق شوية، وبعدها على الجنب
+  function clearOfControls(x,y){
+    var g=bounds(), z=size(), i;
+    if(!blockedAt(x,y)) return {x:x,y:y};
+    for(i=1;i<=8;i++){ var ny=y-i*16; if(ny<g.minY) break; if(!blockedAt(x,ny)) return {x:x,y:ny}; }
+    var leftX=g.minX, rightX=g.maxX;
+    for(i=0;i<=10;i++){
+      var ty=Math.max(g.minY, Math.min(g.maxY, y-i*14));
+      if(!blockedAt(leftX,ty)) return {x:leftX,y:ty};
+      if(!blockedAt(rightX,ty)) return {x:rightX,y:ty};
     }
     return {x:x,y:y};
   }
