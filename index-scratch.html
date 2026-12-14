@@ -9904,11 +9904,12 @@ function createRig(bear) {
   b.addEventListener('pointermove',function(e){
     if(!dragging||!start) return;
     if(!dragMoved&&Math.hypot(e.clientX-start.px,e.clientY-start.py)<6)return;
-    if(!dragMoved){dragMoved=true;closeSpeech();b.style.removeProperty('clip-path');}
+    if(!dragMoved){dragMoved=true;closeSpeech();try{setPeek(false);b.dataset.mode='visible';}catch(e){}b.style.removeProperty('clip-path');}
     var rawX=start.x+(e.clientX-start.px), rawY=start.y+(e.clientY-start.py);
     var c=clamp(rawX,rawY), bw=box().w, bh=box().h;
-    var over=Math.max(Math.max(0,-rawX),Math.max(0,rawX-(vw()-bw)));
-    var tt=Math.min(1,over/Math.max(24,bw*0.5));
+    var over=Math.max(0,Math.max(-rawX,rawX-(vw()-bw)));
+    var dd=(over>0)?0:Math.min(c.x,vw()-bw-c.x);
+    var tt=1-Math.min(1,Math.max(0,dd)/Math.max(24,bw*0.5));
     var hh2=Math.max(30,Math.round(bh*HEAD));
     var clipNow=Math.round(tt*Math.max(0,bh-hh2));
     b.style.setProperty('clip-path',clipNow>0?('inset(0 0 '+clipNow+'px 0)'):'none','important');
