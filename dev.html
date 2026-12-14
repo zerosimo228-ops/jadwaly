@@ -17,14 +17,17 @@
     --sans:Tahoma,Arial,"Noto Sans Arabic",sans-serif;
   }
   *{box-sizing:border-box}
-  html{background:#05070a;min-height:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
-  body{min-height:100dvh;overflow-x:hidden;overscroll-behavior-y:none}
+  html{background:#05070a;min-height:100%;width:100%;max-width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  /* clip, not hidden: hidden would make the body its own scroll container and that is
+     what swallows a one-finger vertical pan on Android. pan-y allows the vertical
+     swipe the page needs and ignores sideways gestures. */
+  body{min-height:100dvh;width:100%;max-width:100%;overflow-x:clip;touch-action:pan-y}
   *{letter-spacing:normal}
   body{margin:0;background:var(--bg);color:var(--green);font-family:var(--mono);font-size:14px;line-height:1.65;
        background-image:repeating-linear-gradient(0deg,rgba(57,255,156,.028) 0 1px,transparent 1px 3px)}
   .wrap{width:100%;max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
   .who{color:var(--green-dim);font-family:var(--sans);font-size:12.5px}
-  .plist{display:grid;gap:10px}
+  .plist{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
   .pitem{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:60px;padding:14px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--green);font-family:var(--sans);font-size:15px;text-align:right;cursor:pointer}
   .pitem:active{background:#0c1519}
   .pitem .tag{font-size:11.5px;color:var(--grey);border:1px solid var(--line);border-radius:4px;padding:2px 7px}
@@ -68,15 +71,15 @@
   h2.sect .state.on{color:var(--green)}
   h2.sect .state.off{color:var(--red);border-color:#4a1f26}
   h3.sub{font-family:var(--sans);font-size:12.5px;font-weight:400;color:var(--grey);margin:16px 0 8px;letter-spacing:normal}
-  .hero{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
-  .card{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--panel);min-width:0;overflow-wrap:anywhere}
+  .hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+  .card{max-width:100%;border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--panel);min-width:0;overflow-wrap:anywhere}
   .num{display:block;max-width:100%;overflow-wrap:anywhere;font-family:var(--mono);font-size:34px;font-weight:700;line-height:1.05;letter-spacing:-.02em;color:var(--green);direction:ltr;text-align:left}
   .hero .num{font-size:clamp(34px,11vw,46px)}
   .num.txt{font-size:19px;line-height:1.7;letter-spacing:normal;direction:rtl;text-align:right;font-family:var(--sans);font-weight:700}
   .lbl{display:block;max-width:100%;overflow-wrap:anywhere;margin-top:8px;font-size:13px;color:#bfe9d4;line-height:1.8;letter-spacing:normal;font-family:var(--sans)}
   .raw{display:block;max-width:100%;overflow-wrap:anywhere;margin-top:6px;font-size:12px;color:var(--grey);letter-spacing:normal}
   .raw.ar{direction:rtl;text-align:right;font-family:var(--sans);line-height:1.8}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
   .grid .num{font-size:26px}
   .wide{grid-column:1 / -1}
   .week{display:flex;align-items:flex-end;gap:5px;height:92px;margin-top:14px;min-width:0}
@@ -90,7 +93,9 @@
   img,svg,canvas{max-width:100%;height:auto}
   .pitem span{min-width:0;overflow-wrap:anywhere}
   @media(max-width:430px){
-    .hero,.grid{grid-template-columns:1fr}
+    .hero,.grid{grid-template-columns:minmax(0,1fr)}
+    .week{gap:3px}
+    .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
     .num{font-size:30px}
     .days span{font-size:8.5px}
   }
