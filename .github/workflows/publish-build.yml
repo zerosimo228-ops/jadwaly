@@ -16,42 +16,50 @@ jobs:
           import base64
           p = 'index-scratch.html'
           s = open(p).read()
-          o0 = base64.b64decode('dmFyIG9yaWdpbj1jdXIoKSwgej1ib3goKSwgcHRzPVtdLCBpOwogICAgZm9yKGk9MDtpPDM7aSsrKXsKICAgICAgdmFyIHg9TWF0aC5yb3VuZChvcmlnaW4ueCsoTWF0aC5yYW5kb20oKS0uNSkqMTEwKTsKICAgICAgeD1NYXRoLm1pbihNYXRoLm1heCh4LDQpLE1hdGgubWF4KDQsdncoKS16LnctNCkpOwogICAgICBpZihNYXRoLmFicyh4LW9yaWdpbi54KT4yNilwdHMucHVzaCh7eDp4LHk6b3JpZ2luLnl9KTsKICAgIH0KICAgIGlmKCFwdHMubGVuZ3RoKXJldHVybjs=').decode()
-          n0 = base64.b64decode('dmFyIG9yaWdpbj1jdXIoKSwgej1ib3goKSwgcHRzPVtdLCBpOwogICAgdmFyIGxhbmVZPW9yaWdpbi55LCBsYW5lQ2FwPWxhbmVUb3AoKS16Lmg7CiAgICBpZihsYW5lQ2FwPjgmJm9yaWdpbi55PmxhbmVDYXApbGFuZVk9bGFuZUNhcDsKICAgIHZhciBzcGFuPU1hdGgubWF4KDcwLE1hdGgucm91bmQodncoKSowLjQyKSk7CiAgICB2YXIgZGlyPU1hdGgucmFuZG9tKCk8MC41Py0xOjE7CiAgICBmdW5jdGlvbiBidXN5QXQoeCx5KXsKICAgICAgdHJ5ewogICAgICAgIHZhciBlbD1kb2N1bWVudC5lbGVtZW50RnJvbVBvaW50KE1hdGgubWluKHZ3KCktMixNYXRoLm1heCgyLHgrei53LzIpKSxNYXRoLm1pbih2aCgpLTIsTWF0aC5tYXgoMix5K3ouaC02KSkpOwogICAgICAgIGZvcih2YXIgbj0wO248NCYmZWw7bisrKXsKICAgICAgICAgIGlmKC9eKEF8QlVUVE9OfElOUFVUfFNFTEVDVHxURVhUQVJFQSkkLy50ZXN0KGVsLnRhZ05hbWUpKXJldHVybiB0cnVlOwogICAgICAgICAgaWYoZWwuZ2V0QXR0cmlidXRlJiZlbC5nZXRBdHRyaWJ1dGUoJ3JvbGUnKT09PSdidXR0b24nKXJldHVybiB0cnVlOwogICAgICAgICAgZWw9ZWwucGFyZW50RWxlbWVudDsKICAgICAgICB9CiAgICAgIH1jYXRjaChlKXt9CiAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KICAgIGZvcihpPTE7aTw9MztpKyspewogICAgICB2YXIgeD1NYXRoLnJvdW5kKG9yaWdpbi54K2RpcipzcGFuKihpLzMpKTsKICAgICAgeD1NYXRoLm1pbihNYXRoLm1heCh4LDQpLE1hdGgubWF4KDQsdncoKS16LnctNCkpOwogICAgICBpZihNYXRoLmFicyh4LW9yaWdpbi54KT4zNCYmIWJ1c3lBdCh4LGxhbmVZKSlwdHMucHVzaCh7eDp4LHk6bGFuZVl9KTsKICAgIH0KICAgIGlmKCFwdHMubGVuZ3RoKXJldHVybjs=').decode()
+          o0 = base64.b64decode('ICAgICAgICBkLng9KHAuZG9jaz09PSdsZWZ0Jyk/KGVkZ2UtKFBFRUtXLVRVQ0spKTooZWRnZS1UVUNLKTs=').decode()
+          n0 = base64.b64decode('ICAgICAgICBkLng9KHAuZG9jaz09PSdsZWZ0Jyk/SU5TRVQ6KHZ3KCktUEVFS1ctSU5TRVQpOw==').decode()
           assert s.count(o0) == 1, 'anchor 0 not found'
           s = s.replace(o0, n0)
-          o1 = base64.b64decode('I3phZ2hsb29sRmxvYXQuemctcGVla2luZyAuemctcGVla3tkaXNwbGF5OmJsb2NrIWltcG9ydGFudDt0cmFuc2Zvcm06cm90YXRlKDlkZWcpIWltcG9ydGFudH0=').decode()
-          n1 = base64.b64decode('I3phZ2hsb29sRmxvYXQuemctcGVla2luZyAuemctcGVla3tkaXNwbGF5OmJsb2NrIWltcG9ydGFudDt0cmFuc2Zvcm06c2NhbGVYKC0xKSByb3RhdGUoLTlkZWcpIWltcG9ydGFudH0=').decode()
+          o1 = base64.b64decode('ICAgICAgICBkLnk9TWF0aC5taW4oTWF0aC5tYXgocC55LDgpLE1hdGgubWF4KDgsbmF2VG9wKCktUEVFS0gtNikpOw==').decode()
+          n1 = base64.b64decode('ICAgICAgICBkLnk9TWF0aC5taW4oTWF0aC5tYXgocC55LDgpLE1hdGgubWF4KDgsdmgoKS1QRUVLSC04KSk7').decode()
           assert s.count(o1) == 1, 'anchor 1 not found'
           s = s.replace(o1, n1)
-          o2 = base64.b64decode('dmFyIHA9c2F2ZWR8fHt4OjAseTpuYXZUb3AoKS1QRUVLSC04LGRvY2s6J2xlZnQnfTs=').decode()
-          n2 = base64.b64decode('dmFyIHA9c2F2ZWR8fHt4Ok1hdGgubWF4KDgsdncoKS1ib3goKS53LTE0KSx5Ok1hdGgubWF4KDgsbmF2VG9wKCktYm94KCkuaC0xNCksZG9jazonYm90dG9tJ307').decode()
+          o2 = base64.b64decode('dmFyIG9yaWdpbj1jdXIoKSwgej1ib3goKSwgcHRzPVtdLCBpOwogICAgZm9yKGk9MDtpPDM7aSsrKXsKICAgICAgdmFyIHg9TWF0aC5yb3VuZChvcmlnaW4ueCsoTWF0aC5yYW5kb20oKS0uNSkqMTEwKTsKICAgICAgeD1NYXRoLm1pbihNYXRoLm1heCh4LDQpLE1hdGgubWF4KDQsdncoKS16LnctNCkpOwogICAgICBpZihNYXRoLmFicyh4LW9yaWdpbi54KT4yNilwdHMucHVzaCh7eDp4LHk6b3JpZ2luLnl9KTsKICAgIH0KICAgIGlmKCFwdHMubGVuZ3RoKXJldHVybjs=').decode()
+          n2 = base64.b64decode('dmFyIG9yaWdpbj1jdXIoKSwgej1ib3goKSwgcHRzPVtdLCBpOwogICAgdmFyIGxhbmVZPW9yaWdpbi55LCBsYW5lQ2FwPWxhbmVUb3AoKS16Lmg7CiAgICBpZihsYW5lQ2FwPjgmJm9yaWdpbi55PmxhbmVDYXApbGFuZVk9bGFuZUNhcDsKICAgIHZhciBzcGFuPU1hdGgubWF4KDcwLE1hdGgucm91bmQodncoKSowLjQyKSk7CiAgICB2YXIgZGlyPU1hdGgucmFuZG9tKCk8MC41Py0xOjE7CiAgICBmdW5jdGlvbiBidXN5QXQoeCx5KXsKICAgICAgdHJ5ewogICAgICAgIHZhciBlbD1kb2N1bWVudC5lbGVtZW50RnJvbVBvaW50KE1hdGgubWluKHZ3KCktMixNYXRoLm1heCgyLHgrei53LzIpKSxNYXRoLm1pbih2aCgpLTIsTWF0aC5tYXgoMix5K3ouaC02KSkpOwogICAgICAgIGZvcih2YXIgbj0wO248NCYmZWw7bisrKXsKICAgICAgICAgIGlmKC9eKEF8QlVUVE9OfElOUFVUfFNFTEVDVHxURVhUQVJFQSkkLy50ZXN0KGVsLnRhZ05hbWUpKXJldHVybiB0cnVlOwogICAgICAgICAgaWYoZWwuZ2V0QXR0cmlidXRlJiZlbC5nZXRBdHRyaWJ1dGUoJ3JvbGUnKT09PSdidXR0b24nKXJldHVybiB0cnVlOwogICAgICAgICAgZWw9ZWwucGFyZW50RWxlbWVudDsKICAgICAgICB9CiAgICAgIH1jYXRjaChlKXt9CiAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KICAgIGZvcihpPTE7aTw9MztpKyspewogICAgICB2YXIgeD1NYXRoLnJvdW5kKG9yaWdpbi54K2RpcipzcGFuKihpLzMpKTsKICAgICAgeD1NYXRoLm1pbihNYXRoLm1heCh4LDQpLE1hdGgubWF4KDQsdncoKS16LnctNCkpOwogICAgICBpZihNYXRoLmFicyh4LW9yaWdpbi54KT4zNCYmIWJ1c3lBdCh4LGxhbmVZKSlwdHMucHVzaCh7eDp4LHk6bGFuZVl9KTsKICAgIH0KICAgIGlmKCFwdHMubGVuZ3RoKXJldHVybjs=').decode()
           assert s.count(o2) == 1, 'anchor 2 not found'
           s = s.replace(o2, n2)
-          o3 = base64.b64decode('Yi5kYXRhc2V0Lm1vZGUhPT0ndmlzaWJsZSd8fGdldENvbXB1dGVkU3R5bGUoYikudmlzaWJpbGl0eSE9PSd2aXNpYmxlJw==').decode()
-          n3 = base64.b64decode('KGIuZGF0YXNldC5tb2RlIT09J3Zpc2libGUnJiZiLmRhdGFzZXQubW9kZSE9PSdkb2NrLWJvdHRvbScpfHxnZXRDb21wdXRlZFN0eWxlKGIpLnZpc2liaWxpdHkhPT0ndmlzaWJsZSc=').decode()
+          o3 = base64.b64decode('I3phZ2hsb29sRmxvYXQuemctcGVla2luZyAuemctcGVla3tkaXNwbGF5OmJsb2NrIWltcG9ydGFudDt0cmFuc2Zvcm06cm90YXRlKDlkZWcpIWltcG9ydGFudH0=').decode()
+          n3 = base64.b64decode('I3phZ2hsb29sRmxvYXQuemctcGVla2luZyAuemctcGVla3tkaXNwbGF5OmJsb2NrIWltcG9ydGFudDt0cmFuc2Zvcm06c2NhbGVYKC0xKSByb3RhdGUoLTlkZWcpIWltcG9ydGFudH0=').decode()
           assert s.count(o3) == 1, 'anchor 3 not found'
           s = s.replace(o3, n3)
-          o4 = base64.b64decode('aWYoIWRyYWdNb3ZlZCl7ZHJhZ01vdmVkPXRydWU7Y2xvc2VTcGVlY2goKTtiLnN0eWxlLnJlbW92ZVByb3BlcnR5KCdjbGlwLXBhdGgnKTt9').decode()
-          n4 = base64.b64decode('aWYoIWRyYWdNb3ZlZCl7ZHJhZ01vdmVkPXRydWU7Y2xvc2VTcGVlY2goKTt0cnl7c2V0UGVlayhmYWxzZSk7Yi5kYXRhc2V0Lm1vZGU9J3Zpc2libGUnO31jYXRjaChlKXt9Yi5zdHlsZS5yZW1vdmVQcm9wZXJ0eSgnY2xpcC1wYXRoJyk7fQ==').decode()
+          o4 = base64.b64decode('dmFyIHA9c2F2ZWR8fHt4OjAseTpuYXZUb3AoKS1QRUVLSC04LGRvY2s6J2xlZnQnfTs=').decode()
+          n4 = base64.b64decode('dmFyIHA9c2F2ZWR8fHt4Ok1hdGgubWF4KDgsdncoKS1ib3goKS53LTE0KSx5Ok1hdGgubWF4KDgsbmF2VG9wKCktYm94KCkuaC0xNCksZG9jazonYm90dG9tJ307').decode()
           assert s.count(o4) == 1, 'anchor 4 not found'
           s = s.replace(o4, n4)
-          o5 = base64.b64decode('ICAgIGRyYWdnaW5nPWZhbHNlOyBzdGFydD1udWxsOwogICAgYi5zdHlsZS5zZXRQcm9wZXJ0eSgnY3Vyc29yJywnZ3JhYicsJ2ltcG9ydGFudCcpOw==').decode()
-          n5 = base64.b64decode('ICAgIGRyYWdnaW5nPWZhbHNlOyBzdGFydD1udWxsOwogICAgYi5zdHlsZS5yZW1vdmVQcm9wZXJ0eSgnY2xpcC1wYXRoJyk7CiAgICAoZnVuY3Rpb24oKXt2YXIgY3Y9Yi5xdWVyeVNlbGVjdG9yKCdjYW52YXMuemFnaGxvb2wtY2hhcmFjdGVyJyk7aWYoY3Ype2N2LnN0eWxlLnJlbW92ZVByb3BlcnR5KCdjbGlwLXBhdGgnKTtjdi5zdHlsZS50cmFuc2xhdGU9Jyd9fSkoKTsKICAgIChmdW5jdGlvbigpe3ZhciBwaT1iLnF1ZXJ5U2VsZWN0b3IoJy56Zy1wZWVrJyk7aWYocGkpe1snd2lkdGgnLCdoZWlnaHQnLCdsZWZ0JywncmlnaHQnLCd0b3AnLCd0cmFuc2Zvcm0nLCdkaXNwbGF5JywncG9zaXRpb24nXS5mb3JFYWNoKGZ1bmN0aW9uKGspe3BpLnN0eWxlLnJlbW92ZVByb3BlcnR5KGspfSl9fSkoKTsKICAgIGIuc3R5bGUuc2V0UHJvcGVydHkoJ2N1cnNvcicsJ2dyYWInLCdpbXBvcnRhbnQnKTs=').decode()
+          o5 = base64.b64decode('Yi5kYXRhc2V0Lm1vZGUhPT0ndmlzaWJsZSd8fGdldENvbXB1dGVkU3R5bGUoYikudmlzaWJpbGl0eSE9PSd2aXNpYmxlJw==').decode()
+          n5 = base64.b64decode('KGIuZGF0YXNldC5tb2RlIT09J3Zpc2libGUnJiZiLmRhdGFzZXQubW9kZSE9PSdkb2NrLWJvdHRvbScpfHxnZXRDb21wdXRlZFN0eWxlKGIpLnZpc2liaWxpdHkhPT0ndmlzaWJsZSc=').decode()
           assert s.count(o5) == 1, 'anchor 5 not found'
           s = s.replace(o5, n5)
-          o6 = base64.b64decode('ICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnemFnaGxvb2xSZXNldFBvcycpPy5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsZnVuY3Rpb24oKXt3aW5kb3cuamFkd2FseU1hc2NvdC5yZXNldCgpfSk7').decode()
-          n6 = base64.b64decode('ICBzZXRUaW1lb3V0KGZ1bmN0aW9uKCl7dHJ5e2RyYXcoKX1jYXRjaChlKXt9fSw5MDApO3NldFRpbWVvdXQoZnVuY3Rpb24oKXt0cnl7ZHJhdygpfWNhdGNoKGUpe319LDIyMDApOwogIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd6YWdobG9vbFJlc2V0UG9zJyk/LmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJyxmdW5jdGlvbigpe3dpbmRvdy5qYWR3YWx5TWFzY290LnJlc2V0KCl9KTs=').decode()
+          o6 = base64.b64decode('aWYoIWRyYWdNb3ZlZCl7ZHJhZ01vdmVkPXRydWU7Y2xvc2VTcGVlY2goKTtiLnN0eWxlLnJlbW92ZVByb3BlcnR5KCdjbGlwLXBhdGgnKTt9').decode()
+          n6 = base64.b64decode('aWYoIWRyYWdNb3ZlZCl7ZHJhZ01vdmVkPXRydWU7Y2xvc2VTcGVlY2goKTt0cnl7c2V0UGVlayhmYWxzZSk7Yi5kYXRhc2V0Lm1vZGU9J3Zpc2libGUnO31jYXRjaChlKXt9Yi5zdHlsZS5yZW1vdmVQcm9wZXJ0eSgnY2xpcC1wYXRoJyk7fQ==').decode()
           assert s.count(o6) == 1, 'anchor 6 not found'
           s = s.replace(o6, n6)
-          o7 = base64.b64decode('ICBzZXRJbnRlcnZhbChmdW5jdGlvbigpe3dhbmRlcihmYWxzZSl9LDUwMDApOw==').decode()
-          n7 = base64.b64decode('ICB3aW5kb3cuYWRkRXZlbnRMaXN0ZW5lcignc2Nyb2xsJyxmdW5jdGlvbigpe3dpbmRvdy5fX3pnU2Nyb2xsVHM9RGF0ZS5ub3coKX0se3Bhc3NpdmU6dHJ1ZSxjYXB0dXJlOnRydWV9KTsKICBzZXRJbnRlcnZhbChmdW5jdGlvbigpe2lmKHdpbmRvdy5fX3pnU2Nyb2xsVHMmJkRhdGUubm93KCktd2luZG93Ll9femdTY3JvbGxUczwxNTAwKXJldHVybjt3YW5kZXIoZmFsc2UpfSw1MDAwKTs=').decode()
+          o7 = base64.b64decode('ICAgIGRyYWdnaW5nPWZhbHNlOyBzdGFydD1udWxsOwogICAgYi5zdHlsZS5zZXRQcm9wZXJ0eSgnY3Vyc29yJywnZ3JhYicsJ2ltcG9ydGFudCcpOw==').decode()
+          n7 = base64.b64decode('ICAgIGRyYWdnaW5nPWZhbHNlOyBzdGFydD1udWxsOwogICAgYi5zdHlsZS5yZW1vdmVQcm9wZXJ0eSgnY2xpcC1wYXRoJyk7CiAgICAoZnVuY3Rpb24oKXt2YXIgY3Y9Yi5xdWVyeVNlbGVjdG9yKCdjYW52YXMuemFnaGxvb2wtY2hhcmFjdGVyJyk7aWYoY3Ype2N2LnN0eWxlLnJlbW92ZVByb3BlcnR5KCdjbGlwLXBhdGgnKTtjdi5zdHlsZS50cmFuc2xhdGU9Jyd9fSkoKTsKICAgIChmdW5jdGlvbigpe3ZhciBwaT1iLnF1ZXJ5U2VsZWN0b3IoJy56Zy1wZWVrJyk7aWYocGkpe1snd2lkdGgnLCdoZWlnaHQnLCdsZWZ0JywncmlnaHQnLCd0b3AnLCd0cmFuc2Zvcm0nLCdkaXNwbGF5JywncG9zaXRpb24nXS5mb3JFYWNoKGZ1bmN0aW9uKGspe3BpLnN0eWxlLnJlbW92ZVByb3BlcnR5KGspfSl9fSkoKTsKICAgIGIuc3R5bGUuc2V0UHJvcGVydHkoJ2N1cnNvcicsJ2dyYWInLCdpbXBvcnRhbnQnKTs=').decode()
           assert s.count(o7) == 1, 'anchor 7 not found'
           s = s.replace(o7, n7)
-          o8 = base64.b64decode('ICAgICAgZnVuY3Rpb24gZnJhbWUobXMpewogICAgICAgIGlmKCF3YW5kZXJpbmcpcmV0dXJuOw==').decode()
-          n8 = base64.b64decode('ICAgICAgZnVuY3Rpb24gZnJhbWUobXMpewogICAgICAgIGlmKCF3YW5kZXJpbmcpcmV0dXJuOwogICAgICAgIGlmKHdpbmRvdy5fX3pnU2Nyb2xsVHMmJkRhdGUubm93KCktd2luZG93Ll9femdTY3JvbGxUczw2MDApe2lmKCF3aW5kb3cuX196Z1BhdXNlQXQpd2luZG93Ll9femdQYXVzZUF0PW1zO3JlcXVlc3RBbmltYXRpb25GcmFtZShmcmFtZSk7cmV0dXJuO30KICAgICAgICBpZih3aW5kb3cuX196Z1BhdXNlQXQpe3N0YXJ0Kz0obXMtd2luZG93Ll9femdQYXVzZUF0KTt3aW5kb3cuX196Z1BhdXNlQXQ9MDt9').decode()
+          o8 = base64.b64decode('ICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnemFnaGxvb2xSZXNldFBvcycpPy5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsZnVuY3Rpb24oKXt3aW5kb3cuamFkd2FseU1hc2NvdC5yZXNldCgpfSk7').decode()
+          n8 = base64.b64decode('ICBzZXRUaW1lb3V0KGZ1bmN0aW9uKCl7dHJ5e2RyYXcoKX1jYXRjaChlKXt9fSw5MDApO3NldFRpbWVvdXQoZnVuY3Rpb24oKXt0cnl7ZHJhdygpfWNhdGNoKGUpe319LDIyMDApOwogIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd6YWdobG9vbFJlc2V0UG9zJyk/LmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJyxmdW5jdGlvbigpe3dpbmRvdy5qYWR3YWx5TWFzY290LnJlc2V0KCl9KTs=').decode()
           assert s.count(o8) == 1, 'anchor 8 not found'
           s = s.replace(o8, n8)
+          o9 = base64.b64decode('ICBzZXRJbnRlcnZhbChmdW5jdGlvbigpe3dhbmRlcihmYWxzZSl9LDUwMDApOw==').decode()
+          n9 = base64.b64decode('ICB3aW5kb3cuYWRkRXZlbnRMaXN0ZW5lcignc2Nyb2xsJyxmdW5jdGlvbigpe3dpbmRvdy5fX3pnU2Nyb2xsVHM9RGF0ZS5ub3coKX0se3Bhc3NpdmU6dHJ1ZSxjYXB0dXJlOnRydWV9KTsKICBzZXRJbnRlcnZhbChmdW5jdGlvbigpe2lmKHdpbmRvdy5fX3pnU2Nyb2xsVHMmJkRhdGUubm93KCktd2luZG93Ll9femdTY3JvbGxUczwxNTAwKXJldHVybjt3YW5kZXIoZmFsc2UpfSw1MDAwKTs=').decode()
+          assert s.count(o9) == 1, 'anchor 9 not found'
+          s = s.replace(o9, n9)
+          o10 = base64.b64decode('ICAgICAgZnVuY3Rpb24gZnJhbWUobXMpewogICAgICAgIGlmKCF3YW5kZXJpbmcpcmV0dXJuOw==').decode()
+          n10 = base64.b64decode('ICAgICAgZnVuY3Rpb24gZnJhbWUobXMpewogICAgICAgIGlmKCF3YW5kZXJpbmcpcmV0dXJuOwogICAgICAgIGlmKHdpbmRvdy5fX3pnU2Nyb2xsVHMmJkRhdGUubm93KCktd2luZG93Ll9femdTY3JvbGxUczw2MDApe2lmKCF3aW5kb3cuX196Z1BhdXNlQXQpd2luZG93Ll9femdQYXVzZUF0PW1zO3JlcXVlc3RBbmltYXRpb25GcmFtZShmcmFtZSk7cmV0dXJuO30KICAgICAgICBpZih3aW5kb3cuX196Z1BhdXNlQXQpe3N0YXJ0Kz0obXMtd2luZG93Ll9femdQYXVzZUF0KTt3aW5kb3cuX196Z1BhdXNlQXQ9MDt9').decode()
+          assert s.count(o10) == 1, 'anchor 10 not found'
+          s = s.replace(o10, n10)
           open(p, 'w').write(s)
           PY
           sha256sum index-scratch.html
