@@ -8433,6 +8433,9 @@ function createRig(bear) {
     window.__zgFrames = (window.__zgFrames || 0) + 1;
     if (!isWave && !host.classList.contains("jw-walking") && (now - tapStart) > 1.5 && (ms - lastDraw) < 32) return;
     lastDraw = ms;
+    window.__zgFrames = (window.__zgFrames || 0) + 1;
+    if (!isWave && !host.classList.contains("jw-walking") && (now - tapStart) > 1.5 && (ms - lastDraw) < 32) return;
+    lastDraw = ms;
     rig.pose(now, {
       look: { x: lookX, y: lookY },
       tapAge: now - tapStart,
@@ -9647,7 +9650,7 @@ function createRig(bear) {
     setPeek(false);
     var z=box();
     var fx=Math.round(hx-(z.w-PEEKW)/2), fy=Math.round(hy-4);
-    fx=Math.min(Math.max(fx,4),Math.max(4,vw()-z.w-4));
+    fx=Math.min(Math.max(fx,4),Math.max(4,ceEdge().r-z.w-4));
     fy=Math.min(Math.max(fy,8),Math.max(8,navTop()-z.h-6));
     popping=1;
     b.style.removeProperty('clip-path');
@@ -9755,7 +9758,7 @@ function createRig(bear) {
   function laneTop(){var n=document.querySelector('.mobile-nav');var nh=n?n.getBoundingClientRect().height:0;var v=window.innerHeight||document.documentElement.clientHeight;return Math.max(8,Math.round(v-nh-LANE));}
   function ceEdge(){var l=0,r=vw();try{var s=document.querySelector('.sidebar');if(s){var st=getComputedStyle(s);if(st.display!=='none'&&st.visibility!=='hidden'&&s.offsetWidth>60){var q=s.getBoundingClientRect();if(q.left>vw()*0.55)r=Math.min(r,q.left);else if(q.right<vw()*0.45)l=Math.max(l,q.right)}}}catch(e){}return {l:l,r:r}}
   function navTop(){var n=document.querySelector('.mobile-nav');var t=n?n.getBoundingClientRect().top:vh();return Math.min(t||vh(),vh())}
-  function bounds(){var z=box();return {minX:0,maxX:Math.max(0,vw()-z.w),minY:8,maxY:Math.max(8,vh()-12)}}
+  function bounds(){var z=box();return {minX:0,maxX:Math.max(0,ceEdge().r-z.w),minY:8,maxY:Math.max(8,vh()-12)}}
   function clamp(x,y){var g=bounds();return {x:Math.min(Math.max(x,g.minX),g.maxX),y:Math.min(Math.max(y,g.minY),g.maxY)}}
   function put(x,y,anim){
     b.style.setProperty('transition',anim?'left .32s ease, top .32s ease, width .32s ease, height .32s ease':'none','important');
@@ -9800,7 +9803,7 @@ function createRig(bear) {
   function dockPos(p){
     var z=box(), hh=headH();
     if(p.dock==='left')  return {x:-Math.round(z.w*0.26), y:p.y};
-    if(p.dock==='right') return {x:vw()-z.w+Math.round(z.w*0.26), y:p.y};
+    if(p.dock==='right') return {x:ceEdge().r-z.w+Math.round(z.w*0.26), y:p.y};
     if(p.dock==='bottom')return {x:p.x, y:navTop()-hh-8};
     return {x:p.x,y:p.y};
   }
@@ -9843,7 +9846,7 @@ function createRig(bear) {
     var d=dockPos(p);
     for(var q=16;q<navTop();q+=16)offs.push(q,-q);
     if(p.dock==='left'||p.dock==='right'){
-      var x=(p.dock==='left')?0:vw()-z.w;
+      var x=(p.dock==='left')?0:ceEdge().r-z.w;
       for(i=0;i<offs.length;i++){
         var y=Math.min(Math.max(d.y+offs[i],8),navTop()-hh-6);
         if(areaClear(x,y,z.w,hh)) return {x:d.x,y:y};
@@ -9851,12 +9854,12 @@ function createRig(bear) {
     } else if(p.dock==='bottom'){
       var yy=navTop()-hh-8;
       for(i=0;i<offs.length;i++){
-        var xx=Math.min(Math.max(d.x+offs[i],4),vw()-z.w-4);
+        var xx=Math.min(Math.max(d.x+offs[i],4),ceEdge().r-z.w-4);
         if(areaClear(xx,yy,z.w,hh)) return {x:xx,y:yy};
       }
       for(var lift=12;lift<=108;lift+=12){
         for(i=0;i<offs.length&&i<19;i++){
-          var candidate=Math.min(Math.max(d.x+offs[i],4),vw()-z.w-4);
+          var candidate=Math.min(Math.max(d.x+offs[i],4),ceEdge().r-z.w-4);
           if(areaClear(candidate,yy-lift,z.w,hh)) return {x:candidate,y:yy-lift};
         }
       }
@@ -9871,11 +9874,11 @@ function createRig(bear) {
       pts.push([d,0],[-d,0],[0,d],[0,-d],[d,d],[-d,-d],[d,-d],[-d,d],[d,Math.round(d/2)],[-d,Math.round(d/2)]);
     }
     for(j=0;j<pts.length;j++){
-      var nx=Math.min(Math.max(x+pts[j][0],4),Math.max(4,vw()-z.w-4));
+      var nx=Math.min(Math.max(x+pts[j][0],4),Math.max(4,ceEdge().r-z.w-4));
       var ny=Math.min(Math.max(y+pts[j][1],8),Math.max(8,navTop()-z.h-6));
       if(areaClear(nx,ny,z.w,z.h)) return {x:nx,y:ny};
     }
-    var maxY=Math.max(8,navTop()-z.h-6),maxX=Math.max(4,vw()-z.w-4),best=null,dist=Infinity;
+    var maxY=Math.max(8,navTop()-z.h-6),maxX=Math.max(4,ceEdge().r-z.w-4),best=null,dist=Infinity;
     for(var yy=8;yy<=maxY;yy+=14) for(var xx=4;xx<=maxX;xx+=14){
       var dd=(xx-x)*(xx-x)+(yy-y)*(yy-y);
       if(dd<dist&&areaClear(xx,yy,z.w,z.h)){dist=dd;best={x:xx,y:yy}}
@@ -9903,7 +9906,7 @@ function createRig(bear) {
     var dockH=(p.dock==='left'||p.dock==='right')?PEEKH:z.h;
     d.y=Math.min(Math.max(d.y,8),Math.max(8,vh()-dockH-8));
     if(p.dock!=='left'&&p.dock!=='right') d.y=Math.min(d.y,Math.max(8,navTop()-z.h-6));
-    if(!p.dock) d.x=Math.min(Math.max(d.x,4),Math.max(4,vw()-z.w-4));
+    if(!p.dock) d.x=Math.min(Math.max(d.x,4),Math.max(4,ceEdge().r-z.w-4));
     else if(wantPeek) d.x=Math.min(Math.max(d.x,INSET),Math.max(INSET,ceEdge().r-PEEKW-INSET));
     /* ممنوع يقف على زرار أو توغل أو إنبت: أقرب مكان فاضي منهم */
     if(!peeked&&p.dock!=='left'&&p.dock!=='right'){
@@ -9912,7 +9915,7 @@ function createRig(bear) {
         var best=null,steps=[0,-14,-28,-42,-56,-70,-84,-98,-112,14,28,42];
         for(var si=0;si<steps.length&&!best;si++){
           for(var sj=0;sj<steps.length&&!best;sj++){
-            var nx=Math.min(Math.max(d.x+steps[sj],4),Math.max(4,vw()-z.w-4));
+            var nx=Math.min(Math.max(d.x+steps[sj],4),Math.max(4,ceEdge().r-z.w-4));
             var ny=Math.min(Math.max(d.y+steps[si],8),Math.max(8,vh()-z.h-8));
             if(!hitsControl(nx,ny,z.w,z.h,ctr))best={x:nx,y:ny};
           }
@@ -9995,7 +9998,7 @@ function createRig(bear) {
     var c=cur(), z=box(), dock=null;
     /* zg-peek-big: no permanent dock; the peek follows his position */
     if(dock==='left'||dock==='right'){ c.y=Math.min(Math.max(c.y,8),navTop()-headH()-6); }
-    else if(dock==='bottom'){ c.x=Math.min(Math.max(c.x,4),vw()-z.w-4); }
+    else if(dock==='bottom'){ c.x=Math.min(Math.max(c.x,4),ceEdge().r-z.w-4); }
     else { var g=clamp(c.x,c.y); c.x=g.x; c.y=Math.min(g.y,Math.max(8,navTop()-z.h-6)); }
     save(c.x,c.y,dock); if(dock){ edgePeekSet(dock); edgePeekPlace(); } else { edgePeekSet(null); } try{ say(dock?'peek':'drag'); }catch(e){}
     lastTouch=Date.now();
@@ -10060,7 +10063,7 @@ function createRig(bear) {
       var dd=(d2===0)?dir:-dir;
       for(i=1;i<=3;i++){
         var x=Math.round(origin.x+dd*span*(i/3));
-        x=Math.min(Math.max(x,EDGEKEEP),Math.max(EDGEKEEP,vw()-z.w-EDGEKEEP));
+        x=Math.min(Math.max(x,EDGEKEEP),Math.max(EDGEKEEP,ceEdge().r-z.w-EDGEKEEP));
         if(Math.abs(x-origin.x)>34)cands.push(x);
       }
     }
