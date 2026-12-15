@@ -1,7 +1,7 @@
 {
-  "version": "3.8",
-  "versionCode": 31,
-  "apk": "https://github.com/zerosimo228-ops/jadwaly/releases/download/v3.8/jadwaly-plus.apk",
-  "desktop": "https://github.com/zerosimo228-ops/jadwaly/releases/download/v2.5/Jadwaly-Plus-Desktop-2.5.0-win-x64.zip",
-  "notes": "نسخة 3.8: الإشعارات جوه تطبيق الموبايل بقت شغالة (تصريح الإشعارات + زرار تجربة جوه التطبيق بس)، والصفحة بقت أخف وأسرع على الموبايل، وتظبيط شكل الكمبيوتر."
+  "version": "3.9",
+  "versionCode": 32,
+  "apk": "https://github.com/zerosimo228-ops/jadwaly/releases/download/v3.9/jadwaly-plus.apk",
+  "desktop": "https://github.com/zerosimo228-ops/jadwaly/releases/download/v2.6/Jadwaly-Plus-Desktop-2.6.0-win-x64.zip",
+  "notes": "نسخة 3.9: زرار تبديل اللغة (عربي / English) فوق كل صفحة، ودعم المطور، ونفس تحسينات الأداء والإشعارات اللي في 3.8."
 }
