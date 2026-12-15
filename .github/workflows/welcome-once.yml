@@ -1,0 +1,56 @@
+name: Welcome card once per device
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the welcome-card patch
+        run: |
+          set -eo pipefail
+          base64 -d <<'B64' | gunzip > /tmp/patch.py
+          H4sICDBzIWsCA3BhdGNoLnB5AMVYa2/bRhb9rl9x7RQlidJ0XgsU9qpAHgqQNmmCVYp00Q2EETkSxx5x1JmhGMH1f++9MyRFUpJT
+          p7tYf7BNcuY+5p5zH/Pg5Lw0+nwuinNebGC9tbkqnowewI8sq5jcwntZmguwOYeKy1StOKRMZ2ByVRlQRcrxFzDI+EakPAZWZFDw
+          DdfAlkzgl4XlGsUJCzkzMOe8gEyYlTCGZwk8W6+l4BlYBaLI+OcktysJlbA5GKtFasGIYin52YrZNIc05+m1SUZitVYav23NaPQe
+          xhDsNgcjiy/Umhfh+xh4kaoMJYyD0i7Ovg+iRHOWhdFIabHEdXaUqYLjP799Go1GGV+AKeehklmMXlQxSDbnMroYAf4spZoziVvo
+          QSwAV0GhLBoOtva7cg9+Of2Q8ISt0ZgsdKLgOwggZJKs2ALz3kdB1O7Q3Ja6cI8F2ZekqiwsWRQ1egs4GcOjnZK1FrgiePXs9Zug
+          tjiGQKVpqTX6z80Fvi52KvDUEv5Z2PCRf2edHs3XkqW89d1/23MgwmN6AI8S+JC3SBBrA7nIMl7EYBSeCUjFMvxaYPQsxjzH8BAC
+          KiYsBgMWCuGBdnODsaQDd7qCf2ZiA6lkxoxPa7CdmVQjZE5BZO27af1KK8nHp5lgUi1PgWnBzlYqY3J8anXJ6zfOaMmz+bbd/0FY
+          yU9/COL/g9b6nFrlDadWTF+X6/prMIrokB8nMEWW0cE5nq2RVJ5mlwiTFV/N8QURs+YTYhOp6F64VbjRcLnonPDp+Tl8rDV6F0EY
+          R+WCtnKGFFtgVHKKG0fyWL29pD9cU9g08ppJ41QggIyLJYIj+U9x6uVnKi1XuD6Zq2ybuEN9g+sSlmVh4+sZcTOILttN34SBU4G5
+          APmJSycbfKZ9vOA6DFIp0usgDqPxDzftJkhVYWyTk8bftOJ9nFB+/Ty0QnK2Qbu7BsCdZqODZ84+nuGmY0sxIGrDjzsJhtsPYsVV
+          aUPnSWOeD/mYwHN5Gz99/LCz6db9H+/Fjnh3Qbg4nIUPJ+FuCm41oNBONj7IaZfS8gaijuEModBS3CuSqLMrFc0R9hI3EsBSLdbW
+          5WTj0Yx1pWuvzZm3zctKpUJzcGXSlUjGLSRbghQbbgZQDw3nMPn1xZtfXk4ag822SGEuVXod1VYbsSzOMAJdsZVYu7IFLHWpFgxW
+          H+SBS1E7NynRzx0LbHNIc5Ze7yz0ePzx4+zj5M2Ld28ns+lk8vM4uPJldFaHe2YInLsIL8oitQJ9uarq4E5xQRjdIPNufC3AZJoy
+          ObVKsyVPlty+tnwVDhRF4/E4eBTcplQmQx41ewlWt7etugoTsaqSq+qlD3qtc9yYgYrvwbDdUrK2Z6Y5bGaMNkY7I2+/TMEv8uoe
+          3N1tEovwpJYY+ZPqfLxH4vgrpN4X1/i0k7hH/K/KjkeiG0YdyTWRHBOQJ0tmfbogVC+ENvZMlwX8XnJDeDBYzrgnky8XvnJje9AV
+          aGyJ3jq219SgQm/cYny1QkKitcgjtUBQbXhDo1WyD8za5uel2R5GJYauDTmSYSI5/ft8+xpDdFW9kqoKoqiD/sshoMllQvNV9SxN
+          7XMkcabVuhfWevvJSUiLv/2Wfnfih3IsplUTBpR/g+hw4FqX3rLtnFMlv5Nt6NcgBzReLLDm7rvxl3jZwfkff5z00XlMPO45FI3j
+          9gxAP/z8VT0BHIzgbQ/H74o6x68VNsAXO/RhycFein9mqcVCU+WIW0zfOaGOo22A7Y7pgPo4Cqco/W/nxjtzzfHD7ijrimiCdzDV
+          3DOJdtIv7FnW+XgUyeFh5Ldm7Gerl+/evkD20DssrJiVXeIapNFDYQij+PuHXaZRydmZSKPX29IyCtS7ueEas8wdsqJE+UVh78ji
+          mzQXMiNzL1zljL4me2C0aFX01TbR7viGWRyA56XF+Y1sidvnV0JiPbj4LXABDj51rezX1sGQQdnKN4vf0TBh0M3d7FAPHU8S+Inz
+          ta8H1G1hUChv03PbIRHpqGh0vjWtleunuiOHs6DpgnDk28yQflzPqHsq1ziZth9JrP8YxB1kAkwn0+nsp8m/Y3j13v/94J47iz51
+          GuX/gkbMLns3HjjRqWJp6Kpi13jG7gbAuubSV8HAQKX09QWwocTeEbn+cq/pXJUYEt8E+2aTxmc0uyfqcE/5d46sRYiLOP+cSnQl
+          w1FQrbyxFGw6rBokT/2osOsXFlh2/dxfLGlKrUcK02mWm0uA4UhKvzZM+ykTxnC0uO+6oMueq2IBofsWeRmJ64jCwSpS0Xh5h5Lj
+          abzW1GRyuOl9gkEVpCuVfvPRW7Sfmn0n0V9/28d0MwPdo0vrt2a19iEuXXwWSkqaJYf92pwTDNsZsYmjTw+YxHrCOnm8HWzC/aNy
+          53ggB0ZwODMOTiWGJ08fdibjYIDDHNGK8yGRqOYqeVhD9x8J/ItuurbNKIetg1b1IN2i1Y3NQ5RSxekPYz54btBpSUkmzDY45lx+
+          ea0q5grVzTaPaXknd3fD/r9W+8XlvTRz0M7AXR5u67NMca7RncOkpOJOH+Nu6e6S7l799WVzTRtUwaG72koLy0Mbjeorzvq+lO4z
+          6WKyfT/fWn/LKVGcTZwg5FQtJopGfwIgQ/HE5hYAAA==
+          B64
+          python3 /tmp/patch.py
+          git diff --stat
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then echo "already applied"; else git commit -m "Welcome card: show it once on a device, and never again after it is dismissed" && git push; fi
+      - name: Remove this workflow
+        run: |
+          set -e
+          git rm -q .github/workflows/welcome-once.yml
+          git commit -m "Remove the one-shot welcome-card patch workflow"
+          git push || (git pull --rebase --quiet && git push)
