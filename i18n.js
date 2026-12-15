@@ -5,7 +5,7 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
   'use strict';
   var KEY = 'jadwaly_lang';
   var AR = /[\u0600-\u06FF]/;
-  var ROOTS = ['home', 'settings'];
+  var ROOTS = ['__body'];
 
   function getLang() { try { return localStorage.getItem(KEY) === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; } }
   function setLang(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -84,10 +84,7 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
 
   function sections() {
     var out = [];
-    for (var i = 0; i < ROOTS.length; i++) {
-      var el = document.getElementById(ROOTS[i]);
-      if (el) out.push(el);
-    }
+    if (document.body) out.push(document.body);
     return out;
   }
 
@@ -108,16 +105,19 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
     var d = document.createElement('div');
     d.className = 'jw-i18n-note';
     d.setAttribute('data-jw-no-i18n', '1');
-    d.textContent = 'Preview: English covers Home and Settings only. Other sections are still in Arabic.';
+    d.textContent = 'Preview: the English version is still being completed. Some text may still be in Arabic.';
     root.insertBefore(d, root.firstChild);
   }
 
   function applyEn() {
+    document.documentElement.lang = 'en';
+    document.documentElement.dir = 'ltr';
     document.documentElement.classList.add('jw-lang-en');
-    var s = sections();
-    for (var i = 0; i < s.length; i++) { s[i].setAttribute('dir', 'ltr'); s[i].classList.add('jw-i18n-on'); }
-    for (var j = 0; j < s.length; j++) { notice(s[j]); translateAll(s[j]); }
-    for (var k = 0; k < s.length; k++) observer.observe(s[k], { childList: true, subtree: true, characterData: true });
+    document.body.classList.add('jw-i18n-on');
+    translateAll(document.body);
+    document.title = tr(document.title);
+    notice(document.getElementById('home'));
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   function css() {
@@ -128,9 +128,9 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
       '.jw-lang-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}',
       '.jw-lang-btn{min-width:104px}',
       '.jw-lang-btn.on{border-color:#7564dc;color:#7564dc;font-weight:700;background:#eeeaff}',
-      '[dir="ltr"].jw-i18n-on .dq-head{display:flex;align-items:center;gap:8px}',
-      '[dir="ltr"].jw-i18n-on .dq-chip{margin-inline-start:auto}',
-      '[dir="ltr"].jw-i18n-on .panel p,[dir="ltr"].jw-i18n-on .panel h2,[dir="ltr"].jw-i18n-on .page-intro p{text-align:left}'
+      '.jw-i18n-on .dq-head{display:flex;align-items:center;gap:8px}',
+      '.jw-i18n-on .dq-chip{margin-inline-start:auto}',
+      '.jw-i18n-on .panel p,.jw-i18n-on .panel h2,.jw-i18n-on .page-intro p{text-align:left}'
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -170,7 +170,7 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
     panel();
     setTimeout(panel, 800);
     setTimeout(panel, 2500);
-    setTimeout(function () { if (getLang() === 'en') { var s = sections(); for (var i = 0; i < s.length; i++) notice(s[i]); } }, 1500);
+    setTimeout(function () { if (getLang() === 'en') notice(document.getElementById('home')); }, 1500);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
