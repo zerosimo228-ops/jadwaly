@@ -188,6 +188,8 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
       'html.jw-lang-en .topbar,html.jw-lang-en .panel,html.jw-lang-en .card,html.jw-lang-en .page-intro,html.jw-lang-en table,html.jw-lang-en th,html.jw-lang-en td,html.jw-lang-en label,html.jw-lang-en h1,html.jw-lang-en h2,html.jw-lang-en h3,html.jw-lang-en p{direction:ltr;text-align:left}',
       'html.jw-lang-en input,html.jw-lang-en select,html.jw-lang-en textarea{direction:ltr;text-align:left}',
       'html.jw-lang-en .mobile-nav{direction:ltr}',
+      'html.jw-lang-en [dir="rtl"]{direction:ltr!important}',
+      'html.jw-lang-en #jwForgotOpen,html.jw-lang-en #jwLegacyImportBtn,html.jw-lang-en #jwAuthSubmit{direction:ltr;unicode-bidi:plaintext}',
       'html.jw-lang-en .btn-arrow,html.jw-lang-en #welcomeStart i{transform:scaleX(-1)}'
     ].join('\n');
     document.head.appendChild(s);
