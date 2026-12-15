@@ -25,6 +25,10 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
     return r.replace('،', ',');
   }
   var PATTERNS = [
+    [/^متبقي\s+(\d+)\s+يوم\s*·\s*(\d+)\s+ساعة\s*·\s*(\d+)\s+دقيقة\s*·\s*(\d+)\s+ثانية$/, function (m) { return m[1] + ' d · ' + m[2] + ' h · ' + m[3] + ' m · ' + m[4] + ' s left'; }],
+    [/^المزيد\s*·\s*(.+)$/, function (m) { return 'More · ' + m[1].replace(/\s+من\s+/, ' of '); }],
+    [new RegExp('^(·\\s*)?(' + WDK + ')(\\s*[•·])?$'), function (m) { return (m[1] || '') + WD[m[2]] + (m[3] || ''); }],
+    [/^(\d+)\s+قالبًا مختلفًا\s*·\s*اليومي$/, function (m) { return m[1] + ' different templates · Daily'; }],
     [/^(\d+)\s+من\s+(\d+)\s+مهمة مكتملة$/, function (m) { return m[1] + ' of ' + m[2] + ' tasks completed'; }],
     [/^باقي\s+(\d+)\s*س\s*و\s*(\d+)\s*د$/, function (m) { return m[1] + ' h ' + m[2] + ' m left'; }],
     [/^باقي\s+(\d+)\s*د$/, function (m) { return m[1] + ' m left'; }],
@@ -44,7 +48,7 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
       return '· Total points: ' + m[1] + ' — ' + m[2] + ' points to ' + (DICT[m[3]] || m[3]);
     }],
     [/^ملخص الأسبوع:\s*(.+)$/, function (m) {
-      return 'Week summary: ' + m[1].replace(/مهمة أُنجزت/g, 'tasks completed').replace(/جلسة تركيز مسجلة/g, 'focus sessions recorded').replace(/و(?=\d)/g, 'and ');
+      return 'Week summary: ' + m[1].replace(/مهمة أُنجزت/g, 'tasks completed').replace(/جلسة تركيز مسجلة/g, 'focus sessions recorded').replace(/خلال آخر سبعة أيام/g, 'in the last seven days').replace(/و(?=\d)/g, 'and ');
     }]
   ];
 
