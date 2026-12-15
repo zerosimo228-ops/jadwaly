@@ -5132,19 +5132,17 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     }
     return out;
   }
-  // Seal this device's study data into one copy, then clear the working set, so
-  // nothing from the previous account can be shown to the next one or uploaded
-  // into it. The copy stays on the device; nothing is thrown away.
-  function archiveLocal(reason) {
+  // Remove every trace of the student's schoolwork from this device. Nothing of
+  // it is copied or kept: the account on the cloud is the only copy, so the next
+  // student to use this phone cannot find the last one's lessons, grades or name.
+  function wipeLocal(reason) {
     var keys = studyKeys();
-    var box = { owner: currentOwner() || 'unknown', at: Date.now(), reason: reason || '', keys: {} };
     for (var i = 0; i < keys.length; i++) {
-      try { box.keys[keys[i]] = ls().getItem(keys[i]); } catch (e) {}
       try { ls().removeItem(keys[i]); } catch (e) {}
     }
-    writeJSON(BACKUP_KEY, box);
     try { ls().removeItem(TS_KEY); } catch (e) {}
     try { ls().removeItem(FP_KEY); } catch (e) {}
+    try { ls().removeItem(BACKUP_KEY); } catch (e) {}
     return keys.length;
   }
   // Decide, before any sync, whether this device's data is the signed-in
@@ -5154,7 +5152,9 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     var own = currentOwner();
     if (own === s.user_id) return;
     if (own) {
-      archiveLocal('account_switch');
+      // a different account on this phone: the last student's work leaves the
+      // device before anything of the new one is pulled in.
+      wipeLocal('account_switch');
       setOwner(s.user_id);
       return;
     }
@@ -5174,7 +5174,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     } catch (e) { serverHasData = false; }
     var everSynced = false;
     try { everSynced = Object.keys(readJSON(TS_KEY, {})).length > 0; } catch (e) { everSynced = false; }
-    if ((serverHasData || everSynced) && studyKeys().length) archiveLocal('account_not_empty');
+    if ((serverHasData || everSynced) && studyKeys().length) wipeLocal('account_not_empty');
     setOwner(s.user_id);
   }
 
@@ -5459,8 +5459,24 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     return changed;
   }
 
+  // The newest server timestamp this device has already applied.
+  function newestTs() {
+    var ts = readJSON(TS_KEY, {});
+    var max = 0;
+    for (var k in ts) {
+      if (!ts.hasOwnProperty(k)) continue;
+      var v = Number(ts[k]) || 0;
+      if (v > max) max = v;
+    }
+    return max;
+  }
+
+  // Ask only for the rows that changed since the last sync. The free Turso plan
+  // counts rows read, so re-reading the whole account on every boot is exactly
+  // the cost to avoid.
   async function pull() {
-    var data = await api('/data', { method: 'GET' });
+    var since = newestTs();
+    var data = await api('/data' + (since > 0 ? '?since=' + since : ''), { method: 'GET' });
     lastSync = data.now || Date.now();
     return applyServer(data);
   }
@@ -5708,15 +5724,24 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
 
   async function doLogout() {
     var s = session();
+    // Last chance to get anything unsaved into the account: the device copy is
+    // about to be removed, so never wipe while the cloud copy could be behind.
+    var unsynced = false;
+    try { await push(false); } catch (e) { unsynced = true; }
+    if (unsynced) {
+      status('مفيش اتصال بالنت، وبياناتك لسه ماوصلتش لحسابك. استنى النت يرجع واعمل مزامنة، وبعدها اخرج.', 'error');
+      return;
+    }
     if (s && s.access_token) {
       try { await sb('/auth/v1/logout', { token: s.access_token, body: {} }); } catch (e) {}
     }
     clearSession();
+    wipeLocal('logout');
+    try { ls().removeItem(OWNER_KEY); } catch (e) {}
     lastSync = 0;
-    render();
-    setMode('login');
-    showView('auth');
-    status('خرجت من حسابك. بياناتك لسه على الجهاز.', 'ok');
+    try { window.sessionStorage.setItem('jadwaly_signed_out', '1'); } catch (e) {}
+    // reload so nothing of the signed-out student is still drawn on the page
+    window.location.reload();
   }
 
   /* ----------------------------------------------------------------- wire --- */
@@ -5923,6 +5948,13 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     try { ls().removeItem('jadwaly_turso_url'); } catch (e) {}
     try { ls().removeItem('jadwaly_turso_token'); } catch (e) {}
     try { ls().removeItem('jadwaly_sync_state'); } catch (e) {}
+    // an older build kept a copy of the previous student's data here
+    try { ls().removeItem(BACKUP_KEY); } catch (e) {}
+    var justSignedOut = false;
+    try {
+      justSignedOut = window.sessionStorage.getItem('jadwaly_signed_out') === '1';
+      window.sessionStorage.removeItem('jadwaly_signed_out');
+    } catch (e) {}
 
     var deepView = readHashSession();
     render();
@@ -5936,12 +5968,13 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
       } catch (e4) {}
       // A phone that already holds a timetable is never locked out of it: the
       // account is the door for a new device, not a lock on someone's own data.
-      needsAccount = !ls().getItem('jadwaly_flow_v1') && !session() && !hasProfile && !ls().getItem('jadwaly_local_only');
+      needsAccount = !session() && (justSignedOut || (!ls().getItem('jadwaly_flow_v1') && !hasProfile && !ls().getItem('jadwaly_local_only')));
     } catch (e) {}
     if (needsAccount && !deepView) {
       setGate(true);
       openSheet('auth');
-      status('');
+      if (justSignedOut) status('خرجت من حسابك. بياناتك محفوظة في حسابك على السحابة، والجهاز مفيهوش نسخة منها. سجّل دخولك تاني لما تحتاجها.', 'ok');
+      else status('');
       if (navigator.onLine === false) offerOffline();
     }
 
