@@ -160,7 +160,7 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
     var d = document.createElement('div');
     d.className = 'jw-i18n-note';
     d.setAttribute('data-jw-no-i18n', '1');
-    d.textContent = 'Preview: the English version is still being completed. Some text may still be in Arabic.';
+    d.textContent = 'English version. Print templates and the daily question bank stay in Arabic.';
     root.insertBefore(d, root.firstChild);
   }
 
@@ -199,6 +199,12 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
       'html.jw-lang-en .nav a,html.jw-lang-en .nav button,html.jw-lang-en .nav-label{text-align:left}',
       'html.jw-lang-en .topbar,html.jw-lang-en .panel,html.jw-lang-en .card,html.jw-lang-en .page-intro,html.jw-lang-en table,html.jw-lang-en th,html.jw-lang-en td,html.jw-lang-en label,html.jw-lang-en h1,html.jw-lang-en h2,html.jw-lang-en h3,html.jw-lang-en p{direction:ltr;text-align:left}',
       'html.jw-lang-en input,html.jw-lang-en select,html.jw-lang-en textarea{direction:ltr;text-align:left}',
+            '.jw-top-lang{display:inline-flex;direction:ltr;align-items:center;gap:2px;padding:3px;border-radius:999px;background:#eeeaff;border:1px solid #cfc7ff;flex:0 0 auto}',
+      '.jw-top-lang button{all:unset;box-sizing:border-box;cursor:pointer;min-width:52px;height:30px;padding:0 12px;border-radius:999px;font-weight:700;font-size:13px;line-height:30px;font-family:inherit;text-align:center;color:#4b3fd0;white-space:nowrap}',
+      '.jw-top-lang button.on{background:#4b3fd0;color:#fff;box-shadow:0 2px 8px #4b3fd04d}',
+      '.jw-top-lang button:focus-visible{outline:2px solid #7564dc;outline-offset:2px}',
+      '@media(max-width:700px){.jw-top-lang button{min-width:44px;padding:0 9px;font-size:12px}}',
+      '.jw-top-wrap{display:flex;justify-content:flex-end;padding:6px 0}',
       'html.jw-lang-en .mobile-nav{direction:ltr}',
       'html.jw-lang-en [dir="rtl"]{direction:ltr!important}',
       'html.jw-lang-en #jwForgotOpen,html.jw-lang-en #jwLegacyImportBtn,html.jw-lang-en #jwAuthSubmit{direction:ltr;unicode-bidi:plaintext}',
@@ -236,10 +242,38 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
     });
   }
 
+  function topSwitch() {
+    if (document.getElementById('jwTopLang')) return true;
+    var anchor = document.getElementById('topThemeToggle');
+    if (!anchor || !anchor.parentNode) return false;
+    var en = getLang() === 'en';
+    var box = document.createElement('div');
+    box.id = 'jwTopLang';
+    box.className = 'jw-top-lang';
+    box.setAttribute('data-jw-no-i18n', '');
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'Language / اللغة');
+    box.innerHTML =
+      '<button type="button" data-jw-lang="ar" lang="ar" aria-pressed="' + (!en) + '" class="' + (en ? '' : 'on') + '">عربي</button>' +
+      '<button type="button" data-jw-lang="en" lang="en" aria-pressed="' + en + '" class="' + (en ? 'on' : '') + '">English</button>';
+    anchor.parentNode.insertBefore(box, anchor);
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-jw-lang]');
+      if (!b) return;
+      var v = b.getAttribute('data-jw-lang');
+      if (v === getLang()) return;
+      setLang(v);
+      location.reload();
+    });
+    return true;
+  }
+
   function boot() {
     css();
     if (getLang() === 'en') applyEn();
     panel();
+    topSwitch();
+    [300, 800, 1500, 3000].forEach(function (t) { setTimeout(topSwitch, t); });
     setTimeout(panel, 800);
     setTimeout(panel, 2500);
     setTimeout(function () { if (getLang() === 'en') notice(document.getElementById('home')); }, 1500);
