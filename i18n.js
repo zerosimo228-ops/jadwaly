@@ -72,9 +72,28 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
     return lead + v + tail;
   }
 
+  var UK = ['jadwaly_tasks', 'jadwaly_lessons', 'jadwaly_exams', 'jadwaly_grades', 'jadwaly_notes', 'jadwaly_subjects', 'jadwaly_exam_appointments'];
+  var UX = { priority: 1, id: 1, type: 1, day: 1, color: 1, status: 1 };
+  var uCache = { sig: '', set: {} };
+  function userSet() {
+    var sig = '';
+    try { UK.forEach(function (k) { var v = localStorage.getItem(k); sig += k + (v ? v.length : 0) + ';'; }); } catch (e) { return uCache.set; }
+    if (sig === uCache.sig) return uCache.set;
+    var set = {};
+    function walk(x, key) {
+      if (typeof x === 'string') { if (!UX[key] && AR.test(x) && x.length <= 300) set[x.trim()] = 1; }
+      else if (Array.isArray(x)) x.forEach(function (y) { walk(y, key); });
+      else if (x && typeof x === 'object') Object.keys(x).forEach(function (k) { walk(x[k], k); });
+    }
+    UK.forEach(function (k) { try { walk(JSON.parse(localStorage.getItem(k) || 'null'), k); } catch (e) {} });
+    uCache = { sig: sig, set: set };
+    return set;
+  }
+
   function translateNode(n) {
     var p = n.parentNode;
     if (!p || SKIP[p.nodeName] || (p.closest && p.closest('[contenteditable="true"],[data-jw-no-i18n]'))) return;
+    if (userSet()[(n.nodeValue || '').trim()] && !(p.closest && p.closest('button,label,option,summary,th,a'))) return;
     var next = tr(n.nodeValue);
     if (next !== n.nodeValue) n.nodeValue = next;
   }
