@@ -1,0 +1,1 @@
+(function(){try{var b=document.getElementById("zaghloolFloat");if(!b)return;var cv=b.querySelector("canvas.zaghlool-character");if(!cv)return;function clear(){try{if(cv.style.visibility)cv.style.removeProperty("visibility");}catch(e){}}clear();setTimeout(clear,300);setTimeout(clear,1200);setTimeout(clear,3000);setInterval(clear,800);}catch(e){}})();
