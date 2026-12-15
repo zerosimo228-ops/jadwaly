@@ -23,8 +23,8 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
     }],
     [/^(\d{1,2}:\d{2})\s*(ص|م)$/, function (m) { return m[1] + ' ' + (m[2] === 'ص' ? 'AM' : 'PM'); }],
     [new RegExp('^(.*?)\\s*·\\s*(' + Object.keys(DIFF).join('|') + ')$'), function (m) { return m[1] + ' · ' + DIFF[m[2]]; }],
-    [/^(.*?)(\d+)\s+من\s+(\d+)(.*)$/, function (m) { return m[1] + m[2] + ' of ' + m[3] + m[4]; }],
     [/^النهارده:\s*(.+?)\s*·\s*نقاط النهارده:\s*(.+)$/, function (m) { return 'Today: ' + m[1] + ' · Today\'s points: ' + m[2]; }],
+    [/^(.*?)(\d+)\s+من\s+(\d+)(.*)$/, function (m) { return m[1] + m[2] + ' of ' + m[3] + m[4]; }],
     [/^·\s*إجمالي النقاط:\s*(\d+)\s*—\s*باقي\s*(\d+)\s*نقطة لمستوى\s*(.+)$/, function (m) {
       return '· Total points: ' + m[1] + ' — ' + m[2] + ' points to ' + (DICT[m[3]] || m[3]);
     }],
@@ -128,7 +128,7 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
       '.jw-lang-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}',
       '.jw-lang-btn{min-width:104px}',
       '.jw-lang-btn.on{border-color:#7564dc;color:#7564dc;font-weight:700;background:#eeeaff}',
-      '[dir="ltr"].jw-i18n-on .dq-head{justify-content:space-between}',
+      '[dir="ltr"].jw-i18n-on .dq-head{display:flex;align-items:center;gap:8px}',
       '[dir="ltr"].jw-i18n-on .dq-chip{margin-inline-start:auto}',
       '[dir="ltr"].jw-i18n-on .panel p,[dir="ltr"].jw-i18n-on .panel h2,[dir="ltr"].jw-i18n-on .page-intro p{text-align:left}'
     ].join('\n');
