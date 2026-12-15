@@ -25,6 +25,9 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
     return r.replace('،', ',');
   }
   var PATTERNS = [
+    [/^(\d+)\s+ساعة$/, function (m) { return m[1] + ' h'; }],
+    [/^(\d+)\s+دقيقة$/, function (m) { return m[1] + ' min'; }],
+    [/^الجاي:\s*(.*)$/, function (m) { return 'Next: ' + m[1]; }],
     [new RegExp('^⚠️\\s*تعارض يوم\\s+(' + WDK + ')\\s+مع درس\\s*(.*)$'), function (m) { return '⚠️ ' + WD[m[1]] + ' clashes with lesson ' + m[2]; }],
     [/^(مهمة|امتحان|ملاحظة|درس):\s*(.+)$/, function (m) { return { 'مهمة': 'Task', 'امتحان': 'Exam', 'ملاحظة': 'Note', 'درس': 'Lesson' }[m[1]] + ': ' + m[2]; }],
     [/^آخر إصدار معروف:\s*([\d.]+)\..*$/, function (m) { return 'Last known version: ' + m[1] + '. Open the app to check that you are on the latest version.'; }],
@@ -105,6 +108,7 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
     if (!p || SKIP[p.nodeName] || (p.closest && p.closest('[contenteditable="true"],[data-jw-no-i18n]'))) return;
     if (userSet()[(n.nodeValue || '').trim()] && !(p.closest && p.closest('button,option,summary,th,#prayer,.sidebar,.mobile-nav,#settings'))) return;
     var next = tr(n.nodeValue);
+    if (p.classList && p.classList.contains('head') && p.closest && p.closest('.calendar-grid') && /^[A-Za-z]{4,}$/.test(next.trim())) next = next.trim().slice(0, 3);
     if (next !== n.nodeValue) n.nodeValue = next;
   }
 
