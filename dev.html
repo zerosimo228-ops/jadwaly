@@ -58,6 +58,8 @@
   button:disabled{opacity:.45;cursor:progress}
   button.danger{border-color:var(--red);color:var(--red)}
   button.danger:hover{background:#ff6b8114}
+  .forgot{display:block;width:auto;min-height:0;margin:14px auto 0;padding:4px 6px;border:0;background:transparent;color:var(--grey);font-family:var(--sans);font-size:12.5px;text-decoration:underline;letter-spacing:normal}
+  .forgot:hover{background:transparent;color:var(--green)}
   .msg{margin-top:12px;font-size:12.5px;border:1px solid var(--line2);border-radius:8px;padding:10px 12px;color:var(--green)}
   .msg.bad{border-color:#4a1f26;color:var(--red)}
   .hidden{display:none!important}
@@ -122,6 +124,7 @@
       <button id="eye" type="button" class="eye" aria-label="إظهار الباسورد" title="إظهار الباسورد">إظهار</button>
     </div>
     <button id="go" type="button" class="ar">دخول</button>
+    <button id="forgot" type="button" class="forgot ar">نسيت كلمة السر</button>
     <div class="msg hidden" id="gateMsg"></div>
   </section>
 
@@ -136,6 +139,9 @@
   var SB_KEY = 'sb_publishable_pzpqGxg4IvftFdb4YvQwDw_8nwqftE4';
   var RELEASES = 'https://api.github.com/repos/zerosimo228-ops/jadwaly/releases?per_page=50';
   var KEY = 'jadwaly_dev_session';
+  // A password-reset link has to land on a page that can take the new password;
+  // the main site already has that screen, so the email points there.
+  var SITE_URL = 'https://zerosimo228-ops.github.io/jadwaly/';
   var APP_HOURS = 24;                     // only inside the app: 24 hours from sign-in, hard
   // Inside the Android app the build sets one of these; a normal browser sets neither.
   var APP_MODE = /JadwalyApp/i.test(navigator.userAgent || '') ||
@@ -577,6 +583,26 @@
     signIn(email, pw);
   });
   $('pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('go').click(); });
+  $('forgot').addEventListener('click', function () {
+    var email = ($('email').value || '').trim();
+    var m = $('gateMsg');
+    if (!email) { msg(m, 'اكتب الإيميل الأول، وبعدها اضغط «نسيت كلمة السر».', 'bad'); return; }
+    msg(m, 'بنجهّز رابط الاستعادة…');
+    fetch(SB + '/auth/v1/recover?redirect_to=' + encodeURIComponent(SITE_URL), {
+      method: 'POST',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'application/json', apikey: SB_KEY },
+      body: JSON.stringify({ email: email })
+    }).then(function (r) {
+      if (r.status === 200 || r.status === 204) {
+        msg(m, 'لو الإيميل ده مسجل عندنا، هيوصلك رابط تختار منه كلمة مرور جديدة. بص في الوارد والسبام كمان.');
+      } else if (r.status === 429) {
+        msg(m, 'جرّبت كتير في وقت قصير. استنى شوية وجرّب تاني.', 'bad');
+      } else {
+        msg(m, 'مش قادر أبعت رابط الاستعادة دلوقتي. جرّب بعد شوية.', 'bad');
+      }
+    }).catch(function () { msg(m, 'مفيش اتصال بالسيرفر. اتأكد من النت وجرب تاني.', 'bad'); });
+  });
 
   fetch(API + '/health', { cache: 'no-store' })
     .then(function (r) { return r.json(); })
