@@ -204,7 +204,7 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
       '.jw-top-lang button.on{background:#4b3fd0;color:#fff;box-shadow:0 2px 8px #4b3fd04d}',
       '.jw-top-lang button:focus-visible{outline:2px solid #7564dc;outline-offset:2px}',
       '@media(max-width:700px){.jw-top-lang button{min-width:44px;padding:0 9px;font-size:12px}}',
-      '.jw-top-wrap{display:flex;justify-content:flex-end;padding:6px 0}',
+      '.jw-top-wrap{display:flex;justify-content:flex-end;padding:8px 16px 0;position:relative;z-index:6}',
       'html.jw-lang-en .mobile-nav{direction:ltr}',
       'html.jw-lang-en [dir="rtl"]{direction:ltr!important}',
       'html.jw-lang-en #jwForgotOpen,html.jw-lang-en #jwLegacyImportBtn,html.jw-lang-en #jwAuthSubmit{direction:ltr;unicode-bidi:plaintext}',
@@ -244,8 +244,8 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
 
   function topSwitch() {
     if (document.getElementById('jwTopLang')) return true;
-    var anchor = document.getElementById('topThemeToggle');
-    if (!anchor || !anchor.parentNode) return false;
+    var anchor = document.querySelector('main') || document.querySelector('.app');
+    if (!anchor) return false;
     var en = getLang() === 'en';
     var box = document.createElement('div');
     box.id = 'jwTopLang';
@@ -256,7 +256,11 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
     box.innerHTML =
       '<button type="button" data-jw-lang="ar" lang="ar" aria-pressed="' + (!en) + '" class="' + (en ? '' : 'on') + '">عربي</button>' +
       '<button type="button" data-jw-lang="en" lang="en" aria-pressed="' + en + '" class="' + (en ? 'on' : '') + '">English</button>';
-    anchor.parentNode.insertBefore(box, anchor);
+    var wrap = document.createElement('div');
+    wrap.className = 'jw-top-wrap';
+    wrap.setAttribute('data-jw-no-i18n', '');
+    wrap.appendChild(box);
+    anchor.insertBefore(wrap, anchor.firstChild);
     box.addEventListener('click', function (e) {
       var b = e.target.closest('[data-jw-lang]');
       if (!b) return;
