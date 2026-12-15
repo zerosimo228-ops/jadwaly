@@ -1,0 +1,45 @@
+name: Preview band fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Hoist the two script blocks above the home markup
+        run: |
+          python3 - <<'PY'
+          p='index.html'
+          c=open(p,encoding='utf-8').read()
+          def block(idname):
+              i=c.find('id="'+idname+'"')
+              assert i>0, idname
+              s=c.rfind('<script',0,i)
+              e=c.find('</script>',i)+len('</script>')
+              return s,e
+          s1,e1=block('jw-daily-js')
+          s2,e2=block('jw-ladder-js')
+          assert e1<s2
+          d=c[s1:e1]; l=c[s2:e2]
+          c2=c[:s1]+c[e1:s2]+c[e2:]
+          i=c2.find('id="home"'); j=c2.rfind('<',0,i)
+          assert j>0
+          c3=c2[:j]+d+'\n'+l+'\n'+c2[j:]
+          open(p,'w',encoding='utf-8').write(c3)
+          print('bytes',len(c),'->',len(c3))
+          print('daily before home', c3.find('id="jw-daily-js"')<c3.find('id="home"'))
+          print('ladder before home', c3.find('id="jw-ladder-js"')<c3.find('id="home"'))
+          PY
+          sha256sum index.html
+      - name: Push the preview branch
+        run: |
+          git config user.name jadwaly-bot
+          git config user.email bot@users.noreply.github.com
+          git checkout -B perf/band
+          git add index.html
+          git commit -m "perf(preview): hoist daily + ladder scripts above the home markup"
+          git push -f origin perf/band
