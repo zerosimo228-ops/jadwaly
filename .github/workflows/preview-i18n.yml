@@ -1,6 +1,8 @@
 name: Preview i18n
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - i18n/preview
 permissions:
   contents: write
 jobs:
@@ -15,7 +17,7 @@ jobs:
           c=open(p,encoding='utf-8').read()
           tag='<script src="./i18n.js"></script>'
           if 'i18n.js' in c:
-              print('already patched')
+              print('already patched, nothing to do')
               raise SystemExit
           i=c.rfind('</body>')
           assert i>0
@@ -28,6 +30,7 @@ jobs:
         run: |
           git config user.name jadwaly-bot
           git config user.email bot@users.noreply.github.com
+          if git diff --quiet index.html; then echo "no change"; exit 0; fi
           git add index.html
           git commit -m "i18n(preview): load the language switch"
           git push
