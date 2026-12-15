@@ -25,6 +25,11 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
     return r.replace('،', ',');
   }
   var PATTERNS = [
+    [/^(مهمة|امتحان|ملاحظة|درس):\s*(.+)$/, function (m) { return { 'مهمة': 'Task', 'امتحان': 'Exam', 'ملاحظة': 'Note', 'درس': 'Lesson' }[m[1]] + ': ' + m[2]; }],
+    [/^آخر إصدار معروف:\s*([\d.]+)\..*$/, function (m) { return 'Last known version: ' + m[1] + '. Open the app to check that you are on the latest version.'; }],
+    [/^أقرب امتحان:\s*(.*?)\s*فاضل\s+(\d+)\s+(?:أيام|يوم)\.?$/, function (m) { return 'Nearest exam: ' + m[1] + ' ' + m[2] + ' days left.'; }],
+    [/^(\d{1,2}:\d{2})\s*(ص|م)\s*[–-]\s*(\d{1,2}:\d{2})\s*(ص|م)\s*·\s*(.*)$/, function (m) { return m[1] + ' ' + (m[2] === 'ص' ? 'AM' : 'PM') + ' – ' + m[3] + ' ' + (m[4] === 'ص' ? 'AM' : 'PM') + ' · ' + m[5]; }],
+    [/^(\d{1,2}:\d{2})\s*(ص|م)\s*·\s*(.*)$/, function (m) { return m[1] + ' ' + (m[2] === 'ص' ? 'AM' : 'PM') + ' · ' + m[3]; }],
     [new RegExp('^(' + WDK + ')[،,]\\s*(\\d{1,2})\\s+(' + MOK + ')\\s+(\\d{4})$'), function (m) { return WD[m[1]] + ', ' + m[2] + ' ' + MO[m[3]] + ' ' + m[4]; }],
     [/^متبقي\s+(\d+)\s+يوم\s*·\s*(\d+)\s+ساعة\s*·\s*(\d+)\s+دقيقة\s*·\s*(\d+)\s+ثانية$/, function (m) { return m[1] + ' d · ' + m[2] + ' h · ' + m[3] + ' m · ' + m[4] + ' s left'; }],
     [/^المزيد\s*·\s*(.+)$/, function (m) { return 'More · ' + m[1].replace(/\s+من\s+/, ' of '); }],
@@ -49,7 +54,7 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
       return '· Total points: ' + m[1] + ' — ' + m[2] + ' points to ' + (DICT[m[3]] || m[3]);
     }],
     [/^ملخص الأسبوع:\s*(.+)$/, function (m) {
-      return 'Week summary: ' + m[1].replace(/مهمة أُنجزت/g, 'tasks completed').replace(/جلسة تركيز مسجلة/g, 'focus sessions recorded').replace(/خلال آخر سبعة أيام/g, 'in the last seven days').replace(/و(?=\d)/g, 'and ');
+      return 'Week summary: ' + m[1].replace(/مهمة أُنجزت/g, 'tasks completed').replace(/جلسة تركيز مسجلة/g, 'focus sessions recorded').replace(/خلال آخر سبعة أيام/g, 'in the last seven days').replace(/و(?=\d)/g, 'and ').replace(/،/g, ',');
     }]
   ];
 
@@ -63,6 +68,10 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
         var m = t.match(PATTERNS[i][0]);
         if (m) { v = PATTERNS[i][1](m); break; }
       }
+    }
+    if (v === undefined) {
+      var pv = t.replace(/الموعد:/g, 'Due:').replace(/متبقي\s+(\d+)\s+يوم/g, '$1 days left').replace(/^بدون مادة(?=\s*·)/, 'No subject');
+      if (pv !== t) v = pv;
     }
     if (v === undefined && /[٠-٩]/.test(t)) { var d = arDate(t); if (d !== t) v = d; }
     if (v === undefined) return s;
@@ -93,7 +102,7 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
   function translateNode(n) {
     var p = n.parentNode;
     if (!p || SKIP[p.nodeName] || (p.closest && p.closest('[contenteditable="true"],[data-jw-no-i18n]'))) return;
-    if (userSet()[(n.nodeValue || '').trim()] && !(p.closest && p.closest('button,label,option,summary,th,a'))) return;
+    if (userSet()[(n.nodeValue || '').trim()] && !(p.closest && p.closest('button,option,summary,th'))) return;
     var next = tr(n.nodeValue);
     if (next !== n.nodeValue) n.nodeValue = next;
   }
