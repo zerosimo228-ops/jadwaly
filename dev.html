@@ -594,13 +594,17 @@
       headers: { 'Content-Type': 'application/json', apikey: SB_KEY },
       body: JSON.stringify({ email: email })
     }).then(function (r) {
-      if (r.status === 200 || r.status === 204) {
-        msg(m, 'لو الإيميل ده مسجل عندنا، هيوصلك رابط تختار منه كلمة مرور جديدة. بص في الوارد والسبام كمان.');
-      } else if (r.status === 429) {
-        msg(m, 'جرّبت كتير في وقت قصير. استنى شوية وجرّب تاني.', 'bad');
-      } else {
-        msg(m, 'مش قادر أبعت رابط الاستعادة دلوقتي. جرّب بعد شوية.', 'bad');
-      }
+      return r.json().catch(function () { return {}; }).then(function (b) {
+        if (r.status === 200 || r.status === 204) {
+          msg(m, 'لو الإيميل ده مسجل عندنا، هيوصلك رابط تختار منه كلمة مرور جديدة. بص في الوارد والسبام كمان.');
+        } else if (b && b.error_code === 'email_address_invalid') {
+          msg(m, 'سوبابيز رافض الإيميل ده كعنوان مش بيوصل عليه رسايل (زي example.com). استخدم إيميل حقيقي، أو قولي وأنا أعملك رابط استعادة بنفسي.', 'bad');
+        } else if (r.status === 429) {
+          msg(m, 'جرّبت كتير في وقت قصير. استنى شوية وجرّب تاني.', 'bad');
+        } else {
+          msg(m, 'مش قادر أبعت رابط الاستعادة دلوقتي. جرّب بعد شوية.', 'bad');
+        }
+      });
     }).catch(function () { msg(m, 'مفيش اتصال بالسيرفر. اتأكد من النت وجرب تاني.', 'bad'); });
   });
 
