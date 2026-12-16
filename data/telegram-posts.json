@@ -1,9 +1,28 @@
 {
  "catalog_id_rule": "<grade_id>-<type>-<file name slug>",
  "chat": "@jadwalyplus",
- "count": 173,
- "generated_at": "2026-12-16T12:02:38Z",
+ "count": 174,
+ "generated_at": "2026-12-16T12:04:57Z",
  "posts": {
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Agriculture_2_Preparatory_TR1.pdf": {
+   "catalog_id": "prep2-textbook-agriculture-2-preparatory-tr1",
+   "doc_kind": "book",
+   "grade": "الصف الثاني الإعدادي",
+   "grade_id": "prep2",
+   "is_answer_key": false,
+   "language": "ar",
+   "message_id": 253,
+   "message_url": "https://t.me/jadwalyplus/253",
+   "posted_as": "document",
+   "posted_at": "2026-12-16T12:04:57Z",
+   "stage": "المرحلة الإعدادية",
+   "subject": "مهارات الزراعة وريادة الأعمال",
+   "term": "الفصل الدراسى الأول",
+   "title": "مهارات الزراعة وريادة الأعمال",
+   "type": "textbook",
+   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Agriculture_2_Preparatory_TR1.pdf",
+   "year": null
+  },
   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Arabic_language_prep2_t1.pdf": {
    "catalog_id": "prep2-textbook-arabic-language-prep2-t1",
    "doc_kind": "book",

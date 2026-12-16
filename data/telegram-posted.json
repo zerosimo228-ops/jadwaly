@@ -1,6 +1,15 @@
 {
  "chat": "@jadwalyplus",
  "posted": {
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Agriculture_2_Preparatory_TR1.pdf": {
+   "file_name": "Agriculture_2_Preparatory_TR1.pdf",
+   "file_size": 16165547,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 253,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:04:57Z",
+   "title": "مهارات الزراعة وريادة الأعمال"
+  },
   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Arabic_language_prep2_t1.pdf": {
    "grade": "الصف الثاني الإعدادي",
    "message_id": 183,
@@ -1466,5 +1475,5 @@
    "title": "ورقة امتحان — الجبر والهندسة الفراغية بالإنجليزية 2017"
   }
  },
- "updated_at": "2026-12-16T12:02:38Z"
+ "updated_at": "2026-12-16T12:04:57Z"
 }
