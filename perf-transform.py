@@ -55,6 +55,46 @@ else:
 
 # ---------- 2. boot script ----------
 BOOT = '''<script id="jw-zg3d-boot">
+/* The mascot's 3D scene lives in ./zg3d.js. It is loaded once the page has painted AND the
+   mascot is actually on screen, so the document stays small and a first-run welcome card does
+   not pay for a 3D scene it hides. Until it arrives the mascot's own cutout (behind the canvas)
+   is what you see, so nothing is ever blank; if the file cannot be loaded the cutout stays. */
+(function(){
+  var started = false;
+  function visible(){
+    try{
+      var h = document.getElementById('zaghloolFloat');
+      if (!h) return false;
+      var cs = getComputedStyle(h);
+      if (cs.visibility === 'hidden' || cs.display === 'none') return false;
+      if (parseFloat(cs.opacity) < 0.05) return false;
+      return h.getBoundingClientRect().width > 0;
+    }catch(e){ return false; }
+  }
+  function go(){
+    if (started) return; started = true;
+    var s = document.createElement('script');
+    s.src = './zg3d.js';
+    s.async = true;
+    s.onerror = function(){ window.__zg3dMissing = 1; };
+    document.body.appendChild(s);
+  }
+  function wait(n){
+    if (started) return;
+    if (visible()) return go();
+    if (n <= 0) return;
+    setTimeout(function(){ wait(n - 1); }, 250);
+  }
+  function schedule(){
+    if (window.requestIdleCallback) requestIdleCallback(function(){ wait(240); }, {timeout: 1200});
+    else setTimeout(function(){ wait(240); }, 250);
+  }
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', function(){ schedule(); }, {once: true});
+})();
+</script>
+'''
+OLD_BOOT = '''<script id="jw-zg3d-boot">
 /* The mascot's 3D scene lives in ./zg3d.js. It is loaded after the page has painted so the
    document stays small and the first paint is not waiting on three.js. Until it arrives the
    mascot's own cutout (behind the canvas) is what you see, so nothing is ever blank; if the
@@ -129,6 +169,16 @@ if os.path.exists(os.path.join(ROOT, 'zg3d.js')):
         z = z.replace(cap * n, cap, 1)
         open(os.path.join(ROOT, 'zg3d.js'), 'w', encoding='utf-8').write(z)
         done.append('collapsed %d duplicated frame-cap blocks to 1' % n)
+    # the mount gives up after 5s without a frame and swaps in the cutout; a first-run welcome
+    # card keeps the mascot hidden longer than that, so only give up when it is actually visible
+    wd_old = 'setTimeout(function(){ try{ if(!window.__zgFrames && !window.__zgFallback) restoreImg(); }catch(e){} }, 5000);'
+    wd_new = ('setTimeout(function(){ try{ if(!window.__zgFrames && !window.__zgFallback '
+              '&& !isHidden(performance.now()/1000)) restoreImg(); }catch(e){} }, 5000);')
+    z = open(os.path.join(ROOT, 'zg3d.js'), encoding='utf-8').read()
+    if wd_old in z:
+        z = z.replace(wd_old, wd_new, 1)
+        open(os.path.join(ROOT, 'zg3d.js'), 'w', encoding='utf-8').write(z)
+        done.append('mascot 3D watchdog only fires when the mascot is visible')
 
 
 # ---------- 6. build40.yml: package zg3d.js with the app ----------
