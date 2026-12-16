@@ -34,6 +34,9 @@ MAX_UPLOAD = 45 * 1024 * 1024
 MAX_CAPTION = 1024
 MAX_TEXT = 4096
 
+# النماذج الاسترشادية مسموحة للصف الثالث الثانوي بس (قرار المستخدم)، وممنوعة في أي صف تاني.
+MODEL_EXAM_GRADES = ("sec3",)
+
 KIND_LABEL = {
     "textbook": "كتاب وزارة",
     "model_exam": "نموذج امتحان",
@@ -155,6 +158,11 @@ def kind_label(item):
     if item["_kind"] == "past_paper":
         return "ورقة الامتحان — من غير الإجابة"
     return "نموذج امتحان"
+
+
+def is_excluded(item):
+    """ملف ممنوع نشره في القناة؟ النماذج الاسترشادية بره الثالث الثانوي."""
+    return item["_kind"] == "model_exam" and item["_grade_id"] not in MODEL_EXAM_GRADES
 
 
 def catalog_id(item):
@@ -307,7 +315,7 @@ def multipart_body(fields, file_field, file_path, filename, mime):
     return b"".join(chunks), "multipart/form-data; boundary=%s" % boundary
 
 
-def api(method, fields, file_spec=None, retried=False):
+def api(method, fields, file_spec=None, retried=False, attempt=1):
     """ينادي Bot API. يرجّع (ok, result_or_error). مفيش إعادة محاولة عمياء."""
     url = "https://api.telegram.org/bot%s/%s" % (TOKEN, method)
     if file_spec:
@@ -325,7 +333,12 @@ def api(method, fields, file_spec=None, retried=False):
             payload = json.loads(raw)
         except ValueError:
             payload = {"ok": False, "error_code": exc.code, "description": raw[:500]}
-    except Exception as exc:  # شبكة أو مهلة
+    except Exception as exc:  # خطأ شبكة: الاتصال اتقطع قبل ما تيليجرام يرد
+        if attempt < 3:
+            wait = 3 * attempt
+            log("   الاتصال اتقطع (%s)، إعادة محاولة %d من 2 بعد %d ثانية." % (exc, attempt, wait))
+            time.sleep(wait)
+            return api(method, fields, file_spec, retried, attempt + 1)
         return False, {"error_code": None, "description": "%s: %s" % (type(exc).__name__, exc)}
     if payload.get("ok"):
         return True, payload.get("result")
@@ -338,7 +351,7 @@ def api(method, fields, file_spec=None, retried=False):
         wait = int((err.get("parameters") or {}).get("retry_after") or 30)
         log("تيليجرام طلب الانتظار %d ثانية (429)، هستنى وأحاول مرة واحدة بس." % wait)
         time.sleep(wait + 1)
-        return api(method, fields, file_spec, retried=True)
+        return api(method, fields, file_spec, retried=True, attempt=attempt)
     return False, err
 
 
@@ -373,9 +386,19 @@ def main():
     record = record_of(json.loads(RECORD_FILE.read_text(encoding="utf-8")) if RECORD_FILE.exists() else {})
     posted = record["posted"]
 
+    model_urls = {it["url"] for it in items if is_excluded(it)}
+    dropped = [url for url in posted if url in model_urls]
+    for url in dropped:
+        posted.pop(url, None)
+    if dropped:
+        record["posted"] = posted
+        log("اتشال %d نموذج استرشادي من السجل (النماذج للثالث الثانوي بس)." % len(dropped))
+
     queue = []
     seen = set()
     for item in items:
+        if is_excluded(item):
+            continue
         if grade_filter is not None and item["_grade"] not in grade_filter and item["_grade_id"] not in grade_filter:
             continue
         if kind_filter is not None and item["_kind"] != kind_filter:
