@@ -67,6 +67,15 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: تحديث السجل من الفرع قبل النشر
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin "$BRANCH"
+          git checkout "origin/$BRANCH" -- data/telegram-posted.json data/telegram-posts.json data/egypt-study-resources.json
+          echo "السجل اتقرأ من آخر كوميت على الفرع، مش من نسخة قديمة."
+
       - name: نشر الملفات
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
