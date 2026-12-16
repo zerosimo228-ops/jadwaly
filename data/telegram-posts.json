@@ -1,8 +1,8 @@
 {
  "catalog_id_rule": "<grade_id>-<type>-<file name slug>",
  "chat": "@jadwalyplus",
- "count": 388,
- "generated_at": "2026-12-16T15:35:37Z",
+ "count": 389,
+ "generated_at": "2026-12-16T15:38:42Z",
  "posts": {
   "bundle://bac/sec1/core/0528fb0490": {
    "catalog_id": "bundle://bac/sec1/core/0528fb0490",
@@ -5823,6 +5823,21 @@
    "title": "الفيزياء",
    "term": "العام الدراسي 2026/2027",
    "message_url": "https://t.me/jadwalyplus/586"
+  },
+  "file://bac/sec2/core/4c3e2ff025": {
+   "catalog_id": "file://bac/sec2/core/4c3e2ff025",
+   "grade": "تانية ثانوي بكالوريا",
+   "grade_id": "sec2",
+   "subject": "التاريخ المصري",
+   "track": "",
+   "doc_kind": "book",
+   "posted_as": "document",
+   "is_answer_key": false,
+   "language": "ar",
+   "message_id": 587,
+   "title": "التاريخ المصري",
+   "term": "العام الدراسي 2026/2027",
+   "message_url": "https://t.me/jadwalyplus/587"
   }
  }
 }
