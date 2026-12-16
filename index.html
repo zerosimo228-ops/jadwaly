@@ -8779,7 +8779,7 @@ html.jw-welcome #jwUpdateNotice,body:has(.modal-backdrop.show,#jwAchBack.show) #
 (function(){
   'use strict';
   var KEY='jadwaly_update_known_v1', DISMISS='jadwaly_update_dismiss_v1', SEEN='jadwaly_update_seen_v1';
-  var CHECK_MS=6*60*60*1000, SHOW_MS=20000;
+  var CHECK_MS=6*60*60*1000, SHOW_MS=30000, SEEN_MS=6*60*60*1000;
   function runningCode(){
     var m=document.querySelector('meta[name="jw-app-version-code"]');
     var v=m?parseInt((m.getAttribute('content')||'').trim(),10):NaN;
@@ -8858,7 +8858,7 @@ html.jw-welcome #jwUpdateNotice,body:has(.modal-backdrop.show,#jwAchBack.show) #
   function maybeNotice(){
     var run=runningCode(), k=known();
     if(!run||!k||k.code<=run||hiddenByUser||dismissedFor(k.code))return;
-    var seen=read(SEEN); if(seen&&seen.code===k.code)return;
+    var seen=read(SEEN); if(seen&&seen.code===k.code&&Date.now()-(seen.at||0)<SEEN_MS)return;
     if(!notice){notice=buildNotice();document.body.appendChild(notice);}
     var small=notice.querySelector('small');
     if(small)small.textContent='الإصدار '+k.version+' جاهز · اضغط تشوف التفاصيل';
