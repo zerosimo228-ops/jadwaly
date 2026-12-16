@@ -13,12 +13,14 @@ MAP = os.path.join(ROOT, "data", "telegram-posts.json")
 RECORD = os.path.join(ROOT, "data", "telegram-posted.json")
 START = int(os.environ.get("START_ID") or 301)
 END = int(os.environ.get("END_ID") or 358)
+AZHAR_GRADE = "الأول الثانوي الأزهري"
 
 
 def main():
     m = json.load(open(MAP, encoding="utf-8"))
     targets = [u for u, v in m.get("posts", {}).items()
-               if v.get("grade_id") == "az-sec1" and START <= int(v.get("message_id") or 0) <= END]
+               if (v.get("grade_id") in ("az-sec1", AZHAR_GRADE) or v.get("grade") == AZHAR_GRADE)
+               and START <= int(v.get("message_id") or 0) <= END]
     rec = json.load(open(RECORD, encoding="utf-8"))
     posted = rec.setdefault("posted", {})
     removed = 0
