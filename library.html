@@ -1442,7 +1442,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
 
   function books(){
     if (state.system === 'azhar') return [];
-    return allRows().filter(function(r){ return r.kind === 'book' && String(r.system) === state.sys2; });
+    return kindPool().filter(function(r){ return r.kind === 'book'; });
   }
 
   function bookPool(){
