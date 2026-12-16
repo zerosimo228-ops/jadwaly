@@ -271,6 +271,52 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
 .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .chip.sub{font-size:12px;padding:8px 13px}
 
+
+/* ===== v2: path first, filters fold away ===== */
+.top{position:sticky;top:0;z-index:30;background:var(--paper);padding:8px 0 12px}
+.site-link{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap;box-shadow:var(--sh-1)}
+.pick-head{margin:0 0 11px}
+.pick-head h2{margin:0;font-size:19px;font-weight:800}
+.pick-head p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.types{grid-template-columns:1fr;gap:10px}
+.type-tile{flex-direction:row;align-items:center;padding:13px 14px;gap:12px}
+.type-tile .t-chev{flex:0 0 16px;color:var(--muted);display:grid;place-items:center}
+.t-meta{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.6}
+.t-meta .sep{opacity:.45;margin:0 4px}
+.type-tile.tg{background:linear-gradient(135deg,#2C7BE5,#1D9BF0 55%,#2AA9E0);border-color:transparent;color:#fff;box-shadow:0 12px 26px -16px rgba(29,155,240,.65)}
+.type-tile.tg .t-ic{background:#ffffff26;border:1px solid #ffffff33;color:#fff}
+.type-tile.tg .t-meta{color:#e6f4ff}
+.type-tile.tg .t-chev{color:#fff}
+.scope{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-1);margin-bottom:12px;overflow:hidden}
+.scope-bar{display:flex;align-items:center;gap:9px;width:100%;padding:11px 13px;background:none;border:0;font:inherit;color:inherit;text-align:right;cursor:pointer}
+.scope-txt{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scope-btn{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:6px 12px}
+.scope-panel{padding:0 13px 12px;border-top:1px solid var(--line)}
+.scope-panel .frow{margin-top:10px}
+.scope-panel select{flex:1 1 0;max-width:none;min-width:0;font-size:12.5px;padding:9px 10px}
+.scope-panel .chips{margin:10px 0 0}
+.filter-bar{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:10px;box-shadow:var(--sh-1);margin-bottom:12px}
+.filter-bar .frow{gap:8px}
+.filter-bar .search{flex:1 1 auto;min-width:0;padding:9px 11px;font-size:12.5px}
+.filter-bar .back-chip{padding:9px 12px}
+.fcount{margin-top:8px;font-size:11.5px;color:var(--muted);font-weight:700}
+.filters{position:static}
+.list-head h1{font-size:19px}
+.sheet-bar{padding:10px 16px 0}
+.sheet-bar .scope{margin-bottom:10px;box-shadow:none}
+.sheet-bar .sheet-search{padding:0 0 10px}
+.sheet-bar .sheet-tools{padding:0 0 10px}
+.sheet-body{min-height:0}
+#teacherView .filters select{flex:1 1 0;max-width:none;min-width:0}
+.subject-btn{justify-content:flex-start;gap:10px}
+.subject-btn .s-n{flex:0 1 auto;min-width:0}
+.subject-btn .s-c{flex:0 0 auto;padding:3px 10px;font-size:11px}
+.sheet-body.subjects{gap:8px}
+.sheet-body.subjects{padding:0 16px 12px}
+@media(min-width:760px){
+  .types{grid-template-columns:repeat(2,1fr)}
+  .type-tile.tg{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -281,44 +327,43 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.4C10.6 5 8.6 4.4 6.2 4.4v13.2c2.4 0 4.4.6 5.8 2 1.4-1.4 3.4-2 5.8-2V4.4c-2.4 0-4.4.6-5.8 2Z"/><path d="M12 6.4v13.2"/></svg></span>
       <span><b>المكتبة</b><small>جدولي بلس</small></span>
     </a>
-    <a class="back" href="./index.html">رجوع للموقع</a>
+    <a class="site-link" href="./index.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6.5 9.5V20h11V9.5"/></svg>الموقع</a>
   </header>
 
-    <button class="tg-card" type="button" id="openBooks">
-      <span class="tg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4.5 3 11.2l5.4 2.1L21 4.5Z"/><path d="M8.4 13.3v4.6c0 1.4 3.2 1.4 3.2 0v-3.1"/></svg></span>
-      <span class="tg-copy">
-        <b>كتب الوزارة PDF على تيليجرام</b>
-        <small>دي كتب الوزارة نفسها، مش من عندنا. اضغط تفتح القناة اللي فيها الكتب.</small>
-      </span>
-      <span class="tg-go">افتح <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></span>
-    </button>
 
   <!-- 1) the type chooser -->
   <section id="chooseView">
 
-    <h2 class="pick-title">اختار نوع الملف</h2>
-    <p class="pick-sub">كل نوع لوحده، عشان توصل للي محتاجه بسرعة.</p>
+    <div class="pick-head">
+      <h2>اختار نوع الملف</h2>
+      <p>كل نوع لوحده، عشان توصل للي محتاجه بسرعة.</p>
+    </div>
 
     <div class="types" id="typeTiles">
       <button class="type-tile" type="button" data-kind="summary">
         <span class="t-ic k-summary" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7L18 8v12.5H6.5Z"/><path d="M13 3.5V8h5"/><path d="M9.5 12.5h5M9.5 16h3.5"/></svg></span>
-        <span class="t-copy"><b>ملخصات</b><small>ملخصات المواد والمراجعات</small></span>
-        <span class="t-count" data-count="summary">—</span>
+        <span class="t-copy"><b>ملخصات</b><span class="t-meta">ملخصات المواد والمراجعات<span class="sep">·</span><span data-count="summary">—</span></span></span>
+        <span class="t-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></span>
       </button>
       <button class="type-tile" type="button" data-kind="exam">
         <span class="t-ic k-exam" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7L18 8v12.5H6.5Z"/><path d="M13 3.5V8h5"/><path d="M9.5 12.5h5M9.5 16h3.5"/></svg></span>
-        <span class="t-copy"><b>امتحانات</b><small>امتحانات السنين اللي فاتت</small></span>
-        <span class="t-count" data-count="exam">—</span>
+        <span class="t-copy"><b>امتحانات</b><span class="t-meta">امتحانات السنين اللي فاتت<span class="sep">·</span><span data-count="exam">—</span></span></span>
+        <span class="t-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></span>
       </button>
       <button class="type-tile" type="button" data-kind="guide">
         <span class="t-ic k-guide" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7L18 8v12.5H6.5Z"/><path d="M13 3.5V8h5"/><path d="M9.5 12.5h5M9.5 16h3.5"/></svg></span>
-        <span class="t-copy"><b>نماذج استرشادية</b><small>النماذج اللي بتنزل من الإدارة</small></span>
-        <span class="t-count" data-count="guide">—</span>
+        <span class="t-copy"><b>نماذج استرشادية</b><span class="t-meta">النماذج اللي بتنزل من الإدارة<span class="sep">·</span><span data-count="guide">—</span></span></span>
+        <span class="t-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></span>
       </button>
       <button class="type-tile" type="button" data-kind="teacher">
         <span class="t-ic k-teacher" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.6-3.5 3.3-5.5 6.5-5.5s5.9 2 6.5 5.5"/></svg></span>
-        <span class="t-copy"><b>ملخصات المدرسين</b><small>ملفات مجانية بقت عند المدرسين نفسهم</small></span>
-        <span class="t-count" id="teacherCount">—</span>
+        <span class="t-copy"><b>ملخصات المدرسين</b><span class="t-meta">ملفات مجانية بقت عند المدرسين نفسهم<span class="sep">·</span><span id="teacherCount">—</span></span></span>
+        <span class="t-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></span>
+      </button>
+      <button class="type-tile tg" type="button" id="openBooks">
+        <span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4.5 3 11.2l5.4 2.1L21 4.5Z"/><path d="M8.4 13.3v4.6c0 1.4 3.2 1.4 3.2 0v-3.1"/></svg></span>
+        <span class="t-copy"><b>كتب الوزارة على تيليجرام</b><span class="t-meta">كتب الوزارة نفسها، مش من عندنا<span class="sep">·</span><span id="bookCount">—</span></span></span>
+        <span class="t-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></span>
       </button>
     </div>
   </section>
@@ -329,7 +374,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     <div class="list-head">
       <button class="back-chip" type="button" id="backFromTeachers">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>
-        رجوع
+        كل الأنواع
       </button>
       <h1>ملخصات المدرسين</h1>
       <p id="tSub">اختار السنة والمادة، وبعدها تفتح المدرس اللي عايزه.</p>
@@ -358,19 +403,29 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     <div class="list-head">
       <button class="back-chip" type="button" id="backToTypes">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>
-        رجوع
+        كل الأنواع
       </button>
       <h1 id="subjTitle">—</h1>
       <p id="subjSub">—</p>
     </div>
-    <div class="chips" id="sysChips" role="group" aria-label="النظام"></div>
-    <div class="chips" id="sys2Chips" role="group" aria-label="جديد ولا قديم"></div>
-    <div class="chips hidden" id="stageChips" role="group" aria-label="المرحلة"></div>
-    <section class="filters" aria-label="الصف">
-      <div class="frow"><select id="sGrade" aria-label="الصف"></select></div>
+    <section class="scope" aria-label="تصفية السنة">
+      <button class="scope-bar" type="button" id="scopeBar" aria-expanded="false">
+        <span class="scope-txt" id="scopeText">عام · جديد وقديم · كل الصفوف</span>
+        <span class="scope-btn" id="scopeBtn">تغيير</span>
+      </button>
+      <div class="scope-panel hidden" id="scopePanel">
+        <div class="frow">
+          <select id="pSys" aria-label="النظام"></select>
+          <select id="pSys2" aria-label="جديد ولا قديم"></select>
+        </div>
+        <div class="frow">
+          <select id="pStage" aria-label="المرحلة"></select>
+          <select id="pGrade" aria-label="الصف"></select>
+        </div>
+        <div class="chips hidden" id="shabaChips" role="group" aria-label="الشعبة"></div>
+        <div class="chips hidden" id="madhhabChips" role="group" aria-label="المذهب"></div>
+      </div>
     </section>
-    <div class="chips hidden" id="shabaChips" role="group" aria-label="الشعبة"></div>
-    <div class="chips hidden" id="madhhabChips" role="group" aria-label="المذهب"></div>
     <div class="tf-note models-note hidden" id="modelsNote">
       <span class="mn-copy">
         <b>نماذج ثالثة ثانوي الجديدة بننزّلها على قناة جدولي بلس في تيليجرام.</b>
@@ -386,7 +441,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     <div class="list-head">
       <button class="back-chip" type="button" id="backFromTerms">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>
-        رجوع
+        المواد
       </button>
       <h1 id="termTitle">—</h1>
       <p id="termSub">—</p>
@@ -399,19 +454,22 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     <div class="list-head">
       <button class="back-chip" type="button" id="backToSubjects">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>
-        رجوع
+        المواد
       </button>
       <h1 id="listTitle">—</h1>
       <p id="listSub">—</p>
     </div>
 
-    <section class="filters" aria-label="تصفية">
+    <section class="filter-bar" aria-label="تصفية">
       <div class="frow">
+        <input id="fSearch" class="search" type="search" placeholder="ابحث باسم الملف..." aria-label="بحث">
+        <button class="back-chip" type="button" id="fToggle">تصفية</button>
+      </div>
+      <div class="frow hidden" id="fPanel">
         <select id="fGrade" aria-label="الصف"></select>
         <select id="fSubject" aria-label="المادة"></select>
-        <input id="fSearch" class="search" type="search" placeholder="ابحث باسم الملف..." aria-label="بحث">
       </div>
-      <div class="frow"><span class="count" id="fCount"></span></div>
+      <div class="fcount hidden" id="fCountRow"><span id="fCount"></span></div>
     </section>
 
     <div id="list" class="grid" aria-live="polite"></div>
@@ -434,14 +492,21 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       <button class="sheet-close" type="button" id="closeBooks" aria-label="إغلاق">✕</button>
     </header>
     <div class="tf-note sheet-note">الكتب دي كتب الوزارة نفسها، مش إحنا اللي عملناها. بنجيبها لك من موقع الوزارة زي ما هي.</div>
-    <div class="chips" id="bookSysChips" role="group" aria-label="النظام"></div>
-    <div class="chips" id="bookSys2Chips" role="group" aria-label="جديد ولا قديم"></div>
-    <div class="chips" id="bookStageChips" role="group" aria-label="المرحلة"></div>
-    <section class="filters" aria-label="السنة"><div class="frow"><select id="bookGrade" aria-label="السنة"></select></div></section>
-    <div class="sheet-search"><input id="bookSearch" type="search" placeholder="ابحث باسم الكتاب..." aria-label="بحث في الكتب"></div>
-    <div class="sheet-scope" id="bookScope">—</div>
-    <div class="sheet-tools">
-      <button class="back-chip hidden" type="button" id="bookBack">كل المواد</button>
+    <div class="sheet-bar">
+      <section class="scope" aria-label="تصفية الكتب">
+        <button class="scope-bar" type="button" id="bookScopeBar" aria-expanded="false">
+          <span class="scope-txt" id="bookScope">—</span>
+          <span class="scope-btn" id="bookScopeBtn">تغيير</span>
+        </button>
+        <div class="scope-panel hidden" id="bookPanel">
+          <div class="frow"><select id="bSys" aria-label="النظام"></select><select id="bSys2" aria-label="جديد ولا قديم"></select></div>
+          <div class="frow"><select id="bStage" aria-label="المرحلة"></select><select id="bGrade" aria-label="السنة"></select></div>
+        </div>
+      </section>
+      <div class="sheet-search"><input id="bookSearch" type="search" placeholder="ابحث باسم الكتاب..." aria-label="بحث في الكتب"></div>
+      <div class="sheet-tools">
+        <button class="back-chip hidden" type="button" id="bookBack">المواد</button>
+      </div>
     </div>
     <div class="sheet-body" id="booksList"></div>
     <footer class="sheet-foot" id="sheetFoot">اختار الكتاب واضغط «تأكيد».</footer>
@@ -544,7 +609,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   };
   var KIND_LABEL = {guide:'نموذج استرشادي', exam:'امتحان سنة سابقة', book:'كتاب', summary:'ملخص'};
 
-  var state = { rows: [], kind: '', grade: '', subject: '', term: '', q: '', system: 'aam', sys2: 'bac', shaba: '', track: '', stage: '', madhhab: '', tGrade: '', tSubject: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', pv: { page:1, pages:0, row:null } };
+  var state = { rows: [], loaded: false, kind: '', grade: '', subject: '', term: '', q: '', system: 'aam', sys2: '', scopeOpen: false, bookScopeOpen: false, shaba: '', track: '', stage: '', madhhab: '', tGrade: '', tSubject: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', pv: { page:1, pages:0, row:null } };
   var tstate = { data: null, teacher: '', channels: null };
 
   function $(id){ return document.getElementById(id); }
@@ -672,7 +737,22 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     if (isNaN(d.getTime())) return '';
     return arNum(d.getDate()) + ' ' + MONTHS[d.getMonth()] + ' ' + arNum(d.getFullYear());
   }
-  function termLabel(t){ return t === 'first' ? 'الترم الأول' : (t === 'second' ? 'الترم الثاني' : ''); }
+  function termLabel(t){
+    if (t === 'first') return 'الترم الأول';
+    if (t === 'second') return 'الترم الثاني';
+    if (t === 'full' || t === 'all' || t === 'year') return 'المنهج كامل';
+    return '';
+  }
+  function arPlural(n, one, two, few, many){
+    n = Number(n) || 0;
+    if (!n) return '';
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n <= 10) return arNum(n) + ' ' + few;
+    return arNum(n) + ' ' + many;
+  }
+  function arFiles(n){ return arPlural(n, 'ملف واحد', 'ملفين', 'ملفات', 'ملف') || 'لسه فاضي'; }
+  function arBooks(n){ return arPlural(n, 'كتاب واحد', 'كتابين', 'كتب', 'كتاب') || 'لسه فاضي'; }
   function fileUrl(r){ return SB + '/storage/v1/object/public/library/' + String(r.storage_path || '').split('/').map(encodeURIComponent).join('/'); }
   function fileName(r){
     var b = String(r.storage_path || '').split('/').pop();
@@ -735,13 +815,16 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
 
   /* ---------------- chooser ---------------- */
   function paintCounts(){
-    var counts = {summary:0, exam:0, guide:0};
-    state.rows.forEach(function(r){ if (counts[r.kind] !== undefined) counts[r.kind]++; });
+    if (!state.loaded) return;
+    var counts = {summary:0, exam:0, guide:0, book:0};
+    allRows().forEach(function(r){ if (counts[r.kind] !== undefined) counts[r.kind]++; });
     [].forEach.call(document.querySelectorAll('[data-count]'), function(el){
       var k = el.getAttribute('data-count');
-      el.textContent = counts[k] ? (arNum(counts[k]) + ' ملف') : 'لسه فاضي';
+      el.textContent = counts[k] ? arFiles(counts[k]) : 'لسه فاضي';
       if (!counts[k]) el.style.opacity = '.65';
     });
+    var bc = $('bookCount');
+    if (bc) bc.textContent = counts.book ? arBooks(counts.book) : 'لسه فاضي';
   }
 
   function hideViews(){
@@ -751,6 +834,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     hideViews();
     $('chooseView').classList.remove('hidden');
     state.kind = ''; state.subject = ''; state.term = '';
+    paintCounts();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -768,7 +852,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   function kindPool(){
     return allRows().filter(function(r){
       if (String(r.system) !== state.system) return false;
-      if (String(r.sys2) !== state.sys2) return false;
+      if (state.sys2 && String(r.sys2) !== state.sys2) return false;
       if (state.kind && r.kind !== state.kind) return false;
       return true;
     });
@@ -822,21 +906,43 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     });
   }
 
+  function gradeOptionsHtml(){
+    var stages = stagesFor(state.system);
+    if (state.stage) stages = stages.filter(function(st){ return st[0] === state.stage; });
+    return stages.map(function(st){
+      return '<optgroup label="' + esc(st[0]) + '">' + st[1].map(function(id){
+        return '<option value="' + id + '">' + esc(gradeDisplay(id)) + '</option>';
+      }).join('') + '</optgroup>';
+    }).join('');
+  }
+  function paintScopeSelects(){
+    var s = $('pSys');
+    if (!s) return;
+    s.innerHTML = SYSTEMS.map(function(x){ return '<option value="' + x[0] + '">' + esc(x[1]) + '</option>'; }).join('');
+    s.value = state.system;
+    var s2 = $('pSys2');
+    s2.innerHTML = '<option value="">جديد وقديم</option>' + SYS2.map(function(x){ return '<option value="' + x[0] + '">' + esc(x[1]) + '</option>'; }).join('');
+    s2.value = state.sys2 || '';
+    var st = $('pStage');
+    st.innerHTML = '<option value="">كل المراحل</option>' + stagesFor(state.system).map(function(x){ return '<option value="' + esc(x[0]) + '">' + esc(stageDisplay(x[0])) + '</option>'; }).join('');
+    st.value = state.stage || '';
+    var g = $('pGrade');
+    g.innerHTML = '<option value="">كل الصفوف</option>' + gradeOptionsHtml();
+    g.value = state.grade || '';
+  }
+  function setScopeOpen(open){
+    state.scopeOpen = !!open;
+    var panel = $('scopePanel');
+    if (!panel) return;
+    panel.classList.toggle('hidden', !open);
+    $('scopeBar').setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('scopeBtn').textContent = open ? 'تم' : 'تغيير';
+  }
   function paintScope(){
-    $('sysChips').innerHTML = SYSTEMS.map(function(s){
-      return '<button class="chip' + (state.system === s[0] ? ' on' : '') + '" type="button" data-sys="' + s[0] + '">' + esc(s[1]) + '</button>';
-    }).join('');
-    $('sys2Chips').innerHTML = SYS2.map(function(s){
-      return '<button class="chip' + (state.sys2 === s[0] ? ' on' : '') + '" type="button" data-sys2="' + s[0] + '">' + esc(s[1]) + '</button>';
-    }).join('');
-    var st = $('stageChips');
-    st.classList.remove('hidden');
-    st.innerHTML = stagesFor(state.system).map(function(s){
-      return '<button class="chip' + (state.stage === s[0] ? ' on' : '') + '" type="button" data-stage="' + esc(s[0]) + '">' + esc(stageDisplay(s[0])) + '</button>';
-    }).join('');
+    paintScopeSelects();
     var sh = $('shabaChips');
-    var isTrackStep = state.system === 'aam' && state.sys2 === 'bac' && state.grade === 'sec2';
-    var showShaba = state.system === 'aam' && state.sys2 === 'old' && !!SHABA_GRADES[state.grade];
+    var isTrackStep = state.system === 'aam' && state.sys2 !== 'old' && state.grade === 'sec2';
+    var showShaba = state.system === 'aam' && state.sys2 !== 'bac' && !!SHABA_GRADES[state.grade];
     var azShaba = state.system === 'azhar' && (state.grade === 'az-sec2' || state.grade === 'az-sec3');
     if (!isTrackStep) state.track = '';
     if (!showShaba && !azShaba) state.shaba = '';
@@ -845,7 +951,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     var hasFiqh = false;
     if (state.system === 'azhar' && state.grade){
       hasFiqh = allRows().some(function(r){
-        if (r.system !== 'azhar' || String(r.sys2) !== state.sys2) return false;
+        if (r.system !== 'azhar' || (state.sys2 && String(r.sys2) !== state.sys2)) return false;
         if (r.grade !== state.grade) return false;
         if (state.kind && r.kind !== state.kind) return false;
         if (state.shaba && r.shaba && r.shaba !== state.shaba) return false;
@@ -860,39 +966,40 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
           return '<button class="chip' + (state.madhhab === m ? ' on' : '') + '" type="button" data-madhhab="' + m + '">' + m + '</button>';
         }).join('');
     } else { mh.innerHTML = ''; }
-    if (!showShaba && !isTrackStep && !azShaba){ sh.innerHTML = ''; return; }
-    if (isTrackStep){
-      sh.innerHTML = '<button class="chip' + (!state.track ? ' on' : '') + '" type="button" data-track="">المواد الأساسية</button>'
-        + tracks().map(function(t){
-          return '<button class="chip' + (state.track === t.id ? ' on' : '') + '" type="button" data-track="' + t.id + '">' + esc(t.label) + '</button>';
+    if (showShaba || isTrackStep || azShaba){
+      if (isTrackStep){
+        sh.innerHTML = '<button class="chip' + (!state.track ? ' on' : '') + '" type="button" data-track="">المواد الأساسية</button>'
+          + tracks().map(function(t){
+            return '<button class="chip' + (state.track === t.id ? ' on' : '') + '" type="button" data-track="' + t.id + '">' + esc(t.label) + '</button>';
+          }).join('');
+      } else if (azShaba){
+        sh.innerHTML = ['علمي','أدبي'].map(function(s){
+          return '<button class="chip' + (state.shaba === s ? ' on' : '') + '" type="button" data-shaba="' + s + '">' + s + '</button>';
+        }).join('') + (state.shaba ? '<button class="chip" type="button" data-shaba="">كل الشعب</button>' : '');
+      } else {
+        var html = SHABA.map(function(s){
+          return '<button class="chip' + (state.shaba === s[0] ? ' on' : '') + '" type="button" data-shaba="' + s[0] + '">' + esc(s[1]) + '</button>';
         }).join('');
-      return;
-    }
-    if (azShaba){
-      sh.innerHTML = ['علمي','أدبي'].map(function(s){
-        return '<button class="chip' + (state.shaba === s ? ' on' : '') + '" type="button" data-shaba="' + s + '">' + s + '</button>';
-      }).join('') + (state.shaba ? '<button class="chip" type="button" data-shaba="">كل الشعب</button>' : '');
-      return;
-    }
-    var html = SHABA.map(function(s){
-      return '<button class="chip' + (state.shaba === s[0] ? ' on' : '') + '" type="button" data-shaba="' + s[0] + '">' + esc(s[1]) + '</button>';
-    }).join('');
-    if (state.shaba && state.shaba !== 'adabi'){
-      html += SHABA_BRANCH.map(function(s){
-        return '<button class="chip sub' + (state.shaba === s[0] ? ' on' : '') + '" type="button" data-shaba="' + s[0] + '">' + esc(s[1]) + '</button>';
-      }).join('');
-    }
-    if (state.shaba) html += '<button class="chip" type="button" data-shaba="">كل الشعب</button>';
-    sh.innerHTML = html;
+        if (state.shaba && state.shaba !== 'adabi'){
+          html += SHABA_BRANCH.map(function(s){
+            return '<button class="chip sub' + (state.shaba === s[0] ? ' on' : '') + '" type="button" data-shaba="' + s[0] + '">' + esc(s[1]) + '</button>';
+          }).join('');
+        }
+        if (state.shaba) html += '<button class="chip" type="button" data-shaba="">كل الشعب</button>';
+        sh.innerHTML = html;
+      }
+    } else { sh.innerHTML = ''; }
+    $('scopeText').textContent = scopeLine();
+    setScopeOpen(state.scopeOpen);
   }
   function stageDisplay(name){
     return state.system === 'azhar' ? String(name || '').replace(/ أزهر$/, '') : String(name || '');
   }
   function scopeLine(){
     var bits = [state.system === 'azhar' ? 'أزهر' : 'عام'];
-    bits.push(SYS2_LABEL[state.sys2] || '');
+    bits.push(state.sys2 ? (SYS2_LABEL[state.sys2] || '') : 'جديد وقديم');
     if (state.stage) bits.push(stageDisplay(state.stage));
-    if (state.grade) bits.push(gradeDisplay(state.grade));
+    bits.push(state.grade ? gradeDisplay(state.grade) : 'كل الصفوف');
     if (state.track) bits.push(trackLabel(state.track));
     if (state.shaba) bits.push(SHABA_LABEL[state.shaba] || state.shaba);
     if (state.madhhab) bits.push('مذهب ' + state.madhhab);
@@ -906,7 +1013,6 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     $('subjSub').textContent = (state.grade || state.stage || state.system === 'azhar') ? scopeLine() : (KIND_SUB[state.kind] || '');
     $('modelsNote').classList.toggle('hidden', !(state.kind === 'guide' && state.system === 'aam'));
     buildGradeSelects();
-    $('sGrade').value = state.grade || '';
     paintScope();
     var list = subjects();
     var box = $('subjects');
@@ -917,7 +1023,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       if (state.system === 'azhar'){
         var gAz = state.grade;
         var gLabelAz = gAz ? gradeDisplay(gAz) : 'السنة دي';
-        var sysWord = state.sys2 === 'old' ? 'القديم' : 'الجديد';
+        var sysWord = state.sys2 ? (state.sys2 === 'old' ? 'القديم' : 'الجديد') : 'ده';
         var otherSys = state.sys2 === 'old' ? 'الجديد' : 'القديم';
         var hasOther = !!gAz && allRows().some(function(r){ return r.system === 'azhar' && r.grade === gAz && String(r.sys2) !== state.sys2; });
         var kindWord2 = state.kind === 'exam' ? 'امتحانات' : (state.kind === 'summary' ? 'ملخصات' : 'نماذج استرشادية');
@@ -932,13 +1038,15 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
           else azLine += ' ومفيش مكانه حاجة من نظام تاني.';
         }
       }
-      box.innerHTML = '<div class="state"><b>مفيش ' + esc(kindWord) + ' — ' + esc(SYS2_LABEL[state.sys2]) + (state.grade ? ' · ' + esc(gradeDisplay(state.grade)) : '') + '</b>'
-        + (state.system === 'azhar' ? azLine : (state.sys2 === 'old'
-            ? 'النظام القديم مش منزّلين له حاجة هنا لسه. جرّب «جديد» أو غيّر السنة.'
-            : (state.kind === 'exam'
-                ? 'الوزارة ما نشرتش امتحانات للنظام الجديد في السنة دي. اللي موجود هو الكتب والتقييمات.'
-                : 'أول ما ينزل محتوى هنا هتلاقيه، ومش بنعرض مكانه حاجة من النظام التاني.')))
-        + '</div>';
+      var hint;
+      if (state.system === 'azhar') hint = azLine;
+      else if (state.sys2 === 'old') hint = 'النظام القديم مش منزّلين له حاجة هنا لسه. جرّب «جديد» أو غيّر السنة.';
+      else if (state.sys2 === 'bac') hint = (state.kind === 'exam'
+        ? 'الوزارة ما نشرتش امتحانات للنظام الجديد في السنة دي. اللي موجود هو الكتب والتقييمات.'
+        : 'أول ما ينزل محتوى هنا هتلاقيه، ومش بنعرض مكانه حاجة من النظام التاني.');
+      else hint = 'غيّر السنة أو المرحلة من «تغيير» فوق، أو ارجع واختار نوع تاني.';
+      box.innerHTML = '<div class="state"><b>مفيش ' + esc(kindWord) + (state.grade ? ' · ' + esc(gradeDisplay(state.grade)) : '') + '</b>'
+        + hint + '</div>';
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -954,10 +1062,10 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     box.innerHTML = list.map(function(s){
       return '<button class="subject-btn" type="button" data-subject="' + esc(s) + '">'
         + '<span class="s-n">' + esc(s) + '</span>'
-        + '<span class="s-c">' + (counts[s] ? arNum(counts[s]) + ' ملف' : (missingSubjects[s] ? 'مفيش ملف منشور' : '٠ ملف')) + '</span>'
+        + '<span class="s-c">' + (counts[s] ? arFiles(counts[s]) : (missingSubjects[s] ? 'مفيش ملف منشور' : 'لسه فاضي')) + '</span>'
         + '</button>';
     }).join('') + (list.length > 1
-      ? '<button class="subject-btn all" type="button" data-subject=""><span class="s-n">كل المواد</span><span class="s-c">' + arNum(gradePool().length) + ' ملف</span></button>'
+      ? '<button class="subject-btn all" type="button" data-subject=""><span class="s-n">كل المواد</span><span class="s-c">' + arFiles(gradePool().length) + '</span></button>'
       : '');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -977,8 +1085,8 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     box.innerHTML = list.map(function(t){
       var n = subjectPool().filter(function(r){ return (r.term || '') === t; }).length;
       return '<button class="subject-btn" type="button" data-term="' + esc(t) + '">'
-        + '<span class="s-n">' + esc(termLabel(t) || 'من غير ترم') + '</span>'
-        + '<span class="s-c">' + arNum(n) + ' ملف</span>'
+        + '<span class="s-n">' + esc(termLabel(t) || (state.kind === 'summary' ? 'المنهج كامل' : 'من غير ترم')) + '</span>'
+        + '<span class="s-c">' + arFiles(n) + '</span>'
         + '</button>';
     }).join('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1008,6 +1116,8 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     $('fGrade').value = state.grade || '';
     renderSubjectSelect();
     $('fSearch').value = state.q || '';
+    $('fPanel').classList.add('hidden');
+    $('fToggle').textContent = 'تصفية';
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -1057,7 +1167,6 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       + '<div class="card-top"><span class="ficon k-' + esc(r.kind) + '" aria-hidden="true">' + DOC + '</span>'
       +   '<div style="min-width:0;flex:1"><span class="badge b-' + esc(r.kind) + '">' + esc(KIND_LABEL[r.kind] || r.kind) + '</span>'
       +   '<h3>' + esc(name) + '</h3></div>'
-      +   '<button class="eye-btn" type="button" data-preview="' + esc(r.id) + '" aria-label="معاينة ' + esc(name) + '">' + EYE + '</button>'
       + '</div>'
       + '<ul class="meta">' + meta.join('') + '</ul>'
       + '<div class="actions">'
@@ -1071,7 +1180,8 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   function render(){
     var list = $('list');
     var rows = gradePool().filter(matches);
-    $('fCount').textContent = rows.length ? (arNum(rows.length) + ' ملف') : '';
+    $('fCount').textContent = rows.length ? arFiles(rows.length) : '';
+    $('fCountRow').classList.toggle('hidden', !rows.length);
     if (!rows.length){
       list.className = '';
       list.innerHTML = '<div class="state"><b>مفيش ملفات هنا لسه</b>'
@@ -1415,10 +1525,6 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
 
 
   /* ---------------- books sheet ---------------- */
-  function books(){
-    return state.rows.filter(function(r){ return r.kind === 'book'; });
-  }
-
   function bookRow(b){
     if (b.bc){
       var act2 = b.missing
@@ -1458,79 +1564,92 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     var seen = {}, list = [];
     bookPool().forEach(function(b){
       var s = bookSubjectName(b);
-      if (!s || seen[s]) return;
-      seen[s] = 1; list.push(s);
+      var k = normAr(s);
+      if (!s || seen[k]) return;
+      seen[k] = 1; list.push(s);
     });
     list.sort(function(a,b){ return a.localeCompare(b,'ar'); });
     return list;
   }
 
   function paintBookFilters(){
-    var sys = $('bookSysChips');
-    if (sys) sys.innerHTML = SYSTEMS.map(function(x){
-      return '<button class="chip' + (state.system === x[0] ? ' on' : '') + '" type="button" data-bsys="' + x[0] + '">' + esc(x[1]) + '</button>';
-    }).join('');
-    var s2 = $('bookSys2Chips');
-    if (s2) s2.innerHTML = SYS2.map(function(x){
-      return '<button class="chip' + (state.sys2 === x[0] ? ' on' : '') + '" type="button" data-bsys2="' + x[0] + '">' + esc(x[1]) + '</button>';
-    }).join('');
-    var stg = $('bookStageChips');
+    var s = $('bSys');
+    if (!s) return;
+    s.innerHTML = SYSTEMS.map(function(x){ return '<option value="' + x[0] + '">' + esc(x[1]) + '</option>'; }).join('');
+    s.value = state.system;
+    var s2 = $('bSys2');
+    s2.innerHTML = '<option value="">جديد وقديم</option>' + SYS2.map(function(x){ return '<option value="' + x[0] + '">' + esc(x[1]) + '</option>'; }).join('');
+    s2.value = state.sys2 || '';
+    var st = $('bStage');
+    st.innerHTML = '<option value="">كل المراحل</option>' + stagesFor(state.system).map(function(x){ return '<option value="' + esc(x[0]) + '">' + esc(stageDisplay(x[0])) + '</option>'; }).join('');
+    st.value = state.stage || '';
+    var g = $('bGrade');
     var stages = stagesFor(state.system);
-    if (stg) stg.innerHTML = stages.map(function(st){
-      return '<button class="chip' + (state.stage === st[0] ? ' on' : '') + '" type="button" data-bstage="' + esc(st[0]) + '">' + esc(stageDisplay(st[0])) + '</button>';
+    if (state.stage) stages = stages.filter(function(x){ return x[0] === state.stage; });
+    g.innerHTML = '<option value="">كل الصفوف</option>' + stages.map(function(st){
+      return '<optgroup label="' + esc(stageDisplay(st[0])) + '">' + st[1].map(function(id){
+        return '<option value="' + id + '">' + esc(gradeDisplay(id)) + '</option>';
+      }).join('') + '</optgroup>';
     }).join('');
-    var gsel = $('bookGrade');
-    if (gsel){
-      var list = state.stage ? stages.filter(function(st){ return st[0] === state.stage; }) : stages;
-      gsel.innerHTML = '<option value="">كل السنوات</option>' + list.map(function(st){
-        return '<optgroup label="' + esc(stageDisplay(st[0])) + '">' + st[1].map(function(id){
-          return '<option value="' + id + '">' + esc(gradeDisplay(id)) + '</option>';
-        }).join('') + '</optgroup>';
-      }).join('');
-      gsel.value = state.grade || '';
-    }
+    g.value = state.grade || '';
   }
 
   function paintBookScope(){
     var el = $('bookScope');
     if (el) el.textContent = scopeLine();
+    var panel = $('bookPanel');
+    if (panel) panel.classList.toggle('hidden', !state.bookScopeOpen);
+    var bar = $('bookScopeBar');
+    if (bar) bar.setAttribute('aria-expanded', state.bookScopeOpen ? 'true' : 'false');
+    var b = $('bookScopeBtn');
+    if (b) b.textContent = state.bookScopeOpen ? 'تم' : 'تغيير';
   }
 
   function paintBooks(){
     var box = $('booksList');
     var search = $('bookSearch').parentNode;
+    box.className = 'sheet-body';
     if (!state.booksSubject){
       var list = bookSubjects();
       search.classList.add('hidden');
       $('bookBack').classList.add('hidden');
       $('sheetFoot').textContent = 'اختار المادة، وبعدها الكتاب، واضغط «تأكيد».';
+      if (!list.length && !state.loaded){
+        box.innerHTML = '<div class="empty-books">بنحمّل الكتب… لحظة.</div>';
+        return;
+      }
       if (!list.length){
-        box.className = '';
-        box.innerHTML = !state.grade
-          ? '<div class="empty-books">اختار السنة الأول من فوق، وبعدها تظهر المواد.</div>'
-          : (state.system === 'azhar'
-              ? '<div class="empty-books">مفيش كتب منشورة للسنة دي في نظام أزهر.</div>'
-              : '<div class="empty-books">مفيش كتب للصف ده.</div>');
+        box.innerHTML = state.system === 'azhar'
+          ? '<div class="empty-books">مفيش كتب منشورة في نظام أزهر.</div>'
+          : (state.grade || state.stage
+              ? '<div class="empty-books">مفيش كتب للصف ده. جرّب سنة تانية من «تغيير» فوق.</div>'
+              : '<div class="empty-books">مفيش كتب في النطاق ده.</div>');
+        $('sheetSub').textContent = 'كل كتب الوزارة، مرتبة بالمادة.';
         return;
       }
       var counts = {};
-      bookPool().forEach(function(b){ if (b.missing) return; var s = bookSubjectName(b); counts[s] = (counts[s] || 0) + 1; });
-      box.className = 'subjects';
+      bookPool().forEach(function(b){
+        if (b.missing) return;
+        var k = normAr(bookSubjectName(b));
+        counts[k] = (counts[k] || 0) + 1;
+      });
+      box.className = 'sheet-body subjects';
       box.innerHTML = list.map(function(s){
+        var n = counts[normAr(s)] || 0;
         return '<button class="subject-btn" type="button" data-book-subject="' + esc(s) + '">'
           + '<span class="s-n">' + esc(s) + '</span>'
-          + '<span class="s-c">' + (counts[s] ? arNum(counts[s]) + ' كتاب' : 'مفيش ملف منشور') + '</span>'
+          + '<span class="s-c">' + (n ? arBooks(n) : 'مفيش ملف منشور') + '</span>'
           + '</button>';
       }).join('');
-      $('sheetSub').textContent = arNum(bookPool().filter(function(b){ return !b.missing; }).length) + ' كتاب. اختار المادة الأول.';
+      $('sheetSub').textContent = arBooks(bookPool().filter(function(b){ return !b.missing; }).length) + ' · اختار المادة الأول.';
       return;
     }
     search.classList.remove('hidden');
     $('bookBack').classList.remove('hidden');
-    box.className = '';
     var q = state.booksQ.toLowerCase();
+    var want = normAr(state.booksSubject);
     var rows = bookPool().filter(function(b){
-      if (bookSubjectName(b) !== state.booksSubject) return false;
+      if (normAr(bookSubjectName(b)) !== want) return false;
       if (!q) return true;
       return (b.title + ' ' + gradeLabel(b.grade) + ' ' + gradeDisplay(b.grade)).toLowerCase().indexOf(q) !== -1;
     });
@@ -1551,9 +1670,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     });
     box.innerHTML = html;
     var posted = rows.filter(tgIdFor).length;
-    $('sheetSub').textContent = state.booksSubject + ' · ' + arNum(rows.length) + ' كتاب';
+    $('sheetSub').textContent = state.booksSubject + ' · ' + arBooks(rows.length);
     $('sheetFoot').textContent = posted
-      ? (arNum(posted) + ' كتاب منهم متاح على تيليجرام، والباقي بيفتح من موقع الوزارة.')
+      ? (arBooks(posted) + ' منهم متاح على تيليجرام، والباقي بيفتح من موقع الوزارة.')
       : 'الكتب دي لسه ما اتنشرتش على تيليجرام، فـ«تأكيد» بيفتحها من موقع الوزارة.';
   }
 
@@ -1562,6 +1681,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     paintBookFilters();
     state.booksQ = '';
     state.booksSubject = '';
+    state.bookScopeOpen = false;
     $('bookSearch').value = '';
     paintBookScope();
     paintBooks();
@@ -1583,19 +1703,6 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   /* ---------------- boot ---------------- */
   buildGradeSelects();
   $('openBooks').addEventListener('click', openBooks);
-  $('booksSheet').addEventListener('click', function(e){
-    var b = e.target.closest('[data-bsys],[data-bsys2],[data-bstage]');
-    if (!b) return;
-    if (b.hasAttribute('data-bsys')){ var v=b.getAttribute('data-bsys'); if (v!==state.system){ state.system=v; state.grade=''; state.stage=''; state.shaba=''; state.track=''; state.booksSubject=''; } }
-    else if (b.hasAttribute('data-bsys2')){ var v2=b.getAttribute('data-bsys2'); if (v2!==state.sys2){ state.sys2=v2; state.shaba=''; state.track=''; state.booksSubject=''; } }
-    else { var v3=b.getAttribute('data-bstage'); state.stage = (state.stage===v3)?'':v3; state.grade=''; state.booksSubject=''; }
-    paintBookFilters(); paintBookScope(); paintBooks();
-  });
-  document.addEventListener('change', function(e){
-    if (e.target && e.target.id === 'bookGrade'){
-      state.grade = e.target.value; state.booksSubject=''; paintBookScope(); paintBooks();
-    }
-  });
   $('closeBooks').addEventListener('click', function(){ closeSheet('booksSheet'); });
   $('booksSheet').addEventListener('click', function(e){ if (e.target === $('booksSheet')) closeSheet('booksSheet'); });
   $('bookSearch').addEventListener('input', function(){ state.booksQ = this.value.trim(); paintBooks(); });
@@ -1668,41 +1775,6 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   $('backToSubjects').addEventListener('click', showSubjects);
   $('backFromTerms').addEventListener('click', showSubjects);
 
-  $('sGrade').addEventListener('change', function(){
-    state.grade = this.value;
-    ls(GRADE_KEY, state.grade);
-    if (!SHABA_GRADES[state.grade]) state.shaba = '';
-    if (state.grade !== 'sec2') state.track = '';
-    state.subject = '';
-    state.term = '';
-    showSubjects();
-  });
-  $('sysChips').addEventListener('click', function(e){
-    var b = e.target.closest('[data-sys]');
-    if (!b) return;
-    var sys = b.getAttribute('data-sys');
-    if (sys === state.system) return;
-    state.system = sys;
-    state.grade = '';
-    state.shaba = '';
-    state.track = '';
-    state.stage = '';
-    state.madhhab = '';
-    state.subject = '';
-    state.term = '';
-    showSubjects();
-  });
-  $('stageChips').addEventListener('click', function(e){
-    var b = e.target.closest('[data-stage]');
-    if (!b) return;
-    var st = b.getAttribute('data-stage');
-    state.stage = (state.stage === st) ? '' : st;
-    state.grade = '';
-    state.shaba = '';
-    state.madhhab = '';
-    state.subject = '';
-    showSubjects();
-  });
   $('madhhabChips').addEventListener('click', function(e){
     var b = e.target.closest('[data-madhhab]');
     if (!b) return;
@@ -1710,17 +1782,30 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     state.subject = '';
     showSubjects();
   });
-  $('sys2Chips').addEventListener('click', function(e){
-    var b = e.target.closest('[data-sys2]');
-    if (!b) return;
-    var s2 = b.getAttribute('data-sys2');
-    if (s2 === state.sys2) return;
-    state.sys2 = s2;
-    state.shaba = '';
-    state.track = '';
-    state.subject = '';
-    state.term = '';
-    showSubjects();
+  $('scopeBar').addEventListener('click', function(){ setScopeOpen(!state.scopeOpen); });
+  $('bookScopeBar').addEventListener('click', function(){
+    state.bookScopeOpen = !state.bookScopeOpen;
+    paintBookScope();
+  });
+  $('fToggle').addEventListener('click', function(){
+    var open = $('fPanel').classList.contains('hidden');
+    $('fPanel').classList.toggle('hidden', !open);
+    this.textContent = open ? 'تم' : 'تصفية';
+  });
+  document.addEventListener('change', function(e){
+    var id = e.target && e.target.id;
+    if (!id) return;
+    var scoped = false, book = false;
+    if (id === 'pSys'){ state.system = e.target.value; state.grade=''; state.stage=''; state.shaba=''; state.track=''; state.madhhab=''; state.subject=''; state.term=''; scoped = true; }
+    else if (id === 'pSys2'){ state.sys2 = e.target.value; state.shaba=''; state.track=''; state.subject=''; state.term=''; scoped = true; }
+    else if (id === 'pStage'){ state.stage = e.target.value; state.grade=''; state.shaba=''; state.madhhab=''; state.subject=''; state.term=''; scoped = true; }
+    else if (id === 'pGrade'){ state.grade = e.target.value; ls(GRADE_KEY, state.grade); if (!SHABA_GRADES[state.grade]) state.shaba=''; if (state.grade !== 'sec2') state.track=''; state.subject=''; state.term=''; scoped = true; }
+    else if (id === 'bSys'){ state.system = e.target.value; state.grade=''; state.stage=''; state.shaba=''; state.track=''; state.booksSubject=''; book = true; }
+    else if (id === 'bSys2'){ state.sys2 = e.target.value; state.shaba=''; state.track=''; state.booksSubject=''; book = true; }
+    else if (id === 'bStage'){ state.stage = e.target.value; state.grade=''; state.booksSubject=''; book = true; }
+    else if (id === 'bGrade'){ state.grade = e.target.value; state.booksSubject=''; book = true; }
+    if (scoped){ state.scopeOpen = false; showSubjects(); }
+    if (book){ state.bookScopeOpen = false; paintBookFilters(); paintBookScope(); paintBooks(); }
   });
   $('shabaChips').addEventListener('click', function(e){
     var t = e.target.closest('[data-track]');
@@ -1756,14 +1841,12 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     if (!b) return;
     state.subject = b.getAttribute('data-subject');
     state.q = '';
-    if (state.kind === 'summary' && state.subject){
-      state.term = '';
-      showTerms();
-    } else if (state.kind !== 'book' && state.subject && terms().length > 1){
+    var n = state.subject ? terms().length : 0;
+    if (n > 1){
       state.term = '';
       showTerms();
     } else {
-      state.term = '';
+      state.term = n === 1 ? terms()[0] : '';
       showList();
     }
   });
@@ -1785,6 +1868,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   [].forEach.call(document.querySelectorAll('#typeTiles .type-tile'), function(t){
     t.addEventListener('click', function(){
       var k = t.getAttribute('data-kind');
+      if (!k) return;
       if (k === 'teacher'){ state.kind = 'teacher'; showTeachers(); return; }
       state.kind = k;
       state.grade = ls(GRADE_KEY) || '';
@@ -1842,7 +1926,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   Promise.all([load(), loadTg(), loadCatalogue(), loadAzhar(), loadAzharExams(), loadAamExams()]).then(function(res){
     state.rows = Array.isArray(res[0]) ? res[0] : [];
     state.tg = res[1] || {};
+    state.loaded = true;
     paintCounts();
+    if ($('booksSheet').classList.contains('open')){ paintBookFilters(); paintBookScope(); paintBooks(); }
     if (state.kind === 'teacher') showTeachers();
     else if (state.kind) showSubjects();
     loadTeachers().then(function(d){
