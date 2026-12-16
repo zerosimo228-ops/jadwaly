@@ -616,7 +616,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
         kind: (it.kind === 'book' || it.kind === 'exam') ? it.kind : 'guide', part: it.part || '', track: '',
         shaba: it.shaba || '', madhhab: it.madhhab || '', section: it.section || '',
         title: it.title || (it.subject + (it.part ? ' — ' + it.part : '')),
-        term: '', source: 'storage', external_url: it.storage_url || it.url || '', missing: !!it.missing,
+        term: '', source: 'storage',
+        external_url: it.storage_url || it.url || (it.storage_path ? SB + '/storage/v1/object/public/library/' + String(it.storage_path).split('/').map(encodeURIComponent).join('/') : ''),
+        missing: !!it.missing,
         pending_mirror: !!it.pending_mirror, size_mb: it.size_mb || '',
         source_page: it.source_page || '', checked: it.checked || '', created_at: ''
       };
