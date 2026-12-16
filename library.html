@@ -263,8 +263,8 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     <button class="tg-card" type="button" id="openBooks">
       <span class="tg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4.5 3 11.2l5.4 2.1L21 4.5Z"/><path d="M8.4 13.3v4.6c0 1.4 3.2 1.4 3.2 0v-3.1"/></svg></span>
       <span class="tg-copy">
-        <b>لو عايز كتب PDF اضغط هنا</b>
-        <small>موجودة كلها على تيليجرام</small>
+        <b>كتب الوزارة PDF على تيليجرام</b>
+        <small>دي كتب الوزارة نفسها، مش من عندنا. اضغط تفتح القناة اللي فيها الكتب.</small>
       </span>
       <span class="tg-go">افتح <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></span>
     </button>
@@ -389,11 +389,12 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <header class="sheet-head">
       <div>
-        <h2 id="sheetTitle">كتب PDF على تيليجرام</h2>
+        <h2 id="sheetTitle">كتب الوزارة على تيليجرام</h2>
         <p id="sheetSub">كل كتب الوزارة، مرتبة بالصف والمادة.</p>
       </div>
       <button class="sheet-close" type="button" id="closeBooks" aria-label="إغلاق">✕</button>
     </header>
+    <div class="tf-note sheet-note">الكتب دي كتب الوزارة نفسها، مش إحنا اللي عملناها. بنجيبها لك من موقع الوزارة زي ما هي.</div>
     <div class="sheet-search"><input id="bookSearch" type="search" placeholder="ابحث باسم الكتاب..." aria-label="بحث في الكتب"></div>
     <div class="sheet-tools">
       <select id="bookGrade" aria-label="الصف"></select>
@@ -2379,7 +2380,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     var mid = tgIdFor(b);
     if (mid){
       window.open('https://t.me/' + TG_CHAT + '/' + mid, '_blank', 'noopener');
-      $('sheetFoot').textContent = 'فاتحين «' + b.title + '» على تيليجرام.';
+      $('sheetFoot').textContent = 'فاتحين «' + b.title + '» من كتب الوزارة على تيليجرام.';
     } else {
       window.open(b.external_url, '_blank', 'noopener');
       $('sheetFoot').textContent = '«' + b.title + '» لسه ما اتنشرش على تيليجرام، فتحناه من موقع الوزارة.';
