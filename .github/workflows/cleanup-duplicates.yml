@@ -1,0 +1,38 @@
+name: Cleanup duplicate posts (one-off)
+on:
+  workflow_dispatch:
+    inputs:
+      start_id:
+        description: 'أول رسالة تتحذف'
+        required: true
+        default: '398'
+      end_id:
+        description: 'آخر رسالة تتحذف'
+        required: true
+        default: '420'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cleanup-duplicates
+  cancel-in-progress: false
+
+jobs:
+  clean:
+    if: github.repository == 'zerosimo228-ops/jadwaly'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Delete duplicates
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: '@jadwalyplus'
+          START_ID: ${{ inputs.start_id }}
+          END_ID: ${{ inputs.end_id }}
+        run: |
+          set -euo pipefail
+          python scripts/cleanup_duplicates.py
