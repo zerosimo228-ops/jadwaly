@@ -128,8 +128,12 @@ def display_title(item):
     if item["_kind"] == "textbook":
         rtype = item.get("resource_type")
         if rtype and rtype != "كتاب الطالب":
-            return "%s — %s" % (subject, rtype)
-        return subject
+            label = "%s — %s" % (subject, rtype)
+        else:
+            label = subject
+        if item.get("system") == "azhar":
+            return "أزهر — %s" % label
+        return label
     if is_answer_key(item):
         return "إجابة — %s%s" % (subject, year_suffix(item))
     if item["_kind"] == "past_paper":
@@ -256,7 +260,7 @@ def body_lines(item):
     year = (item.get("year") or "").strip()
     if year and year not in NOT_SET and year not in title:
         lines.append("🗓 سنة الامتحان: %s" % esc(year))
-    lines.append("🏛 وزارة التربية والتعليم")
+    lines.append("🏛 %s" % esc(item.get("authority") or "وزارة التربية والتعليم"))
     return title, lines
 
 
