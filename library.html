@@ -237,7 +237,9 @@ body.dark .st.off{background:#242942;color:#A6ABC9}
 .tf-row{display:flex;align-items:flex-start;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 13px;box-shadow:var(--sh-1);min-width:0;max-width:100%}
 .tf-main{min-width:0;flex:1 1 auto;overflow:hidden}
 .tf-main b{display:block;font-size:13.5px;font-weight:800;line-height:1.55;overflow-wrap:anywhere}
-.tf-meta{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.tf-meta{display:block;font-size:11px;color:var(--muted);margin-top:3px;min-width:0;max-width:100%}
+.tf-meta .fn{display:block;max-width:100%;unicode-bidi:isolate;overflow-wrap:anywhere;line-height:1.6}
+.tf-meta .md{display:block;white-space:nowrap;margin-top:1px}
 .tf-flag{display:inline-block;margin-top:6px;font-size:10.5px;font-weight:800;color:#8A6A12;background:#FDF3E3;border-radius:999px;padding:3px 9px}
 body.dark .tf-flag{background:#2A2417;color:#E9C078}
 .tf-src{flex:0 0 auto;font-size:10px;font-weight:800;color:#0E7D5E;background:#E7F7F1;border-radius:999px;padding:4px 9px;white-space:nowrap;align-self:center}
@@ -1193,6 +1195,11 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   function tCount(name){
     return tfiles().filter(function(f){ return f.teacher === name; }).length;
   }
+  function shortFileName(n){
+    var t = String(n || '').replace(/\.pdf$/i, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!t) return '';
+    return t.length > 42 ? (t.slice(0, 42).trim() + '…') : t;
+  }
   function teacherFilesHtml(rows){
     var bySubject = {}, order = [];
     rows.forEach(function(f){
@@ -1207,12 +1214,15 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
         var post = f.link_type === 'telegram_post';
         var title = String(f.post_title || '').trim();
         var meta = [];
-        if (f.file_name) meta.push(f.file_name);
-        if (f.size) meta.push(f.size);
-        if (f.posted_at) meta.push(f.posted_at);
+        var sz = f.size_bytes ? fmtSize(f.size_bytes) : (f.size || '');
+        if (sz) meta.push(sz);
+        var dt = f.posted_at ? fmtDate(f.posted_at) : '';
+        if (dt) meta.push(dt);
+        var fnHtml = f.file_name ? '<span class="fn" dir="auto" title="' + esc(f.file_name) + '">' + esc(shortFileName(f.file_name)) + '</span>' : '';
+        var metaHtml = fnHtml + (meta.length ? '<span class="md">' + esc(meta.join(' · ')) + '</span>' : '');
         return '<div class="tf-row">'
           + '<div class="tf-main"><b>' + (title ? esc(title) : 'بدون عنوان') + '</b>'
-          + '<span class="tf-meta">' + esc(meta.join(' · ')) + '</span>'
+          + '<span class="tf-meta">' + metaHtml + '</span>'
           + (!title && isUnclearName(f) ? '<span class="tf-flag">اسم الملف مش موضح محتواه</span>' : '')
           + '</div>'
           + '<span class="tf-src' + (post ? '' : ' cdn') + '">' + (post ? 'قناة المدرس' : 'موقع المدرس') + '</span>'
