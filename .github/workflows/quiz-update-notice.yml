@@ -1,0 +1,54 @@
+name: update notice fix
+# One shot: adds the two-line update-notice fix to index.html on this branch and
+# commits it, so pull request #6 carries it too. Removes itself afterwards.
+on:
+  push:
+    branches: [feat/daily-questions]
+    paths: ['.github/workflows/quiz-update-notice.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the branch
+        uses: actions/checkout@v4
+        with:
+          ref: feat/daily-questions
+      - name: Apply the patch and commit
+        run: |
+          set -e
+          cat > /tmp/update-notice-fix.patch <<'PATCHEOF'
+          diff --git a/index.html b/index.html
+          index e2b63fe..820f732 100644
+          --- a/index.html
+          +++ b/index.html
+          @@ -8767,7 +8767,7 @@ html.jw-welcome #jwUpdateNotice,body:has(.modal-backdrop.show,#jwAchBack.show) #
+           (function(){
+             'use strict';
+             var KEY='jadwaly_update_known_v1', DISMISS='jadwaly_update_dismiss_v1', SEEN='jadwaly_update_seen_v1';
+          -  var CHECK_MS=6*60*60*1000, SHOW_MS=20000;
+          +  var CHECK_MS=6*60*60*1000, SHOW_MS=30000, SEEN_MS=6*60*60*1000;
+             function runningCode(){
+               var m=document.querySelector('meta[name="jw-app-version-code"]');
+               var v=m?parseInt((m.getAttribute('content')||'').trim(),10):NaN;
+          @@ -8846,7 +8846,7 @@ html.jw-welcome #jwUpdateNotice,body:has(.modal-backdrop.show,#jwAchBack.show) #
+             function maybeNotice(){
+               var run=runningCode(), k=known();
+               if(!run||!k||k.code<=run||hiddenByUser||dismissedFor(k.code))return;
+          -    var seen=read(SEEN); if(seen&&seen.code===k.code)return;
+          +    var seen=read(SEEN); if(seen&&seen.code===k.code&&Date.now()-(seen.at||0)<SEEN_MS)return;
+               if(!notice){notice=buildNotice();document.body.appendChild(notice);}
+               var small=notice.querySelector('small');
+               if(small)small.textContent='الإصدار '+k.version+' جاهز · اضغط تشوف التفاصيل';
+          PATCHEOF
+          git apply --check /tmp/update-notice-fix.patch
+          git apply /tmp/update-notice-fix.patch
+          grep -n "SHOW_MS=30000" index.html
+          git rm -q .github/workflows/quiz-update-notice.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- index.html
+          git status --short
+          git commit -m "إشعار التحديث: يظهر تاني بعد ٦ ساعات، ويفضل ٣٠ ثانية"
+          git push
