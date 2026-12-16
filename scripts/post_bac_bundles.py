@@ -16,7 +16,7 @@ def main():
     groups = {}
     for r in rows:
         if C.MODE == "files":
-            key = (r.get("track") or "", r["subject"], r.get("part") or "", r.get("lang") or "")
+            key = (r.get("track") or "", r["subject"], r.get("part") or "", r.get("lang") or "", r["url"])
         else:
             key = (r.get("track") or "", r["subject"])
         groups.setdefault(key, []).append(r)
