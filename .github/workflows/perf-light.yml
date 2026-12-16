@@ -17,6 +17,9 @@ jobs:
           ref: perf/light
       - name: Apply
         run: |
+          git fetch --depth=1 origin main
+          git show FETCH_HEAD:index.html > index.html
+          rm -f zg3d.js
           python3 perf-transform.py .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
