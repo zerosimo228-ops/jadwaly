@@ -34,8 +34,9 @@ MAX_UPLOAD = 45 * 1024 * 1024
 MAX_CAPTION = 1024
 MAX_TEXT = 4096
 
-# النماذج الاسترشادية مسموحة للصف الثالث الثانوي بس (قرار المستخدم)، وممنوعة في أي صف تاني.
+# النماذج الاسترشادية: الثالث الثانوي بس، ولسنة 2026 أو 2027 بس (قرار المستخدم).
 MODEL_EXAM_GRADES = ("sec3",)
+MODEL_EXAM_YEARS = ("2026", "2027")
 
 KIND_LABEL = {
     "textbook": "كتاب وزارة",
@@ -161,8 +162,13 @@ def kind_label(item):
 
 
 def is_excluded(item):
-    """ملف ممنوع نشره في القناة؟ النماذج الاسترشادية بره الثالث الثانوي."""
-    return item["_kind"] == "model_exam" and item["_grade_id"] not in MODEL_EXAM_GRADES
+    """ملف ممنوع نشره في القناة؟ النماذج الاسترشادية: الثالث الثانوي بس، و2026/2027 بس."""
+    if item["_kind"] != "model_exam":
+        return False
+    if item["_grade_id"] not in MODEL_EXAM_GRADES:
+        return True
+    year = (item.get("year") or "").strip()
+    return not any(year.startswith(prefix) for prefix in MODEL_EXAM_YEARS)
 
 
 def catalog_id(item):
