@@ -414,6 +414,19 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   </section>
 
   <!-- 2) subject step -->
+  <!-- 2) the year step -->
+  <section id="yearView" class="hidden">
+    <div class="list-head">
+      <button class="back-chip" type="button" id="backFromYears">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>
+        كل الأنواع
+      </button>
+      <h1 id="yearTitle">اختار السنة</h1>
+      <p id="yearSub">—</p>
+    </div>
+    <div id="yearBox" class="subjects"></div>
+  </section>
+
   <section id="subjectView" class="hidden">
     <div class="list-head">
       <button class="back-chip" type="button" id="backToTypes">
@@ -432,10 +445,6 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
         <div class="frow">
           <select id="pSys" aria-label="النظام"></select>
           <select id="pSys2" aria-label="جديد ولا قديم"></select>
-        </div>
-        <div class="frow">
-          <select id="pStage" aria-label="المرحلة"></select>
-          <select id="pGrade" aria-label="الصف"></select>
         </div>
         <div class="chips hidden" id="shabaChips" role="group" aria-label="الشعبة"></div>
         <div class="chips hidden" id="madhhabChips" role="group" aria-label="المذهب"></div>
@@ -464,7 +473,20 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     <div id="termBox" class="subjects"></div>
   </section>
 
-  <!-- 2) the list of the chosen type -->
+  <!-- 3) one step of the tree: المنهج كله / نص / ربع / فصل / درس -->
+  <section id="stepView" class="hidden">
+    <div class="list-head">
+      <button class="back-chip" type="button" id="backFromStep">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>
+        رجوع
+      </button>
+      <h1 id="stepTitle">—</h1>
+      <p id="stepSub">—</p>
+    </div>
+    <div id="stepBox" class="subjects"></div>
+  </section>
+
+  <!-- 4) the list of the chosen type -->
   <section id="listView" class="hidden">
     <div class="list-head">
       <button class="back-chip" type="button" id="backToSubjects">
@@ -625,7 +647,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   };
   var KIND_LABEL = {guide:'نموذج استرشادي', exam:'امتحان سنة سابقة', book:'كتاب', summary:'ملخص', assessment:'تقييم'};
 
-  var state = { rows: [], loaded: false, kind: '', grade: '', subject: '', term: '', q: '', system: 'aam', sys2: '', scopeOpen: false, bookScopeOpen: false, shaba: '', track: '', stage: '', madhhab: '', tGrade: '', tSubject: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', pv: { page:1, pages:0, row:null } };
+  var state = { rows: [], loaded: false, kind: '', grade: '', subject: '', term: '', q: '', system: 'aam', sys2: '', scopeOpen: false, bookScopeOpen: false, shaba: '', track: '', stage: '', madhhab: '', tGrade: '', tSubject: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', pv: { page:1, pages:0, row:null }, part: '', partNo: 0, chapterNo: 0, cycle: '', lessonNo: 0, stepCfg: null };
   var tstate = { data: null, teacher: '', channels: null };
 
   function $(id){ return document.getElementById(id); }
@@ -860,7 +882,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   }
 
   function hideViews(){
-    ['chooseView','subjectView','termView','listView','teacherView','teacherFilesView'].forEach(function(id){ $(id).classList.add('hidden'); });
+    ['chooseView','yearView','subjectView','termView','stepView','listView','teacherView','teacherFilesView'].forEach(function(id){ $(id).classList.add('hidden'); });
   }
   function showChoose(){
     hideViews();
@@ -893,7 +915,22 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     return kindPool().filter(function(r){ return !state.grade || r.grade === state.grade; })
       .filter(function(r){ return !state.track || !r.track || r.track === state.track; })
       .filter(shabaOk)
-      .filter(madhhabOk);
+      .filter(madhhabOk)
+      .filter(partOk);
+  }
+  /* the extra steps (منهج كله / نص / ربع / فصل / درس / أسبوعي-شهري) only narrow
+     the list once the user actually picked them. */
+  function partOk(r){
+    if (state.cycle && String(r.cycle || '') !== state.cycle) return false;
+    if (state.part && String(r.part || '') !== state.part) return false;
+    if (state.part && state.partNo && Number(r.part_no || r.chapter_no || 0) !== state.partNo) return false;
+    if (state.chapterNo && Number(r.chapter_no || 0) !== state.chapterNo) return false;
+    if (state.lessonNo && Number(r.lesson_no || 0) !== state.lessonNo) return false;
+    if (state.part === 'lesson' && !state.lessonNo && state.lessonName && String(r.lesson || '') !== state.lessonName) return false;
+    return true;
+  }
+  function resetBranch(){
+    state.part = ''; state.partNo = 0; state.chapterNo = 0; state.cycle = ''; state.lessonNo = 0; state.lessonName = ''; state.stepCfg = null;
   }
   function subjectPool(){
     return gradePool().filter(function(r){ return !state.subject || String(r.subject || '') === state.subject; });
@@ -956,11 +993,15 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     s2.innerHTML = '<option value="">جديد وقديم</option>' + SYS2.map(function(x){ return '<option value="' + x[0] + '">' + esc(x[1]) + '</option>'; }).join('');
     s2.value = state.sys2 || '';
     var st = $('pStage');
-    st.innerHTML = '<option value="">كل المراحل</option>' + stagesFor(state.system).map(function(x){ return '<option value="' + esc(x[0]) + '">' + esc(stageDisplay(x[0])) + '</option>'; }).join('');
-    st.value = state.stage || '';
+    if (st){
+      st.innerHTML = '<option value="">كل المراحل</option>' + stagesFor(state.system).map(function(x){ return '<option value="' + esc(x[0]) + '">' + esc(stageDisplay(x[0])) + '</option>'; }).join('');
+      st.value = state.stage || '';
+    }
     var g = $('pGrade');
-    g.innerHTML = '<option value="">كل الصفوف</option>' + gradeOptionsHtml();
-    g.value = state.grade || '';
+    if (g){
+      g.innerHTML = '<option value="">كل الصفوف</option>' + gradeOptionsHtml();
+      g.value = state.grade || '';
+    }
   }
   function setScopeOpen(open){
     state.scopeOpen = !!open;
@@ -1036,6 +1077,161 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     if (state.shaba) bits.push(SHABA_LABEL[state.shaba] || state.shaba);
     if (state.madhhab) bits.push('مذهب ' + state.madhhab);
     return bits.filter(Boolean).join(' · ');
+  }
+
+  /* ---------------- the tree: السنة ← المادة ← المنهج/الفصل ← الدرس ----------------
+     Every step is built from the rows themselves. A step only appears when it
+     has files under it, so a subject that still ships one full-term PDF keeps
+     the old two-step path and never shows an empty button. */
+  var CHAPTER_WORDS = ['الأول','التاني','التالت','الرابع','الخامس','السادس','السابع','التامن','التاسع','العاشر','الحادي عشر','الاتناشر'];
+  function chapterWord(n){ return CHAPTER_WORDS[n-1] || ('رقم ' + arNum(n)); }
+
+  function showYears(){
+    hideViews();
+    $('yearView').classList.remove('hidden');
+    resetBranch();
+    state.subject = ''; state.term = ''; state.q = ''; state.grade = '';
+    state.listBack = null;
+    $('yearTitle').textContent = 'اختار السنة';
+    $('yearSub').textContent = 'السنة الأول، وبعدها المادة.';
+    var counts = {};
+    allRows().forEach(function(r){
+      if (r.kind !== state.kind) return;
+      if (String(r.system) !== state.system) return;
+      if (state.sys2 && String(r.sys2) !== state.sys2) return;
+      if (!r.grade) return;
+      counts[r.grade] = (counts[r.grade] || 0) + 1;
+    });
+    var html = [];
+    stagesFor(state.system).forEach(function(st){
+      var shown = st[1].filter(function(id){ return counts[id]; });
+      if (!shown.length) return;
+      html.push('<div class="s-head">' + esc(st[0]) + '</div>');
+      shown.forEach(function(id){
+        html.push('<button class="subject-btn" type="button" data-year="' + esc(id) + '">'
+          + '<span class="s-n">' + esc(gradeDisplay(id)) + '</span>'
+          + '<span class="s-c">' + arFiles(counts[id]) + '</span></button>');
+      });
+    });
+    $('yearBox').innerHTML = html.length ? html.join('')
+      : '<div class="state"><b>مفيش ملفات هنا لسه</b>اختار نوع تاني، أو جرّب بعد شوية.</div>';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showSteps(cfg){
+    hideViews();
+    $('stepView').classList.remove('hidden');
+    state.stepCfg = cfg;
+    $('backFromStep').innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>' + esc(cfg.back || 'رجوع');
+    $('stepTitle').textContent = cfg.title || '';
+    $('stepSub').textContent = cfg.sub || '';
+    $('stepBox').innerHTML = cfg.options.map(function(o, i){
+      return '<button class="subject-btn" type="button" data-step="' + i + '">'
+        + '<span class="s-n">' + esc(o.label) + '</span>'
+        + '<span class="s-c">' + arFiles(o.count) + '</span></button>';
+    }).join('');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* what comes after the subject: the term tree, the assessment cycles, or the
+     plain list when the rows carry no extra fields. */
+  function showContentStep(){
+    resetBranch();
+    var rows = subjectPool();
+    if (state.kind === 'assessment'){
+      var weekly = rows.filter(function(r){ return String(r.cycle || '') === 'weekly'; }).length;
+      var monthly = rows.filter(function(r){ return String(r.cycle || '') === 'monthly'; }).length;
+      var opts = [];
+      if (weekly) opts.push({ label: 'أسبوعي', count: weekly, run: function(){ state.cycle = 'weekly'; showList(); } });
+      if (monthly) opts.push({ label: 'شهري', count: monthly, run: function(){ state.cycle = 'monthly'; showList(); } });
+      if (opts.length > 1){ showSteps({ title: state.subject || 'التقييمات', sub: 'أسبوعي ولا شهري؟', back: 'المواد', backRun: showSubjects, options: opts }); return; }
+      if (opts.length === 1){ opts[0].run(); return; }
+      showList(); return;
+    }
+    var hasParts = rows.some(function(r){ return !!r.part; });
+    if (!hasParts){
+      var ts = terms();
+      if (ts.length > 1){ state.term = ''; showTerms(); }
+      else { state.term = ts.length ? ts[0] : ''; showList(); }
+      return;
+    }
+    showPartStep();
+  }
+
+  function showPartStep(){
+    resetBranch();
+    var rows = subjectPool();
+    var opts = [];
+    var termN = rows.filter(function(r){ return String(r.part) === 'term'; }).length;
+    if (termN) opts.push({ label: 'المنهج كله', count: termN, run: function(){ state.part = 'term'; showList(); } });
+    var halfN = rows.filter(function(r){ return String(r.part) === 'half'; }).length;
+    if (halfN) opts.push({ label: 'نص المنهج', count: halfN, run: function(){ showRangeStep('half', 'نص المنهج', 2, ['النص الأول','النص التاني']); } });
+    var quartN = rows.filter(function(r){ return String(r.part) === 'quarter'; }).length;
+    if (quartN) opts.push({ label: 'ربع المنهج', count: quartN, run: function(){ showRangeStep('quarter', 'ربع المنهج', 4, ['الربع الأول','الربع التاني','الربع التالت','الربع الرابع']); } });
+    var chapters = {};
+    rows.forEach(function(r){
+      var n = Number(r.chapter_no || 0);
+      var p = String(r.part || '');
+      if (n && (p === 'chapter' || p === 'lesson')) chapters[n] = (chapters[n] || 0) + 1;
+    });
+    Object.keys(chapters).map(Number).sort(function(a, b){ return a - b; }).forEach(function(n){
+      opts.push({ label: 'الفصل ' + chapterWord(n), count: chapters[n], run: function(){ showChapterStep(n); } });
+    });
+    if (opts.length === 1){ opts[0].run(); return; }
+    if (!opts.length){ showList(); return; }
+    showSteps({ title: state.subject || '', sub: 'المنهج كله، نص، ربع، ولا فصل؟', back: 'المواد', backRun: showSubjects, options: opts });
+  }
+
+  function showRangeStep(kind, title, max, labels){
+    var rows = subjectPool().filter(function(r){ return String(r.part) === kind; });
+    var opts = [];
+    for (var i = 1; i <= max; i++){
+      var n = rows.filter(function(r){ return Number(r.part_no || r.chapter_no || 0) === i; }).length;
+      if (!n) continue;
+      opts.push({ label: labels[i-1], count: n, run: (function(idx){ return function(){ state.part = kind; state.partNo = idx; showList(); }; })(i) });
+    }
+    if (opts.length === 1){ opts[0].run(); return; }
+    showSteps({ title: title, sub: state.subject || '', back: 'رجوع', backRun: showPartStep, options: opts });
+  }
+
+  function showChapterStep(n){
+    var rows = subjectPool().filter(function(r){ return Number(r.chapter_no || 0) === n; });
+    var opts = [];
+    var chapN = rows.filter(function(r){ return String(r.part) === 'chapter'; }).length;
+    if (chapN) opts.push({ label: 'الفصل كله', count: chapN, run: function(){ state.part = 'chapter'; state.chapterNo = n; showList(); } });
+    var lessonN = rows.filter(function(r){ return String(r.part) === 'lesson'; }).length;
+    if (lessonN) opts.push({ label: 'درس درس', count: lessonN, run: function(){ showLessonStep(n); } });
+    if (opts.length === 1){ opts[0].run(); return; }
+    if (!opts.length){ showList(); return; }
+    showSteps({ title: 'الفصل ' + chapterWord(n), sub: state.subject || '', back: 'رجوع', backRun: showPartStep, options: opts });
+  }
+
+  function showLessonStep(n){
+    var rows = subjectPool().filter(function(r){ return Number(r.chapter_no || 0) === n && String(r.part) === 'lesson'; });
+    var seen = {}, opts = [];
+    rows.forEach(function(r){
+      var no = Number(r.lesson_no || 0);
+      var key = no ? 'n' + no : 't' + String(r.lesson || r.title || '');
+      if (seen[key]) return;
+      seen[key] = 1;
+      opts.push({
+        label: (no ? arNum(no) + '. ' : '') + String(r.lesson || displayName(r)),
+        count: rows.filter(function(x){
+          return no ? Number(x.lesson_no || 0) === no : String(x.lesson || x.title || '') === String(r.lesson || r.title || '');
+        }).length,
+        run: (function(lessonNo, lessonName){
+          return function(){
+            state.part = 'lesson'; state.chapterNo = n;
+            if (lessonNo) state.lessonNo = lessonNo; else state.lessonNo = 0;
+            state.lessonName = lessonNo ? '' : lessonName;
+            showList();
+          };
+        })(no, String(r.lesson || ''))
+      });
+    });
+    opts.sort(function(a, b){ return a.label.localeCompare(b.label, 'ar', { numeric: true }); });
+    if (!opts.length){ showChapterStep(n); return; }
+    showSteps({ title: 'دروس الفصل ' + chapterWord(n), sub: state.subject || '', back: 'رجوع', backRun: function(){ showChapterStep(n); }, options: opts });
   }
 
   function showSubjects(){
@@ -1141,6 +1337,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   }
 
   function showList(){
+    state.listBack = (state.stepCfg && state.stepCfg.backRun) ? state.stepCfg.backRun : (state.term ? showTerms : showSubjects);
     hideViews();
     $('listView').classList.remove('hidden');
     $('listTitle').textContent = KIND_TITLE[state.kind] || 'الملفات';
@@ -1208,7 +1405,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       +   '<button class="btn open" type="button" data-preview="' + esc(r.id) + '">معاينة</button>'
       +   (hosted
           ? '<a class="btn dl" href="' + esc(downloadUrl(r)) + '" download="' + esc(fileName(r)) + '">تحميل</a>'
-          : '<a class="btn dl" href="' + esc(r.external_url || '#') + '" target="_blank" rel="noopener">افتح المصدر</a>')
+          : '<a class="btn dl" href="' + esc(r.external_url || '#') + '" target="_blank" rel="noopener">' + (r.kind === 'assessment' ? 'افتحه على موقع الوزارة' : 'افتح المصدر') + '</a>')
       + '</div></article>';
   }
 
@@ -1923,7 +2120,34 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     showTeachers();
   });
   $('backToTypes').addEventListener('click', showChoose);
-  $('backToSubjects').addEventListener('click', showSubjects);
+  $('backFromYears').addEventListener('click', showChoose);
+  $('backFromStep').addEventListener('click', function(){
+    var cfg = state.stepCfg;
+    if (cfg && cfg.backRun) cfg.backRun();
+    else showSubjects();
+  });
+  $('backToSubjects').addEventListener('click', function(){
+    if (state.listBack) state.listBack();
+    else showSubjects();
+  });
+  $('yearBox').addEventListener('click', function(e){
+    var b = e.target.closest('[data-year]');
+    if (!b) return;
+    state.grade = b.getAttribute('data-year');
+    ls(GRADE_KEY, state.grade);
+    state.stage = '';
+    resetBranch();
+    state.subject = ''; state.term = ''; state.q = '';
+    buildGradeSelects();
+    showSubjects();
+  });
+  $('stepBox').addEventListener('click', function(e){
+    var b = e.target.closest('[data-step]');
+    if (!b) return;
+    var cfg = state.stepCfg;
+    var idx = parseInt(b.getAttribute('data-step'), 10);
+    if (cfg && cfg.options && cfg.options[idx]) cfg.options[idx].run();
+  });
   $('backFromTerms').addEventListener('click', showSubjects);
 
   $('madhhabChips').addEventListener('click', function(e){
@@ -1992,14 +2216,8 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     if (!b) return;
     state.subject = b.getAttribute('data-subject');
     state.q = '';
-    var n = state.subject ? terms().length : 0;
-    if (n > 1){
-      state.term = '';
-      showTerms();
-    } else {
-      state.term = n === 1 ? terms()[0] : '';
-      showList();
-    }
+    state.term = '';
+    showContentStep();
   });
   $('openChannel').addEventListener('click', function(){
     window.open('https://t.me/' + TG_CHAT, '_blank', 'noopener');
@@ -2029,7 +2247,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       state.term = '';
       state.q = '';
       buildGradeSelects();
-      showSubjects();
+      showYears();
     });
   });
 
