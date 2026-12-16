@@ -1,0 +1,32 @@
+name: tidy the library page
+# One shot: the web upload page renamed files, so the good page landed as
+# "library (2).html". Copy it over library.html, drop the duplicates and the
+# broken workflow, then remove this file too.
+on:
+  push:
+    branches: [feat/library]
+permissions:
+  contents: write
+jobs:
+  tidy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/library
+      - name: Tidy
+        run: |
+          set -e
+          cp "library (2).html" library.html
+          grep -c 'M12 6.4C10.6 5' library.html
+          grep -c 'tg-card' library.html
+          rm -f "library (2).html" "library (3).html"
+          rm -f .github/workflows/library-page.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q --ignore-unmatch "library (2).html" "library (3).html"
+          git rm -q --ignore-unmatch .github/workflows/library-page.yml
+          git rm -q --ignore-unmatch .github/workflows/library-tidy.yml
+          git add library.html
+          git commit -m "المكتبة: الصفحة النهائية، ومسح النسخ الزيادة"
+          git push
