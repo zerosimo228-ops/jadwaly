@@ -1956,7 +1956,7 @@ function createRig(bear) {
     window.__zgFrames = (window.__zgFrames || 0) + 1;
   }
   requestAnimationFrame(frame);
-  setTimeout(function(){ try{ if(!window.__zgFrames && !window.__zgFallback) restoreImg(); }catch(e){} }, 5000);
+  setTimeout(function(){ try{ if(!window.__zgFrames && !window.__zgFallback && !isHidden(performance.now()/1000)) restoreImg(); }catch(e){} }, 5000);
 } catch (e) { window.__zgErr = 'top:' + (e && e.message) + ' | ' + String((e && e.stack) || '').split('\n')[1]; try { restoreImg(); } catch (_) {} }
 })();
 

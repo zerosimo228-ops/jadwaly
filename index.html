@@ -9483,15 +9483,21 @@ body.dark #jwDayQModal .jw-dayq-done b{color:#eef0ff}
 </script>
 <script src="./i18n.js"></script>
 <script id="jw-zg3d-boot">
-/* The mascot's 3D scene lives in ./zg3d.js. It is loaded after the page has painted so the
-   document stays small and the first paint is not waiting on three.js. Until it arrives the
-   mascot's own cutout (behind the canvas) is what you see, so nothing is ever blank; if the
-   file cannot be loaded at all, the cutout simply stays. */
+/* The mascot's 3D scene lives in ./zg3d.js. It is loaded once the page has painted AND the
+   mascot is actually on screen, so the document stays small and a first-run welcome card does
+   not pay for a 3D scene it hides. Until it arrives the mascot's own cutout (behind the canvas)
+   is what you see, so nothing is ever blank; if the file cannot be loaded the cutout stays. */
 (function(){
   var started = false;
-  function schedule(fn){
-    if (window.requestIdleCallback) requestIdleCallback(fn, {timeout: 1200});
-    else setTimeout(fn, 250);
+  function visible(){
+    try{
+      var h = document.getElementById('zaghloolFloat');
+      if (!h) return false;
+      var cs = getComputedStyle(h);
+      if (cs.visibility === 'hidden' || cs.display === 'none') return false;
+      if (parseFloat(cs.opacity) < 0.05) return false;
+      return h.getBoundingClientRect().width > 0;
+    }catch(e){ return false; }
   }
   function go(){
     if (started) return; started = true;
@@ -9501,8 +9507,18 @@ body.dark #jwDayQModal .jw-dayq-done b{color:#eef0ff}
     s.onerror = function(){ window.__zg3dMissing = 1; };
     document.body.appendChild(s);
   }
-  if (document.readyState === 'complete') schedule(go);
-  else window.addEventListener('load', function(){ schedule(go); }, {once: true});
+  function wait(n){
+    if (started) return;
+    if (visible()) return go();
+    if (n <= 0) return;
+    setTimeout(function(){ wait(n - 1); }, 250);
+  }
+  function schedule(){
+    if (window.requestIdleCallback) requestIdleCallback(function(){ wait(240); }, {timeout: 1200});
+    else setTimeout(function(){ wait(240); }, 250);
+  }
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', function(){ schedule(); }, {once: true});
 })();
 </script>
 </body>
