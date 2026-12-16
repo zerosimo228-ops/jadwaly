@@ -403,6 +403,8 @@ def main():
     queue = []
     seen = set()
     for item in items:
+        if item.get("channel") is False:
+            continue
         if is_excluded(item):
             continue
         if grade_filter is not None and item["_grade"] not in grade_filter and item["_grade_id"] not in grade_filter:

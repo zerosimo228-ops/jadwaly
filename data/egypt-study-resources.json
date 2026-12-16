@@ -8,8 +8,8 @@
   "verification": "Every URL was fetched on 2026-12-16. Textbook PDFs were fetched from the ministry's file host and confirmed as real PDF files (HTTP 206, application/pdf, %PDF signature). Model-exam and past-paper PDFs on moe.gov.eg were confirmed by HTTP HEAD (200, application/pdf).",
   "policy": "Links only, no re-hosting. Only ministry-owned sources are included. No summaries (ملخصات) are included because none of the free ones could be shown to be licensed for redistribution.",
   "counts": {
-   "stages": 5,
-   "grades": 15,
+   "stages": 4,
+   "grades": 14,
    "files": 405
   },
   "fields": {
@@ -21,7 +21,7 @@
    "url": "رابط الملف المباشر",
    "verified": "نتيجة التحقق من الرابط"
   },
-  "updated_at": "2026-12-16T13:33:00Z",
+  "updated_at": "2026-12-16T13:34:09Z",
   "archive_additions": {
    "date": "2026-12-16",
    "added": {
@@ -5857,21 +5857,7 @@
         "bytes": null,
         "note": "HEAD request returned 200 + application/pdf"
        }
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "sec3",
-   "name": "الثانوية العامة",
-   "grades": [
-    {
-     "id": "sec3",
-     "name": "الثالث الثانوي",
-     "textbooks": [],
-     "model_exams": [],
-     "past_papers": [
+      },
       {
        "kind": "past_paper",
        "subject": "نموذج اجابه علم النفس",
