@@ -1,0 +1,89 @@
+name: نشر ملفات الوزارة في تيليجرام
+
+# تشغيل يدوي فقط: من تبويب Actions اختار "نشر ملفات الوزارة في تيليجرام" ثم Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'عدد الملفات اللي تتنشر في التشغيلة دي'
+        required: true
+        default: '5'
+      grade:
+        description: 'الصف (سيبها "الكل" للنشر من كل الصفوف)'
+        required: true
+        default: 'الكل'
+        type: choice
+        options:
+          - الكل
+          - الصف الأول الابتدائي
+          - الصف الثاني الابتدائي
+          - الصف الثالث الابتدائي
+          - الصف الرابع الابتدائي
+          - الصف الخامس الابتدائي
+          - الصف السادس الابتدائي
+          - الصف الأول الإعدادي
+          - الصف الثاني الإعدادي
+          - الصف الثالث الإعدادي
+          - نماذج بدون صف محدد على صفحة الوزارة
+          - الصف الأول الثانوي
+          - الصف الثاني الثانوي
+          - الصف الثالث الثانوي
+      file_type:
+        description: 'نوع الملف (سيبها "الكل" للنشر من كل الأنواع)'
+        required: true
+        default: 'الكل'
+        type: choice
+        options:
+          - الكل
+          - كتب الوزارة
+          - نماذج امتحانات
+          - امتحانات سابقة
+      dry_run:
+        description: 'تجربة بدون نشر (بيتنزّل الملف ويتشيّك، بس مفيش رسالة بتتبعت)'
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-ministry-posts
+  cancel-in-progress: false
+
+jobs:
+  post:
+    name: نشر في القناة
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: جلب المستودع
+        uses: actions/checkout@v4
+
+      - name: تجهيز بايثون
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: نشر الملفات
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: '@jadwalyplus'
+          COUNT: ${{ inputs.count }}
+          GRADE: ${{ inputs.grade }}
+          FILE_TYPE: ${{ inputs.file_type }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: python3 scripts/telegram_post.py
+
+      - name: تسجيل اللي اتنشر في المستودع
+        if: ${{ always() && inputs.dry_run == false }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain data/telegram-posted.json)" ]; then
+            git add data/telegram-posted.json
+            git commit -m "تسجيل الملفات اللي اتنشرت في تيليجرام"
+            git push origin "HEAD:${{ github.ref_name }}"
+          else
+            echo "مفيش جديد يتسجل."
+          fi
