@@ -75,25 +75,32 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
         run: python3 scripts/telegram_post.py
 
-      - name: تسجيل اللي اتنشر في المستودع
+      - name: حفظ السجل والخريطة
         if: ${{ always() && inputs.dry_run == false }}
+        env:
+          BRANCH: ${{ github.ref_name }}
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          if git diff --cached --quiet; then
-            echo "مفيش جديد يتسجل."
-            exit 0
-          fi
-          git commit -m "تسجيل الملفات اللي اتنشرت في تيليجرام"
-          for attempt in 1 2 3 4 5; do
-            if git push origin "HEAD:${{ github.ref_name }}"; then
-              echo "السجل اتحفظ في الفرع."
+          cp data/telegram-posted.json /tmp/local-record.json
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin "$BRANCH"
+            git show "origin/$BRANCH:data/telegram-posted.json" > /tmp/remote-record.json 2>/dev/null || echo '{"posted": {}}' > /tmp/remote-record.json
+            git reset --hard "origin/$BRANCH"
+            python3 scripts/merge_records.py /tmp/remote-record.json /tmp/local-record.json
+            git add data
+            if git diff --cached --quiet; then
+              echo "مفيش جديد يتسجل."
               exit 0
             fi
-            echo "الدفع فشل (محاولة $attempt)، بجيب آخر تغييرات وبحاول تاني."
-            sleep 5
-            git pull --rebase origin "${{ github.ref_name }}" || true
+            git commit -m "تسجيل الملفات اللي اتنشرت في تيليجرام"
+            if git push origin "HEAD:$BRANCH"; then
+              echo "السجل اتحفظ (محاولة $attempt)."
+              exit 0
+            fi
+            echo "الدفع فشل (محاولة $attempt)، بجيب آخر نسخة وأدمج وأعيد."
+            sleep 3
           done
-          echo "مقدرتش أحفظ السجل بعد 5 محاولات."
+          echo "مقدرتش أحفظ السجل بعد 3 محاولات، والتشغيلة هتفشل بدل ما تضيّع بيانات."
           exit 1
