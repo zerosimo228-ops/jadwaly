@@ -524,20 +524,6 @@
    "teacher": "حيدر محمد",
    "subject": "جيولوجيا",
    "grade": "تالتة ثانوي",
-   "file_name": "النماذج الاسترشادية جيولوجيا.pdf",
-   "size": "5.9 MB",
-   "size_bytes": 6186598,
-   "posted_at": "2025-07-03",
-   "post_url": "https://t.me/MrHaiderMohamed/935",
-   "link_type": "telegram_post",
-   "channel_url": "https://t.me/MrHaiderMohamed",
-   "note": "",
-   "post_title": ""
-  },
-  {
-   "teacher": "حيدر محمد",
-   "subject": "جيولوجيا",
-   "grade": "تالتة ثانوي",
    "file_name": "خلاصة القطاعات الجيولوجية.pdf",
    "size": "2 MB",
    "size_bytes": 2097152,
@@ -599,20 +585,6 @@
    "size_bytes": 3774873,
    "posted_at": "2026-07-09",
    "post_url": "https://t.me/MrHaiderMohamed/1057",
-   "link_type": "telegram_post",
-   "channel_url": "https://t.me/MrHaiderMohamed",
-   "note": "",
-   "post_title": ""
-  },
-  {
-   "teacher": "حيدر محمد",
-   "subject": "جيولوجيا",
-   "grade": "تالتة ثانوي",
-   "file_name": "النماذج الاسترشادية 26.pdf",
-   "size": "32.5 MB",
-   "size_bytes": 34078720,
-   "posted_at": "2026-07-10",
-   "post_url": "https://t.me/MrHaiderMohamed/1059",
    "link_type": "telegram_post",
    "channel_url": "https://t.me/MrHaiderMohamed",
    "note": "",
@@ -743,20 +715,6 @@
    "channel_url": "https://t.me/frechawy",
    "note": "",
    "post_title": "ملف وفيديوهات الايميلات والموضوعات"
-  },
-  {
-   "teacher": "فرنشاوي",
-   "subject": "فرنساوي",
-   "grade": "ثانوي (ملفات تالتة وأولى وتانية)",
-   "file_name": "Examen d'orientation 2026.pdf",
-   "size": "964.7 KB",
-   "size_bytes": 987852,
-   "posted_at": "2026-06-11",
-   "post_url": "https://t.me/frechawy/287",
-   "link_type": "telegram_post",
-   "channel_url": "https://t.me/frechawy",
-   "note": "",
-   "post_title": "النموذج الاسترشادي الوحيد فرنساوي ٢٠٢٦ (اللغة الفرنسية لغة أجنبية ثانية)"
   },
   {
    "teacher": "الشيخ جميل",
@@ -1176,20 +1134,6 @@
    "link_type": "telegram_post",
    "channel_url": "https://t.me/mr_Ahmed2025",
    "note": "اسم الملف مش موضح محتواه",
-   "post_title": ""
-  },
-  {
-   "teacher": "أحمد الفواخري",
-   "subject": "رياضيات",
-   "grade": "أولى وتانية وتالتة ثانوي",
-   "file_name": "النماذج الاسترشادية بحته 2026.pdf",
-   "size": "7.6 MB",
-   "size_bytes": 7969177,
-   "posted_at": "2026-07-10",
-   "post_url": "https://t.me/mr_Ahmed2025/454",
-   "link_type": "telegram_post",
-   "channel_url": "https://t.me/mr_Ahmed2025",
-   "note": "",
    "post_title": ""
   },
   {
@@ -2314,7 +2258,29 @@
  ],
  "titles_checked": "2026-12-16",
  "title_counts": {
-  "with_title": 65,
-  "without_title": 90
- }
+  "with_title": 64,
+  "without_title": 87
+ },
+ "removed_ministerial_models": [
+  {
+   "teacher": "حيدر محمد",
+   "file": "النماذج الاسترشادية جيولوجيا.pdf",
+   "title": ""
+  },
+  {
+   "teacher": "حيدر محمد",
+   "file": "النماذج الاسترشادية 26.pdf",
+   "title": ""
+  },
+  {
+   "teacher": "فرنشاوي",
+   "file": "Examen d'orientation 2026.pdf",
+   "title": "النموذج الاسترشادي الوحيد فرنساوي ٢٠٢٦ (اللغة الفرنسية لغة أجنبية ثانية)"
+  },
+  {
+   "teacher": "أحمد الفواخري",
+   "file": "النماذج الاسترشادية بحته 2026.pdf",
+   "title": ""
+  }
+ ]
 }
