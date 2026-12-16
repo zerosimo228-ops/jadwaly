@@ -2730,7 +2730,430 @@
    "mode": "document",
    "posted_at": "2026-12-16T14:12:14Z",
    "title": "أزهر — أدب — مواد عربية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/093.pdf": {
+   "file_name": "093.pdf",
+   "file_size": 433905,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 351,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:14:14Z",
+   "title": "أزهر — أدب — مواد عربية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/094.pdf": {
+   "file_name": "094.pdf",
+   "file_size": 434941,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 352,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:14:16Z",
+   "title": "أزهر — أدب — مواد عربية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/095.pdf": {
+   "file_name": "095.pdf",
+   "file_size": 498882,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 353,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:14:20Z",
+   "title": "أزهر — بلاغة — مواد عربية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/096.pdf": {
+   "file_name": "096.pdf",
+   "file_size": 443631,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 354,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:14:22Z",
+   "title": "أزهر — بلاغة — مواد عربية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/097.pdf": {
+   "file_name": "097.pdf",
+   "file_size": 438288,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 355,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:14:24Z",
+   "title": "أزهر — بلاغة — مواد عربية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/098.pdf": {
+   "file_name": "098.pdf",
+   "file_size": 634611,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 356,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:14:29Z",
+   "title": "أزهر — بلاغة — مواد عربية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/099.pdf": {
+   "file_name": "099.pdf",
+   "file_size": 568709,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 357,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:14:32Z",
+   "title": "أزهر — بلاغة — مواد عربية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/100.pdf": {
+   "file_name": "100.pdf",
+   "file_size": 454676,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 358,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:14:35Z",
+   "title": "أزهر — صرف — مواد عربية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/101.pdf": {
+   "file_name": "101.pdf",
+   "file_size": 504121,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 359,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:14:42Z",
+   "title": "أزهر — صرف — مواد عربية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/102.pdf": {
+   "file_name": "102.pdf",
+   "file_size": 483149,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 360,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:14:44Z",
+   "title": "أزهر — صرف — مواد عربية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/103.pdf": {
+   "file_name": "103.pdf",
+   "file_size": 497487,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 361,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:14:47Z",
+   "title": "أزهر — صرف — مواد عربية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/104.pdf": {
+   "file_name": "104.pdf",
+   "file_size": 455226,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 362,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:14:50Z",
+   "title": "أزهر — صرف — مواد عربية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/105.pdf": {
+   "file_name": "105.pdf",
+   "file_size": 679519,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 363,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:14:52Z",
+   "title": "أزهر — اللغة الانجليزية — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/106.pdf": {
+   "file_name": "106.pdf",
+   "file_size": 600706,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 364,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:14:54Z",
+   "title": "أزهر — اللغة الانجليزية — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/107.pdf": {
+   "file_name": "107.pdf",
+   "file_size": 654861,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 365,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:15:00Z",
+   "title": "أزهر — اللغة الانجليزية — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/108.pdf": {
+   "file_name": "108.pdf",
+   "file_size": 676754,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 366,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:15:03Z",
+   "title": "أزهر — اللغة الانجليزية — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/109.pdf": {
+   "file_name": "109.pdf",
+   "file_size": 629747,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 367,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:15:06Z",
+   "title": "أزهر — اللغة الانجليزية — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/110.pdf": {
+   "file_name": "110.pdf",
+   "file_size": 420856,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 368,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:15:08Z",
+   "title": "أزهر — تاريخ — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/111.pdf": {
+   "file_name": "111.pdf",
+   "file_size": 418557,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 369,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:15:10Z",
+   "title": "أزهر — تاريخ — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/112.pdf": {
+   "file_name": "112.pdf",
+   "file_size": 419259,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 370,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:15:13Z",
+   "title": "أزهر — تاريخ — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/113.pdf": {
+   "file_name": "113.pdf",
+   "file_size": 419711,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 371,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:15:15Z",
+   "title": "أزهر — تاريخ — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/114.pdf": {
+   "file_name": "114.pdf",
+   "file_size": 419744,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 372,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:15:17Z",
+   "title": "أزهر — تاريخ — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/115.pdf": {
+   "file_name": "115.pdf",
+   "file_size": 420651,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 373,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:15:19Z",
+   "title": "أزهر — فلسفة ومنطق — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/116.pdf": {
+   "file_name": "116.pdf",
+   "file_size": 420399,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 374,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:15:21Z",
+   "title": "أزهر — فلسفة ومنطق — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/117.pdf": {
+   "file_name": "117.pdf",
+   "file_size": 421069,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 375,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:15:24Z",
+   "title": "أزهر — فلسفة ومنطق — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/118.pdf": {
+   "file_name": "118.pdf",
+   "file_size": 421734,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 376,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:15:34Z",
+   "title": "أزهر — فلسفة ومنطق — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/119.pdf": {
+   "file_name": "119.pdf",
+   "file_size": 422513,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 377,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:15:36Z",
+   "title": "أزهر — فلسفة ومنطق — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/120.pdf": {
+   "file_name": "120.pdf",
+   "file_size": 995656,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 378,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:15:43Z",
+   "title": "أزهر — الجبر — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/121.pdf": {
+   "file_name": "121.pdf",
+   "file_size": 1294958,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 379,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:15:46Z",
+   "title": "أزهر — الجبر — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/122.pdf": {
+   "file_name": "122.pdf",
+   "file_size": 1099941,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 380,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:15:50Z",
+   "title": "أزهر — الجبر — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/123.pdf": {
+   "file_name": "123.pdf",
+   "file_size": 966313,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 381,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:15:52Z",
+   "title": "أزهر — الجبر — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/124.pdf": {
+   "file_name": "124.pdf",
+   "file_size": 1634451,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 382,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:15:55Z",
+   "title": "أزهر — الجبر — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/125.pdf": {
+   "file_name": "125.pdf",
+   "file_size": 1443345,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 383,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:16:05Z",
+   "title": "أزهر — الهندسة — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/126.pdf": {
+   "file_name": "126.pdf",
+   "file_size": 1491393,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 384,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:16:07Z",
+   "title": "أزهر — الهندسة — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/127.pdf": {
+   "file_name": "127.pdf",
+   "file_size": 1286848,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 385,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:16:10Z",
+   "title": "أزهر — الهندسة — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/128.pdf": {
+   "file_name": "128.pdf",
+   "file_size": 1304209,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 386,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:16:13Z",
+   "title": "أزهر — الهندسة — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/129.pdf": {
+   "file_name": "129.pdf",
+   "file_size": 1169100,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 387,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:16:15Z",
+   "title": "أزهر — الهندسة — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/130.pdf": {
+   "file_name": "130.pdf",
+   "file_size": 1927314,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 388,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:16:22Z",
+   "title": "أزهر — العلوم المتكاملة — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/131.pdf": {
+   "file_name": "131.pdf",
+   "file_size": 1527458,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 389,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:16:25Z",
+   "title": "أزهر — العلوم المتكاملة — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/132.pdf": {
+   "file_name": "132.pdf",
+   "file_size": 1710183,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 390,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:16:29Z",
+   "title": "أزهر — العلوم المتكاملة — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/133.pdf": {
+   "file_name": "133.pdf",
+   "file_size": 1961862,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 391,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:16:37Z",
+   "title": "أزهر — العلوم المتكاملة — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/134.pdf": {
+   "file_name": "134.pdf",
+   "file_size": 1965080,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 392,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:16:40Z",
+   "title": "أزهر — العلوم المتكاملة — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/135.pdf": {
+   "file_name": "135.pdf",
+   "file_size": 944862,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 393,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:16:42Z",
+   "title": "أزهر — البرمجة والذكاء الاصطناعي — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/136.pdf": {
+   "file_name": "136.pdf",
+   "file_size": 920019,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 394,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:16:44Z",
+   "title": "أزهر — البرمجة والذكاء الاصطناعي — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/137.pdf": {
+   "file_name": "137.pdf",
+   "file_size": 918636,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 395,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:16:47Z",
+   "title": "أزهر — البرمجة والذكاء الاصطناعي — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/138.pdf": {
+   "file_name": "138.pdf",
+   "file_size": 943325,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 396,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:16:49Z",
+   "title": "أزهر — البرمجة والذكاء الاصطناعي — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/139.pdf": {
+   "file_name": "139.pdf",
+   "file_size": 969249,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 397,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:16:52Z",
+   "title": "أزهر — البرمجة والذكاء الاصطناعي — نموذج أزهري"
   }
  },
- "updated_at": "2026-12-16T14:12:15Z"
+ "updated_at": "2026-12-16T14:16:53Z"
 }
