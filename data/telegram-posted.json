@@ -158,6 +158,14 @@
    "posted_at": "2026-12-16T11:53:42Z",
    "title": "الدراسات الاجتماعية"
   },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Arabic_language_prep3_t1.pdf": {
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 257,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:05:59Z",
+   "reason": "size",
+   "title": "اللغة العربية"
+  },
   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Cristian_Prp3_Tr1.pdf": {
    "file_name": "Cristian_Prp3_Tr1.pdf",
    "file_size": 10051406,
@@ -175,6 +183,32 @@
    "mode": "document",
    "posted_at": "2026-12-16T11:55:00Z",
    "title": "الإعلام التربوى"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/English_language_prep3_t1.pdf": {
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 255,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:05:55Z",
+   "reason": "size",
+   "title": "اللغة الإنجليزية-لغة أجنبية أولى"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/English_sec_lang_prep3_t1.pdf": {
+   "file_name": "English_sec_lang_prep3_t1.pdf",
+   "file_size": 21256667,
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 256,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:05:59Z",
+   "title": "اللغة الإنجليزية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/ICT_ARABIC_Prp3_TR1.pdf": {
+   "file_name": "ICT_ARABIC_Prp3_TR1.pdf",
+   "file_size": 2189439,
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 254,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:05:55Z",
+   "title": "الكمبيوتر وتكنولوجيا المعلومات والاتصالات باللغة العربية"
   },
   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/ICT_EN_Prp3_TR1.pdf": {
    "file_name": "ICT_EN_Prp3_TR1.pdf",
@@ -1475,5 +1509,5 @@
    "title": "ورقة امتحان — الجبر والهندسة الفراغية بالإنجليزية 2017"
   }
  },
- "updated_at": "2026-12-16T12:04:57Z"
+ "updated_at": "2026-12-16T12:05:59Z"
 }
