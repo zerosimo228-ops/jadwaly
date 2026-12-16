@@ -3153,6 +3153,150 @@
    "mode": "document",
    "posted_at": "2026-12-16T14:16:52Z",
    "title": "أزهر — البرمجة والذكاء الاصطناعي — نموذج أزهري"
+  },
+  "bundle://bac/sec1/core/0528fb0490": {
+   "at": "2026-12-16T14:50:08Z",
+   "grade": "sec1",
+   "track": "",
+   "subject": "البرمجة والذكاء الاصطناعي باللغة الإنجليزية",
+   "message_id": 421,
+   "posted_as": "document"
+  },
+  "bundle://bac/sec1/core/9aaee603fe": {
+   "at": "2026-12-16T14:50:25Z",
+   "grade": "sec1",
+   "track": "",
+   "subject": "البرمجة والذكاء الاصطناعي باللغة العربية",
+   "message_id": 422,
+   "posted_as": "document"
+  },
+  "bundle://bac/sec1/core/2e480fdd88": {
+   "at": "2026-12-16T14:50:42Z",
+   "grade": "sec1",
+   "track": "",
+   "subject": "التاريخ",
+   "message_id": 423,
+   "posted_as": "document"
+  },
+  "bundle://bac/sec1/core/b3ac2b1f3a": {
+   "at": "2026-12-16T14:51:01Z",
+   "grade": "sec1",
+   "track": "",
+   "subject": "التربية الدينية الإسلامية",
+   "message_id": 424,
+   "posted_as": "document"
+  },
+  "bundle://bac/sec1/core/3c45c63b3e": {
+   "at": "2026-12-16T14:51:10Z",
+   "grade": "sec1",
+   "track": "",
+   "subject": "التربية الدينية المسيحية",
+   "message_id": 425,
+   "posted_as": "document"
+  },
+  "bundle://bac/sec1/core/221c079992": {
+   "at": "2026-12-16T14:51:26Z",
+   "grade": "sec1",
+   "track": "",
+   "subject": "الرياضيات باللغة الإنجليزية",
+   "message_id": 426,
+   "posted_as": "document"
+  },
+  "bundle://bac/sec1/core/6c05a3ac46": {
+   "at": "2026-12-16T14:51:46Z",
+   "grade": "sec1",
+   "track": "",
+   "subject": "الرياضيات باللغة العربية",
+   "message_id": 427,
+   "posted_as": "document"
+  },
+  "bundle://bac/sec1/core/c81e77a77a": {
+   "at": "2026-12-16T14:52:02Z",
+   "grade": "sec1",
+   "track": "",
+   "subject": "العلوم المتكاملة باللغة الإنجليزية",
+   "message_id": 428,
+   "posted_as": "document"
+  },
+  "bundle://bac/sec1/core/b51f1ba400": {
+   "at": "2026-12-16T14:52:19Z",
+   "grade": "sec1",
+   "track": "",
+   "subject": "العلوم المتكاملة باللغة العربية",
+   "message_id": 429,
+   "posted_as": "document"
+  },
+  "bundle://bac/sec1/core/b6eecffeeb": {
+   "at": "2026-12-16T14:52:38Z",
+   "grade": "sec1",
+   "track": "",
+   "subject": "الفلسفة والمنطق",
+   "message_id": 430,
+   "posted_as": "document"
+  },
+  "bundle://bac/sec1/core/ba1d822c11": {
+   "at": "2026-12-16T14:52:56Z",
+   "grade": "sec1",
+   "track": "",
+   "subject": "اللغة الألمانية لغة ثانية",
+   "message_id": 431,
+   "posted_as": "document"
+  },
+  "bundle://bac/sec1/core/2d08bd685b": {
+   "at": "2026-12-16T14:53:12Z",
+   "grade": "sec1",
+   "track": "",
+   "subject": "اللغة الإسبانية لغة ثانية",
+   "message_id": 432,
+   "posted_as": "document"
+  },
+  "bundle://bac/sec1/core/49ef88c31d": {
+   "at": "2026-12-16T14:53:30Z",
+   "grade": "sec1",
+   "track": "",
+   "subject": "اللغة الإنجليزية لغة أولى",
+   "message_id": 433,
+   "posted_as": "document"
+  },
+  "bundle://bac/sec1/core/45b19a8889": {
+   "at": "2026-12-16T14:53:47Z",
+   "grade": "sec1",
+   "track": "",
+   "subject": "اللغة الإيطالية لغة ثانية",
+   "message_id": 434,
+   "posted_as": "document"
+  },
+  "bundle://bac/sec1/core/ac58c89bc5": {
+   "at": "2026-12-16T14:54:00Z",
+   "grade": "sec1",
+   "track": "",
+   "subject": "اللغة الصينية لغة ثانية",
+   "message_id": 435,
+   "posted_as": "document"
+  },
+  "bundle://bac/sec1/core/ec373bded1": {
+   "at": "2026-12-16T14:54:15Z",
+   "grade": "sec1",
+   "track": "",
+   "subject": "اللغة العربية",
+   "message_id": 436,
+   "posted_as": "document"
+  },
+  "bundle://bac/sec1/core/a70f17beb5": {
+   "at": "2026-12-16T14:54:24Z",
+   "grade": "sec1",
+   "track": "",
+   "subject": "اللغة الفرنسية لغة أولى",
+   "message_id": 437,
+   "posted_as": "document"
+  },
+  "bundle://bac/sec1/core/740a12efd6": {
+   "at": "2026-12-16T14:54:32Z",
+   "grade": "sec1",
+   "track": "",
+   "subject": "اللغة الفرنسية لغة ثانية",
+   "message_id": 438,
+   "posted_as": "document"
   }
  },
  "updated_at": "2026-12-16T14:18:07Z"
