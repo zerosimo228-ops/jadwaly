@@ -624,9 +624,26 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       };
     });
   }
+  function aamItems(){
+    return (window.AAM && window.AAM.items) ? window.AAM.items : [];
+  }
+  function aamRows(){
+    return aamItems().map(function(it, i){
+      return {
+        id: 'aam-' + i, system: 'aam', sys2: it.sys2 || 'old', grade: it.grade, subject: it.subject,
+        kind: (it.kind === 'book' || it.kind === 'exam') ? it.kind : 'guide',
+        part: it.part || '', track: '', shaba: '', madhhab: '', section: '',
+        title: it.title || '', term: it.term || '', exam_year: it.exam_year || '',
+        source: 'storage', external_url: it.storage_url || '', lang: it.lang || '',
+        missing: !!it.missing, size_mb: it.size_mb || '', pages: it.pages || '',
+        source_page: it.source_page || '', checked: it.checked || '', created_at: ''
+      };
+    });
+  }
   function allRows(){
     if (state.system === 'azhar') return azRows();
     return state.rows.map(function(r){ if (!r.sys2) r.sys2 = rowSystem(r); r.system = 'aam'; return r; })
+      .concat(aamRows().map(function(r){ r.system = 'aam'; return r; }))
       .concat(bcRows().map(function(r){ r.system = 'aam'; return r; }));
   }
   function gradesFor(sys){ return sys === 'azhar' ? GRADES_AZHAR : GRADES; }
@@ -1805,6 +1822,12 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/feat/library/data/azhar-exams.json'
     ]).then(function(j){ window.AZX = j; }).catch(function(){ window.AZX = null; });
   }
+  function loadAamExams(){
+    return fetchJson([
+      './data/exams-aam.json',
+      'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/feat/library/data/exams-aam.json'
+    ]).then(function(j){ window.AAM = j; }).catch(function(){ window.AAM = null; });
+  }
   function loadAzhar(){
     return fetchJson([
       './data/azhar-2027.json',
@@ -1816,7 +1839,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   $('list').className = 'grid';
   $('list').innerHTML = Array(4).join('<div class="skel"></div>');
 
-  Promise.all([load(), loadTg(), loadCatalogue(), loadAzhar(), loadAzharExams()]).then(function(res){
+  Promise.all([load(), loadTg(), loadCatalogue(), loadAzhar(), loadAzharExams(), loadAamExams()]).then(function(res){
     state.rows = Array.isArray(res[0]) ? res[0] : [];
     state.tg = res[1] || {};
     paintCounts();
