@@ -925,9 +925,20 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   /* the extra steps (منهج كله / نص / ربع / فصل / درس / أسبوعي-شهري) only narrow
      the list once the user actually picked them. */
   function partOk(r){
-    if (state.cycle && String(r.cycle || '') !== state.cycle) return false;
-    if (state.part && String(r.part || '') !== state.part) return false;
-    if (state.part && state.partNo && Number(r.part_no || r.chapter_no || 0) !== state.partNo) return false;
+    var p = String(r.part || '');
+    var c = String(r.cycle || '');
+    if (state.cycle){
+      if (state.cycle === 'none'){ if (c) return false; }
+      else if (c !== state.cycle) return false;
+    }
+    if (state.part === 'none'){
+      if (p) return false;
+    } else if (state.part){
+      if (p !== state.part) return false;
+      /* part_no belongs to the نص/ربع level; chapters and lessons carry
+         chapter_no and lesson_no instead, so each falls back to its own column. */
+      if (state.partNo && Number(r.part_no || r.chapter_no || 0) !== state.partNo) return false;
+    }
     if (state.chapterNo && Number(r.chapter_no || 0) !== state.chapterNo) return false;
     if (state.lessonNo && Number(r.lesson_no || 0) !== state.lessonNo) return false;
     if (state.part === 'lesson' && !state.lessonNo && state.lessonName && String(r.lesson || '') !== state.lessonName) return false;
@@ -1145,9 +1156,11 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     if (state.kind === 'assessment'){
       var weekly = rows.filter(function(r){ return String(r.cycle || '') === 'weekly'; }).length;
       var monthly = rows.filter(function(r){ return String(r.cycle || '') === 'monthly'; }).length;
+      var plain = rows.filter(function(r){ return !r.cycle; }).length;
       var opts = [];
       if (weekly) opts.push({ label: 'أسبوعي', count: weekly, run: function(){ state.cycle = 'weekly'; showList(); } });
       if (monthly) opts.push({ label: 'شهري', count: monthly, run: function(){ state.cycle = 'monthly'; showList(); } });
+      if (plain) opts.push({ label: 'كتب التقييمات', count: plain, run: function(){ state.cycle = 'none'; showList(); } });
       if (opts.length > 1){ showSteps({ title: state.subject || 'التقييمات', sub: 'أسبوعي ولا شهري؟', back: 'المواد', backRun: showSubjects, options: opts }); return; }
       if (opts.length === 1){ opts[0].run(); return; }
       showList(); return;
@@ -1181,6 +1194,8 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     Object.keys(chapters).map(Number).sort(function(a, b){ return a - b; }).forEach(function(n){
       opts.push({ label: 'الفصل ' + chapterWord(n), count: chapters[n], run: function(){ showChapterStep(n); } });
     });
+    var plainN = rows.filter(function(r){ return !r.part; }).length;
+    if (plainN) opts.push({ label: 'ملفات تانية', count: plainN, run: function(){ state.part = 'none'; showList(); } });
     if (opts.length === 1){ opts[0].run(); return; }
     if (!opts.length){ showList(); return; }
     showSteps({ title: state.subject || '', sub: 'المنهج كله، نص، ربع، ولا فصل؟', back: 'المواد', backRun: showSubjects, options: opts });
