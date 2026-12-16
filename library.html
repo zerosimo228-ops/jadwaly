@@ -165,6 +165,9 @@ body.dark .t-ic.k-guide{background:#12291F;color:#7FD9BC}
 .sheet-head p{margin:4px 0 0;font-size:11.5px;color:var(--muted)}
 .sheet-close{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;width:34px;height:34px;flex:0 0 34px;font-size:15px;color:var(--muted);cursor:pointer}
 .sheet-search{padding:10px 16px}
+.sheet-tools{display:flex;gap:8px;align-items:center;padding:0 16px 10px}
+.sheet-tools select{flex:1;max-width:none;min-width:0}
+.sheet-tools .back-chip{padding:8px 12px}
 .sheet-search input{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:11px 13px;font:inherit;font-size:13px;color:inherit}
 .sheet-body{overflow:auto;padding:0 16px 12px;flex:1}
 .sheet-foot{padding:11px 16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);background:var(--surface-2)}
@@ -196,6 +199,34 @@ body.dark .st.off{background:#242942;color:#A6ABC9}
   .tg-card{padding:15px;gap:11px}
   .tg-copy b{font-size:15px}
   .tg-go span{display:none}
+}
+
+/* --- eye + preview + subject step --- */
+.eye-btn{flex:0 0 40px;width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);color:var(--brand);display:grid;place-items:center;cursor:pointer;padding:0}
+.eye-btn:hover,.eye-btn:focus-visible{border-color:var(--brand);background:var(--brand-soft);outline:none}
+.subjects{display:grid;gap:9px;grid-template-columns:1fr}
+.subject-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:right;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:13px 14px;box-shadow:var(--sh-1);cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .14s ease,transform .14s ease}
+.subject-btn:hover,.subject-btn:focus-visible{border-color:var(--brand);transform:translateY(-1px);outline:none}
+.subject-btn .s-n{min-width:0;flex:1}
+.subject-btn .s-c{font-size:11.5px;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.subject-btn.all{border-style:dashed}
+.pv-sheet{max-width:780px;max-height:94vh}
+.pv-head{display:flex;align-items:center;gap:9px;padding:11px 13px;border-bottom:1px solid var(--line);background:var(--surface)}
+.pv-head h2{margin:0;font-size:14px;font-weight:800;flex:1;min-width:0;line-height:1.5;overflow-wrap:anywhere}
+.pv-dl{display:inline-flex;align-items:center;gap:6px;background:var(--brand);color:#fff;border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.pv-dl:hover{filter:brightness(.96)}
+.pv-x{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;width:34px;height:34px;flex:0 0 34px;font-size:14px;color:var(--muted);cursor:pointer;padding:0}
+.pv-body{flex:1;overflow:auto;background:var(--surface-2);padding:10px;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:240px}
+.pv-body canvas{max-width:100%;height:auto;box-shadow:0 6px 20px #0d102a26;border-radius:6px;background:#fff}
+.pv-foot[hidden]{display:none}
+.pv-foot{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);font-weight:700}
+.pv-nav{background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-size:12px;font-weight:800;color:var(--brand);cursor:pointer}
+.pv-nav[disabled]{opacity:.4;cursor:default}
+.pv-msg{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 12px;line-height:1.9}
+.pv-spin{width:26px;height:26px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brand);animation:pvspin .8s linear infinite;margin:26px auto}
+@keyframes pvspin{to{transform:rotate(360deg)}}
+@media(min-width:760px){
+  .subjects{grid-template-columns:repeat(2,1fr)}
 }
 
 </style>
@@ -245,10 +276,39 @@ body.dark .st.off{background:#242942;color:#A6ABC9}
     </div>
   </section>
 
+  <!-- 2) subject step -->
+  <section id="subjectView" class="hidden">
+    <div class="list-head">
+      <button class="back-chip" type="button" id="backToTypes">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>
+        رجوع
+      </button>
+      <h1 id="subjTitle">—</h1>
+      <p id="subjSub">—</p>
+    </div>
+    <section class="filters" aria-label="الصف">
+      <div class="frow"><select id="sGrade" aria-label="الصف"></select></div>
+    </section>
+    <div id="subjects" class="subjects"></div>
+  </section>
+
+  <!-- 3) term step -->
+  <section id="termView" class="hidden">
+    <div class="list-head">
+      <button class="back-chip" type="button" id="backFromTerms">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>
+        رجوع
+      </button>
+      <h1 id="termTitle">—</h1>
+      <p id="termSub">—</p>
+    </div>
+    <div id="termBox" class="subjects"></div>
+  </section>
+
   <!-- 2) the list of the chosen type -->
   <section id="listView" class="hidden">
     <div class="list-head">
-      <button class="back-chip" type="button" id="backToChoose">
+      <button class="back-chip" type="button" id="backToSubjects">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>
         رجوع
       </button>
@@ -284,9 +344,33 @@ body.dark .st.off{background:#242942;color:#A6ABC9}
       </div>
       <button class="sheet-close" type="button" id="closeBooks" aria-label="إغلاق">✕</button>
     </header>
-    <div class="sheet-search"><input id="bookSearch" type="search" placeholder="ابحث باسم الكتاب أو المادة..." aria-label="بحث في الكتب"></div>
+    <div class="sheet-search"><input id="bookSearch" type="search" placeholder="ابحث باسم الكتاب..." aria-label="بحث في الكتب"></div>
+    <div class="sheet-tools">
+      <select id="bookGrade" aria-label="الصف"></select>
+      <button class="back-chip hidden" type="button" id="bookBack">كل المواد</button>
+    </div>
     <div class="sheet-body" id="booksList"></div>
     <footer class="sheet-foot" id="sheetFoot">اختار الكتاب واضغط «تأكيد».</footer>
+  </div>
+</div>
+
+<!-- 4) the preview popup -->
+<div class="sheet-backdrop" id="pvSheet" aria-hidden="true">
+  <div class="sheet pv-sheet" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+    <header class="pv-head">
+      <h2 id="pvTitle">معاينة</h2>
+      <a class="pv-dl" id="pvDl" href="#" download>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M8 10.5 12 14.5l4-4"/><path d="M5 18.5h14"/></svg>
+        تحميل
+      </a>
+      <button class="pv-x" type="button" id="pvClose" aria-label="إغلاق">✕</button>
+    </header>
+    <div class="pv-body" id="pvBody"></div>
+    <footer class="pv-foot" id="pvFoot" hidden>
+      <button class="pv-nav" type="button" id="pvPrev">السابق</button>
+      <span id="pvPage">—</span>
+      <button class="pv-nav" type="button" id="pvNext">التالي</button>
+    </footer>
   </div>
 </div>
 
@@ -312,6 +396,12 @@ body.dark .st.off{background:#242942;color:#A6ABC9}
     ['prep_all','نماذج إعدادي بدون صف'],
     ['sec1','الأول الثانوي'],['sec2','الثاني الثانوي'],['sec3','الثالث الثانوي']
   ];
+  var GRADE_SHORT = {
+    primary1:'أولى ابتدائي',primary2:'تانية ابتدائي',primary3:'تالتة ابتدائي',
+    primary4:'رابعة ابتدائي',primary5:'خامسة ابتدائي',primary6:'سادسة ابتدائي',
+    prep1:'أولى إعدادي',prep2:'تانية إعدادي',prep3:'تالتة إعدادي',prep_all:'إعدادي',
+    sec1:'أولى ثانوي',sec2:'تانية ثانوي',sec3:'تالتة ثانوي'
+  };
   var STAGES = [
     ['ابتدائي', ['primary1','primary2','primary3','primary4','primary5','primary6']],
     ['إعدادي', ['prep1','prep2','prep3','prep_all']],
@@ -319,13 +409,13 @@ body.dark .st.off{background:#242942;color:#A6ABC9}
   ];
   var KIND_TITLE = {summary:'ملخصات', exam:'امتحانات', guide:'نماذج استرشادية', book:'كتب'};
   var KIND_SUB = {
-    summary:'ملخصات المواد والمراجعات',
-    exam:'امتحانات السنين اللي فاتت',
-    guide:'النماذج الاسترشادية اللي بتنزل من الإدارة'
+    summary:'اختار المادة، وبعدها الترم، وتلاقي ملخصات الدروس',
+    exam:'اختار الصف والمادة، وتلاقي امتحانات السنين اللي فاتت',
+    guide:'اختار الصف والمادة، وتلاقي النماذج اللي بتنزل من الإدارة'
   };
   var KIND_LABEL = {guide:'نموذج استرشادي', exam:'امتحان سنة سابقة', book:'كتاب', summary:'ملخص'};
 
-  var state = { rows: [], kind: '', grade: '', subject: '', q: '', tg: {}, booksQ: '' };
+  var state = { rows: [], kind: '', grade: '', subject: '', term: '', q: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', pv: { page:1, pages:0, row:null } };
 
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
@@ -337,10 +427,12 @@ body.dark .st.off{background:#242942;color:#A6ABC9}
   }
   try{ if (ls('jadwaly_theme') === 'dark') document.body.classList.add('dark'); }catch(e){}
 
+  function arNum(s){ return String(s == null ? '' : s).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
   function gradeLabel(code){
     for (var i=0;i<GRADES.length;i++) if (GRADES[i][0] === code) return GRADES[i][1];
     return code || '';
   }
+  function gradeShort(code){ return GRADE_SHORT[code] || gradeLabel(code); }
   function fmtSize(bytes){
     var n = Number(bytes) || 0;
     if (!n) return '';
@@ -352,10 +444,15 @@ body.dark .st.off{background:#242942;color:#A6ABC9}
   function fmtDate(iso){
     var d = new Date(iso);
     if (isNaN(d.getTime())) return '';
-    return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+    return arNum(d.getDate()) + ' ' + MONTHS[d.getMonth()] + ' ' + arNum(d.getFullYear());
   }
   function termLabel(t){ return t === 'first' ? 'الترم الأول' : (t === 'second' ? 'الترم الثاني' : ''); }
-  function fileUrl(path){ return SB + '/storage/v1/object/public/library/' + String(path).split('/').map(encodeURIComponent).join('/'); }
+  function fileUrl(r){ return SB + '/storage/v1/object/public/library/' + String(r.storage_path || '').split('/').map(encodeURIComponent).join('/'); }
+  function fileName(r){
+    var b = String(r.storage_path || '').split('/').pop();
+    return b || (r.kind + '.pdf');
+  }
+  function downloadUrl(r){ return fileUrl(r) + '?download=' + encodeURIComponent(fileName(r)); }
   function hostOf(u){
     try{
       var h = new URL(u).hostname.replace(/^www\./, '');
@@ -363,6 +460,22 @@ body.dark .st.off{background:#242942;color:#A6ABC9}
       if (/(^|\.)t\.me$/.test(h)) return 'تيليجرام';
       return h;
     }catch(e){ return ''; }
+  }
+
+  /* ---------------- names ---------------- */
+  function isAnswer(r){
+    var s = String(r.storage_path || '') + ' ' + String(r.external_url || '');
+    return /(^|[_\-.])ans(wer)?([_\-.]|$)/i.test(s);
+  }
+  function displayName(r){
+    if (r.kind === 'exam' || r.kind === 'guide'){
+      var head = (r.kind === 'exam' ? 'امتحان ' : 'نموذج استرشادي ') + gradeShort(r.grade);
+      if (r.exam_year) head += ' ' + arNum(r.exam_year);
+      if (r.subject) head += ' — ' + r.subject;
+      if (isAnswer(r)) head += ' (نموذج إجابة)';
+      return head;
+    }
+    return String(r.title || r.subject || '');
   }
 
   /* ---------------- data ---------------- */
@@ -399,124 +512,320 @@ body.dark .st.off{background:#242942;color:#A6ABC9}
     state.rows.forEach(function(r){ if (counts[r.kind] !== undefined) counts[r.kind]++; });
     [].forEach.call(document.querySelectorAll('[data-count]'), function(el){
       var k = el.getAttribute('data-count');
-      el.textContent = counts[k] ? (counts[k] + ' ملف') : 'لسه فاضي';
+      el.textContent = counts[k] ? (arNum(counts[k]) + ' ملف') : 'لسه فاضي';
       if (!counts[k]) el.style.opacity = '.65';
     });
   }
 
-  function showChoose(){
-    $('chooseView').classList.remove('hidden');
-    $('listView').classList.add('hidden');
-    state.kind = '';
+  function hideViews(){
+    ['chooseView','subjectView','termView','listView'].forEach(function(id){ $(id).classList.add('hidden'); });
   }
-
-  function openList(kind){
-    state.kind = kind;
-    state.grade = ls(GRADE_KEY) || '';
-    state.subject = '';
-    state.q = '';
-    $('chooseView').classList.add('hidden');
-    $('listView').classList.remove('hidden');
-    $('listTitle').textContent = KIND_TITLE[kind] || 'الملفات';
-    $('listSub').textContent = KIND_SUB[kind] || '';
-    $('fGrade').value = state.grade;
-    $('fSearch').value = '';
-    renderSubjects();
-    render();
+  function showChoose(){
+    hideViews();
+    $('chooseView').classList.remove('hidden');
+    state.kind = ''; state.subject = ''; state.term = '';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  /* ---------------- filters ---------------- */
-  function buildGradeSelect(){
-    var g = $('fGrade');
-    var label = {};
-    GRADES.forEach(function(x){ label[x[0]] = x[1]; });
-    g.innerHTML = '<option value="">كل الصفوف</option>' + STAGES.map(function(st){
-      return '<optgroup label="' + esc(st[0]) + '">' + st[1].map(function(id){
-        return '<option value="' + id + '">' + esc(label[id] || id) + '</option>';
-      }).join('') + '</optgroup>';
-    }).join('');
-    g.addEventListener('change', function(){
-      state.grade = g.value;
-      ls(GRADE_KEY, g.value);
-      state.subject = '';
-      renderSubjects();
-      render();
-    });
-    $('fSubject').addEventListener('change', function(){ state.subject = this.value; render(); });
-    $('fSearch').addEventListener('input', function(){ state.q = this.value.trim(); render(); });
+  /* ---------------- pools ---------------- */
+  function kindPool(){
+    return state.rows.filter(function(r){ return !state.kind || r.kind === state.kind; });
+  }
+  function gradePool(){
+    return kindPool().filter(function(r){ return !state.grade || r.grade === state.grade; });
+  }
+  function subjectPool(){
+    return gradePool().filter(function(r){ return !state.subject || String(r.subject || '') === state.subject; });
   }
 
-  function pool(){
-    return state.rows.filter(function(r){
-      if (state.kind && r.kind !== state.kind) return false;
-      if (state.grade && r.grade !== state.grade) return false;
-      return true;
-    });
-  }
-  function renderSubjects(){
-    var sel = $('fSubject');
+  function subjects(){
     var seen = {}, list = [];
-    pool().forEach(function(r){
+    gradePool().forEach(function(r){
       var s = String(r.subject || '').trim();
       if (!s || seen[s]) return;
       seen[s] = 1; list.push(s);
     });
     list.sort(function(a,b){ return a.localeCompare(b, 'ar'); });
+    return list;
+  }
+  function terms(){
+    var seen = {}, list = [];
+    subjectPool().forEach(function(r){
+      var t = r.term || '';
+      if (seen[t]) return;
+      seen[t] = 1; list.push(t);
+    });
+    return list;
+  }
+
+  /* ---------------- subject step ---------------- */
+  function buildGradeSelects(){
+    var label = {};
+    GRADES.forEach(function(x){ label[x[0]] = x[1]; });
+    var html = '<option value="">كل الصفوف</option>' + STAGES.map(function(st){
+      return '<optgroup label="' + esc(st[0]) + '">' + st[1].map(function(id){
+        return '<option value="' + id + '">' + esc(label[id] || id) + '</option>';
+      }).join('') + '</optgroup>';
+    }).join('');
+    ['sGrade','fGrade'].forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.innerHTML = html;
+      el.value = state.grade || '';
+    });
+  }
+
+  function showSubjects(){
+    hideViews();
+    $('subjectView').classList.remove('hidden');
+    $('subjTitle').textContent = KIND_TITLE[state.kind] || 'الملفات';
+    $('subjSub').textContent = KIND_SUB[state.kind] || '';
+    $('sGrade').value = state.grade || '';
+    var list = subjects();
+    var box = $('subjects');
+    if (!list.length){
+      box.className = '';
+      box.innerHTML = '<div class="state"><b>' + (state.kind === 'summary' ? 'ملخصات لسه مفيش' : 'مفيش ملفات هنا لسه') + '</b>'
+        + (state.kind === 'summary'
+            ? 'أول ما ننزّل ملخصات هتلاقيها هنا، مرتبة مادة ثم ترم ثم درس.'
+            : 'جرّب تغيّر الصف، أو ارجع واختار نوع تاني.')
+        + '</div>';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    var counts = {};
+    gradePool().forEach(function(r){
+      var s = String(r.subject || '').trim();
+      if (s) counts[s] = (counts[s] || 0) + 1;
+    });
+    box.className = 'subjects';
+    box.innerHTML = list.map(function(s){
+      return '<button class="subject-btn" type="button" data-subject="' + esc(s) + '">'
+        + '<span class="s-n">' + esc(s) + '</span>'
+        + '<span class="s-c">' + arNum(counts[s] || 0) + ' ملف</span>'
+        + '</button>';
+    }).join('') + (list.length > 1
+      ? '<button class="subject-btn all" type="button" data-subject=""><span class="s-n">كل المواد</span><span class="s-c">' + arNum(gradePool().length) + ' ملف</span></button>'
+      : '');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------------- term step (summaries) ---------------- */
+  function showTerms(){
+    hideViews();
+    $('termView').classList.remove('hidden');
+    $('termTitle').textContent = state.subject || KIND_TITLE[state.kind] || 'الملفات';
+    $('termSub').textContent = 'اختار الترم عشان تشوف الدروس بتاعته.';
+    var list = terms();
+    var box = $('termBox');
+    var order = ['first','second',''];
+    list.sort(function(a,b){ return order.indexOf(a) - order.indexOf(b); });
+    box.className = 'subjects';
+    box.innerHTML = list.map(function(t){
+      var n = subjectPool().filter(function(r){ return (r.term || '') === t; }).length;
+      return '<button class="subject-btn" type="button" data-term="' + esc(t) + '">'
+        + '<span class="s-n">' + esc(termLabel(t) || 'من غير ترم') + '</span>'
+        + '<span class="s-c">' + arNum(n) + ' ملف</span>'
+        + '</button>';
+    }).join('');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------------- list ---------------- */
+  function renderSubjectSelect(){
+    var sel = $('fSubject');
+    var list = subjects();
     sel.innerHTML = '<option value="">كل المواد</option>' + list.map(function(s){
       return '<option value="' + esc(s) + '">' + esc(s) + '</option>';
     }).join('');
+    if (state.subject && list.indexOf(state.subject) === -1){
+      sel.innerHTML += '<option value="' + esc(state.subject) + '">' + esc(state.subject) + '</option>';
+    }
     sel.value = state.subject || '';
   }
 
-  /* ---------------- cards ---------------- */
+  function showList(){
+    hideViews();
+    $('listView').classList.remove('hidden');
+    $('listTitle').textContent = KIND_TITLE[state.kind] || 'الملفات';
+    var bits = [];
+    if (state.grade) bits.push(gradeLabel(state.grade));
+    if (state.subject) bits.push(state.subject);
+    if (state.term) bits.push(termLabel(state.term));
+    $('listSub').textContent = bits.length ? bits.join(' · ') : (KIND_SUB[state.kind] || '');
+    $('fGrade').value = state.grade || '';
+    renderSubjectSelect();
+    $('fSearch').value = state.q || '';
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  var EYE = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.9"/></svg>';
+  var DL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M8 10.5 12 14.5l4-4"/><path d="M5 18.5h14"/></svg>';
   var DOC = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7L18 8v12.5H6.5Z"/><path d="M13 3.5V8h5"/><path d="M9.5 12.5h5M9.5 16h3.5"/></svg>';
 
   function matches(r){
-    if (state.subject && String(r.subject) !== state.subject) return false;
+    if (state.subject && String(r.subject || '') !== state.subject) return false;
+    if (state.term && String(r.term || '') !== state.term) return false;
     if (state.q){
       var q = state.q.toLowerCase();
-      var hay = (r.title + ' ' + r.subject + ' ' + (r.exam_year || '')).toLowerCase();
+      var hay = (displayName(r) + ' ' + r.title + ' ' + r.subject + ' ' + (r.exam_year || '')).toLowerCase();
       if (hay.indexOf(q) === -1) return false;
     }
     return true;
   }
 
-  function card(r){
-    var isLink = r.source === 'link';
-    var url = isLink ? r.external_url : fileUrl(r.storage_path);
-    var meta = ['<li>' + esc(gradeLabel(r.grade)) + '</li>', '<li>' + esc(r.subject) + '</li>'];
+  function card(r, name){
+    var hosted = !!r.storage_path;
+    var meta = ['<li>' + esc(gradeShort(r.grade)) + '</li>', '<li>' + esc(r.subject) + '</li>'];
     if (r.term) meta.push('<li>' + esc(termLabel(r.term)) + '</li>');
-    if (r.exam_year) meta.push('<li>سنة ' + esc(r.exam_year) + '</li>');
-    if (isLink) meta.push('<li>على ' + esc(hostOf(r.external_url) || 'النت') + '</li>');
-    else { var size = fmtSize(r.size_bytes); if (size) meta.push('<li>' + size + '</li>'); }
+    if (r.exam_year) meta.push('<li>سنة ' + arNum(r.exam_year) + '</li>');
+    var size = fmtSize(r.size_bytes);
+    if (size) meta.push('<li>' + size + '</li>');
     var d = fmtDate(r.created_at);
     if (d) meta.push('<li>' + d + '</li>');
-    return '<article class="card">'
+    return '<article class="card" data-row="' + esc(r.id) + '">'
       + '<div class="card-top"><span class="ficon k-' + esc(r.kind) + '" aria-hidden="true">' + DOC + '</span>'
       +   '<div style="min-width:0;flex:1"><span class="badge b-' + esc(r.kind) + '">' + esc(KIND_LABEL[r.kind] || r.kind) + '</span>'
-      +   '<h3>' + esc(r.title) + '</h3></div></div>'
+      +   '<h3>' + esc(name) + '</h3></div>'
+      +   '<button class="eye-btn" type="button" data-preview="' + esc(r.id) + '" aria-label="معاينة ' + esc(name) + '">' + EYE + '</button>'
+      + '</div>'
       + '<ul class="meta">' + meta.join('') + '</ul>'
-      + '<div class="actions"><a class="btn open" href="' + esc(url) + '" target="_blank" rel="noopener">' + (isLink ? 'افتح الرابط' : 'افتح') + '</a>'
-      + (isLink ? '' : '<a class="btn dl" href="' + esc(url) + '" download>نزّل</a>')
+      + '<div class="actions">'
+      +   '<button class="btn open" type="button" data-preview="' + esc(r.id) + '">معاينة</button>'
+      +   (hosted
+          ? '<a class="btn dl" href="' + esc(downloadUrl(r)) + '" download="' + esc(fileName(r)) + '">تحميل</a>'
+          : '<a class="btn dl" href="' + esc(r.external_url || '#') + '" target="_blank" rel="noopener">افتح المصدر</a>')
       + '</div></article>';
   }
 
   function render(){
     var list = $('list');
-    var rows = pool().filter(matches);
-    $('fCount').textContent = rows.length ? (rows.length + ' ملف') : '';
+    var rows = gradePool().filter(matches);
+    $('fCount').textContent = rows.length ? (arNum(rows.length) + ' ملف') : '';
     if (!rows.length){
       list.className = '';
       list.innerHTML = '<div class="state"><b>مفيش ملفات هنا لسه</b>'
         + (state.kind === 'summary'
-            ? 'ملخصات رسمية لسه مفيش. أول ما نضيفها هتلاقيها هنا.'
+            ? 'ملخصات الدروس هتظهر هنا أول ما ننزّلها، مرتبة مادة ثم ترم ثم درس.'
             : 'جرّب تغيّر الصف أو المادة، أو ارجع واختار نوع تاني.')
         + '</div>';
       return;
     }
+    var names = {}, out = [];
+    rows.forEach(function(r){
+      var n = displayName(r);
+      names[n] = (names[n] || 0) + 1;
+      out.push({ r: r, n: n });
+    });
+    var seen = {};
     list.className = 'grid';
-    list.innerHTML = rows.map(card).join('');
+    list.innerHTML = out.map(function(x){
+      var name = x.n;
+      if (names[x.n] > 1){
+        seen[x.n] = (seen[x.n] || 0) + 1;
+        name += ' · نسخة ' + arNum(seen[x.n]);
+      }
+      return card(x.r, name);
+    }).join('');
+  }
+
+  /* ---------------- preview ---------------- */
+  function rowById(id){
+    for (var i=0;i<state.rows.length;i++) if (state.rows[i].id === id) return state.rows[i];
+    return null;
+  }
+  function openSheet(id){
+    var el = $(id);
+    el.classList.add('open');
+    el.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheet(id){
+    var el = $(id);
+    el.classList.remove('open');
+    el.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  function pagesBase(r){
+    var p = String(r.storage_path || '').replace(/\.pdf$/i, '');
+    return SB + '/storage/v1/object/public/library/pages/' + p.split('/').map(encodeURIComponent).join('/') + '/';
+  }
+
+  function probePages(r){
+    var base = pagesBase(r);
+    var checks = [];
+    for (var i = 1; i <= 12; i++){
+      checks.push(fetch(base + 'p' + i + '.webp', { method: 'HEAD' })
+        .then(function(res){ return res.ok; })
+        .catch(function(){ return false; }));
+    }
+    return Promise.all(checks).then(function(flags){
+      var n = 0;
+      for (var i = 0; i < flags.length; i++){ if (flags[i]) n++; else break; }
+      return n;
+    });
+  }
+
+  function renderPage(){
+    var pv = state.pv;
+    if (!pv.pages) return;
+    var body = $('pvBody');
+    var img = new Image();
+    img.alt = pv.row ? displayName(pv.row) : '';
+    img.style.width = '100%';
+    img.style.height = 'auto';
+    img.onload = function(){
+      $('pvPage').textContent = 'صفحة ' + arNum(pv.page) + ' من ' + arNum(pv.pages);
+      $('pvPrev').disabled = pv.page <= 1;
+      $('pvNext').disabled = pv.page >= pv.pages;
+      $('pvFoot').hidden = pv.pages < 2;
+      body.innerHTML = '';
+      body.appendChild(img);
+    };
+    img.onerror = function(){
+      body.innerHTML = '<div class="pv-msg">مش قادرين نعرض الصفحة دي.<br>جرّب تنزّل الملف وتفتحه.</div>';
+    };
+    img.src = pagesBase(pv.row) + 'p' + pv.page + '.webp';
+  }
+
+  function openPreview(id){
+    var r = rowById(id);
+    if (!r) return;
+    state.pv.row = r;
+    state.pv.pages = 0;
+    state.pv.page = 1;
+    $('pvTitle').textContent = displayName(r);
+    var dl = $('pvDl');
+    if (r.storage_path){
+      dl.href = downloadUrl(r);
+      dl.setAttribute('download', fileName(r));
+      dl.classList.remove('hidden');
+    } else if (r.external_url){
+      dl.href = r.external_url;
+      dl.removeAttribute('download');
+      dl.classList.remove('hidden');
+    } else {
+      dl.classList.add('hidden');
+    }
+    $('pvFoot').hidden = true;
+    $('pvBody').innerHTML = '<div class="pv-spin"></div>';
+    openSheet('pvSheet');
+    if (!r.storage_path){
+      $('pvBody').innerHTML = '<div class="pv-msg">المعاينة جوه المكتبة لسه مش متاحة للملف ده.<br>تقدر تنزّله أو تفتحه من المصدر.</div>';
+      return;
+    }
+    var want = r;
+    probePages(r).then(function(n){
+      if (state.pv.row !== want) return;
+      if (!n) throw new Error('no pages');
+      state.pv.pages = n;
+      state.pv.page = 1;
+      renderPage();
+    }).catch(function(){
+      if (state.pv.row !== want) return;
+      $('pvBody').innerHTML = '<div class="pv-msg">معاينة الملف ده لسه بتتجهّز.<br>تقدر تنزّله دلوقتي من زرار التحميل فوق.</div>';
+    });
   }
 
   /* ---------------- books sheet ---------------- */
@@ -535,62 +844,98 @@ body.dark .st.off{background:#242942;color:#A6ABC9}
       + '</div>';
   }
 
+  function bookPool(){
+    return books().filter(function(b){ return !state.booksGrade || b.grade === state.booksGrade; });
+  }
+  function bookSubjectName(b){ return String(b.subject || 'عام').trim(); }
+  function bookSubjects(){
+    var seen = {}, list = [];
+    bookPool().forEach(function(b){
+      var s = bookSubjectName(b);
+      if (!s || seen[s]) return;
+      seen[s] = 1; list.push(s);
+    });
+    list.sort(function(a,b){ return a.localeCompare(b,'ar'); });
+    return list;
+  }
+
   function paintBooks(){
     var box = $('booksList');
+    var search = $('bookSearch').parentNode;
+    if (!state.booksSubject){
+      var list = bookSubjects();
+      search.classList.add('hidden');
+      $('bookBack').classList.add('hidden');
+      $('sheetFoot').textContent = 'اختار المادة، وبعدها الكتاب، واضغط «تأكيد».';
+      if (!list.length){
+        box.className = '';
+        box.innerHTML = '<div class="empty-books">مفيش كتب للصف ده.</div>';
+        return;
+      }
+      var counts = {};
+      bookPool().forEach(function(b){ var s = bookSubjectName(b); counts[s] = (counts[s] || 0) + 1; });
+      box.className = 'subjects';
+      box.innerHTML = list.map(function(s){
+        return '<button class="subject-btn" type="button" data-book-subject="' + esc(s) + '">'
+          + '<span class="s-n">' + esc(s) + '</span>'
+          + '<span class="s-c">' + arNum(counts[s] || 0) + ' كتاب</span>'
+          + '</button>';
+      }).join('');
+      $('sheetSub').textContent = arNum(bookPool().length) + ' كتاب. اختار المادة الأول.';
+      return;
+    }
+    search.classList.remove('hidden');
+    $('bookBack').classList.remove('hidden');
+    box.className = '';
     var q = state.booksQ.toLowerCase();
-    var rows = books().filter(function(b){
+    var rows = bookPool().filter(function(b){
+      if (bookSubjectName(b) !== state.booksSubject) return false;
       if (!q) return true;
-      return (b.title + ' ' + b.subject + ' ' + gradeLabel(b.grade)).toLowerCase().indexOf(q) !== -1;
+      return (b.title + ' ' + gradeLabel(b.grade)).toLowerCase().indexOf(q) !== -1;
     });
     if (!rows.length){
       box.innerHTML = '<div class="empty-books">مفيش كتاب بالاسم ده. جرّب كلمة تانية.</div>';
       return;
     }
-    var byGrade = {}, order = [];
+    var byGrade = {};
     rows.forEach(function(b){
-      if (!byGrade[b.grade]) { byGrade[b.grade] = {}; order.push(b.grade); }
-      var s = b.subject || 'عام';
-      if (!byGrade[b.grade][s]) byGrade[b.grade][s] = [];
-      byGrade[b.grade][s].push(b);
+      if (!byGrade[b.grade]) byGrade[b.grade] = [];
+      byGrade[b.grade].push(b);
     });
     var html = '';
     GRADES.forEach(function(g){
-      var gid = g[0];
-      if (!byGrade[gid]) return;
+      if (!byGrade[g[0]]) return;
       html += '<div class="g-head">' + esc(g[1]) + '</div>';
-      Object.keys(byGrade[gid]).sort(function(a,b){ return a.localeCompare(b,'ar'); }).forEach(function(sub){
-        html += '<div class="s-head">' + esc(sub) + '</div>';
-        html += byGrade[gid][sub].map(bookRow).join('');
-      });
+      html += byGrade[g[0]].map(bookRow).join('');
     });
     box.innerHTML = html;
+    var posted = rows.filter(tgIdFor).length;
+    $('sheetSub').textContent = state.booksSubject + ' · ' + arNum(rows.length) + ' كتاب';
+    $('sheetFoot').textContent = posted
+      ? (arNum(posted) + ' كتاب منهم متاح على تيليجرام، والباقي بيفتح من موقع الوزارة.')
+      : 'الكتب دي لسه ما اتنشرتش على تيليجرام، فـ«تأكيد» بيفتحها من موقع الوزارة.';
   }
 
-  function openSheet(){
-    $('booksSheet').classList.add('open');
-    $('booksSheet').setAttribute('aria-hidden', 'false');
+  function openBooks(){
+    openSheet('booksSheet');
     state.booksQ = '';
+    state.booksSubject = '';
+    state.booksGrade = ls(GRADE_KEY) || '';
     $('bookSearch').value = '';
+    var sel = $('bookGrade');
+    sel.innerHTML = '<option value="">كل الصفوف</option>' + GRADES.map(function(g){
+      return '<option value="' + g[0] + '">' + esc(g[1]) + '</option>';
+    }).join('');
+    sel.value = state.booksGrade;
     paintBooks();
-    var n = books().length, posted = books().filter(tgIdFor).length;
-    $('sheetSub').textContent = n + ' كتاب مرتبين بالصف والمادة.';
-    $('sheetFoot').textContent = posted
-      ? (posted + ' كتاب متاح على تيليجرام، والباقي بيفتح من موقع الوزارة.')
-      : 'الكتب لسه ما اتنشرتش على تيليجرام، فكل «تأكيد» بيفتح الكتاب من موقع الوزارة.';
-  }
-  function closeSheet(){
-    $('booksSheet').classList.remove('open');
-    $('booksSheet').setAttribute('aria-hidden', 'true');
   }
 
   function confirmBook(id){
-    var b = null;
-    for (var i=0;i<state.rows.length;i++) if (state.rows[i].id === id) { b = state.rows[i]; break; }
+    var b = rowById(id);
     if (!b) return;
     var mid = tgIdFor(b);
     if (mid){
-      var deep = 'https://t.me/' + TG_CHAT + '/' + mid;
-      window.open(deep, '_blank', 'noopener');
+      window.open('https://t.me/' + TG_CHAT + '/' + mid, '_blank', 'noopener');
       $('sheetFoot').textContent = 'فاتحين «' + b.title + '» على تيليجرام.';
     } else {
       window.open(b.external_url, '_blank', 'noopener');
@@ -599,19 +944,106 @@ body.dark .st.off{background:#242942;color:#A6ABC9}
   }
 
   /* ---------------- boot ---------------- */
-  buildGradeSelect();
-  $('openBooks').addEventListener('click', openSheet);
-  $('closeBooks').addEventListener('click', closeSheet);
-  $('booksSheet').addEventListener('click', function(e){ if (e.target === $('booksSheet')) closeSheet(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeSheet(); });
+  buildGradeSelects();
+  $('openBooks').addEventListener('click', openBooks);
+  $('closeBooks').addEventListener('click', function(){ closeSheet('booksSheet'); });
+  $('booksSheet').addEventListener('click', function(e){ if (e.target === $('booksSheet')) closeSheet('booksSheet'); });
   $('bookSearch').addEventListener('input', function(){ state.booksQ = this.value.trim(); paintBooks(); });
   $('booksList').addEventListener('click', function(e){
+    var s = e.target.closest('[data-book-subject]');
+    if (s){
+      state.booksSubject = s.getAttribute('data-book-subject');
+      state.booksQ = '';
+      $('bookSearch').value = '';
+      paintBooks();
+      return;
+    }
     var b = e.target.closest('[data-confirm]');
     if (b) confirmBook(b.getAttribute('data-confirm'));
   });
-  $('backToChoose').addEventListener('click', showChoose);
+  $('bookGrade').addEventListener('change', function(){
+    state.booksGrade = this.value;
+    ls(GRADE_KEY, this.value);
+    state.booksSubject = '';
+    paintBooks();
+  });
+  $('bookBack').addEventListener('click', function(){
+    state.booksSubject = '';
+    state.booksQ = '';
+    $('bookSearch').value = '';
+    paintBooks();
+  });
+
+  $('pvClose').addEventListener('click', function(){ closeSheet('pvSheet'); state.pv.pages = 0; });
+  $('pvSheet').addEventListener('click', function(e){ if (e.target === $('pvSheet')) { closeSheet('pvSheet'); state.pv.pages = 0; } });
+  $('pvPrev').addEventListener('click', function(){ if (state.pv.page > 1){ state.pv.page--; renderPage(); } });
+  $('pvNext').addEventListener('click', function(){
+    if (state.pv.pages && state.pv.page < state.pv.pages){ state.pv.page++; renderPage(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    closeSheet('pvSheet'); closeSheet('booksSheet');
+    state.pv.pages = 0;
+  });
+
+  $('backToTypes').addEventListener('click', showChoose);
+  $('backToSubjects').addEventListener('click', showSubjects);
+  $('backFromTerms').addEventListener('click', showSubjects);
+
+  $('sGrade').addEventListener('change', function(){
+    state.grade = this.value;
+    ls(GRADE_KEY, state.grade);
+    showSubjects();
+  });
+  $('fGrade').addEventListener('change', function(){
+    state.grade = this.value;
+    ls(GRADE_KEY, state.grade);
+    state.subject = '';
+    renderSubjectSelect();
+    render();
+  });
+  $('fSubject').addEventListener('change', function(){
+    state.subject = this.value;
+    if (state.kind === 'summary') state.term = '';
+    render();
+  });
+  $('fSearch').addEventListener('input', function(){ state.q = this.value.trim(); render(); });
+
+  $('subjects').addEventListener('click', function(e){
+    var b = e.target.closest('[data-subject]');
+    if (!b) return;
+    state.subject = b.getAttribute('data-subject');
+    state.q = '';
+    if (state.kind === 'summary' && state.subject){
+      state.term = '';
+      showTerms();
+    } else {
+      state.term = '';
+      showList();
+    }
+  });
+  $('termBox').addEventListener('click', function(e){
+    var b = e.target.closest('[data-term]');
+    if (!b) return;
+    state.term = b.getAttribute('data-term');
+    showList();
+  });
+
+  $('list').addEventListener('click', function(e){
+    var b = e.target.closest('[data-preview]');
+    if (b) openPreview(b.getAttribute('data-preview'));
+  });
+
   [].forEach.call(document.querySelectorAll('#typeTiles .type-tile'), function(t){
-    t.addEventListener('click', function(){ openList(t.getAttribute('data-kind')); });
+    t.addEventListener('click', function(){
+      state.kind = t.getAttribute('data-kind');
+      state.grade = ls(GRADE_KEY) || '';
+      state.subject = '';
+      state.term = '';
+      state.q = '';
+      buildGradeSelects();
+      showSubjects();
+    });
   });
 
   showChoose();
@@ -622,13 +1054,13 @@ body.dark .st.off{background:#242942;color:#A6ABC9}
     state.rows = Array.isArray(res[0]) ? res[0] : [];
     state.tg = res[1] || {};
     paintCounts();
-    renderSubjects();
-    if (state.kind) render();
-  }).catch(function(e){
+    if (state.kind) showSubjects();
+  }).catch(function(){
     $('list').className = '';
     $('list').innerHTML = '<div class="state"><b>مش قادرين نحمّل المكتبة دلوقتي</b>اتأكد إن النت شغال وجرّب تحدّث الصفحة.</div>';
   });
 })();
+
 </script>
 </body>
 </html>
