@@ -37,4 +37,8 @@ jobs:
               print("WEBHOOK:", json.dumps({k: w.get(k) for k in ("url","has_custom_certificate","pending_update_count","last_error_date","last_error_message","max_connections","ip_address","allowed_updates")}, ensure_ascii=False))
           else:
               print("WEBHOOK FAILED:", wh.get("description"))
+          import os
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+              fh.write("### BOT\n\n")
+              fh.write("```\n%s\n%s\n```\n" % (json.dumps(me.get("result", {}).get("username")), json.dumps(me.get("result", {}).get("can_read_all_group_messages"))))
           PY
