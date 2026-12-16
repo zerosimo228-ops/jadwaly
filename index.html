@@ -9088,7 +9088,60 @@ body.dark #jwDayQModal .jw-dayq-done b{color:#eef0ff}
     if(secs.length && si==null) return null;
     return {yi:v.yi, si:si};
   }
-  function setPick(p){ wr(YKEY,{yi:p.yi, si:(p.si==null?null:p.si)}) }
+  /* بصمة البنك: بتتغير لو أي سنة أو شعبة أو عدد الأسئلة اتغير. الهدف إن أي طالب
+     محفوظ عنده اختيار سنة قديم ما يتلغبطش لما البنك يتبني من جديد. */
+  var BANKKEY='jadwaly_dayq_bank_v', PICKKEY='jadwaly_dayq_pick_v1';
+  /* أسماء السنين زي ما كانت قبل ما الفهرس يتوحد: بنستخدمها مرة واحدة بس
+     للطلبة اللي اختاروا سنتهم قبل ما البصمة تتسجل. */
+  var LEGACY_YEARS=['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي','الأول الإعدادي','الثاني الإعدادي','الثالث الإعدادي','الأول الثانوي','الثاني الثانوي','الثالث الثانوي'];
+  var LEGACY_SECS={10:['علمي','أدبي'],11:['علمي علوم','علمي رياضة','أدبي']};
+  function bankStamp(){
+    var s=String(bank.items.length)+'|', i, secs;
+    for(i=0;i<bank.years.length;i++){
+      secs=sectionsOf(i)||[];
+      s+=bank.years[i][0]+'/'+bank.years[i][1]+'/'+secs.join(',')+'#';
+    }
+    var h=5381;
+    for(i=0;i<s.length;i++) h=(((h<<5)+h)+s.charCodeAt(i))>>>0;
+    return 'b'+h.toString(36)+'-'+bank.items.length;
+  }
+  function findYear(name,stage){
+    for(var i=0;i<bank.years.length;i++){
+      if(bank.years[i][0]!==name) continue;
+      if(stage && bank.years[i][1]!==stage) continue;
+      return i;
+    }
+    return -1;
+  }
+  function migrateBank(){
+    var now=bankStamp(), was=null;
+    try{ was=localStorage.getItem(BANKKEY) }catch(e){}
+    if(was===now) return;
+    var pk=rd(YKEY,null), names=rd(PICKKEY,null), next=null;
+    if(pk && typeof pk.yi==='number'){
+      if(!names || !names.year){
+        names={year:(LEGACY_YEARS[pk.yi]||null), stage:null,
+               sec:((LEGACY_SECS[pk.yi]||[])[pk.si]||null)};
+      }
+      var yi=(names.year?findYear(names.year,names.stage):-1);
+      if(yi>=0){
+        var secs=sectionsOf(yi)||[], si=null;
+        if(names.sec){ var k=secs.indexOf(names.sec); if(k>=0) si=k }
+        if(secs.length===1 && si===null) si=0;
+        next={yi:yi, si:si};
+      }
+    }
+    del(PKEY); del(SKEY); del(YKEY); del(PICKKEY);
+    if(next) setPick(next);   /* بيسجل الاسم كمان عشان الترحيل الجاي */
+    try{ localStorage.setItem(BANKKEY,now) }catch(e){}
+  }
+  function setPick(p){
+    wr(YKEY,{yi:p.yi, si:(p.si==null?null:p.si)});
+    try{
+      wr(PICKKEY,{year:bank.years[p.yi][0], stage:bank.years[p.yi][1],
+                  sec:(p.si==null?null:((sectionsOf(p.yi)||[])[p.si]||null))});
+    }catch(e){}
+  }
 
   var ORD={'الأولى':0,'الثانية':1,'الثالثة':2,'الرابعة':3,'الخامسة':4,'السادسة':5,'الأول':0,'الثاني':1,'الثالث':2};
   function pickFromProfile(){
@@ -9475,6 +9528,8 @@ body.dark #jwDayQModal .jw-dayq-done b{color:#eef0ff}
     try{ d=JSON.parse(txt) }catch(e){ d=null }
     if(!d || !d.q || !d.q.length) return;
     bank={years:d.y, subjects:d.u, levels:d.l, items:d.q, sec:d.sc||[]};
+    /* لازم قبل ما السنة تتحل من البروفايل أو من الاختيار المحفوظ */
+    migrateBank();
     var fromProfile=pickFromProfile();
     if(!getPick() && fromProfile && sectionsOf(fromProfile.yi).length<=1) setPick(fromProfile);
     mount();
