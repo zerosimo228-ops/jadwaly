@@ -1,6 +1,186 @@
 {
  "chat": "@jadwalyplus",
  "posted": {
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Arabic_Prep1_T1.pdf": {
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 245,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "اللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Christian_Education_Prep1_T1.pdf": {
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 234,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "التربية الدينية المسيحية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Educational_media_Pep1_Tr1.pdf": {
+   "file_name": "Educational_media_Pep1_Tr1.pdf",
+   "file_size": 2033792,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 232,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "الإعلام التربوي"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/English_Prep1_T1.pdf": {
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 243,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "اللغة الإنجليزية-لغة أجنبية أولى"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/English_sec_lang_prep1_t1.pdf": {
+   "file_name": "English_sec_lang_prep1_t1.pdf",
+   "file_size": 11930633,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 244,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الإنجليزية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/ICT_ARABIC_Prp1_TR1.pdf": {
+   "file_name": "ICT_ARABIC_Prp1_TR1.pdf",
+   "file_size": 6573784,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 242,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "الكمبيوتر وتكنولوجيا المعلومات والاتصالات باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Industry_Skills_prep1_t1.pdf": {
+   "file_name": "Industry_Skills_prep1_t1.pdf",
+   "file_size": 9969664,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 252,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "مهارات الصناعة وريادة الأعمال"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Islamic_Education_Prep1_T1.pdf": {
+   "file_name": "Islamic_Education_Prep1_T1.pdf",
+   "file_size": 25115045,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 233,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "التربية الدينية الإسلامية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Japanese_language_Prep1_T1/EJSWorkbook.pdf": {
+   "file_name": "EJSWorkbook.pdf",
+   "file_size": 4622527,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 250,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة اليابانية-لغة أجنبية ثانية - كراسة التدريبات"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Japanese_language_Prep1_T1/EJS_G7_audio.rar": {
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 247,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "اللغة اليابانية-لغة أجنبية ثانية - صوتيات"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Japanese_language_Prep1_T1/G7_Can_d0_Video.rar": {
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 248,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "اللغة اليابانية-لغة أجنبية ثانية - فيديو"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Japanese_language_Prep1_T1/Hiragana_Katakana_Card.xlsx": {
+   "file_name": "Hiragana_Katakana_Card.xlsx",
+   "file_size": 26955,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 246,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة اليابانية-لغة أجنبية ثانية - بطاقة هيراجانا/كاتاكانا"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Japanese_language_Prep1_T1/TEXTBOOK.pdf": {
+   "file_name": "TEXTBOOK.pdf",
+   "file_size": 8880063,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 249,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة اليابانية-لغة أجنبية ثانية - كتاب الطالب"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Librarie_research_skills_prep1_Tr1.pdf": {
+   "file_name": "Librarie_research_skills_prep1_Tr1.pdf",
+   "file_size": 5538244,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 251,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "المكتبات ومهارات البحث"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Math_EN_Prp1_T1.pdf": {
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 237,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "الرياضيات باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Math_Prep1_T1.pdf": {
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 238,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "الرياضيات باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_EN_Prp1_TR1..pdf": {
+   "file_name": "Science_EN_Prp1_TR1..pdf",
+   "file_size": 28121647,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 239,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "العلوم باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_FR_Prp1_TR1.pdf": {
+   "file_name": "Science_FR_Prp1_TR1.pdf",
+   "file_size": 32326322,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 241,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "العلوم باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_Prep1_T1.pdf": {
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 240,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "العلوم باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Social_Studies_Prep1_T1.pdf": {
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 236,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "الدراسات الاجتماعية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Thetar_prep1_Tr1.pdf": {
+   "file_name": "Thetar_prep1_Tr1.pdf",
+   "file_size": 3423704,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 235,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "التربية المسرحية"
+  },
   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Agriculture_2_Preparatory_TR1.pdf": {
    "file_name": "Agriculture_2_Preparatory_TR1.pdf",
    "file_size": 16165547,
@@ -303,6 +483,212 @@
    "mode": "document",
    "posted_at": "2026-12-16T11:33:21Z",
    "title": "التربية الدينية الإسلامية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Arabic_language_STORY_Sec1_Tr1.pdf": {
+   "file_name": "Arabic_language_STORY_Sec1_Tr1.pdf",
+   "file_size": 7384740,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 227,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة العربية-القصة"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Christian_1sec_t1.pdf": {
+   "file_name": "Christian_1sec_t1.pdf",
+   "file_size": 31496871,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 213,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "التربية الدينية المسيحية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Deutschl_anguage_Sec1_Tr1.pdf": {
+   "file_name": "Deutschl_anguage_Sec1_Tr1.pdf",
+   "file_size": 11722857,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 221,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الألمانية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/English_1sec_t1.pdf": {
+   "file_name": "English_1sec_t1.pdf",
+   "file_size": 5285372,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 223,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الإنجليزية-لغة أجنبية أولى"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/English_second_language_secondary1.pdf": {
+   "file_name": "English_second_language_secondary1.pdf",
+   "file_size": 3802941,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 224,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الإنجليزية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Espanol_language_Sec1_Tr1.pdf": {
+   "file_name": "Espanol_language_Sec1_Tr1.pdf",
+   "file_size": 6140568,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 222,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الإسبانية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/History_Sec1_Tr1.pdf": {
+   "file_name": "History_Sec1_Tr1.pdf",
+   "file_size": 36082035,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 211,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "التاريخ"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/ICT_AR__Sec1_Tr1.pdf": {
+   "file_name": "ICT_AR__Sec1_Tr1.pdf",
+   "file_size": 6912450,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 210,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "البرمجة والذكاء الاصطناعي باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/ICT_EN__Sec1_Tr1.pdf": {
+   "file_name": "ICT_EN__Sec1_Tr1.pdf",
+   "file_size": 6935322,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 209,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "البرمجة والذكاء الاصطناعي باللغة الانجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Italiano_language_Sec1_Tr1.pdf": {
+   "file_name": "Italiano_language_Sec1_Tr1.pdf",
+   "file_size": 28109223,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 225,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الإيطالية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Mathematics_AR_Tr1_Secondary.pdf": {
+   "file_name": "Mathematics_AR_Tr1_Secondary.pdf",
+   "file_size": 24945369,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 215,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "الرياضيات باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Mathematics_EN_Tr1_Secondary.pdf": {
+   "file_name": "Mathematics_EN_Tr1_Secondary.pdf",
+   "file_size": 28466268,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 214,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "الرياضيات باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Mathematics_FR_Tr1_Secondary.pdf": {
+   "file_name": "Mathematics_FR_Tr1_Secondary.pdf",
+   "file_size": 31954975,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 216,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "الرياضيات باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Philosophy_and_Logic_Tr1_1sec.pdf": {
+   "file_name": "Philosophy_and_Logic_Tr1_1sec.pdf",
+   "file_size": 4699033,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 220,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "الفلسفة والمنطق"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Premiere_langue_francaise_STORY_Sec1_Tr1.pdf": {
+   "file_name": "Premiere_langue_francaise_STORY_Sec1_Tr1.pdf",
+   "file_size": 9814315,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 229,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الفرنسية-لغة أجنبية أولى-القصة"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Premiere_langue_francaise_Sec1_Tr1.pdf.pdf": {
+   "file_name": "Premiere_langue_francaise_Sec1_Tr1.pdf.pdf",
+   "file_size": 14268618,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 228,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الفرنسية-لغة أجنبية أولى"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Premiere_langue_francaise_WB_Sec1_Tr1.pdf": {
+   "file_name": "Premiere_langue_francaise_WB_Sec1_Tr1.pdf",
+   "file_size": 3100453,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 230,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الفرنسية-لغة أجنبية أولى-كراسة التدريبات"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Une_deuxieme_langue_francaise_Sec1_Tr1.pdf": {
+   "file_name": "Une_deuxieme_langue_francaise_Sec1_Tr1.pdf",
+   "file_size": 23820614,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 231,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الفرنسية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/arabic_1sec_t1.pdf": {
+   "file_name": "arabic_1sec_t1.pdf",
+   "file_size": 10222635,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 226,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/deen_islamy_1sec_t1_t2.pdf": {
+   "grade": "الصف الأول الثانوي",
+   "message_id": 212,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "التربية الدينية الإسلامية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf": {
+   "file_name": "integratedscience_ARABIC_1_Secondary_TR1.pdf",
+   "file_size": 20196474,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 218,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "العلوم المتكاملة باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_EN_1_Secondary_TR1.pdf": {
+   "file_name": "integratedscience_EN_1_Secondary_TR1.pdf",
+   "file_size": 28968289,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 217,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "العلوم المتكاملة باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_FR_1_Secondary_TR1.pdf": {
+   "file_name": "integratedscience_FR_1_Secondary_TR1.pdf",
+   "file_size": 21484956,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 219,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "العلوم المتكاملة باللغة الفرنسية"
   },
   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/naho_general_TR1_1sec.pdf": {
    "file_name": "naho_general_TR1_1sec.pdf",
@@ -1509,5 +1895,5 @@
    "title": "ورقة امتحان — الجبر والهندسة الفراغية بالإنجليزية 2017"
   }
  },
- "updated_at": "2026-12-16T12:05:59Z"
+ "updated_at": "2026-12-16T12:09:55Z"
 }
