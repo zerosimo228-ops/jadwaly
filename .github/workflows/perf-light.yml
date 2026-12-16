@@ -1,0 +1,30 @@
+name: jadwaly speed pass
+# Runs the speed-pass transform once, on the push that adds this file, and commits the result
+# to perf/light: index.html loses three.js + the 3D mascot mount (they move to ./zg3d.js),
+# the two always-on mascot loops stop forcing layout every frame, build40.yml packages zg3d.js.
+on:
+  push:
+    branches: [perf/light]
+    paths: ['.github/workflows/perf-light.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: perf/light
+      - name: Apply
+        run: |
+          git fetch --depth=1 origin main
+          git show FETCH_HEAD:index.html > index.html
+          rm -f zg3d.js
+          python3 perf-transform.py .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- index.html zg3d.js
+          git status --short
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Speed pass: three.js and the 3D mascot move out of index.html"
+          git push

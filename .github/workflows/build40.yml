@@ -23,7 +23,7 @@ jobs:
           set -e
           rm -rf www
           mkdir -p www/icons www/fonts
-          for f in index.html download.html jadwaly-sw.js manifest.webmanifest i18n.js jw-runtime.js zaghlool.png zaghlool-character.png; do
+          for f in index.html download.html jadwaly-sw.js manifest.webmanifest i18n.js jw-runtime.js zg3d.js zaghlool.png zaghlool-character.png; do
             if [ ! -f "$f" ]; then echo "::error::missing $f"; exit 1; fi
             cp "$f" www/
           done
@@ -32,6 +32,10 @@ jobs:
           sed -i "s/__JW_VERSION_CODE__/33/g" www/index.html
           echo "packaged version code meta:"
           grep -o 'name="jw-app-version-code" content="[^"]*"' www/index.html
+          if grep -q "zg3d.js" www/index.html && [ ! -f www/zg3d.js ]; then
+            echo "::error::index.html loads zg3d.js but it was not copied into www/"
+            exit 1
+          fi
           echo "files bundled into www: $(find www -type f | wc -l)"
           find www -maxdepth 1 -type f | sort
 
@@ -129,7 +133,7 @@ jobs:
           set -e
           rm -rf desktop
           mkdir -p desktop/app
-          for f in index.html i18n.js jw-runtime.js jadwaly-sw.js manifest.webmanifest zaghlool.png zaghlool-character.png; do
+          for f in index.html i18n.js jw-runtime.js zg3d.js jadwaly-sw.js manifest.webmanifest zaghlool.png zaghlool-character.png; do
             if [ ! -f "$f" ]; then echo "::error::missing $f"; exit 1; fi
             cp "$f" desktop/app/
           done
@@ -138,6 +142,10 @@ jobs:
           echo "Y29uc3QgeyBhcHAsIEJyb3dzZXJXaW5kb3csIHNoZWxsLCBNZW51IH0gPSByZXF1aXJlKCdlbGVjdHJvbicpOwpjb25zdCBwYXRoID0gcmVxdWlyZSgncGF0aCcpOwpmdW5jdGlvbiBjcmVhdGVXaW5kb3coKSB7CiAgY29uc3Qgd2luID0gbmV3IEJyb3dzZXJXaW5kb3coewogICAgd2lkdGg6IDEyODAsIGhlaWdodDogODYwLCBtaW5XaWR0aDogOTQwLCBtaW5IZWlnaHQ6IDYyMCwKICAgIGJhY2tncm91bmRDb2xvcjogJyNmNWY2ZmMnLCB0aXRsZTogJ0phZHdhbHkgUGx1cycsIGF1dG9IaWRlTWVudUJhcjogdHJ1ZSwKICAgIGljb246IHBhdGguam9pbihfX2Rpcm5hbWUsICdhcHAnLCAnaWNvbnMnLCAnaWNvbi01MTIucG5nJyksCiAgICB3ZWJQcmVmZXJlbmNlczogeyBjb250ZXh0SXNvbGF0aW9uOiB0cnVlLCBub2RlSW50ZWdyYXRpb246IGZhbHNlLCBzcGVsbGNoZWNrOiBmYWxzZSB9CiAgfSk7CiAgd2luLmxvYWRGaWxlKHBhdGguam9pbihfX2Rpcm5hbWUsICdhcHAnLCAnaW5kZXguaHRtbCcpKTsKICB3aW4ud2ViQ29udGVudHMuc2V0V2luZG93T3BlbkhhbmRsZXIoKHsgdXJsIH0pID0+IHsgaWYgKC9eaHR0cHM/Oi9pLnRlc3QodXJsKSkgc2hlbGwub3BlbkV4dGVybmFsKHVybCk7IHJldHVybiB7IGFjdGlvbjogJ2RlbnknIH07IH0pOwogIHdpbi53ZWJDb250ZW50cy5vbignd2lsbC1uYXZpZ2F0ZScsIChlLCB1cmwpID0+IHsgaWYgKCF1cmwuc3RhcnRzV2l0aCgnZmlsZTovLycpKSB7IGUucHJldmVudERlZmF1bHQoKTsgc2hlbGwub3BlbkV4dGVybmFsKHVybCk7IH0gfSk7Cn0KYXBwLndoZW5SZWFkeSgpLnRoZW4oKCkgPT4geyBNZW51LnNldEFwcGxpY2F0aW9uTWVudShudWxsKTsgY3JlYXRlV2luZG93KCk7IGFwcC5vbignYWN0aXZhdGUnLCAoKSA9PiB7IGlmIChCcm93c2VyV2luZG93LmdldEFsbFdpbmRvd3MoKS5sZW5ndGggPT09IDApIGNyZWF0ZVdpbmRvdygpOyB9KTsgfSk7CmFwcC5vbignd2luZG93LWFsbC1jbG9zZWQnLCAoKSA9PiB7IGlmIChwcm9jZXNzLnBsYXRmb3JtICE9PSAnZGFyd2luJykgYXBwLnF1aXQoKTsgfSk7Cg==" | base64 -d > desktop/main.js
           echo "ewogICJuYW1lIjogImphZHdhbHktcGx1cy1kZXNrdG9wIiwKICAidmVyc2lvbiI6ICIyLjcuMCIsCiAgImRlc2NyaXB0aW9uIjogIkphZHdhbHkgUGx1cyBmb3IgV2luZG93cyIsCiAgIm1haW4iOiAibWFpbi5qcyIsCiAgImF1dGhvciI6ICJ6ZXJvc2ltbzIyOC1vcHMiLAogICJsaWNlbnNlIjogIk1JVCIsCiAgImJ1aWxkIjogewogICAgImFwcElkIjogImNvbS5qYWR3YWx5LnBsdXMuZGVza3RvcCIsCiAgICAicHJvZHVjdE5hbWUiOiAiSmFkd2FseSBQbHVzIiwKICAgICJhcnRpZmFjdE5hbWUiOiAiSmFkd2FseS1QbHVzLURlc2t0b3AtJHt2ZXJzaW9ufS13aW4teDY0LnppcCIsCiAgICAiZGlyZWN0b3JpZXMiOiB7CiAgICAgICJvdXRwdXQiOiAiZGlzdCIKICAgIH0sCiAgICAiZmlsZXMiOiBbCiAgICAgICJtYWluLmpzIiwKICAgICAgImFwcC8qKi8qIgogICAgXSwKICAgICJ3aW4iOiB7CiAgICAgICJ0YXJnZXQiOiBbCiAgICAgICAgewogICAgICAgICAgInRhcmdldCI6ICJ6aXAiLAogICAgICAgICAgImFyY2giOiBbCiAgICAgICAgICAgICJ4NjQiCiAgICAgICAgICBdCiAgICAgICAgfQogICAgICBdLAogICAgICAiaWNvbiI6ICJhcHAvaWNvbnMvaWNvbi01MTIucG5nIgogICAgfQogIH0KfQo=" | base64 -d > desktop/package.json
           sed -i "s/__JW_VERSION_CODE__/33/g" desktop/app/index.html
+          if grep -q "zg3d.js" desktop/app/index.html && [ ! -f desktop/app/zg3d.js ]; then
+            echo "::error::index.html loads zg3d.js but it was not copied into desktop/app/"
+            exit 1
+          fi
           echo "packaged version code meta:"
           grep -o 'name="jw-app-version-code" content="[^"]*"' desktop/app/index.html
           for marker in 'jw-daily-js' 'lastSync' 'jadwaly_flow_v1'; do
