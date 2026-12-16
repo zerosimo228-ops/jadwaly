@@ -1180,13 +1180,17 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
 
   /* ---------------- teachers ---------------- */
   function loadTeachers(){
-    var p1 = tstate.data ? Promise.resolve(tstate.data) : fetchJson([
-      './data/teacher-free-files.json',
-      'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/feat/library/data/teacher-free-files.json'
-    ]).then(function(j){
-      if (!j || !Array.isArray(j.files)) throw new Error('no data');
-      tstate.data = j;
-      return j;
+    var p1 = tstate.data ? Promise.resolve(tstate.data) : Promise.all([
+      fetchJson(['./data/teacher-free-files-1.json','https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/feat/library/data/teacher-free-files-1.json']),
+      fetchJson(['./data/teacher-free-files-2.json','https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/feat/library/data/teacher-free-files-2.json'])
+    ]).then(function(parts){
+      var a = (parts[0] && parts[0].files) || [];
+      var b = (parts[1] && parts[1].files) || [];
+      if (!a.length && !b.length) throw new Error('no data');
+      var merged = Object.assign({}, parts[0] || {});
+      merged.files = a.concat(b);
+      tstate.data = merged;
+      return merged;
     });
     var p2 = tstate.channels ? Promise.resolve(tstate.channels) : fetchJson([
       './data/teacher-channels.json',
