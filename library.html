@@ -251,6 +251,11 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
 .models-note .mn-copy b{display:block;font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.8}
 .models-note .mn-copy span{display:block;font-size:11.5px;line-height:1.8}
 .chan-btn{flex:0 0 auto;border:0;background:var(--brand);color:#fff;border-radius:999px;padding:9px 14px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.sheet-chips{padding:10px 16px 0;margin-bottom:0}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;font-family:inherit;transition:background .12s ease,color .12s ease}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip.sub{font-size:12px;padding:8px 13px}
 
 </style>
 </head>
@@ -315,7 +320,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       <h1>ملخصات المدرسين</h1>
       <p>اختار المدرس الأول، وبعدها تشوف ملفاته.</p>
     </div>
-    <div class="tf-note">الملفات دي المدرسين هما اللي نزّلوها مجاناً على قنواتهم. إحنا مش منزّلينها عندنا، وكل ملف بيفتح عند صاحبه.</div>
+    <div class="tf-note">الملفات دي المدرسين هما اللي نزّلوها مجاناً على قنواتهم. إحنا مش منزّلينها عندنا، وكل ملف بيفتح عند صاحبه. واللي لسه مفيش عنده ملفات مجانية بنسيبه في اللستة وبنقول عنده إيه.</div>
     <div id="teacherList" class="subjects"></div>
   </section>
 
@@ -341,9 +346,11 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       <h1 id="subjTitle">—</h1>
       <p id="subjSub">—</p>
     </div>
+    <div class="chips" id="sysChips" role="group" aria-label="النظام"></div>
     <section class="filters" aria-label="الصف">
       <div class="frow"><select id="sGrade" aria-label="الصف"></select></div>
     </section>
+    <div class="chips hidden" id="shabaChips" role="group" aria-label="الشعبة"></div>
     <div class="tf-note models-note hidden" id="modelsNote">
       <span class="mn-copy">
         <b>نماذج تالتة ثانوي الجديدة بننزّلها على قناة جدولي بلس في تيليجرام.</b>
@@ -408,6 +415,8 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     </header>
     <div class="tf-note sheet-note">الكتب دي كتب الوزارة نفسها، مش إحنا اللي عملناها. بنجيبها لك من موقع الوزارة زي ما هي.</div>
     <div class="sheet-search"><input id="bookSearch" type="search" placeholder="ابحث باسم الكتاب..." aria-label="بحث في الكتب"></div>
+    <div class="chips sheet-chips" id="bookSysChips" role="group" aria-label="النظام"></div>
+    <div class="chips sheet-chips hidden" id="bookShabaChips" role="group" aria-label="الشعبة"></div>
     <div class="sheet-tools">
       <select id="bookGrade" aria-label="الصف"></select>
       <button class="back-chip hidden" type="button" id="bookBack">كل المواد</button>
@@ -1770,6 +1779,27 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     ['إعدادي', ['prep1','prep2','prep3','prep_all']],
     ['ثانوي', ['sec1','sec2','sec3']]
   ];
+  var GRADES_AZHAR = [
+    ['az-primary1','الأول الابتدائي أزهر'],['az-primary2','الثاني الابتدائي أزهر'],['az-primary3','الثالث الابتدائي أزهر'],
+    ['az-primary4','الرابع الابتدائي أزهر'],['az-primary5','الخامس الابتدائي أزهر'],['az-primary6','السادس الابتدائي أزهر'],
+    ['az-prep1','الأول الإعدادي أزهر'],['az-prep2','الثاني الإعدادي أزهر'],['az-prep3','الثالث الإعدادي أزهر'],
+    ['az-sec1','الأول الثانوي أزهر'],['az-sec2','الثاني الثانوي أزهر'],['az-sec3','الثالث الثانوي أزهر']
+  ];
+  var STAGES_AZHAR = [
+    ['ابتدائي أزهر', ['az-primary1','az-primary2','az-primary3','az-primary4','az-primary5','az-primary6']],
+    ['إعدادي أزهر', ['az-prep1','az-prep2','az-prep3']],
+    ['ثانوي أزهر', ['az-sec1','az-sec2','az-sec3']]
+  ];
+  var SYSTEMS = [['aam','عام'],['azhar','أزهر']];
+  var SHABA = [['adabi','أدبي'],['elmi','علمي']];
+  var SHABA_BRANCH = [['elmi-3olom','علوم'],['elmi-riyada','رياضة']];
+  var SHABA_GRADES = {sec2:1, sec3:1, 'az-sec2':1, 'az-sec3':1};
+  var SHABA_WORDS = {
+    'elmi-3olom': ['احياء','جيولوجيا','فيزياء','كيمياء'],
+    'elmi-riyada': ['رياضيات','رياضه باحثه','جبر','هندسه فراغيه','تفاضل','تكامل','استاتيكا','ديناميكا','فيزياء','كيمياء'],
+    'adabi': ['تاريخ','جغرافيا','فلسفه','منطق','علم النفس','اجتماع','اقتصاد','احصاء']
+  };
+  var SHABA_LABEL = {'adabi':'أدبي','elmi':'علمي','elmi-3olom':'علمي علوم','elmi-riyada':'علمي رياضة'};
   var KIND_TITLE = {summary:'ملخصات', exam:'امتحانات', guide:'نماذج استرشادية', book:'كتب'};
   var KIND_SUB = {
     summary:'اختار المادة، وبعدها الترم، وتلاقي ملخصات الدروس',
@@ -1778,7 +1808,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   };
   var KIND_LABEL = {guide:'نموذج استرشادي', exam:'امتحان سنة سابقة', book:'كتاب', summary:'ملخص'};
 
-  var state = { rows: [], kind: '', grade: '', subject: '', term: '', q: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', pv: { page:1, pages:0, row:null } };
+  var state = { rows: [], kind: '', grade: '', subject: '', term: '', q: '', system: 'aam', shaba: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', booksSystem: 'aam', booksShaba: '', pv: { page:1, pages:0, row:null } };
   var tstate = { data: null, teacher: '' };
 
   function $(id){ return document.getElementById(id); }
@@ -1793,9 +1823,32 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
 
   function arNum(s){ return String(s == null ? '' : s).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
   function gradeLabel(code){
-    for (var i=0;i<GRADES.length;i++) if (GRADES[i][0] === code) return GRADES[i][1];
+    var all = GRADES.concat(GRADES_AZHAR);
+    for (var i=0;i<all.length;i++) if (all[i][0] === code) return all[i][1];
     return code || '';
   }
+  function normAr(s){
+    return String(s == null ? '' : s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase();
+  }
+  function shabaOf(subject){
+    var s = normAr(subject), out = [];
+    Object.keys(SHABA_WORDS).forEach(function(k){
+      var w = SHABA_WORDS[k];
+      for (var i=0;i<w.length;i++) if (s.indexOf(w[i]) >= 0){ out.push(k); return; }
+    });
+    return out;
+  }
+  function shabaOkFor(r, val){
+    if (!val) return true;
+    var tags = shabaOf(r.subject);
+    if (!tags.length) return true;
+    if (val === 'elmi') return tags.indexOf('elmi-3olom') >= 0 || tags.indexOf('elmi-riyada') >= 0;
+    return tags.indexOf(val) >= 0;
+  }
+  function shabaOk(r){ return shabaOkFor(r, state.shaba); }
+  function rowSystem(r){ return String(r.system || 'aam'); }
+  function gradesFor(sys){ return sys === 'azhar' ? GRADES_AZHAR : GRADES; }
+  function stagesFor(sys){ return sys === 'azhar' ? STAGES_AZHAR : STAGES; }
   function gradeShort(code){ return GRADE_SHORT[code] || gradeLabel(code); }
   function fmtSize(bytes){
     var n = Number(bytes) || 0;
@@ -1893,10 +1946,10 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
 
   /* ---------------- pools ---------------- */
   function kindPool(){
-    return state.rows.filter(function(r){ return !state.kind || r.kind === state.kind; });
+    return state.rows.filter(function(r){ return (!state.kind || r.kind === state.kind) && rowSystem(r) === state.system; });
   }
   function gradePool(){
-    return kindPool().filter(function(r){ return !state.grade || r.grade === state.grade; });
+    return kindPool().filter(function(r){ return !state.grade || r.grade === state.grade; }).filter(shabaOk);
   }
   function subjectPool(){
     return gradePool().filter(function(r){ return !state.subject || String(r.subject || '') === state.subject; });
@@ -1925,8 +1978,8 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   /* ---------------- subject step ---------------- */
   function buildGradeSelects(){
     var label = {};
-    GRADES.forEach(function(x){ label[x[0]] = x[1]; });
-    var html = '<option value="">كل الصفوف</option>' + STAGES.map(function(st){
+    GRADES.concat(GRADES_AZHAR).forEach(function(x){ label[x[0]] = x[1]; });
+    var html = '<option value="">كل الصفوف</option>' + stagesFor(state.system).map(function(st){
       return '<optgroup label="' + esc(st[0]) + '">' + st[1].map(function(id){
         return '<option value="' + id + '">' + esc(label[id] || id) + '</option>';
       }).join('') + '</optgroup>';
@@ -1939,15 +1992,53 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     });
   }
 
+  function paintScope(){
+    $('sysChips').innerHTML = SYSTEMS.map(function(s){
+      return '<button class="chip' + (state.system === s[0] ? ' on' : '') + '" type="button" data-sys="' + s[0] + '">' + esc(s[1]) + '</button>';
+    }).join('');
+    var sh = $('shabaChips');
+    var showShaba = !!SHABA_GRADES[state.grade];
+    if (!showShaba) state.shaba = '';
+    sh.classList.toggle('hidden', !showShaba);
+    if (!showShaba){ sh.innerHTML = ''; return; }
+    var html = SHABA.map(function(s){
+      return '<button class="chip' + (state.shaba === s[0] ? ' on' : '') + '" type="button" data-shaba="' + s[0] + '">' + esc(s[1]) + '</button>';
+    }).join('');
+    if (state.shaba && state.shaba !== 'adabi'){
+      html += SHABA_BRANCH.map(function(s){
+        return '<button class="chip sub' + (state.shaba === s[0] ? ' on' : '') + '" type="button" data-shaba="' + s[0] + '">' + esc(s[1]) + '</button>';
+      }).join('');
+    }
+    if (state.shaba) html += '<button class="chip" type="button" data-shaba="">كل الشعب</button>';
+    sh.innerHTML = html;
+  }
+  function scopeLine(){
+    var bits = [state.system === 'azhar' ? 'أزهر' : 'عام'];
+    if (state.grade) bits.push(gradeLabel(state.grade));
+    if (state.shaba) bits.push(SHABA_LABEL[state.shaba] || '');
+    return bits.join(' · ');
+  }
+
   function showSubjects(){
     hideViews();
     $('subjectView').classList.remove('hidden');
     $('subjTitle').textContent = KIND_TITLE[state.kind] || 'الملفات';
-    $('subjSub').textContent = KIND_SUB[state.kind] || '';
+    $('subjSub').textContent = (state.grade || state.system === 'azhar') ? scopeLine() : (KIND_SUB[state.kind] || '');
     $('modelsNote').classList.toggle('hidden', state.kind !== 'guide');
+    buildGradeSelects();
     $('sGrade').value = state.grade || '';
+    paintScope();
     var list = subjects();
     var box = $('subjects');
+    if (state.system === 'azhar' && !list.length){
+      box.className = '';
+      box.innerHTML = '<div class="state"><b>محتوى الأزهر لسه بيتجمع</b>'
+        + 'بنحضّر ملخصات ونماذج وامتحانات الأزهر، وهننزّلها هنا أول ما تخلص. '
+        + 'ومش بنعرض هنا حاجة من منهج العام، عشان النظامين ما يتلخبطوش.'
+        + '</div>';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     if (!list.length){
       box.className = '';
       box.innerHTML = '<div class="state"><b>' + (state.kind === 'summary' ? 'ملخصات لسه مفيش' : 'مفيش ملفات هنا لسه') + '</b>'
@@ -2015,7 +2106,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     $('listView').classList.remove('hidden');
     $('listTitle').textContent = KIND_TITLE[state.kind] || 'الملفات';
     var bits = [];
+    bits.push(state.system === 'azhar' ? 'أزهر' : 'عام');
     if (state.grade) bits.push(gradeLabel(state.grade));
+    if (state.shaba) bits.push(SHABA_LABEL[state.shaba] || '');
     if (state.subject) bits.push(state.subject);
     if (state.term) bits.push(termLabel(state.term));
     $('listSub').textContent = bits.length ? bits.join(' · ') : (KIND_SUB[state.kind] || '');
@@ -2218,6 +2311,14 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     hideViews();
     $('teacherView').classList.remove('hidden');
     var list = $('teacherList');
+    if (state.system === 'azhar'){
+      list.className = '';
+      list.innerHTML = '<div class="state"><b>مدرسين الأزهر لسه بيتجمعوا</b>'
+        + 'قنوات مدرسين الأزهر مش معانا لسه. اللي في اللستة دي مدرسين منهج العام، ومش بنخلط بينهم.'
+        + '</div>';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     var data = tstate.data;
     if (!data){
       list.className = '';
@@ -2233,7 +2334,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     list.innerHTML = teachers.map(function(t){
       return '<button class="subject-btn" type="button" data-teacher="' + esc(t.teacher) + '">'
         + '<span class="s-n">' + esc(t.teacher) + '<small style="display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-top:2px">' + esc(t.subject) + ' · ' + esc(t.grade) + '</small></span>'
-        + '<span class="s-c">' + arNum(tCount(t.teacher)) + ' ملف</span>'
+        + '<span class="s-c">' + (tCount(t.teacher) ? arNum(tCount(t.teacher)) + ' ملف' : 'لسه مفيش ملفات') + '</span>'
         + '</button>';
     }).join('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2254,7 +2355,10 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     $('tfSub').textContent = arNum(rows.length) + ' ملف مجاني من المدرس نفسه';
     var box = $('tfList');
     if (!rows.length){
-      box.innerHTML = '<div class="state"><b>مفيش ملفات هنا</b>جرّب مدرس تاني.</div>';
+      box.innerHTML = '<div class="state"><b>لسه مفيش ملفات مجانية من المدرس ده</b>'
+        + 'المدرس ده موجود في اللستة، بس مفيش ملفات مجانية نزّلها على قناته لسه. أول ما ينزّل حاجة هتظهر هنا.'
+        + '</div>';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
     var bySubject = {}, order = [];
@@ -2303,7 +2407,11 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   }
 
   function bookPool(){
-    return books().filter(function(b){ return !state.booksGrade || b.grade === state.booksGrade; });
+    return books().filter(function(b){
+      if (rowSystem(b) !== state.booksSystem) return false;
+      if (state.booksGrade && b.grade !== state.booksGrade) return false;
+      return shabaOkFor(b, state.booksShaba);
+    });
   }
   function bookSubjectName(b){ return String(b.subject || 'عام').trim(); }
   function bookSubjects(){
@@ -2317,6 +2425,27 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     return list;
   }
 
+  function paintBookScope(){
+    $('bookSysChips').innerHTML = SYSTEMS.map(function(s){
+      return '<button class="chip' + (state.booksSystem === s[0] ? ' on' : '') + '" type="button" data-bsys="' + s[0] + '">' + esc(s[1]) + '</button>';
+    }).join('');
+    var sh = $('bookShabaChips');
+    var showShaba = !!SHABA_GRADES[state.booksGrade];
+    if (!showShaba) state.booksShaba = '';
+    sh.classList.toggle('hidden', !showShaba);
+    if (!showShaba){ sh.innerHTML = ''; return; }
+    var html = SHABA.map(function(s){
+      return '<button class="chip' + (state.booksShaba === s[0] ? ' on' : '') + '" type="button" data-bshaba="' + s[0] + '">' + esc(s[1]) + '</button>';
+    }).join('');
+    if (state.booksShaba && state.booksShaba !== 'adabi'){
+      html += SHABA_BRANCH.map(function(s){
+        return '<button class="chip sub' + (state.booksShaba === s[0] ? ' on' : '') + '" type="button" data-bshaba="' + s[0] + '">' + esc(s[1]) + '</button>';
+      }).join('');
+    }
+    if (state.booksShaba) html += '<button class="chip" type="button" data-bshaba="">كل الشعب</button>';
+    sh.innerHTML = html;
+  }
+
   function paintBooks(){
     var box = $('booksList');
     var search = $('bookSearch').parentNode;
@@ -2327,7 +2456,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       $('sheetFoot').textContent = 'اختار المادة، وبعدها الكتاب، واضغط «تأكيد».';
       if (!list.length){
         box.className = '';
-        box.innerHTML = '<div class="empty-books">مفيش كتب للصف ده.</div>';
+        box.innerHTML = state.booksSystem === 'azhar'
+          ? '<div class="empty-books">كتب الأزهر لسه بتتجمع، وهننزّلها هنا أول ما تخلص.</div>'
+          : '<div class="empty-books">مفيش كتب للصف ده.</div>';
         return;
       }
       var counts = {};
@@ -2381,10 +2512,12 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     state.booksGrade = ls(GRADE_KEY) || '';
     $('bookSearch').value = '';
     var sel = $('bookGrade');
-    sel.innerHTML = '<option value="">كل الصفوف</option>' + GRADES.map(function(g){
+    sel.innerHTML = '<option value="">كل الصفوف</option>' + gradesFor(state.booksSystem).map(function(g){
       return '<option value="' + g[0] + '">' + esc(g[1]) + '</option>';
     }).join('');
+    if (!GRADES.concat(GRADES_AZHAR).some(function(g){ return g[0] === state.booksGrade; })) state.booksGrade = '';
     sel.value = state.booksGrade;
+    paintBookScope();
     paintBooks();
   }
 
@@ -2422,7 +2555,28 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   $('bookGrade').addEventListener('change', function(){
     state.booksGrade = this.value;
     ls(GRADE_KEY, this.value);
+    if (!SHABA_GRADES[state.booksGrade]) state.booksShaba = '';
     state.booksSubject = '';
+    paintBookScope();
+    paintBooks();
+  });
+  $('bookSysChips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-bsys]');
+    if (!b) return;
+    var sys = b.getAttribute('data-bsys');
+    if (sys === state.booksSystem) return;
+    state.booksSystem = sys;
+    state.booksGrade = '';
+    state.booksShaba = '';
+    state.booksSubject = '';
+    openBooks();
+  });
+  $('bookShabaChips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-bshaba]');
+    if (!b) return;
+    state.booksShaba = b.getAttribute('data-bshaba');
+    state.booksSubject = '';
+    paintBookScope();
     paintBooks();
   });
   $('bookBack').addEventListener('click', function(){
@@ -2457,6 +2611,29 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   $('sGrade').addEventListener('change', function(){
     state.grade = this.value;
     ls(GRADE_KEY, state.grade);
+    if (!SHABA_GRADES[state.grade]) state.shaba = '';
+    state.subject = '';
+    state.term = '';
+    showSubjects();
+  });
+  $('sysChips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-sys]');
+    if (!b) return;
+    var sys = b.getAttribute('data-sys');
+    if (sys === state.system) return;
+    state.system = sys;
+    state.grade = '';
+    state.shaba = '';
+    state.subject = '';
+    state.term = '';
+    showSubjects();
+  });
+  $('shabaChips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-shaba]');
+    if (!b) return;
+    state.shaba = b.getAttribute('data-shaba');
+    state.subject = '';
+    state.term = '';
     showSubjects();
   });
   $('fGrade').addEventListener('change', function(){
@@ -2510,6 +2687,8 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       if (k === 'teacher'){ state.kind = 'teacher'; showTeachers(); return; }
       state.kind = k;
       state.grade = ls(GRADE_KEY) || '';
+      if (((state.system === 'azhar') ? 1 : 0) !== (state.grade.indexOf('az-') === 0 ? 1 : 0)) state.grade = '';
+      state.shaba = '';
       state.subject = '';
       state.term = '';
       state.q = '';
