@@ -1,0 +1,109 @@
+name: إصلاح السجل ووصف القناة (مؤقت)
+
+# ملف مؤقت: بيشتغل مرة واحدة على كوميت فيه [fix-record] وبعدها بيتمسح.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    if: contains(github.event.head_commit.message, '[fix-record]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: وصف القناة
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os, sys, urllib.error, urllib.parse, urllib.request
+          token = os.environ["TELEGRAM_BOT_TOKEN"].strip()
+          lines = [
+              "📚 مكتبتك كاملة في مكان واحد",
+              "",
+              "🔥 كتب الوزارة والامتحانات والملخصات، مرتبة بالصف والمادة، PDF تنزلها على طول.",
+              "",
+              "✅ مجاناً",
+              "✅ بتتحدث أول بأول",
+              "",
+              "🔗 https://zerosimo228-ops.github.io/jadwaly/",
+          ]
+          description = "\n".join(lines)
+          print("length:", len(description), flush=True)
+          data = urllib.parse.urlencode({"chat_id": "@jadwalyplus", "description": description}).encode()
+          req = urllib.request.Request(
+              "https://api.telegram.org/bot%s/setChatDescription" % token, data=data
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=60) as resp:
+                  print("OK", resp.read().decode()[:300], flush=True)
+          except urllib.error.HTTPError as exc:
+              print("FAIL", exc.code, exc.read().decode()[:400], flush=True)
+              sys.exit(1)
+          PY
+
+      - name: حذف 147-168 من القناة
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, time, urllib.error, urllib.parse, urllib.request
+          token = os.environ["TELEGRAM_BOT_TOKEN"].strip()
+          chat = "@jadwalyplus"
+          failed = 0
+          for mid in range(147, 169):
+              data = urllib.parse.urlencode({"chat_id": chat, "message_id": mid}).encode()
+              req = urllib.request.Request(
+                  "https://api.telegram.org/bot%s/deleteMessage" % token, data=data
+              )
+              for attempt in (1, 2, 3):
+                  try:
+                      with urllib.request.urlopen(req, timeout=60) as resp:
+                          print(mid, "OK", json.loads(resp.read().decode()).get("ok"), flush=True)
+                          break
+                  except urllib.error.HTTPError as exc:
+                      print(mid, "FAIL", exc.code, exc.read().decode()[:200], flush=True)
+                      failed += 1
+                      break
+                  except Exception as exc:
+                      if attempt == 3:
+                          print(mid, "FAIL", type(exc).__name__, exc, flush=True)
+                          failed += 1
+                      else:
+                          time.sleep(2 * attempt)
+          print("failed:", failed, flush=True)
+          sys.exit(1 if failed else 0)
+          PY
+
+      - name: تسجيل الرسائل اللي ضاع تسجيلها
+        run: python3 scripts/backfill_missing.py
+
+      - name: حفظ السجل بالدمج مع آخر نسخة على الفرع
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp data/telegram-posted.json /tmp/local-record.json
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin "$BRANCH"
+            git show "origin/$BRANCH:data/telegram-posted.json" > /tmp/remote-record.json 2>/dev/null || echo '{"posted": {}}' > /tmp/remote-record.json
+            git reset --hard "origin/$BRANCH"
+            python3 scripts/merge_records.py /tmp/remote-record.json /tmp/local-record.json
+            git add data
+            if git diff --cached --quiet; then echo "مفيش جديد يتسجل."; exit 0; fi
+            git commit -m "تسجيل رسائل اتنشرت وضاع تسجيلها في السجل"
+            if git push origin "HEAD:$BRANCH"; then echo "اتحفظ (محاولة $attempt)."; exit 0; fi
+            sleep 3
+          done
+          echo "فشل الحفظ."; exit 1
