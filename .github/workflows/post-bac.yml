@@ -1,0 +1,75 @@
+name: نشر البكالوريا في تيليجرام
+on:
+  workflow_dispatch:
+    inputs:
+      grade:
+        description: 'الصف'
+        required: true
+        default: 'sec1'
+        type: choice
+        options: [sec1, sec2]
+      mode:
+        description: 'الطريقة'
+        required: true
+        default: 'bundle'
+        type: choice
+        options: [bundle, files]
+      count:
+        description: 'عدد البوستات في التشغيلة'
+        required: true
+        default: '5'
+      dry_run:
+        description: 'تجربة بدون نشر'
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-bac
+  cancel-in-progress: false
+
+jobs:
+  post:
+    if: github.repository == 'zerosimo228-ops/jadwaly'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: تجهيز pypdf وقراءة الكتالوج من الفرع
+        run: |
+          set -euo pipefail
+          pip install --quiet pypdf
+          git fetch --depth=1 origin feat/library
+          git show origin/feat/library:data/baccalaureate-2027.json > /tmp/baccalaureate-2027.json
+          python -c "import json;d=json.load(open('/tmp/baccalaureate-2027.json'));print('catalogue rows:',len(d['items']))"
+      - name: نشر
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: '@jadwalyplus'
+          BAC_GRADE: ${{ inputs.grade }}
+          BAC_MODE: ${{ inputs.mode }}
+          COUNT: ${{ inputs.count }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: python3 scripts/post_bac_bundles.py
+      - name: حفظ السجل
+        if: ${{ always() && inputs.dry_run == false }}
+        run: |
+          set -euo pipefail
+          git config user.name  "jadwaly-bot"
+          git config user.email "jadwaly-bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "مفيش جديد"; exit 0; fi
+          git commit -m "تسجيل باكدجات البكالوريا اللي اتنشرت"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            sleep 3
+          done
+          exit 1
