@@ -1224,9 +1224,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   }
 
   function teacherHeadHtml(t){
-    return '<div class="tf-note">قناة المدرس: <a href="' + esc(t.channel_url) + '" target="_blank" rel="noopener">' + esc(t.channel_title || t.channel_url) + '</a>'
-      + (t.proof_post ? ' · <a href="' + esc(t.proof_post) + '" target="_blank" rel="noopener">بوست الدليل</a>' : '')
-      + '<br>إحنا مش بنستضيف ملفات المدرس، كل لينك بيفتح عند صاحبه.</div>';
+    return '<div class="tf-note">الملفات دي بتفتح على بوستات المدرس الأصلية في <a href="' + esc(t.channel_url) + '" target="_blank" rel="noopener">قناته على تيليجرام</a>، وإحنا مش بنستضيفها عندنا.</div>';
   }
 
   function allChannelList(){
@@ -1533,7 +1531,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
           var rows = tfilesForChannel(t.channel_url);
           det.innerHTML = teacherHeadHtml(t) + (rows.length
             ? teacherFilesHtml(rows)
-            : '<div class="state"><b>لسه مفيش ملفات مجانية متسجلة من المدرس ده</b>قناته وبوست الدليل فوق، وأول ما ينزّل ملفات مجانية هنضيفها هنا كلينكات لبوستاته.</div>');
+            : '<div class="state"><b>لسه مفيش ملفات مجانية متسجلة من المدرس ده</b>قناته فوق، وأول ما ينزّل ملفات مجانية هنضيفها هنا كلينكات لبوستاته.</div>');
           det.setAttribute('data-filled', '1');
         }
       }
