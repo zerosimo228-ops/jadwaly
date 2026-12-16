@@ -1,6 +1,154 @@
 {
  "chat": "@jadwalyplus",
  "posted": {
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Arabic_language_prep2_t1.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 183,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:54:27Z",
+   "reason": "size",
+   "title": "اللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Cristian_religion_prep2_t1.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 170,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:53:34Z",
+   "reason": "size",
+   "title": "التربية الدينية المسيحية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/English_language_prep2_t1.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 180,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:54:16Z",
+   "reason": "size",
+   "title": "اللغة الإنجليزية-لغة أجنبية أولى"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/English_sec_lang_prep2_t1.pdf": {
+   "file_name": "English_sec_lang_prep2_t1.pdf",
+   "file_size": 20172799,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 181,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:54:20Z",
+   "title": "اللغة الإنجليزية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/ICT_ARABIC_Prp2_TR1.pdf": {
+   "file_name": "ICT_ARABIC_Prp2_TR1.pdf",
+   "file_size": 5674168,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 179,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:54:15Z",
+   "title": "الكمبيوتر وتكنولوجيا المعلومات والاتصالات باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/ICT_EN_Prp2_Tr1.pdf": {
+   "file_name": "ICT_EN_Prp2_Tr1.pdf",
+   "file_size": 17698085,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 178,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:54:12Z",
+   "title": "الكمبيوتر وتكنولوجيا المعلومات والاتصالات باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Industry_Prep2_T1.pdf": {
+   "file_name": "Industry_Prep2_T1.pdf",
+   "file_size": 12141429,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 185,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:54:38Z",
+   "title": "مهارات الصناعة وريادة الأعمال"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Islamic_religion_prep2_t1.pdf": {
+   "file_name": "Islamic_religion_prep2_t1.pdf",
+   "file_size": 11954289,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 169,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:53:34Z",
+   "title": "التربية الدينية الإسلامية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Italiano_prep2_t1.pdf": {
+   "file_name": "Italiano_prep2_t1.pdf",
+   "file_size": 25025412,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 182,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:54:26Z",
+   "title": "اللغة الإيطالية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Libraries_2prep_tr1.pdf": {
+   "file_name": "Libraries_2prep_tr1.pdf",
+   "file_size": 6040538,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 184,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:54:31Z",
+   "title": "المكتبات ومهارات البحث"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Math_Ar_prep2_t1.pdf": {
+   "file_name": "Math_Ar_prep2_t1.pdf",
+   "file_size": 23230464,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 173,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:53:55Z",
+   "title": "الرياضيات باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Math_EN_Prp2_T1.pdf": {
+   "file_name": "Math_EN_Prp2_T1.pdf",
+   "file_size": 33533385,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 172,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:53:50Z",
+   "title": "الرياضيات باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Math_FR_Prp2_T1.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 174,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:53:56Z",
+   "reason": "size",
+   "title": "الرياضيات باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_Ar_prep2_t1.pdf": {
+   "file_name": "Science_Ar_prep2_t1.pdf",
+   "file_size": 23187655,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 176,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:54:02Z",
+   "title": "العلوم باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_EN_Pep2_T1.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 175,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:53:56Z",
+   "reason": "size",
+   "title": "العلوم باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_FR_Pep2_T1.pdf": {
+   "file_name": "Science_FR_Pep2_T1.pdf",
+   "file_size": 22728541,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 177,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:54:07Z",
+   "title": "العلوم باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Social_studies_prep2_t1.pdf": {
+   "file_name": "Social_studies_prep2_t1.pdf",
+   "file_size": 32326824,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 171,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:53:42Z",
+   "title": "الدراسات الاجتماعية"
+  },
   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary1/Term1/StudentBook/Islamic_religion_prim1_t1.pdf": {
    "file_name": "Islamic_religion_prim1_t1.pdf",
    "file_size": 27801448,
@@ -661,6 +809,14 @@
    "reason": "download_failed",
    "title": "ورقة امتحان — اللغة الألمانية (لغة ثانية) 2018"
   },
+  "https://moe.gov.eg/media/0stknct3/islamic_2prep.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 186,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:54:40Z",
+   "reason": "download_failed",
+   "title": "التربية الدينية الإسلامية — نموذج استرشادي (الصفحة لا ترقّم النماذج)"
+  },
   "https://moe.gov.eg/media/2iongwci/physics_e_16-17.pdf": {
    "grade": "الصف الثالث الثانوي",
    "message_id": 62,
@@ -676,6 +832,14 @@
    "posted_at": "2026-12-16T11:48:13Z",
    "reason": "download_failed",
    "title": "ورقة امتحان — الجيولوجيا وعلوم البيئة بالإنجليزية 2018"
+  },
+  "https://moe.gov.eg/media/3pmfzkr0/social_2prep.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 187,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:54:41Z",
+   "reason": "download_failed",
+   "title": "الدراسات الاجتماعية — نموذج استرشادي (الصفحة لا ترقّم النماذج)"
   },
   "https://moe.gov.eg/media/3riafpjm/arabic_3sec_16-17.pdf": {
    "grade": "الصف الثالث الثانوي",
@@ -733,6 +897,14 @@
    "reason": "download_failed",
    "title": "إجابة — اللغة الفرنسية (لغة ثانية) 2018"
   },
+  "https://moe.gov.eg/media/4pqbr5vq/tech1_2prep.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 193,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:54:51Z",
+   "reason": "download_failed",
+   "title": "تكنولوجيا 1 — نموذج استرشادي"
+  },
   "https://moe.gov.eg/media/52hnybcq/chemistry_e_18.pdf": {
    "grade": "الصف الثالث الثانوي",
    "message_id": 103,
@@ -741,6 +913,22 @@
    "reason": "download_failed",
    "title": "ورقة امتحان — الكيمياء بالإنجليزية 2018"
   },
+  "https://moe.gov.eg/media/5dylu3rv/english_2prep.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 191,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:54:49Z",
+   "reason": "download_failed",
+   "title": "اللغة الإنجليزية — نموذج استرشادي (الصفحة لا ترقّم النماذج)"
+  },
+  "https://moe.gov.eg/media/5jko3wqq/arabic_2prep.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 192,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:54:50Z",
+   "reason": "download_failed",
+   "title": "اللغة العربية — نموذج استرشادي (الصفحة لا ترقّم النماذج)"
+  },
   "https://moe.gov.eg/media/5lddvvkr/dynamics_18.pdf": {
    "grade": "الصف الثالث الثانوي",
    "message_id": 97,
@@ -748,6 +936,14 @@
    "posted_at": "2026-12-16T11:48:18Z",
    "reason": "download_failed",
    "title": "ورقة امتحان — الديناميكا 2018"
+  },
+  "https://moe.gov.eg/media/bgddwcc3/science_2prep.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 189,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:54:47Z",
+   "reason": "download_failed",
+   "title": "العلوم — نسخة ثانية من ملف العلوم"
   },
   "https://moe.gov.eg/media/biklrqsq/french1_18.pdf": {
    "grade": "الصف الثالث الثانوي",
@@ -789,6 +985,14 @@
    "reason": "download_failed",
    "title": "ورقة امتحان — علم النفس والاجتماع 2018"
   },
+  "https://moe.gov.eg/media/crbpowmw/math_2prep.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 188,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:54:46Z",
+   "reason": "download_failed",
+   "title": "الرياضيات — نموذج استرشادي (الصفحة لا ترقّم النماذج)"
+  },
   "https://moe.gov.eg/media/cwmo2ciy/physics_16-17.pdf": {
    "grade": "الصف الثالث الثانوي",
    "message_id": 59,
@@ -804,6 +1008,14 @@
    "posted_at": "2026-12-16T11:49:11Z",
    "reason": "download_failed",
    "title": "ورقة امتحان — اللغة الإيطالية (لغة ثانية) 2018"
+  },
+  "https://moe.gov.eg/media/da3d1kpd/science_2prep.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 190,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:54:48Z",
+   "reason": "download_failed",
+   "title": "العلوم — نموذج استرشادي (الصفحة لا ترقّم النماذج)"
   },
   "https://moe.gov.eg/media/dzhjqyue/tafadol_18.pdf": {
    "grade": "الصف الثالث الثانوي",
@@ -1005,6 +1217,14 @@
    "reason": "download_failed",
    "title": "ورقة امتحان — اللغة الألمانية (لغة أولى) 2018"
   },
+  "https://moe.gov.eg/media/nlhdp31j/tech2_2prep.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 194,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:54:52Z",
+   "reason": "download_failed",
+   "title": "تكنولوجيا 2 — نموذج استرشادي"
+  },
   "https://moe.gov.eg/media/ntccq4is/frensh2_3sec_17-18.pdf": {
    "grade": "الصف الثالث الثانوي",
    "message_id": 77,
@@ -1076,6 +1296,14 @@
    "posted_at": "2026-12-16T11:47:58Z",
    "reason": "download_failed",
    "title": "ورقة امتحان — التربية الدينية المسيحية 2018"
+  },
+  "https://moe.gov.eg/media/rfubzszo/tech3_2prep.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 195,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:54:53Z",
+   "reason": "download_failed",
+   "title": "تكنولوجيا 3 — نموذج استرشادي"
   },
   "https://moe.gov.eg/media/ri5gfzc1/statics_18.pdf": {
    "grade": "الصف الثالث الثانوي",
@@ -1206,5 +1434,5 @@
    "title": "ورقة امتحان — الجبر والهندسة الفراغية بالإنجليزية 2017"
   }
  },
- "updated_at": "2026-12-16T11:51:59Z"
+ "updated_at": "2026-12-16T11:54:53Z"
 }
