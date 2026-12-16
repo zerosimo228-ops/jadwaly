@@ -1,0 +1,36 @@
+name: Relabel Azhar sets (one-off)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: relabel-azhar
+  cancel-in-progress: false
+
+jobs:
+  relabel:
+    if: github.repository == 'zerosimo228-ops/jadwaly'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/relabel_azhar.py
+      - name: حفظ
+        run: |
+          set -euo pipefail
+          git config user.name  "jadwaly-bot"
+          git config user.email "jadwaly-bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "مفيش جديد"; exit 0; fi
+          git commit -m "data: azhar bac set is 2026/2027 (channel), old booklet is site only"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            sleep 3
+          done
+          exit 1
