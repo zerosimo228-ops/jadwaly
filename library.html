@@ -348,10 +348,12 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     </div>
     <div class="chips" id="sysChips" role="group" aria-label="النظام"></div>
     <div class="chips" id="sys2Chips" role="group" aria-label="جديد ولا قديم"></div>
+    <div class="chips hidden" id="stageChips" role="group" aria-label="المرحلة"></div>
     <section class="filters" aria-label="الصف">
       <div class="frow"><select id="sGrade" aria-label="الصف"></select></div>
     </section>
     <div class="chips hidden" id="shabaChips" role="group" aria-label="الشعبة"></div>
+    <div class="chips hidden" id="madhhabChips" role="group" aria-label="المذهب"></div>
     <div class="tf-note models-note hidden" id="modelsNote">
       <span class="mn-copy">
         <b>نماذج تالتة ثانوي الجديدة بننزّلها على قناة جدولي بلس في تيليجرام.</b>
@@ -1820,7 +1822,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   };
   var KIND_LABEL = {guide:'نموذج استرشادي', exam:'امتحان سنة سابقة', book:'كتاب', summary:'ملخص'};
 
-  var state = { rows: [], kind: '', grade: '', subject: '', term: '', q: '', system: 'aam', sys2: 'bac', shaba: '', track: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', pv: { page:1, pages:0, row:null } };
+  var state = { rows: [], kind: '', grade: '', subject: '', term: '', q: '', system: 'aam', sys2: 'bac', shaba: '', track: '', stage: '', madhhab: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', pv: { page:1, pages:0, row:null } };
   var tstate = { data: null, teacher: '', channels: null };
 
   function $(id){ return document.getElementById(id); }
@@ -1880,8 +1882,24 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       };
     });
   }
+  function azItems(){ return (window.AZ && window.AZ.items) ? window.AZ.items : []; }
+  function azRows(){
+    return azItems().map(function(it, i){
+      return {
+        id: 'az-' + i, bc: true, system: 'azhar', sys2: it.sys2, grade: it.grade, subject: it.subject,
+        kind: it.kind === 'book' ? 'book' : 'guide', part: it.part || '', track: '',
+        shaba: it.shaba || '', madhhab: it.madhhab || '', section: it.section || '',
+        title: it.subject + (it.part ? ' — ' + it.part : ''),
+        term: '', source: 'storage', external_url: it.storage_url || it.url || '', missing: !!it.missing,
+        pending_mirror: !!it.pending_mirror, size_mb: it.size_mb || '',
+        source_page: it.source_page || '', checked: it.checked || '', created_at: ''
+      };
+    });
+  }
   function allRows(){
-    return state.rows.map(function(r){ if (!r.system) r.system = rowSystem(r); return r; }).concat(bcRows());
+    if (state.system === 'azhar') return azRows();
+    return state.rows.map(function(r){ if (!r.sys2) r.sys2 = rowSystem(r); r.system = 'aam'; return r; })
+      .concat(bcRows().map(function(r){ r.system = 'aam'; return r; }));
   }
   function gradesFor(sys){ return sys === 'azhar' ? GRADES_AZHAR : GRADES; }
   function stagesFor(sys){ return sys === 'azhar' ? STAGES_AZHAR : STAGES; }
@@ -1982,10 +2000,20 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   }
 
   /* ---------------- pools ---------------- */
+  function madhhabOk(r){
+    if (!state.madhhab) return true;
+    if (!r.madhhab) return true;
+    return r.madhhab === state.madhhab;
+  }
+  function shabaOk(r){
+    if (!state.shaba) return true;
+    if (r.system === 'azhar') return !r.shaba || r.shaba === state.shaba;
+    return shabaOkFor(r, state.shaba);
+  }
   function kindPool(){
-    if (state.system === 'azhar') return [];
     return allRows().filter(function(r){
-      if (String(r.system) !== state.sys2) return false;
+      if (String(r.system) !== state.system) return false;
+      if (String(r.sys2) !== state.sys2) return false;
       if (state.kind && r.kind !== state.kind) return false;
       return true;
     });
@@ -1993,7 +2021,8 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   function gradePool(){
     return kindPool().filter(function(r){ return !state.grade || r.grade === state.grade; })
       .filter(function(r){ return !state.track || !r.track || r.track === state.track; })
-      .filter(shabaOk);
+      .filter(shabaOk)
+      .filter(madhhabOk);
   }
   function subjectPool(){
     return gradePool().filter(function(r){ return !state.subject || String(r.subject || '') === state.subject; });
@@ -2023,7 +2052,11 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   function buildGradeSelects(){
     var label = {};
     GRADES.concat(GRADES_AZHAR).forEach(function(x){ label[x[0]] = x[1]; });
-    var html = '<option value="">كل الصفوف</option>' + stagesFor(state.system).map(function(st){
+    var stages = stagesFor(state.system);
+    if (state.system === 'azhar' && state.stage){
+      stages = stages.filter(function(st){ return st[0] === state.stage; });
+    }
+    var html = '<option value="">كل الصفوف</option>' + stages.map(function(st){
       return '<optgroup label="' + esc(st[0]) + '">' + st[1].map(function(id){
         return '<option value="' + id + '">' + esc(label[id] || id) + '</option>';
       }).join('') + '</optgroup>';
@@ -2043,18 +2076,49 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     $('sys2Chips').innerHTML = SYS2.map(function(s){
       return '<button class="chip' + (state.sys2 === s[0] ? ' on' : '') + '" type="button" data-sys2="' + s[0] + '">' + esc(s[1]) + '</button>';
     }).join('');
+    var st = $('stageChips');
+    if (state.system === 'azhar'){
+      st.classList.remove('hidden');
+      st.innerHTML = STAGES_AZHAR.map(function(s){
+        return '<button class="chip' + (state.stage === s[0] ? ' on' : '') + '" type="button" data-stage="' + esc(s[0]) + '">' + esc(s[0]) + '</button>';
+      }).join('');
+    } else {
+      st.classList.add('hidden');
+      st.innerHTML = '';
+      state.stage = '';
+    }
     var sh = $('shabaChips');
     var isTrackStep = state.system === 'aam' && state.sys2 === 'bac' && state.grade === 'sec2';
     var showShaba = state.system === 'aam' && state.sys2 === 'old' && !!SHABA_GRADES[state.grade];
+    var azShaba = state.system === 'azhar' && (state.grade === 'az-sec2' || state.grade === 'az-sec3');
     if (!isTrackStep) state.track = '';
-    if (!showShaba) state.shaba = '';
-    sh.classList.toggle('hidden', !(showShaba || isTrackStep));
-    if (!showShaba && !isTrackStep){ sh.innerHTML = ''; return; }
+    if (!showShaba && !azShaba) state.shaba = '';
+    sh.classList.toggle('hidden', !(showShaba || isTrackStep || azShaba));
+    var mh = $('madhhabChips');
+    var hasFiqh = false;
+    if (state.system === 'azhar'){
+      hasFiqh = allRows().some(function(r){ return r.madhhab && (!state.grade || r.grade === state.grade); });
+    }
+    if (!hasFiqh) state.madhhab = '';
+    mh.classList.toggle('hidden', !hasFiqh);
+    if (hasFiqh){
+      mh.innerHTML = '<button class="chip' + (!state.madhhab ? ' on' : '') + '" type="button" data-madhhab="">كل المذاهب</button>'
+        + ['حنفي','شافعي','مالكي','حنبلي'].map(function(m){
+          return '<button class="chip' + (state.madhhab === m ? ' on' : '') + '" type="button" data-madhhab="' + m + '">' + m + '</button>';
+        }).join('');
+    } else { mh.innerHTML = ''; }
+    if (!showShaba && !isTrackStep && !azShaba){ sh.innerHTML = ''; return; }
     if (isTrackStep){
       sh.innerHTML = '<button class="chip' + (!state.track ? ' on' : '') + '" type="button" data-track="">المواد الأساسية</button>'
         + tracks().map(function(t){
           return '<button class="chip' + (state.track === t.id ? ' on' : '') + '" type="button" data-track="' + t.id + '">' + esc(t.label) + '</button>';
         }).join('');
+      return;
+    }
+    if (azShaba){
+      sh.innerHTML = ['علمي','أدبي'].map(function(s){
+        return '<button class="chip' + (state.shaba === s ? ' on' : '') + '" type="button" data-shaba="' + s + '">' + s + '</button>';
+      }).join('') + (state.shaba ? '<button class="chip" type="button" data-shaba="">كل الشعب</button>' : '');
       return;
     }
     var html = SHABA.map(function(s){
@@ -2071,9 +2135,11 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   function scopeLine(){
     var bits = [state.system === 'azhar' ? 'أزهر' : 'عام'];
     bits.push(SYS2_LABEL[state.sys2] || '');
+    if (state.stage) bits.push(state.stage);
     if (state.grade) bits.push(gradeLabel(state.grade));
     if (state.track) bits.push(trackLabel(state.track));
-    if (state.shaba) bits.push(SHABA_LABEL[state.shaba] || '');
+    if (state.shaba) bits.push(SHABA_LABEL[state.shaba] || state.shaba);
+    if (state.madhhab) bits.push('مذهب ' + state.madhhab);
     return bits.filter(Boolean).join(' · ');
   }
 
@@ -2082,30 +2148,28 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     $('subjectView').classList.remove('hidden');
     $('subjTitle').textContent = KIND_TITLE[state.kind] || 'الملفات';
     $('subjSub').textContent = (state.grade || state.system === 'azhar') ? scopeLine() : (KIND_SUB[state.kind] || '');
-    $('modelsNote').classList.toggle('hidden', state.kind !== 'guide');
+    $('modelsNote').classList.toggle('hidden', !(state.kind === 'guide' && state.system === 'aam'));
     buildGradeSelects();
     $('sGrade').value = state.grade || '';
     paintScope();
     var list = subjects();
     var box = $('subjects');
-    if (state.system === 'azhar'){
-      box.className = '';
-      box.innerHTML = '<div class="state"><b>محتوى الأزهر لسه بيتجمع</b>'
-        + 'الكتب والنماذج الأزهرية لسه مش معانا، وهننزّلها هنا أول ما تيجي. '
-        + 'ومش بنعرض هنا حاجة من منهج العام، عشان النظامين ما يتلخبطوش.'
-        + '</div>';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
     if (!list.length){
       box.className = '';
       var kindWord = state.kind === 'summary' ? 'ملخصات' : (state.kind === 'guide' ? 'نماذج وتقييمات' : 'امتحانات');
+      var azLine = '';
+      if (state.system === 'azhar'){
+        if (state.kind === 'exam') azLine = 'الأزهر مش ناشر امتحانات سابقة رسمياً من 2022 لحد 2026، فمفيش حاجة هنا ومش بنحط بدايل من مواقع تانية.';
+        else if (/az-primary/.test(state.grade)) azLine = 'الكتب المتاحة رسمياً في ابتدائي أزهر هي التجويد والخط العربي، وباقي المواد مش منشورة ككتب.';
+        else if (/az-sec/.test(state.grade)) azLine = 'كتب الرياضيات والعلوم والفرنساوي مش منشورة على بوابة الأزهر.';
+        else azLine = 'مفيش محتوى منشور للسنة دي في النظام ده، ومش بنعرض مكانه حاجة من نظام تاني.';
+      }
       box.innerHTML = '<div class="state"><b>مفيش ' + esc(kindWord) + ' — ' + esc(SYS2_LABEL[state.sys2]) + (state.grade ? ' · ' + esc(gradeLabel(state.grade)) : '') + '</b>'
-        + (state.sys2 === 'old'
+        + (state.system === 'azhar' ? azLine : (state.sys2 === 'old'
             ? 'النظام القديم مش منزّلين له حاجة هنا لسه. جرّب «جديد» أو غيّر السنة.'
             : (state.kind === 'exam'
                 ? 'الوزارة ما نشرتش امتحانات للنظام الجديد في السنة دي. اللي موجود هو الكتب والتقييمات.'
-                : 'أول ما ينزل محتوى هنا هتلاقيه، ومش بنعرض مكانه حاجة من النظام التاني.'))
+                : 'أول ما ينزل محتوى هنا هتلاقيه، ومش بنعرض مكانه حاجة من النظام التاني.')))
         + '</div>';
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -2202,10 +2266,10 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       m2.push('<li>' + esc(gradeShort(r.grade)) + '</li>');
       if (r.subject) m2.push('<li>' + esc(r.subject) + '</li>');
       if (r.part) m2.push('<li>' + esc(r.part) + '</li>');
-      var badge = r.kind === 'book' ? 'كتاب الوزارة' : 'تقييم من الوزارة';
+      var badge = r.system === 'azhar' ? (r.madhhab ? 'فقه ' + r.madhhab : 'نموذج أزهر') : (r.kind === 'book' ? 'كتاب الوزارة' : 'تقييم من الوزارة');
       var act = r.missing
         ? '<span class="btn open" style="opacity:.65;cursor:default">لسه مفيش ملف منشور</span>'
-        : '<a class="btn open" href="' + esc(r.external_url) + '" target="_blank" rel="noopener">افتح على موقع الوزارة</a>';
+        : '<a class="btn open" href="' + esc(r.external_url) + '" target="_blank" rel="noopener">' + (r.system === 'azhar' ? 'افتح الملف' : 'افتح على موقع الوزارة') + '</a>';
       return '<article class="card">'
         + '<div class="card-top"><span class="ficon k-' + esc(r.kind) + '" aria-hidden="true">' + DOC + '</span>'
         +   '<div style="min-width:0;flex:1"><span class="badge b-' + esc(r.kind) + '">' + esc(badge) + '</span>'
@@ -2694,8 +2758,28 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     state.grade = '';
     state.shaba = '';
     state.track = '';
+    state.stage = '';
+    state.madhhab = '';
     state.subject = '';
     state.term = '';
+    showSubjects();
+  });
+  $('stageChips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-stage]');
+    if (!b) return;
+    var st = b.getAttribute('data-stage');
+    state.stage = (state.stage === st) ? '' : st;
+    state.grade = '';
+    state.shaba = '';
+    state.madhhab = '';
+    state.subject = '';
+    showSubjects();
+  });
+  $('madhhabChips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-madhhab]');
+    if (!b) return;
+    state.madhhab = b.getAttribute('data-madhhab');
+    state.subject = '';
     showSubjects();
   });
   $('sys2Chips').addEventListener('click', function(e){
@@ -2803,12 +2887,18 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/feat/library/data/baccalaureate-2027.json'
     ]).then(function(j){ window.BC = j; }).catch(function(){ window.BC = null; });
   }
+  function loadAzhar(){
+    return fetchJson([
+      './data/azhar-2027.json',
+      'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/feat/library/data/azhar-2027.json'
+    ]).then(function(j){ window.AZ = j; }).catch(function(){ window.AZ = null; });
+  }
 
   showChoose();
   $('list').className = 'grid';
   $('list').innerHTML = Array(4).join('<div class="skel"></div>');
 
-  Promise.all([load(), loadTg(), loadCatalogue()]).then(function(res){
+  Promise.all([load(), loadTg(), loadCatalogue(), loadAzhar()]).then(function(res){
     state.rows = Array.isArray(res[0]) ? res[0] : [];
     state.tg = res[1] || {};
     paintCounts();
