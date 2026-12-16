@@ -750,6 +750,29 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       .concat(bcRows().map(function(r){ r.system = 'aam'; return r; }));
   }
   function gradesFor(sys){ return sys === 'azhar' ? GRADES_AZHAR : GRADES; }
+  /* Only offer year × system combinations that actually have files.
+     Keeps dead pages (e.g. "تالتة إعدادي · قديم") out of the year picker. */
+  function scopedGradeMap(){
+    var seen = {};
+    allRows().forEach(function(r){
+      if (r.kind !== state.kind) return;
+      if (String(r.system) !== state.system) return;
+      if (state.sys2 && String(r.sys2 || '') !== state.sys2) return;
+      if (!r.grade) return;
+      seen[r.grade] = 1;
+    });
+    return seen;
+  }
+  function sys2WithRows(){
+    var seen = {};
+    allRows().forEach(function(r){
+      if (r.kind !== state.kind) return;
+      if (String(r.system) !== state.system) return;
+      if (!r.grade) return;
+      seen[String(r.sys2 || '')] = 1;
+    });
+    return seen;
+  }
   function stagesFor(sys){ return sys === 'azhar' ? STAGES_AZHAR : STAGES; }
   function gradeShort(code){ return GRADE_SHORT[code] || gradeLabel(code); }
   function gradeDisplay(code){
@@ -990,11 +1013,13 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     });
   }
 
-  function gradeOptionsHtml(){
+  function gradeOptionsHtml(seen){
     var stages = stagesFor(state.system);
     if (state.stage) stages = stages.filter(function(st){ return st[0] === state.stage; });
     return stages.map(function(st){
-      return '<optgroup label="' + esc(st[0]) + '">' + st[1].map(function(id){
+      var ids = seen ? st[1].filter(function(id){ return seen[id]; }) : st[1];
+      if (!ids.length) return '';
+      return '<optgroup label="' + esc(st[0]) + '">' + ids.map(function(id){
         return '<option value="' + id + '">' + esc(gradeDisplay(id)) + '</option>';
       }).join('') + '</optgroup>';
     }).join('');
@@ -1004,17 +1029,23 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     if (!s) return;
     s.innerHTML = SYSTEMS.map(function(x){ return '<option value="' + x[0] + '">' + esc(x[1]) + '</option>'; }).join('');
     s.value = state.system;
+    var seen = scopedGradeMap();
+    var seenSys2 = sys2WithRows();
+    if (state.sys2 && !seenSys2[state.sys2]) state.sys2 = '';
+    if (state.grade && !seen[state.grade]) state.grade = '';
     var s2 = $('pSys2');
-    s2.innerHTML = '<option value="">جديد وقديم</option>' + SYS2.map(function(x){ return '<option value="' + x[0] + '">' + esc(x[1]) + '</option>'; }).join('');
+    s2.innerHTML = '<option value="">جديد وقديم</option>' + SYS2.filter(function(x){ return seenSys2[x[0]]; }).map(function(x){ return '<option value="' + x[0] + '">' + esc(x[1]) + '</option>'; }).join('');
     s2.value = state.sys2 || '';
     var st = $('pStage');
     if (st){
-      st.innerHTML = '<option value="">كل المراحل</option>' + stagesFor(state.system).map(function(x){ return '<option value="' + esc(x[0]) + '">' + esc(stageDisplay(x[0])) + '</option>'; }).join('');
+      st.innerHTML = '<option value="">كل المراحل</option>' + stagesFor(state.system).filter(function(x){
+        return x[1].some(function(id){ return seen[id]; });
+      }).map(function(x){ return '<option value="' + esc(x[0]) + '">' + esc(stageDisplay(x[0])) + '</option>'; }).join('');
       st.value = state.stage || '';
     }
     var g = $('pGrade');
     if (g){
-      g.innerHTML = '<option value="">كل الصفوف</option>' + gradeOptionsHtml();
+      g.innerHTML = '<option value="">كل الصفوف</option>' + gradeOptionsHtml(seen);
       g.value = state.grade || '';
     }
   }
