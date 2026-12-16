@@ -10,7 +10,7 @@
   "counts": {
    "stages": 4,
    "grades": 14,
-   "files": 405
+   "files": 437
   },
   "fields": {
    "kind": "textbook | model_exam | past_paper",
@@ -21,7 +21,7 @@
    "url": "رابط الملف المباشر",
    "verified": "نتيجة التحقق من الرابط"
   },
-  "updated_at": "2026-12-16T13:34:09Z",
+  "updated_at": "2026-12-16T13:37:01Z",
   "archive_additions": {
    "date": "2026-12-16",
    "added": {
@@ -30,6 +30,11 @@
    },
    "channel": false,
    "note": "أرشيف فقط: أوراق الثالث الثانوي غير الدمج + بوكليت أزهر 2026. مش بتنزل على القناة."
+  },
+  "models_2025_2026": {
+   "added": 32,
+   "channel": false,
+   "note": "نماذج العام 2025/2026 — للمكتبة بس، مش للقناة"
   }
  },
  "stages": [
@@ -4578,7 +4583,616 @@
        }
       }
      ],
-     "model_exams": [],
+     "model_exams": [
+      {
+       "kind": "model_exam",
+       "subject": "الرياضيات التطبيقية — النموذج 1",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الرياضيات التطبيقية — النموذج 1",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Applid_Math_AR_3Secondary_1.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 806044,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الرياضيات التطبيقية — النموذج 2",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الرياضيات التطبيقية — النموذج 2",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Applid_Math_AR_3Secondary_2.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 568318,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "اللغة العربية — النموذج 1",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — اللغة العربية — النموذج 1",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Arabic_3Secondary_1.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 326395,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "اللغة العربية — النموذج 2",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — اللغة العربية — النموذج 2",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Arabic_3Secondary_2.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 370641,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الأحياء (عربي) — النموذج 1",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الأحياء (عربي) — النموذج 1",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Biology_AR_3_Secondary_1.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1062579,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الأحياء (عربي) — النموذج 2",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الأحياء (عربي) — النموذج 2",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Biology_AR_3_Secondary_2.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1267420,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الأحياء (إنجليزي) — النموذج 1",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الأحياء (إنجليزي) — النموذج 1",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Biology_EN_3_Secondary_1.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1281034,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الأحياء (إنجليزي) — النموذج 2",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الأحياء (إنجليزي) — النموذج 2",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Biology_EN_3_Secondary_2.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1502574,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الكيمياء (عربي) — النموذج 1",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الكيمياء (عربي) — النموذج 1",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Chemistry_AR_3_Secondary_1.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1678287,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الكيمياء (عربي) — النموذج 2",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الكيمياء (عربي) — النموذج 2",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Chemistry_AR_3_Secondary_2.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1593224,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الكيمياء (إنجليزي) — النموذج 1",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الكيمياء (إنجليزي) — النموذج 1",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Chemistry_EN_3_Secondary_1.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1261871,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الكيمياء (إنجليزي) — النموذج 2",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الكيمياء (إنجليزي) — النموذج 2",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Chemistry_EN_3_Secondary_2.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1218694,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "اللغة الألمانية — النموذج 1",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — اللغة الألمانية — النموذج 1",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Deutschl_anguage_3_Secondary_1.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 628289,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "اللغة الألمانية — النموذج 2",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — اللغة الألمانية — النموذج 2",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Deutschl_anguage_3_Secondary_2.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 601079,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "اللغة الإنجليزية — النموذج 1",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — اللغة الإنجليزية — النموذج 1",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/English_language1_3_Secondary_1.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 332563,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "اللغة الإنجليزية — النموذج 2",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — اللغة الإنجليزية — النموذج 2",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/English_language1_3_Secondary_2.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 331887,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "اللغة الفرنسية — النموذج 1",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — اللغة الفرنسية — النموذج 1",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/French_1_3_Secondar_1.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 491823,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "اللغة الفرنسية — النموذج 2",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — اللغة الفرنسية — النموذج 2",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/French_1_3_Secondar_2.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 493574,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الجغرافيا — النموذج 1",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الجغرافيا — النموذج 1",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Geography_3_Secondary_1.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 607668,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الجغرافيا — النموذج 2",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الجغرافيا — النموذج 2",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Geography_3_Secondary_2.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1399464,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "التاريخ — النموذج 1",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — التاريخ — النموذج 1",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/History_3_Secondary_1.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 240113,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "التاريخ — النموذج 2",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — التاريخ — النموذج 2",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/History_3_Secondary_2.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 240659,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الفيزياء (عربي) — النموذج 1",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الفيزياء (عربي) — النموذج 1",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_1.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1493969,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الفيزياء (عربي) — النموذج 2",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الفيزياء (عربي) — النموذج 2",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_AR_3_Secondary_2.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1567091,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الفيزياء (إنجليزي) — النموذج 1",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الفيزياء (إنجليزي) — النموذج 1",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_EN_3_Secondary_1.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1128235,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الفيزياء (إنجليزي) — النموذج 2",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الفيزياء (إنجليزي) — النموذج 2",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Physics_EN_3_Secondary_2.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 924052,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الرياضيات البحتة — النموذج 1",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الرياضيات البحتة — النموذج 1",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Pure_Math_AR_3_Secondary_1.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 841557,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الرياضيات البحتة — النموذج 2",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الرياضيات البحتة — النموذج 2",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Pure_Math_AR_3_Secondary_2.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 976830,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الإحصاء (عربي) — النموذج 1",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الإحصاء (عربي) — النموذج 1",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Statistics_AR__3_Secondary_1.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 914322,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الإحصاء (عربي) — النموذج 2",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الإحصاء (عربي) — النموذج 2",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Statistics_AR__3_Secondary_2.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 927975,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الإحصاء (إنجليزي) — النموذج 1",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الإحصاء (إنجليزي) — النموذج 1",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Statistics_EN__3_Secondary_1.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 604396,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الإحصاء (إنجليزي) — النموذج 2",
+       "term": "غير محدد",
+       "year": "2025/2026",
+       "title": "نموذج استرشادي 2025/2026 — الإحصاء (إنجليزي) — النموذج 2",
+       "format": "PDF",
+       "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/Statistics_EN__3_Secondary_2.pdf",
+       "source": "وزارة التربية والتعليم - النماذج الاسترشادية للثانوية العامة",
+       "source_page": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/Guidance_models_2025_2026/",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 459470,
+        "note": "اتحقق من الرابط مباشرة، والعام الدراسي مكتوب جوه الملف نفسه"
+       },
+       "channel": false
+      }
+     ],
      "past_papers": [
       {
        "kind": "past_paper",
