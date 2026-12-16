@@ -45,6 +45,7 @@ body{
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:18px 18px 60px}
+.hidden{display:none!important}
 
 /* header */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 18px}
@@ -79,7 +80,15 @@ select:focus,.search:focus{outline:none;border-color:var(--brand);box-shadow:0 0
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:15px;box-shadow:var(--sh-1);display:flex;flex-direction:column;gap:9px;min-width:0}
 .card-top{display:flex;align-items:flex-start;gap:10px}
-.ficon{width:40px;height:40px;flex:0 0 40px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:var(--brand-soft)}
+.ficon{width:40px;height:40px;flex:0 0 40px;border-radius:11px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+.ficon.k-book{background:#EAF1FF;color:#2F5BB7}
+.ficon.k-guide{background:#E7F7F1;color:#0E7D5E}
+.ficon.k-exam{background:#FDF3E3;color:#9A6A12}
+.ficon.k-summary{background:#F3EAFE;color:#6B3FA8}
+body.dark .ficon.k-book{background:#1B2647;color:#A9C2FF}
+body.dark .ficon.k-guide{background:#12291F;color:#7FD9BC}
+body.dark .ficon.k-exam{background:#2A2417;color:#E9C078}
+body.dark .ficon.k-summary{background:#251C38;color:#C7A6F5}
 .badge{border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:800;white-space:nowrap}
 .b-book{background:#EAF1FF;color:#2F5BB7}
 .b-guide{background:#E7F7F1;color:#0E7D5E}
@@ -116,6 +125,79 @@ body.dark .b-summary{background:#251C38;color:#C7A6F5}
   .filters{padding:11px;top:6px}
   .count{margin-inline-start:0;width:100%}
 }
+/* --- chooser --- */
+.tg-card{width:100%;display:flex;align-items:center;gap:14px;text-align:right;background:linear-gradient(135deg,#2C7BE5,#1D9BF0 55%,#2AA9E0);color:#fff;border-radius:var(--r-lg);padding:18px 18px;box-shadow:0 14px 30px -14px rgba(29,155,240,.6);margin-bottom:22px;cursor:pointer;transition:transform .14s ease}
+.tg-card:hover{transform:translateY(-1px)}
+.tg-icon{width:48px;height:48px;flex:0 0 48px;border-radius:15px;background:#ffffff26;border:1px solid #ffffff33;display:grid;place-items:center}
+.tg-copy{min-width:0;flex:1;display:block}
+.tg-copy b{display:block;font-size:16.5px;font-weight:800;line-height:1.45}
+.tg-copy small{display:block;font-size:12.5px;color:#e6f4ff;margin-top:3px}
+.tg-go{display:flex;align-items:center;gap:5px;background:#ffffff26;border:1px solid #ffffff33;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:800;white-space:nowrap}
+.pick-title{margin:0 0 4px;font-size:19px;font-weight:800;color:var(--ink)}
+.pick-sub{margin:0 0 14px;font-size:12.5px;color:var(--muted)}
+.types{display:grid;gap:11px}
+.type-tile{display:flex;align-items:center;gap:13px;width:100%;text-align:right;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:15px;box-shadow:var(--sh-1);cursor:pointer;transition:border-color .14s ease,transform .14s ease}
+.type-tile:hover{border-color:var(--brand);transform:translateY(-1px)}
+.t-ic{width:44px;height:44px;flex:0 0 44px;border-radius:13px;display:grid;place-items:center}
+.t-ic.k-summary{background:#F3EAFE;color:#6B3FA8}
+.t-ic.k-exam{background:#FDF3E3;color:#9A6A12}
+.t-ic.k-guide{background:#E7F7F1;color:#0E7D5E}
+body.dark .t-ic.k-summary{background:#251C38;color:#C7A6F5}
+body.dark .t-ic.k-exam{background:#2A2417;color:#E9C078}
+body.dark .t-ic.k-guide{background:#12291F;color:#7FD9BC}
+.t-copy{min-width:0;flex:1;display:block}
+.t-copy b{display:block;font-size:15px;font-weight:800}
+.t-copy small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.t-count{font-size:12px;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:5px 11px;white-space:nowrap}
+
+/* --- list head --- */
+.list-head{margin-bottom:12px}
+.list-head h1{font-size:20px;font-weight:800;margin:8px 0 2px;color:var(--ink)}
+.list-head p{margin:0;font-size:12.5px;color:var(--muted)}
+.back-chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12px;font-weight:800;color:var(--brand);cursor:pointer}
+
+/* --- books sheet --- */
+.sheet-backdrop{position:fixed;inset:0;background:#0d102a99;backdrop-filter:blur(2px);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:0}
+.sheet-backdrop.open{display:flex}
+.sheet{background:var(--surface);width:100%;max-width:640px;max-height:88vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;box-shadow:0 -18px 50px #0d102a33;overflow:hidden}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+.sheet-head h2{margin:0;font-size:16.5px;font-weight:800}
+.sheet-head p{margin:4px 0 0;font-size:11.5px;color:var(--muted)}
+.sheet-close{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;width:34px;height:34px;flex:0 0 34px;font-size:15px;color:var(--muted);cursor:pointer}
+.sheet-search{padding:10px 16px}
+.sheet-search input{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:11px 13px;font:inherit;font-size:13px;color:inherit}
+.sheet-body{overflow:auto;padding:0 16px 12px;flex:1}
+.sheet-foot{padding:11px 16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);background:var(--surface-2)}
+.g-head{font-size:13px;font-weight:800;color:var(--brand);margin:14px 0 6px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+.s-head{font-size:11.5px;font-weight:800;color:var(--muted);margin:9px 0 4px}
+.book-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.book-row:last-child{border-bottom:0}
+.book-row b{display:block;font-size:13px;font-weight:700;line-height:1.5;min-width:0}
+.book-meta{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.book-main{min-width:0;flex:1}
+.st{font-size:9.5px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.st.on{background:#E7F7F1;color:#0E7D5E}
+.st.off{background:#F2F1F7;color:#7A7F9C}
+body.dark .st.on{background:#12291F;color:#7FD9BC}
+body.dark .st.off{background:#242942;color:#A6ABC9}
+.confirm-btn{background:var(--brand);color:#fff;border:0;border-radius:9px;padding:8px 13px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.confirm-btn.alt{background:var(--brand-soft);color:var(--brand)}
+.empty-books{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 6px}
+
+@media(min-width:760px){
+  .sheet-backdrop{align-items:center;padding:24px}
+  .sheet{border-radius:20px;max-height:80vh}
+  .types{grid-template-columns:repeat(3,1fr)}
+  .type-tile{flex-direction:column;align-items:flex-start;gap:10px}
+  .t-copy b{font-size:15.5px}
+  .t-count{margin-top:2px}
+}
+@media(max-width:560px){
+  .tg-card{padding:15px;gap:11px}
+  .tg-copy b{font-size:15px}
+  .tg-go span{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -123,36 +205,88 @@ body.dark .b-summary{background:#251C38;color:#C7A6F5}
 
   <header class="top">
     <a class="brand" href="./index.html" aria-label="جدولي بلس">
-      <span class="mark" aria-hidden="true">📚</span>
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 0 1 6 3.5h5.5v17H6a2 2 0 0 1-2-2Z"/><path d="M20 5.5a2 2 0 0 0-2-2h-5.5v17H18a2 2 0 0 0 2-2Z"/></svg></span>
       <span><b>المكتبة</b><small>جدولي بلس</small></span>
     </a>
     <a class="back" href="./index.html">رجوع للموقع</a>
   </header>
 
-  <section class="hero">
-    <h1>ملفات المنهج كلها في مكان واحد</h1>
-    <p>النماذج الاسترشادية اللي بتنزل من الإدارة، امتحانات السنين اللي فاتت، كتب الوزارة، والملخصات. تفتحها أو تنزّلها على طول من غير حساب.</p>
-    <div class="tags"><span>نموذج استرشادي</span><span>امتحان سنة سابقة</span><span>كتاب</span><span>ملخص</span></div>
+  <!-- 1) the type chooser -->
+  <section id="chooseView">
+    <button class="tg-card" type="button" id="openBooks">
+      <span class="tg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4.5 3 11.2l5.4 2.1L21 4.5Z"/><path d="M8.4 13.3v4.6c0 1.4 3.2 1.4 3.2 0v-3.1"/></svg></span>
+      <span class="tg-copy">
+        <b>لو عايز كتب PDF اضغط هنا</b>
+        <small>موجودة كلها على تيليجرام</small>
+      </span>
+      <span class="tg-go">افتح <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></span>
+    </button>
+
+    <h2 class="pick-title">اختار نوع الملف</h2>
+    <p class="pick-sub">كل نوع لوحده، عشان توصل للي محتاجه بسرعة.</p>
+
+    <div class="types" id="typeTiles">
+      <button class="type-tile" type="button" data-kind="summary">
+        <span class="t-ic k-summary" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7L18 8v12.5H6.5Z"/><path d="M13 3.5V8h5"/><path d="M9.5 12.5h5M9.5 16h3.5"/></svg></span>
+        <span class="t-copy"><b>ملخصات</b><small>ملخصات المواد والمراجعات</small></span>
+        <span class="t-count" data-count="summary">—</span>
+      </button>
+      <button class="type-tile" type="button" data-kind="exam">
+        <span class="t-ic k-exam" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7L18 8v12.5H6.5Z"/><path d="M13 3.5V8h5"/><path d="M9.5 12.5h5M9.5 16h3.5"/></svg></span>
+        <span class="t-copy"><b>امتحانات</b><small>امتحانات السنين اللي فاتت</small></span>
+        <span class="t-count" data-count="exam">—</span>
+      </button>
+      <button class="type-tile" type="button" data-kind="guide">
+        <span class="t-ic k-guide" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7L18 8v12.5H6.5Z"/><path d="M13 3.5V8h5"/><path d="M9.5 12.5h5M9.5 16h3.5"/></svg></span>
+        <span class="t-copy"><b>نماذج استرشادية</b><small>النماذج اللي بتنزل من الإدارة</small></span>
+        <span class="t-count" data-count="guide">—</span>
+      </button>
+    </div>
   </section>
 
-  <section class="filters" aria-label="تصفية المكتبة">
-    <div class="frow">
-      <select id="fGrade" aria-label="الصف"></select>
-      <select id="fSubject" aria-label="المادة"></select>
-      <input id="fSearch" class="search" type="search" placeholder="ابحث باسم الملف..." aria-label="بحث">
+  <!-- 2) the list of the chosen type -->
+  <section id="listView" class="hidden">
+    <div class="list-head">
+      <button class="back-chip" type="button" id="backToChoose">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>
+        رجوع
+      </button>
+      <h1 id="listTitle">—</h1>
+      <p id="listSub">—</p>
     </div>
-    <div class="frow">
-      <div class="chips" id="fKinds" role="group" aria-label="نوع الملف"></div>
-      <span class="count" id="fCount"></span>
-    </div>
-  </section>
 
-  <div id="list" class="grid" aria-live="polite"></div>
+    <section class="filters" aria-label="تصفية">
+      <div class="frow">
+        <select id="fGrade" aria-label="الصف"></select>
+        <select id="fSubject" aria-label="المادة"></select>
+        <input id="fSearch" class="search" type="search" placeholder="ابحث باسم الملف..." aria-label="بحث">
+      </div>
+      <div class="frow"><span class="count" id="fCount"></span></div>
+    </section>
+
+    <div id="list" class="grid" aria-live="polite"></div>
+  </section>
 
   <p class="foot">
     الملفات دي بتتحدّث كل ما تنزل حاجة جديدة من الإدارة أو من المدرسين.<br>
     <a href="./index.html">افتح جدولي بلس</a> عشان تنظّم مذاكرتك وتشوف جدولك.
   </p>
+</div>
+
+<!-- 3) the books popup -->
+<div class="sheet-backdrop" id="booksSheet" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <header class="sheet-head">
+      <div>
+        <h2 id="sheetTitle">كتب PDF على تيليجرام</h2>
+        <p id="sheetSub">كل كتب الوزارة، مرتبة بالصف والمادة.</p>
+      </div>
+      <button class="sheet-close" type="button" id="closeBooks" aria-label="إغلاق">✕</button>
+    </header>
+    <div class="sheet-search"><input id="bookSearch" type="search" placeholder="ابحث باسم الكتاب أو المادة..." aria-label="بحث في الكتب"></div>
+    <div class="sheet-body" id="booksList"></div>
+    <footer class="sheet-foot" id="sheetFoot">اختار الكتاب واضغط «تأكيد».</footer>
+  </div>
 </div>
 
 <script>
@@ -162,6 +296,13 @@ body.dark .b-summary{background:#251C38;color:#C7A6F5}
   var SB = 'https://yepvyqctkdgwovjsiely.supabase.co';
   var KEY = 'sb_publishable_pzpqGxg4IvftFdb4YvQwDw_8nwqftE4';
   var GRADE_KEY = 'jadwaly_library_grade';
+  var TG_CHAT = 'jadwalyplus';
+  /* the posting workflow writes data/telegram-posted.json; main first, the
+     posting branch until it is merged */
+  var TG_RECORD = [
+    'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/main/data/telegram-posted.json',
+    'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/feat-telegram-ministry-posts/data/telegram-posted.json'
+  ];
 
   var GRADES = [
     ['primary1','الأول الابتدائي'],['primary2','الثاني الابتدائي'],['primary3','الثالث الابتدائي'],
@@ -175,16 +316,15 @@ body.dark .b-summary{background:#251C38;color:#C7A6F5}
     ['إعدادي', ['prep1','prep2','prep3','prep_all']],
     ['ثانوي', ['sec1','sec2','sec3']]
   ];
-  var KINDS = [
-    ['guide','نماذج استرشادية'],
-    ['exam','امتحانات سنين سابقة'],
-    ['book','كتب'],
-    ['summary','ملخصات']
-  ];
+  var KIND_TITLE = {summary:'ملخصات', exam:'امتحانات', guide:'نماذج استرشادية', book:'كتب'};
+  var KIND_SUB = {
+    summary:'ملخصات المواد والمراجعات',
+    exam:'امتحانات السنين اللي فاتت',
+    guide:'النماذج الاسترشادية اللي بتنزل من الإدارة'
+  };
   var KIND_LABEL = {guide:'نموذج استرشادي', exam:'امتحان سنة سابقة', book:'كتاب', summary:'ملخص'};
-  var KIND_ICON  = {guide:'📝', exam:'🗂️', book:'📕', summary:'📄'};
 
-  var state = { rows: [], grade: '', subject: '', kind: '', q: '' };
+  var state = { rows: [], kind: '', grade: '', subject: '', q: '', tg: {}, booksQ: '' };
 
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
@@ -194,8 +334,6 @@ body.dark .b-summary{background:#251C38;color:#C7A6F5}
     try{ if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){}
     return null;
   }
-
-  /* theme follows the app's choice on this device */
   try{ if (ls('jadwaly_theme') === 'dark') document.body.classList.add('dark'); }catch(e){}
 
   function gradeLabel(code){
@@ -216,22 +354,80 @@ body.dark .b-summary{background:#251C38;color:#C7A6F5}
     return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
   }
   function termLabel(t){ return t === 'first' ? 'الترم الأول' : (t === 'second' ? 'الترم الثاني' : ''); }
-  function fileUrl(path){ return SB + '/storage/v1/object/public/library/' + path.split('/').map(encodeURIComponent).join('/'); }
+  function fileUrl(path){ return SB + '/storage/v1/object/public/library/' + String(path).split('/').map(encodeURIComponent).join('/'); }
+  function hostOf(u){
+    try{
+      var h = new URL(u).hostname.replace(/^www\./, '');
+      if (/(^|\.)moe\.gov\.eg$/.test(h) || h.indexOf('elearnningcontent') === 0) return 'موقع الوزارة';
+      if (/(^|\.)t\.me$/.test(h)) return 'تيليجرام';
+      return h;
+    }catch(e){ return ''; }
+  }
 
-  /* ---------- data ---------- */
+  /* ---------------- data ---------------- */
   function load(){
     var url = SB + '/rest/v1/library_files?select=id,title,grade,subject,kind,term,exam_year,source,storage_path,external_url,size_bytes,created_at&order=created_at.desc';
     return fetch(url, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
-      .then(function(r){
-        if (!r.ok) throw new Error('HTTP ' + r.status);
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+  function loadTg(){
+    var i = 0;
+    function next(){
+      if (i >= TG_RECORD.length) return Promise.resolve({});
+      var u = TG_RECORD[i++] + '?t=' + Date.now();
+      return fetch(u, { cache: 'no-store' }).then(function(r){
+        if (!r.ok) throw new Error('x');
         return r.json();
-      });
+      }).then(function(j){
+        if (j && j.posted && Object.keys(j.posted).length) return j.posted;
+        return next();
+      }).catch(function(){ return next(); });
+    }
+    return next();
+  }
+  function tgIdFor(row){
+    if (!row || !row.external_url) return null;
+    var hit = state.tg[row.external_url];
+    if (hit && hit.message_id) return String(hit.message_id);
+    return null;
   }
 
-  /* ---------- filters ---------- */
-  function buildFilters(){
+  /* ---------------- chooser ---------------- */
+  function paintCounts(){
+    var counts = {summary:0, exam:0, guide:0};
+    state.rows.forEach(function(r){ if (counts[r.kind] !== undefined) counts[r.kind]++; });
+    [].forEach.call(document.querySelectorAll('[data-count]'), function(el){
+      var k = el.getAttribute('data-count');
+      el.textContent = counts[k] ? (counts[k] + ' ملف') : 'لسه فاضي';
+      if (!counts[k]) el.style.opacity = '.65';
+    });
+  }
+
+  function showChoose(){
+    $('chooseView').classList.remove('hidden');
+    $('listView').classList.add('hidden');
+    state.kind = '';
+  }
+
+  function openList(kind){
+    state.kind = kind;
+    state.grade = ls(GRADE_KEY) || '';
+    state.subject = '';
+    state.q = '';
+    $('chooseView').classList.add('hidden');
+    $('listView').classList.remove('hidden');
+    $('listTitle').textContent = KIND_TITLE[kind] || 'الملفات';
+    $('listSub').textContent = KIND_SUB[kind] || '';
+    $('fGrade').value = state.grade;
+    $('fSearch').value = '';
+    renderSubjects();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------------- filters ---------------- */
+  function buildGradeSelect(){
     var g = $('fGrade');
-    var remembered = ls(GRADE_KEY) || '';
     var label = {};
     GRADES.forEach(function(x){ label[x[0]] = x[1]; });
     g.innerHTML = '<option value="">كل الصفوف</option>' + STAGES.map(function(st){
@@ -239,37 +435,28 @@ body.dark .b-summary{background:#251C38;color:#C7A6F5}
         return '<option value="' + id + '">' + esc(label[id] || id) + '</option>';
       }).join('') + '</optgroup>';
     }).join('');
-    state.grade = remembered;
-    g.value = remembered;
     g.addEventListener('change', function(){
       state.grade = g.value;
-      if (g.value) ls(GRADE_KEY, g.value); else ls(GRADE_KEY, '');
+      ls(GRADE_KEY, g.value);
       state.subject = '';
       renderSubjects();
       render();
     });
-
-    var k = $('fKinds');
-    k.innerHTML = '<button type="button" class="chip on" data-kind="">الكل</button>' + KINDS.map(function(x){
-      return '<button type="button" class="chip" data-kind="' + x[0] + '">' + esc(x[1]) + '</button>';
-    }).join('');
-    k.addEventListener('click', function(e){
-      var b = e.target.closest('[data-kind]');
-      if (!b) return;
-      state.kind = b.getAttribute('data-kind');
-      [].forEach.call(k.querySelectorAll('.chip'), function(c){ c.classList.toggle('on', c === b); });
-      render();
-    });
-
     $('fSubject').addEventListener('change', function(){ state.subject = this.value; render(); });
     $('fSearch').addEventListener('input', function(){ state.q = this.value.trim(); render(); });
   }
 
+  function pool(){
+    return state.rows.filter(function(r){
+      if (state.kind && r.kind !== state.kind) return false;
+      if (state.grade && r.grade !== state.grade) return false;
+      return true;
+    });
+  }
   function renderSubjects(){
     var sel = $('fSubject');
-    var pool = state.rows.filter(function(r){ return !state.grade || r.grade === state.grade; });
     var seen = {}, list = [];
-    pool.forEach(function(r){
+    pool().forEach(function(r){
       var s = String(r.subject || '').trim();
       if (!s || seen[s]) return;
       seen[s] = 1; list.push(s);
@@ -281,11 +468,11 @@ body.dark .b-summary{background:#251C38;color:#C7A6F5}
     sel.value = state.subject || '';
   }
 
-  /* ---------- list ---------- */
+  /* ---------------- cards ---------------- */
+  var DOC = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7L18 8v12.5H6.5Z"/><path d="M13 3.5V8h5"/><path d="M9.5 12.5h5M9.5 16h3.5"/></svg>';
+
   function matches(r){
-    if (state.grade && r.grade !== state.grade) return false;
     if (state.subject && String(r.subject) !== state.subject) return false;
-    if (state.kind && r.kind !== state.kind) return false;
     if (state.q){
       var q = state.q.toLowerCase();
       var hay = (r.title + ' ' + r.subject + ' ' + (r.exam_year || '')).toLowerCase();
@@ -294,54 +481,36 @@ body.dark .b-summary{background:#251C38;color:#C7A6F5}
     return true;
   }
 
-  function hostOf(u){
-    try{ return new URL(u).hostname.replace(/^www\./, ''); }catch(e){ return ''; }
-  }
-
   function card(r){
     var isLink = r.source === 'link';
     var url = isLink ? r.external_url : fileUrl(r.storage_path);
-    var meta = [];
-    meta.push('<li>' + esc(r.subject) + '</li>');
+    var meta = ['<li>' + esc(gradeLabel(r.grade)) + '</li>', '<li>' + esc(r.subject) + '</li>'];
     if (r.term) meta.push('<li>' + esc(termLabel(r.term)) + '</li>');
     if (r.exam_year) meta.push('<li>سنة ' + esc(r.exam_year) + '</li>');
-    if (isLink){
-      var h = hostOf(r.external_url);
-      meta.push('<li>على ' + esc(h || 'النت') + '</li>');
-    } else {
-      var size = fmtSize(r.size_bytes);
-      if (size) meta.push('<li>' + size + '</li>');
-    }
+    if (isLink) meta.push('<li>على ' + esc(hostOf(r.external_url) || 'النت') + '</li>');
+    else { var size = fmtSize(r.size_bytes); if (size) meta.push('<li>' + size + '</li>'); }
     var d = fmtDate(r.created_at);
     if (d) meta.push('<li>' + d + '</li>');
     return '<article class="card">'
-      + '<div class="card-top">'
-      +   '<span class="ficon" aria-hidden="true">' + (KIND_ICON[r.kind] || '📄') + '</span>'
-      +   '<div style="min-width:0;flex:1">'
-      +     '<span class="badge b-' + esc(r.kind) + '">' + esc(KIND_LABEL[r.kind] || r.kind) + '</span>'
-      +     '<h3>' + esc(r.title) + '</h3>'
-      +   '</div>'
-      + '</div>'
+      + '<div class="card-top"><span class="ficon k-' + esc(r.kind) + '" aria-hidden="true">' + DOC + '</span>'
+      +   '<div style="min-width:0;flex:1"><span class="badge b-' + esc(r.kind) + '">' + esc(KIND_LABEL[r.kind] || r.kind) + '</span>'
+      +   '<h3>' + esc(r.title) + '</h3></div></div>'
       + '<ul class="meta">' + meta.join('') + '</ul>'
-      + '<div class="actions">'
-      +   '<a class="btn open" href="' + esc(url) + '" target="_blank" rel="noopener">' + (isLink ? 'افتح الرابط' : 'افتح') + '</a>'
-      +   (isLink ? '' : '<a class="btn dl" href="' + esc(url) + '" download>نزّل</a>')
-      + '</div>'
-      + '</article>';
+      + '<div class="actions"><a class="btn open" href="' + esc(url) + '" target="_blank" rel="noopener">' + (isLink ? 'افتح الرابط' : 'افتح') + '</a>'
+      + (isLink ? '' : '<a class="btn dl" href="' + esc(url) + '" download>نزّل</a>')
+      + '</div></article>';
   }
 
   function render(){
     var list = $('list');
-    var rows = state.rows.filter(matches);
+    var rows = pool().filter(matches);
     $('fCount').textContent = rows.length ? (rows.length + ' ملف') : '';
     if (!rows.length){
-      var anyForGrade = state.rows.some(function(r){ return !state.grade || r.grade === state.grade; });
       list.className = '';
-      list.innerHTML = '<div class="state"><b>' + (state.rows.length ? 'مفيش ملفات مطابقة للاختيار ده' : 'المكتبة لسه فاضية') + '</b>'
-        + (state.rows.length
-            ? 'جرّب تغيّر الصف أو المادة أو نوع الملف.'
-            : 'أول ما ننزّل النماذج والامتحانات والكتب هتلاقيها هنا على طول.')
-        + (state.rows.length && !anyForGrade && state.grade ? '<br>لسه مفيش ملفات للصف ده؛ اختار «كل الصفوف» تشوف المتاح.' : '')
+      list.innerHTML = '<div class="state"><b>مفيش ملفات هنا لسه</b>'
+        + (state.kind === 'summary'
+            ? 'ملخصات رسمية لسه مفيش. أول ما نضيفها هتلاقيها هنا.'
+            : 'جرّب تغيّر الصف أو المادة، أو ارجع واختار نوع تاني.')
         + '</div>';
       return;
     }
@@ -349,33 +518,115 @@ body.dark .b-summary{background:#251C38;color:#C7A6F5}
     list.innerHTML = rows.map(card).join('');
   }
 
-  function loading(){
-    var list = $('list');
-    list.className = 'grid';
-    list.innerHTML = Array(6).join('<div class="skel"></div>');
+  /* ---------------- books sheet ---------------- */
+  function books(){
+    return state.rows.filter(function(r){ return r.kind === 'book'; });
   }
 
-  function failed(msg){
-    var list = $('list');
-    list.className = '';
-    list.innerHTML = '<div class="state"><b>مش قادرين نحمّل المكتبة دلوقتي</b>'
-      + 'اتأكد إن النت شغال وجرّب تحدّث الصفحة. لو المشكلة فضلت، كلّمنا من صفحة الموقع.<br>'
-      + '<button type="button" class="btn open" style="max-width:180px;margin:14px auto 0" onclick="location.reload()">جرّب تاني</button>'
-      + '<div style="margin-top:10px;font-size:11px;opacity:.7">' + esc(msg || '') + '</div></div>';
+  function bookRow(b){
+    var id = tgIdFor(b);
+    var st = id ? '<span class="st on">متاح على تيليجرام</span>' : '<span class="st off">لسه ما اتنشرش</span>';
+    return '<div class="book-row" data-id="' + esc(b.id) + '">'
+      + '<div class="book-main"><b>' + esc(b.title) + '</b>'
+      + '<span class="book-meta">' + esc(gradeLabel(b.grade)) + (b.term ? ' · ' + esc(termLabel(b.term)) : '') + '</span></div>'
+      + st
+      + '<button class="confirm-btn' + (id ? '' : ' alt') + '" type="button" data-confirm="' + esc(b.id) + '">تأكيد</button>'
+      + '</div>';
   }
 
-  /* ---------- boot ---------- */
-  buildFilters();
-  loading();
-  load().then(function(rows){
-    state.rows = Array.isArray(rows) ? rows : [];
-    renderSubjects();
-    render();
-  }).catch(function(e){
-    failed(e && e.message ? e.message : '');
+  function paintBooks(){
+    var box = $('booksList');
+    var q = state.booksQ.toLowerCase();
+    var rows = books().filter(function(b){
+      if (!q) return true;
+      return (b.title + ' ' + b.subject + ' ' + gradeLabel(b.grade)).toLowerCase().indexOf(q) !== -1;
+    });
+    if (!rows.length){
+      box.innerHTML = '<div class="empty-books">مفيش كتاب بالاسم ده. جرّب كلمة تانية.</div>';
+      return;
+    }
+    var byGrade = {}, order = [];
+    rows.forEach(function(b){
+      if (!byGrade[b.grade]) { byGrade[b.grade] = {}; order.push(b.grade); }
+      var s = b.subject || 'عام';
+      if (!byGrade[b.grade][s]) byGrade[b.grade][s] = [];
+      byGrade[b.grade][s].push(b);
+    });
+    var html = '';
+    GRADES.forEach(function(g){
+      var gid = g[0];
+      if (!byGrade[gid]) return;
+      html += '<div class="g-head">' + esc(g[1]) + '</div>';
+      Object.keys(byGrade[gid]).sort(function(a,b){ return a.localeCompare(b,'ar'); }).forEach(function(sub){
+        html += '<div class="s-head">' + esc(sub) + '</div>';
+        html += byGrade[gid][sub].map(bookRow).join('');
+      });
+    });
+    box.innerHTML = html;
+  }
+
+  function openSheet(){
+    $('booksSheet').classList.add('open');
+    $('booksSheet').setAttribute('aria-hidden', 'false');
+    state.booksQ = '';
+    $('bookSearch').value = '';
+    paintBooks();
+    var n = books().length, posted = books().filter(tgIdFor).length;
+    $('sheetSub').textContent = n + ' كتاب مرتبين بالصف والمادة.';
+    $('sheetFoot').textContent = posted
+      ? (posted + ' كتاب متاح على تيليجرام، والباقي بيفتح من موقع الوزارة.')
+      : 'الكتب لسه ما اتنشرتش على تيليجرام، فكل «تأكيد» بيفتح الكتاب من موقع الوزارة.';
+  }
+  function closeSheet(){
+    $('booksSheet').classList.remove('open');
+    $('booksSheet').setAttribute('aria-hidden', 'true');
+  }
+
+  function confirmBook(id){
+    var b = null;
+    for (var i=0;i<state.rows.length;i++) if (state.rows[i].id === id) { b = state.rows[i]; break; }
+    if (!b) return;
+    var mid = tgIdFor(b);
+    if (mid){
+      var deep = 'https://t.me/' + TG_CHAT + '/' + mid;
+      window.open(deep, '_blank', 'noopener');
+      $('sheetFoot').textContent = 'فاتحين «' + b.title + '» على تيليجرام.';
+    } else {
+      window.open(b.external_url, '_blank', 'noopener');
+      $('sheetFoot').textContent = '«' + b.title + '» لسه ما اتنشرش على تيليجرام، فتحناه من موقع الوزارة.';
+    }
+  }
+
+  /* ---------------- boot ---------------- */
+  buildGradeSelect();
+  $('openBooks').addEventListener('click', openSheet);
+  $('closeBooks').addEventListener('click', closeSheet);
+  $('booksSheet').addEventListener('click', function(e){ if (e.target === $('booksSheet')) closeSheet(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeSheet(); });
+  $('bookSearch').addEventListener('input', function(){ state.booksQ = this.value.trim(); paintBooks(); });
+  $('booksList').addEventListener('click', function(e){
+    var b = e.target.closest('[data-confirm]');
+    if (b) confirmBook(b.getAttribute('data-confirm'));
+  });
+  $('backToChoose').addEventListener('click', showChoose);
+  [].forEach.call(document.querySelectorAll('#typeTiles .type-tile'), function(t){
+    t.addEventListener('click', function(){ openList(t.getAttribute('data-kind')); });
   });
 
-  window.jadwalyLibrary = { reload: function(){ loading(); load().then(function(r){ state.rows = r || []; renderSubjects(); render(); }).catch(function(e){ failed(e.message); }); } };
+  showChoose();
+  $('list').className = 'grid';
+  $('list').innerHTML = Array(4).join('<div class="skel"></div>');
+
+  Promise.all([load(), loadTg()]).then(function(res){
+    state.rows = Array.isArray(res[0]) ? res[0] : [];
+    state.tg = res[1] || {};
+    paintCounts();
+    renderSubjects();
+    if (state.kind) render();
+  }).catch(function(e){
+    $('list').className = '';
+    $('list').innerHTML = '<div class="state"><b>مش قادرين نحمّل المكتبة دلوقتي</b>اتأكد إن النت شغال وجرّب تحدّث الصفحة.</div>';
+  });
 })();
 </script>
 </body>
