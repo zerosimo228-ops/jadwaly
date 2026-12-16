@@ -8,10 +8,9 @@
   "verification": "Every URL was fetched on 2026-12-16. Textbook PDFs were fetched from the ministry's file host and confirmed as real PDF files (HTTP 206, application/pdf, %PDF signature). Model-exam and past-paper PDFs on moe.gov.eg were confirmed by HTTP HEAD (200, application/pdf).",
   "policy": "Links only, no re-hosting. Only ministry-owned sources are included. No summaries (ملخصات) are included because none of the free ones could be shown to be licensed for redistribution.",
   "counts": {
-   "textbooks": 226,
-   "model_exams": 41,
-   "past_papers": 71,
-   "total": 338
+   "stages": 5,
+   "grades": 15,
+   "files": 405
   },
   "fields": {
    "kind": "textbook | model_exam | past_paper",
@@ -21,6 +20,16 @@
    "resource_type": "كتاب الطالب / محتوى تفاعلي",
    "url": "رابط الملف المباشر",
    "verified": "نتيجة التحقق من الرابط"
+  },
+  "updated_at": "2026-12-16T13:33:00Z",
+  "archive_additions": {
+   "date": "2026-12-16",
+   "added": {
+    "sec3": 25,
+    "azhar3": 42
+   },
+   "channel": false,
+   "note": "أرشيف فقط: أوراق الثالث الثانوي غير الدمج + بوكليت أزهر 2026. مش بتنزل على القناة."
   }
  },
  "stages": [
@@ -5850,6 +5859,1307 @@
        }
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "sec3",
+   "name": "الثانوية العامة",
+   "grades": [
+    {
+     "id": "sec3",
+     "name": "الثالث الثانوي",
+     "textbooks": [],
+     "model_exams": [],
+     "past_papers": [
+      {
+       "kind": "past_paper",
+       "subject": "نموذج اجابه علم النفس",
+       "term": "غير محدد",
+       "year": "غير محدد على صفحة الوزارة",
+       "title": "نموذج اجابه علم النفس",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/oaln3b1o/نموذج_اجابه-علم_النفس.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "تربية وطنية فئة اولى",
+       "term": "غير محدد",
+       "year": "غير محدد على صفحة الوزارة",
+       "title": "تربية وطنية فئة اولى",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/0mxn0u1y/national_edu_cotegory1.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "تربية وطنية فئة ثانية",
+       "term": "غير محدد",
+       "year": "غير محدد على صفحة الوزارة",
+       "title": "تربية وطنية فئة ثانية",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/zl2bxq2t/national_edu_cotegory2.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "تربية وطنية فئة ثالثة",
+       "term": "غير محدد",
+       "year": "غير محدد على صفحة الوزارة",
+       "title": "تربية وطنية فئة ثالثة",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/k1qmvrbz/national_edu_cotegory3.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "تربية وطنية فئة رابعة",
+       "term": "غير محدد",
+       "year": "غير محدد على صفحة الوزارة",
+       "title": "تربية وطنية فئة رابعة",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/kaef3erc/national_edu_cotegory4.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "تربية وطنية فئة خامسة",
+       "term": "غير محدد",
+       "year": "غير محدد على صفحة الوزارة",
+       "title": "تربية وطنية فئة خامسة",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/0b0nnj2o/national_edu_cotegory5.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "علم نفس واجتماع فئة أولي",
+       "term": "غير محدد",
+       "year": "2019",
+       "title": "علم نفس واجتماع فئة أولي",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/fozjuejm/psychology_sociology_cotegory1_2019.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "علم نفس واجتماع فئة ثانية",
+       "term": "غير محدد",
+       "year": "2019",
+       "title": "علم نفس واجتماع فئة ثانية",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/gimdwlpr/psychology_sociology_cotegory2_2019.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "علم نفس واجتماع فئة ثالثة",
+       "term": "غير محدد",
+       "year": "2019",
+       "title": "علم نفس واجتماع فئة ثالثة",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/lc1dglji/psychology_sociology_cotegory3_2019.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "علم نفس واجتماع فئة رابعة",
+       "term": "غير محدد",
+       "year": "2019",
+       "title": "علم نفس واجتماع فئة رابعة",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/d1wjvymo/psychology_sociology_cotegory4_2019.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "علم نفس واجتماع فئة خامسة",
+       "term": "غير محدد",
+       "year": "2019",
+       "title": "علم نفس واجتماع فئة خامسة",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/ohycog41/psychology_sociology_cotegory5_2019.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "فلسفة فئة أولي",
+       "term": "غير محدد",
+       "year": "غير محدد على صفحة الوزارة",
+       "title": "فلسفة فئة أولي",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/kchh4w2h/philosophy_edu_cotegory1.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "فلسفة فئة ثانية",
+       "term": "غير محدد",
+       "year": "غير محدد على صفحة الوزارة",
+       "title": "فلسفة فئة ثانية",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/brfd1okz/philosophy_edu_cotegory2.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "فلسفة فئة ثالثة",
+       "term": "غير محدد",
+       "year": "غير محدد على صفحة الوزارة",
+       "title": "فلسفة فئة ثالثة",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/peah4qi5/philosophy_edu_cotegory3.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "فلسفة فئة رابعة",
+       "term": "غير محدد",
+       "year": "غير محدد على صفحة الوزارة",
+       "title": "فلسفة فئة رابعة",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/holhmqbs/philosophy_edu_cotegory4.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "فلسفة فئة خامسة",
+       "term": "غير محدد",
+       "year": "غير محدد على صفحة الوزارة",
+       "title": "فلسفة فئة خامسة",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/wtdnb1ic/philosophy_edu_cotegory5.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "الأحياء باللغة الفرنسية",
+       "term": "غير محدد",
+       "year": "2017",
+       "title": "الأحياء باللغة الفرنسية",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/ygamdigb/biology_f_16-17.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "نموذج إجابة الأحياء باللغة الفرنسية",
+       "term": "غير محدد",
+       "year": "2017",
+       "title": "نموذج إجابة الأحياء باللغة الفرنسية",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/go1bxo0o/biology_f_16-17answer.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "كيمياء دور ثان",
+       "term": "غير محدد",
+       "year": "2017",
+       "title": "كيمياء دور ثان",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/icdcaage/chemistry_2rd_16-17.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "نموذج إجابة كيمياء دور ثان",
+       "term": "غير محدد",
+       "year": "2017",
+       "title": "نموذج إجابة كيمياء دور ثان",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/3asczyyx/chemistry_2rd_16-17answer.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "الفيزياء باللغة الفرنسية",
+       "term": "غير محدد",
+       "year": "2017",
+       "title": "الفيزياء باللغة الفرنسية",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/nkfdbkno/physics_f_16-17.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "نموذج إجابة الفيزياء باللغة الفرنسية",
+       "term": "غير محدد",
+       "year": "2017",
+       "title": "نموذج إجابة الفيزياء باللغة الفرنسية",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/cyln0wyw/physics_f_16-17answer.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "الأحياء الدور الثاني",
+       "term": "غير محدد",
+       "year": "2017",
+       "title": "الأحياء الدور الثاني",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/lfhdnmmm/biology_2rd_16-17.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "الكيمياء باللغة الإنجليزية",
+       "term": "غير محدد",
+       "year": "2017",
+       "title": "الكيمياء باللغة الإنجليزية",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/gbehisax/chemistry_e_16-17.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      },
+      {
+       "kind": "past_paper",
+       "subject": "الجيولوجيا باللغة الفرنسية",
+       "term": "غير محدد",
+       "year": "2017",
+       "title": "الجيولوجيا باللغة الفرنسية",
+       "format": "PDF",
+       "url": "https://moe.gov.eg/media/b4jbompu/geology_f_16-17.pdf",
+       "source": "وزارة التربية والتعليم - نماذج الامتحانات (الثالث الثانوي - الأعوام السابقة)",
+       "source_page": "https://moe.gov.eg/ar/unit_merger/models-exam-3sec/",
+       "verified": {
+        "checked_at": null,
+        "http_status": null,
+        "content_type": null,
+        "bytes": null,
+        "note": "رابط من الصفحة الرسمية، لسه ما اتحققش منه"
+       },
+       "channel": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "azhar",
+   "name": "الأزهر",
+   "grades": [
+    {
+     "id": "azhar3",
+     "name": "الثالث الثانوي الأزهري",
+     "textbooks": [],
+     "model_exams": [
+      {
+       "kind": "model_exam",
+       "subject": "الأدب — علمي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الأدب — علمي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/arabic/sc/1.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 481210,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "النحو — علمي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — النحو — علمي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/arabic/sc/2.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 560967,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "البلاغة — علمي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — البلاغة — علمي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/arabic/sc/3.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 650288,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الصرف — علمي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الصرف — علمي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/arabic/sc/4.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 528101,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "القرآن — علمي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — القرآن — علمي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/shary/sc/1.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1073542,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "التفسير — علمي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — التفسير — علمي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/shary/sc/2.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 933226,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "التوحيد — علمي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — التوحيد — علمي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/shary/sc/3.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 933177,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الحديث — علمي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الحديث — علمي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/shary/sc/4.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 2539731,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الفقه حنبلي — علمي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الفقه حنبلي — علمي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/shary/sc/5.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1151319,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الفقه حنفي — علمي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الفقه حنفي — علمي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/shary/sc/6.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1013806,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الفقه شافعي — علمي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الفقه شافعي — علمي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/shary/sc/7.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1825191,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الفقه مالكي — علمي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الفقه مالكي — علمي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/shary/sc/8.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 956000,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "اللغة الانجليزية",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — اللغة الانجليزية",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/english/eng_sc.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1354628,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "اللغة الفرنسية",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — اللغة الفرنسية",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/french/fr.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1352128,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "أحياء",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — أحياء",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/science/2.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 2771280,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "فيزياء (محدث)",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — فيزياء (محدث)",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/فيزياء%20-%20محدث.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": null,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "كيمياء",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — كيمياء",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/science/1.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 2646638,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "أحياء لغات",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — أحياء لغات",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/science/02.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1405789,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "فيزياء لغات",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — فيزياء لغات",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/science/03.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 5999191,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "كيمياء لغات",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — كيمياء لغات",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/science/01.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1760761,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الرياضيات البحته",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الرياضيات البحته",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/math/2.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 10890738,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الرياضيات التطبيقية",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الرياضيات التطبيقية",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/math/3.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 11045136,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الرياضيات البحته لغات",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الرياضيات البحته لغات",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/math/02.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 9411685,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الرياضيات التطبيقية لغات",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الرياضيات التطبيقية لغات",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/math/03.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 10668452,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الأدب — أدبي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الأدب — أدبي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/arabic/adaby/1.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 520721,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الانشاء — أدبي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الانشاء — أدبي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/arabic/adaby/2.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 474278,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الصرف — أدبي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الصرف — أدبي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/arabic/adaby/3.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 571668,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "النحو — أدبي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — النحو — أدبي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/arabic/adaby/4.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 532840,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "البلاغة — أدبي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — البلاغة — أدبي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/arabic/adaby/5.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 652810,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "القرآن — أدبي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — القرآن — أدبي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/shary/adaby/1.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 922388,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "التفسير — أدبي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — التفسير — أدبي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/shary/adaby/2.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1248376,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "التوحيد — أدبي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — التوحيد — أدبي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/shary/adaby/3.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 936422,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الحديث — أدبي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الحديث — أدبي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/shary/adaby/4.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1058251,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الفقة الحنبلي — أدبي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الفقة الحنبلي — أدبي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/shary/adaby/5.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1306315,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الفقة الحنفي — أدبي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الفقة الحنفي — أدبي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/shary/adaby/6.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 811424,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الفقة الشافعي — أدبي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الفقة الشافعي — أدبي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/shary/adaby/7.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 817605,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الفقة المالكي — أدبي",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الفقة المالكي — أدبي",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/shary/adaby/8.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 924918,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "اللغة الانجليزية",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — اللغة الانجليزية",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/english/eng_ad.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 1372052,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الاحصاء",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الاحصاء",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/math/1.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 5096403,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الاحصاء لغات",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الاحصاء لغات",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/math/01.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 4095958,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "الجغرافيا",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — الجغرافيا",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/social/2.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 2167054,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      },
+      {
+       "kind": "model_exam",
+       "subject": "التاريخ",
+       "term": "غير محدد",
+       "year": "2026",
+       "title": "بوكليت تجريبي 2026 — التاريخ",
+       "format": "PDF",
+       "url": "https://azhar.eg/exams/booklet-2026/social/1.pdf",
+       "source": "الأزهر الشريف - قطاع المعاهد الأزهرية (البوكليت التجريبي للشهادة الثانوية الأزهرية 1447-2026)",
+       "source_page": "https://azhar.eg/exams/index.htm",
+       "verified": {
+        "checked_at": "2026-12-16",
+        "http_status": 200,
+        "content_type": "application/pdf",
+        "bytes": 2004636,
+        "note": "اتحقق من الرابط مباشرة"
+       },
+       "channel": false
+      }
+     ],
+     "past_papers": []
     }
    ]
   }
