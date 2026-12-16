@@ -1893,7 +1893,394 @@
    "posted_at": "2026-12-16T11:44:25Z",
    "reason": "download_failed",
    "title": "ورقة امتحان — الجبر والهندسة الفراغية بالإنجليزية 2017"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/000.pdf": {
+   "file_name": "000.pdf",
+   "file_size": 481210,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 258,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:07:37Z",
+   "title": "أزهر — الأدب — علمي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/001.pdf": {
+   "file_name": "001.pdf",
+   "file_size": 560967,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 259,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:07:39Z",
+   "title": "أزهر — النحو — علمي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/002.pdf": {
+   "file_name": "002.pdf",
+   "file_size": 650288,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 260,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:07:41Z",
+   "title": "أزهر — البلاغة — علمي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/003.pdf": {
+   "file_name": "003.pdf",
+   "file_size": 528101,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 261,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:07:43Z",
+   "title": "أزهر — الصرف — علمي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/004.pdf": {
+   "file_name": "004.pdf",
+   "file_size": 1073542,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 262,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:07:45Z",
+   "title": "أزهر — القرآن — علمي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/005.pdf": {
+   "file_name": "005.pdf",
+   "file_size": 933226,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 263,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:07:47Z",
+   "title": "أزهر — التفسير — علمي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/006.pdf": {
+   "file_name": "006.pdf",
+   "file_size": 933177,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 264,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:07:50Z",
+   "title": "أزهر — التوحيد — علمي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/007.pdf": {
+   "file_name": "007.pdf",
+   "file_size": 2539731,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 265,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:07:52Z",
+   "title": "أزهر — الحديث — علمي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/008.pdf": {
+   "file_name": "008.pdf",
+   "file_size": 1151319,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 266,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:07:54Z",
+   "title": "أزهر — الفقه حنبلي — علمي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/009.pdf": {
+   "file_name": "009.pdf",
+   "file_size": 1013806,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 267,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:07:56Z",
+   "title": "أزهر — الفقه حنفي — علمي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/010.pdf": {
+   "file_name": "010.pdf",
+   "file_size": 1825191,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 268,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:07:58Z",
+   "title": "أزهر — الفقه شافعي — علمي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/011.pdf": {
+   "file_name": "011.pdf",
+   "file_size": 956000,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 269,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:00Z",
+   "title": "أزهر — الفقه مالكي — علمي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/012.pdf": {
+   "file_name": "012.pdf",
+   "file_size": 1354628,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 270,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:02Z",
+   "title": "أزهر — اللغة الانجليزية — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/013.pdf": {
+   "file_name": "013.pdf",
+   "file_size": 1352128,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 271,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:04Z",
+   "title": "أزهر — اللغة الفرنسية — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/014.pdf": {
+   "file_name": "014.pdf",
+   "file_size": 2771280,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 272,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:07Z",
+   "title": "أزهر — أحياء — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/015.pdf": {
+   "file_name": "015.pdf",
+   "file_size": 3427945,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 273,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:10Z",
+   "title": "أزهر — فيزياء (محدث) — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/016.pdf": {
+   "file_name": "016.pdf",
+   "file_size": 2646638,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 274,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:12Z",
+   "title": "أزهر — كيمياء — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/017.pdf": {
+   "file_name": "017.pdf",
+   "file_size": 1405789,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 275,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:14Z",
+   "title": "أزهر — أحياء لغات — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/018.pdf": {
+   "file_name": "018.pdf",
+   "file_size": 5999191,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 276,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:17Z",
+   "title": "أزهر — فيزياء لغات — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/019.pdf": {
+   "file_name": "019.pdf",
+   "file_size": 1760761,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 277,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:19Z",
+   "title": "أزهر — كيمياء لغات — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/020.pdf": {
+   "file_name": "020.pdf",
+   "file_size": 10890738,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 278,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:22Z",
+   "title": "أزهر — الرياضيات البحته — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/021.pdf": {
+   "file_name": "021.pdf",
+   "file_size": 11045136,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 279,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:26Z",
+   "title": "أزهر — الرياضيات التطبيقية — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/022.pdf": {
+   "file_name": "022.pdf",
+   "file_size": 9411685,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 280,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:29Z",
+   "title": "أزهر — الرياضيات البحته لغات — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/023.pdf": {
+   "file_name": "023.pdf",
+   "file_size": 10668452,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 281,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:31Z",
+   "title": "أزهر — الرياضيات التطبيقية لغات — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/024.pdf": {
+   "file_name": "024.pdf",
+   "file_size": 520721,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 282,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:33Z",
+   "title": "أزهر — الأدب — أدبي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/025.pdf": {
+   "file_name": "025.pdf",
+   "file_size": 474278,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 283,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:35Z",
+   "title": "أزهر — الانشاء — أدبي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/026.pdf": {
+   "file_name": "026.pdf",
+   "file_size": 571668,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 284,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:37Z",
+   "title": "أزهر — الصرف — أدبي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/027.pdf": {
+   "file_name": "027.pdf",
+   "file_size": 532840,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 285,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:39Z",
+   "title": "أزهر — النحو — أدبي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/028.pdf": {
+   "file_name": "028.pdf",
+   "file_size": 652810,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 286,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:41Z",
+   "title": "أزهر — البلاغة — أدبي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/029.pdf": {
+   "file_name": "029.pdf",
+   "file_size": 922388,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 287,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:43Z",
+   "title": "أزهر — القرآن — أدبي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/030.pdf": {
+   "file_name": "030.pdf",
+   "file_size": 1248376,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 288,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:45Z",
+   "title": "أزهر — التفسير — أدبي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/031.pdf": {
+   "file_name": "031.pdf",
+   "file_size": 936422,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 289,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:47Z",
+   "title": "أزهر — التوحيد — أدبي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/032.pdf": {
+   "file_name": "032.pdf",
+   "file_size": 1058251,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 290,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:49Z",
+   "title": "أزهر — الحديث — أدبي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/033.pdf": {
+   "file_name": "033.pdf",
+   "file_size": 1306315,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 291,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:51Z",
+   "title": "أزهر — الفقه الحنبلي — أدبي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/034.pdf": {
+   "file_name": "034.pdf",
+   "file_size": 811424,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 292,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:53Z",
+   "title": "أزهر — الفقه الحنفي — أدبي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/035.pdf": {
+   "file_name": "035.pdf",
+   "file_size": 817605,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 293,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:55Z",
+   "title": "أزهر — الفقه الشافعي — أدبي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/036.pdf": {
+   "file_name": "036.pdf",
+   "file_size": 924918,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 294,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:08:58Z",
+   "title": "أزهر — الفقه المالكي — أدبي — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/037.pdf": {
+   "file_name": "037.pdf",
+   "file_size": 1372052,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 295,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:09:00Z",
+   "title": "أزهر — اللغة الانجليزية — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/038.pdf": {
+   "file_name": "038.pdf",
+   "file_size": 1352128,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 296,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:09:02Z",
+   "title": "أزهر — اللغة الفرنسية — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/039.pdf": {
+   "file_name": "039.pdf",
+   "file_size": 5096403,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 297,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:09:05Z",
+   "title": "أزهر — الاحصاء — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/040.pdf": {
+   "file_name": "040.pdf",
+   "file_size": 4095958,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 298,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:09:07Z",
+   "title": "أزهر — الاحصاء لغات — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/041.pdf": {
+   "file_name": "041.pdf",
+   "file_size": 2167054,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 299,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:09:09Z",
+   "title": "أزهر — الجغرافيا — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/booklet-sec3/042.pdf": {
+   "file_name": "042.pdf",
+   "file_size": 2004636,
+   "grade": "الثالث الثانوي الأزهري",
+   "message_id": 300,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:09:11Z",
+   "title": "أزهر — التاريخ — بوكليت 1447-2026"
   }
  },
- "updated_at": "2026-12-16T12:09:55Z"
+ "updated_at": "2026-12-16T14:09:12Z"
 }
