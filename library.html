@@ -1243,7 +1243,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   }
 
   function teacherHeadHtml(t){
-    return '<div class="tf-note">الملفات دي بتفتح على بوستات المدرس الأصلية في <a href="' + esc(t.channel_url) + '" target="_blank" rel="noopener">قناته على تيليجرام</a>، وإحنا مش بنستضيفها عندنا.</div>';
+    var isTg = /(^|\.)t\.me$/.test(hostOf(t.channel_url));
+    var where = isTg ? 'قناته على تيليجرام' : 'صفحة المدرس';
+    return '<div class="tf-note">الملفات دي بتفتح على بوستات المدرس الأصلية في <a href="' + esc(t.channel_url) + '" target="_blank" rel="noopener">' + where + '</a>، وإحنا مش بنستضيفها عندنا.</div>';
   }
 
   function allChannelList(){
