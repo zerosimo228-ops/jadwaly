@@ -101,7 +101,10 @@ def caption(grade, track, subject, part, lang, n_files, is_link=False):
         lines.append("🗂 النوع: كتاب وزارة — PDF")
     lines.append("📅 العام الدراسي 2026/2027")
     lines.append("🏛 وزارة التربية والتعليم — البكالوريا المصرية")
-    head = "بكالوريا — %s — %s" % (GRADE_LABEL[grade], subject)
+    head = "%s" % GRADE_LABEL[grade]
+    if track:
+        head += " — %s" % TRACKS.get(track, track)
+    head += " — %s" % subject
     if part:
         head += " — %s" % part
     if lang and lang != "ar":
