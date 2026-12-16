@@ -5012,9 +5012,9 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
         <button class="jw-acct-primary" id="jwAuthSubmit" type="submit">دخول</button>
       </form>
       <button class="jw-acct-link" id="jwForgotOpen" type="button">نسيت كلمة المرور؟</button>
-      <p class="jw-acct-note">الحساب بيخلي بياناتك تتزامن بين أجهزتك. التطبيق شغال من غير حساب كمان، وبياناتك بتفضل على الجهاز.</p>
+      <p class="jw-acct-note">الحساب بيخلي بياناتك تتزامن بين أجهزتك. التطبيق شغال من غير حساب كمان، وبياناتك بتفضل على الجهاز، وتقدر تسجّل حسابك في أي وقت من «حسابك في جدولي بلس» في الإعدادات.</p>
       <div class="jw-offline" id="jwOfflineNote" hidden>مفيش اتصال بالنت دلوقتي. تقدر تكمل وتستخدم التطبيق، وبياناتك بتتحفظ على الجهاز، وتسجّل حسابك أول ما النت يرجع.</div>
-      <button class="jw-acct-link" id="jwOfflineGo" type="button" hidden>كمّل من غير حساب دلوقتي</button>
+      <button class="jw-acct-secondary" id="jwOfflineGo" type="button">ادخل من غير حساب دلوقتي</button>
       <details class="jw-acct-legacy" id="jwLegacyBox">
         <summary>عندك حساب قديم؟ هات بياناته هنا</summary>
         <p class="jw-acct-note">اكتب إيميل وباسورد الحساب القديم مرة واحدة، وبياناته تنزل على الجهاز، وبعدها تتزامن مع حسابك الجديد.</p>
@@ -5389,6 +5389,9 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     showView(view || 'auth');
     sheet.classList.add('show');
     if (back) back.classList.add('show');
+    // الطالب اللي مش مسجل ومش عايز يسجل: الزر ظاهر على شاشة أول دخول بس
+    var skipBtn = $('jwOfflineGo');
+    if (skipBtn) skipBtn.hidden = !sheet.classList.contains('gate');
     document.body.classList.add('auth-open');
     if (!session() && (!view || view === 'auth')) setMode(mode);
   }
@@ -8538,10 +8541,19 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     }
     try{ window.jadwalyMascot && window.jadwalyMascot.react && window.jadwalyMascot.react(s.items.length===4&&s.i===4?'celebrate':ok?'right':'wrong'); }catch(e){}
   }
+  /* الكارت اتدمج مع «أسئلة اليوم» في كارت واحد وجلسة واحدة، فالسلسلة بقت
+     محرّك الجزء الأول بس ومش بتحط كارت لوحدها في الرئيسية. */
+  function levelText(){
+    var s=standing();
+    return 'مستواك: '+s.name+' · إجمالي النقاط: '+s.total+
+      (s.next?(' — باقي '+s.need+' نقطة لمستوى '+s.next.n):' — أعلى مستوى')+
+      (s.down?' (نزلت درجة بعد غلط متكرر)':'');
+  }
   function boot(){
-    mount();
-    setTimeout(mount,0); setTimeout(mount,1500);
-    window.addEventListener('jadwaly:bank-ready',function(){ render() });
+    window.jadwalyLadderApi={state:load, answer:answer, bank:bank, level:levelText};
+    window.addEventListener('jadwaly:bank-ready',function(){
+      try{ window.jwQuizRefresh && window.jwQuizRefresh() }catch(e){}
+    });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
   window.jadwalyLadder={render:render,state:function(){return load()},reset:function(){ try{localStorage.removeItem(ST)}catch(e){} render() }};
@@ -9222,6 +9234,7 @@ body.dark #jwDayQModal .jw-dayq-done b{color:#eef0ff}
   }
   function renderCard(){
     if(!card || !bank) return;
+    if(window.jwQuizCardRender){ window.jwQuizCardRender(card); return; }
     var pk=getPick(), p=null, chip='', line='', btn='أسئلة اليوم';
     if(!pk){
       chip='مرة واحدة';
@@ -9299,6 +9312,8 @@ body.dark #jwDayQModal .jw-dayq-done b{color:#eef0ff}
       if(fp && sectionsOf(fp.yi).length>1) chooseYear(fp.yi);
       return;
     }
+    /* الجزء الأول من نفس الجلسة: سلسلة المستويات، وبعدها أسئلة السنة. */
+    if(window.jwQuizLadderPaint && window.jwQuizLadderPaint(body)) return;
     var p=currentPlan();
     if(!p || p.empty){ paintEmpty(body,p,pk); return }
     if(answeredCount(p)>=p.items.length){ paintDone(body,p); return }
@@ -9310,9 +9325,10 @@ body.dark #jwDayQModal .jw-dayq-done b{color:#eef0ff}
     var sub=bank.subjects[it[1]];
     var latin=isLatin(it[3]) || /^إنجليزي/.test(sub);
     var total=p.items.length;
-    body.innerHTML='<p class="jw-dayq-planline">النهارده '+total+' أسئلة: '+planLine(p)+'</p>'+
-      '<div class="jw-dayq-prog"><span>سؤال '+(idx+1)+' من '+total+'</span><span class="jw-dayq-rscore">صح '+rightCount(p)+'</span></div>'+
-      '<div class="jw-dayq-bar"><i style="width:'+Math.round((idx/total)*100)+'%"></i></div>'+
+    var ses=window.jwQuizProg?window.jwQuizProg(idx,total,rightCount(p),'النهارده '+total+' أسئلة: '+planLine(p)):null;
+    body.innerHTML='<p class="jw-dayq-planline">'+(ses?ses.planline:'النهارده '+total+' أسئلة: '+planLine(p))+'</p>'+
+      '<div class="jw-dayq-prog"><span>'+(ses?ses.label:'سؤال '+(idx+1)+' من '+total)+'</span><span class="jw-dayq-rscore">صح '+(ses?ses.right:rightCount(p))+'</span></div>'+
+      '<div class="jw-dayq-bar"><i style="width:'+(ses?ses.pct:Math.round((idx/total)*100))+'%"></i></div>'+
       '<div class="jw-dayq-meta"><span class="jw-dayq-tag">'+esc(sub)+'</span></div>'+
       '<div class="jw-dayq-q" dir="'+(latin?'ltr':'auto')+'">'+esc(it[3])+'</div>'+
       '<div class="jw-dayq-opts">'+it[4].map(function(o,k){
@@ -9350,8 +9366,9 @@ body.dark #jwDayQModal .jw-dayq-done b{color:#eef0ff}
     fb.textContent=ok ? 'صح ✓' : 'الإجابة الصح اتعلّمت بالأخضر';
     var ex=body.querySelector('.jw-dayq-exp');
     if(it[6]){ ex.hidden=false; ex.textContent=it[6]; ex.setAttribute('dir',isLatin(it[6])?'ltr':'auto') }
-    body.querySelector('.jw-dayq-bar i').style.width=Math.round(((idx+1)/p.items.length)*100)+'%';
-    body.querySelector('.jw-dayq-rscore').textContent='صح '+rightCount(p);
+    var ses2=window.jwQuizProg?window.jwQuizProg(idx+1,p.items.length,rightCount(p),''):null;
+    body.querySelector('.jw-dayq-bar i').style.width=(ses2?ses2.pct:Math.round(((idx+1)/p.items.length)*100))+'%';
+    body.querySelector('.jw-dayq-rscore').textContent='صح '+(ses2?ses2.right:rightCount(p));
     var nx=$('jwDayQNext');
     nx.hidden=false;
     nx.textContent=(idx+1>=p.items.length) ? 'شوف النتيجة' : 'السؤال اللي بعده';
@@ -9368,11 +9385,14 @@ body.dark #jwDayQModal .jw-dayq-done b{color:#eef0ff}
 
   function paintDone(body,p){
     var right=rightCount(p), total=p.items.length;
+    var ses=window.jwQuizDone?window.jwQuizDone(right,total):null;
+    if(ses){ right=ses.right; total=ses.total }
     var msg=(right===total) ? 'كلهم صح، عاش 👏'
       : (right>=Math.round(total*0.6) ? 'تمام، راجع اللي غلطت فيه وبكرة أسئلة جديدة.'
       : 'البداية كده كويسة، خد سؤالين تلاتة كل يوم.');
     body.innerHTML='<div class="jw-dayq-done"><b>خلصت أسئلة النهارده</b>'+
       '<p class="jw-dayq-score">'+right+' من '+total+' صح</p>'+
+      (ses?ses.extra:'')+
       '<p class="jw-dayq-note">'+esc(msg)+'</p>'+
       '<p class="jw-dayq-note">مفيش أسئلة تانية النهارده. أسئلة جديدة بكرة إن شاء الله.</p>'+
       '<div class="jw-dayq-row"><button type="button" class="primary" id="jwDayQDClose">تمام</button></div>'+
@@ -9477,9 +9497,177 @@ body.dark #jwDayQModal .jw-dayq-done b{color:#eef0ff}
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start);
   else start();
-  window.jadwalyDayQ={open:openModal, counts:function(){ return bank?{total:bank.items.length}:null }};
+  window.jadwalyDayQ={open:openModal, repaint:paint, plan:currentPlan, counts:function(){ return bank?{total:bank.items.length}:null }};
 })();
 
+</script>
+<script id="jw-quiz-one">
+/* ================= أسئلة اليوم: كارت واحد وجلسة واحدة =================
+   «سلسلة اليوم» و«أسئلة اليوم» كانوا كارتين في الرئيسية لنفس الحاجة، فبقوا كارت
+   واحد وجلسة واحدة في نفس النافذة: الجزء الأول سلسلة المستويات (سهل ← متوسط ←
+   صعب ← ممتاز) وبتفضل هي اللي بتحسب النقاط والمستوى والإنجازات زي ما كانت،
+   والجزء التاني أسئلة عشوائية من سنة الطالب من غير تكرار. الكود الأصلي لكل جزء
+   زي ما هو؛ اللي اتغير إنهم بقوا في كارت واحد وبنفس شريط التقدم. */
+(function(){
+  'use strict';
+  function $(id){ return document.getElementById(id) }
+  function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}) }
+  function isLatin(t){ t=String(t||''); return /[A-Za-z]/.test(t) && !/[\u0600-\u06FF]/.test(t) }
+  function ladderApi(){ return window.jadwalyLadderApi||null }
+  function dayqApi(){ return window.jadwalyDayQ||null }
+  function ladderState(){ var a=ladderApi(); if(!a||!a.state) return null; try{ return a.state() }catch(e){ return null } }
+  function planNow(){ var d=dayqApi(); if(!d||!d.plan) return null; try{ return d.plan() }catch(e){ return null } }
+  function repaint(){ var d=dayqApi(); if(d&&d.repaint){ try{ d.repaint() }catch(e){} } }
+
+  /* أرقام الجلسة من مكان واحد: الجزء الأول (السلسلة) + الجزء التاني (أسئلة السنة) */
+  function counts(){
+    var st=ladderState(), p=planNow();
+    var lt=0, ld=0, lr=0, dt=0, dd=0, dr=0;
+    if(st && !st.err && st.items && st.items.length){
+      lt=st.items.length;
+      ld=(st.ans||[]).length;
+      lr=(st.ans||[]).filter(function(a){ return a&&a.ok }).length;
+    }
+    if(p && p.items && p.items.length){
+      dt=p.items.length;
+      dd=(p.ans||[]).length;
+      dr=(p.ans||[]).filter(function(a){ return a&&a.ok }).length;
+    }
+    return {lt:lt,ld:ld,lr:lr,dt:dt,dd:dd,dr:dr,total:lt+dt,done:ld+dd,right:lr+dr,hasYear:!!p};
+  }
+
+  /* ---------- الكارت الوحيد في الرئيسية ---------- */
+  function cardHtml(c){
+    var a=ladderApi();
+    var chip='', line='', btn='ابدأ أسئلة النهارده';
+    if(!c.hasYear){
+      chip='مرة واحدة';
+      line='اختار سنتك مرة واحدة، وبعدها الموقع هو اللي هيختار لك الأسئلة.';
+    } else if(c.total===0){
+      chip='خلصت';
+      line='خلصت كل الأسئلة المتاحة لسنتك.';
+      btn='شوف النتيجة';
+    } else if(c.done>=c.total){
+      chip='خلصت النهارده';
+      line=c.right+' من '+c.total+' صح · أسئلة جديدة بكرة.';
+      btn='شوف النتيجة';
+    } else {
+      chip=(c.done>0)?('جاوبت '+c.done+' من '+c.total):(c.total+' أسئلة');
+      line=partsLine(c);
+      btn=(c.done>0)?'كمّل أسئلة النهارده':'ابدأ أسئلة النهارده';
+    }
+    var level=(a&&a.level)?String(a.level()||''):'';
+    return '<div class="jw-dayq-head"><span class="jw-dayq-title">🎯 أسئلة اليوم</span>'+
+      (chip?'<span class="jw-dayq-chip'+(chip.indexOf('خلصت')===0?' done':'')+'">'+esc(chip)+'</span>':'')+
+      '</div>'+
+      (line?'<p class="jw-dayq-plan">'+esc(line)+'</p>':'')+
+      (level?'<p class="jw-dayq-plan">'+esc(level)+'</p>':'')+
+      '<div class="jw-dayq-row"><button class="primary" type="button" id="jwDayQBtn">'+esc(btn)+'</button></div>';
+  }
+  function partsLine(c){
+    var a=[];
+    if(c.lt) a.push('سلسلة المستويات '+c.lt+' أسئلة (سهل ← ممتاز)');
+    if(c.dt) a.push(c.dt+' أسئلة عشوائية من منهجك');
+    return a.length?('النهارده: '+a.join(' + ')):'النهارده: أسئلة جديدة من منهجك';
+  }
+  window.jwQuizCardRender=function(card){
+    if(!card) return;
+    var c=counts();
+    card.innerHTML=cardHtml(c);
+    var b=$('jwDayQBtn');
+    if(b) b.addEventListener('click',function(){ var d=dayqApi(); if(d&&d.open) d.open() });
+  };
+
+  /* ---------- الجزء الأول جوه نفس النافذة ---------- */
+  function ladderQ(){
+    var a=ladderApi(), st=ladderState();
+    if(!a||!st||st.err||!st.items||!st.items.length) return null;
+    var idx=st.i||0, total=st.items.length;
+    if(idx>=total) return null;
+    var b=a.bank?a.bank():null; if(!b) return null;
+    var it=b.items[st.items[idx]]; if(!it) return null;
+    return {api:a, it:it, idx:idx, total:total, sub:b.subjects[it[1]], lvl:b.levels[it[2]]};
+  }
+  function paintQ(body, q, c, pick){
+    var m=(c.lt+c.dt)||q.total, n=q.idx+1;
+    var reviewed=(pick!=null);
+    var latin=isLatin(q.it[3])||/^إنجليزي/.test(String(q.sub||''));
+    var pct=Math.round(((reviewed?n:(n-1))/m)*100);
+    var ok=(pick===q.it[5]);
+    var head=(c.dt>0)?'الجزء الأول · سلسلة المستويات (سهل ← ممتاز)':'سلسلة المستويات (سهل ← ممتاز)';
+    var nextLabel=(q.idx+1>=q.total)?(c.dt>0?'الجزء اللي بعده':'شوف النتيجة'):'السؤال اللي بعده';
+    var exp=q.it[6]||'';
+    body.innerHTML='<p class="jw-dayq-planline">'+esc(head)+'</p>'+
+      '<div class="jw-dayq-prog"><span>سؤال '+n+' من '+m+'</span><span class="jw-dayq-rscore">صح '+c.lr+'</span></div>'+
+      '<div class="jw-dayq-bar"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="jw-dayq-meta"><span class="jw-dayq-tag">'+esc(q.sub)+' · '+esc(q.lvl)+'</span></div>'+
+      '<div class="jw-dayq-q" dir="'+(latin?'ltr':'auto')+'">'+esc(q.it[3])+'</div>'+
+      '<div class="jw-dayq-opts">'+q.it[4].map(function(o,k){
+        var cls='jw-dayq-opt';
+        if(reviewed){ if(k===q.it[5]) cls+=' ok'; else if(k===pick) cls+=' no' }
+        return '<button type="button" class="'+cls+'" data-k="'+k+'" dir="'+(latin?'ltr':'auto')+'"'+(reviewed?' disabled':'')+'>'+esc(o)+'</button>';
+      }).join('')+'</div>'+
+      '<div class="jw-dayq-fb'+(reviewed?(ok?' ok':' no'):'')+'"'+(reviewed?'':' hidden')+'>'+
+        (reviewed?(ok?'صح ✓':'الإجابة الصح اتعلّمت بالأخضر'):'')+'</div>'+
+      '<div class="jw-dayq-exp"'+(reviewed&&exp?'':' hidden')+' dir="'+(isLatin(exp)?'ltr':'auto')+'">'+esc(exp)+'</div>'+
+      '<div class="jw-dayq-row"><button type="button" class="primary" id="jwQuizNext"'+(reviewed?'':' hidden')+'>'+esc(nextLabel)+'</button></div>';
+    if(!reviewed){
+      Array.prototype.forEach.call(body.querySelectorAll('.jw-dayq-opt'),function(btn){
+        btn.addEventListener('click',function(){
+          var k=Number(btn.getAttribute('data-k'));
+          try{ q.api.answer(k) }catch(e){}
+          paintQ(body, q, counts(), k);
+        });
+      });
+    }
+    var nx=$('jwQuizNext');
+    if(nx) nx.addEventListener('click',repaint);
+  }
+  window.jwQuizLadderPaint=function(body){
+    if(!body) return false;
+    var q=ladderQ();
+    if(!q) return false;
+    paintQ(body, q, counts(), null);
+    return true;
+  };
+
+  /* ---------- أرقام الجلسة للجزء التاني ---------- */
+  window.jwQuizProg=function(partIdx, partTotal, partRight, defaultLine){
+    var c=counts();
+    if(!c.lt) return {planline:defaultLine, label:'سؤال '+(partIdx+1)+' من '+partTotal,
+      right:partRight, pct:Math.round((partIdx/partTotal)*100)};
+    var m=c.lt+partTotal, n=c.lt+partIdx;
+    return {planline:'الجزء التاني · '+partTotal+' أسئلة عشوائية من منهجك',
+      label:'سؤال '+n+' من '+m, right:c.lr+partRight, pct:Math.round((n/m)*100)};
+  };
+  window.jwQuizDone=function(partRight, partTotal){
+    var c=counts(), a=ladderApi(), extra='';
+    if(c.lt) extra+='<p class="jw-dayq-note">سلسلة المستويات: '+c.lr+' من '+c.lt+' صح</p>';
+    if(a&&a.level) extra+='<p class="jw-dayq-note">'+esc(a.level())+'</p>';
+    return {right:c.lr+partRight, total:c.lt+partTotal, extra:extra};
+  };
+
+  /* ---------- تحديث الكارت لما بنك الأسئلة يوصل ---------- */
+  window.jwQuizRefresh=function(){
+    var card=$('jwDayQ');
+    if(card) window.jwQuizCardRender(card);
+    var back=$('jwDayQModal');
+    if(back && !back.hidden) repaint();
+  };
+
+  /* كارت «سؤال اليوم» القديم بيفضل مخفي زي ما كان، عشان الرئيسية تفضل بكارت واحد */
+  function hideDaily(){
+    var d=$('jwDailyQ');
+    if(d) d.style.setProperty('display','none','important');
+  }
+  function boot(){
+    hideDaily();
+    setTimeout(hideDaily,400);
+    setTimeout(hideDaily,1600);
+    setTimeout(function(){ try{ window.jwQuizRefresh() }catch(e){} },900);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
 </script>
 <script src="./i18n.js"></script>
 <script id="jw-zg3d-boot">
