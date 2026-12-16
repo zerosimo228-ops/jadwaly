@@ -2910,6 +2910,222 @@
    "mode": "document",
    "posted_at": "2026-12-16T15:14:29Z",
    "title": "أزهر — البرمجة والذكاء الاصطناعي — نموذج أزهري"
+  },
+  "file://bac/sec2/core/f5cd387dbe": {
+   "at": "2026-12-16T15:23:54Z",
+   "grade": "sec2",
+   "track": "",
+   "subject": "التاريخ المصري",
+   "message_id": 536,
+   "posted_as": "link"
+  },
+  "file://bac/sec2/core/50f222ca7e": {
+   "at": "2026-12-16T15:23:57Z",
+   "grade": "sec2",
+   "track": "",
+   "subject": "التاريخ المصري",
+   "message_id": 537,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/core/b987ad91df": {
+   "at": "2026-12-16T15:24:04Z",
+   "grade": "sec2",
+   "track": "",
+   "subject": "اللغة العربية",
+   "message_id": 538,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/core/d0f7b8ec2a": {
+   "at": "2026-12-16T15:24:10Z",
+   "grade": "sec2",
+   "track": "",
+   "subject": "اللغة العربية",
+   "message_id": 539,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/core/91db606777": {
+   "at": "2026-12-16T15:24:14Z",
+   "grade": "sec2",
+   "track": "",
+   "subject": "اللغة العربية",
+   "message_id": 540,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/core/e4d80892a2": {
+   "at": "2026-12-16T15:24:18Z",
+   "grade": "sec2",
+   "track": "",
+   "subject": "اللغة العربية",
+   "message_id": 541,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/arts/0b33d14db0": {
+   "at": "2026-12-16T15:24:21Z",
+   "grade": "sec2",
+   "track": "arts",
+   "subject": "علم النفس",
+   "message_id": 542,
+   "posted_as": "link"
+  },
+  "file://bac/sec2/arts/0c8749089b": {
+   "at": "2026-12-16T15:24:28Z",
+   "grade": "sec2",
+   "track": "arts",
+   "subject": "علم النفس",
+   "message_id": 543,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/arts/2a0dd8a8fc": {
+   "at": "2026-12-16T15:24:30Z",
+   "grade": "sec2",
+   "track": "arts",
+   "subject": "علم النفس",
+   "message_id": 544,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/d38a0651d6": {
+   "at": "2026-12-16T15:24:34Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "إدارة الأعمال",
+   "message_id": 545,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/46d0241cf6": {
+   "at": "2026-12-16T15:24:37Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "إدارة الأعمال",
+   "message_id": 546,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/2d69dcf976": {
+   "at": "2026-12-16T15:24:39Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "إدارة الأعمال",
+   "message_id": 547,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/65214075b7": {
+   "at": "2026-12-16T15:24:42Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "إدارة الأعمال",
+   "message_id": 548,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/1ffde757cb": {
+   "at": "2026-12-16T15:24:45Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "إدارة الأعمال",
+   "message_id": 549,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/0eb89328d3": {
+   "at": "2026-12-16T15:24:46Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "إدارة الأعمال",
+   "message_id": 550,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/2c53d1d7cd": {
+   "at": "2026-12-16T15:24:52Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "إدارة الأعمال",
+   "message_id": 551,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/94f0b5cf05": {
+   "at": "2026-12-16T15:24:56Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "المحاسبة",
+   "message_id": 552,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/44fe1a9f1f": {
+   "at": "2026-12-16T15:25:00Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "المحاسبة",
+   "message_id": 553,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/8cbc99dabb": {
+   "at": "2026-12-16T15:25:07Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "المحاسبة",
+   "message_id": 554,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/957fd6c2c8": {
+   "at": "2026-12-16T15:25:11Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "المحاسبة",
+   "message_id": 555,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/25ae048388": {
+   "at": "2026-12-16T15:25:14Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "المحاسبة",
+   "message_id": 556,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/b0fadd8db1": {
+   "at": "2026-12-16T15:25:18Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "المحاسبة",
+   "message_id": 557,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/bac81d20dd": {
+   "at": "2026-12-16T15:25:21Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "المحاسبة",
+   "message_id": 558,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/1d222ab099": {
+   "at": "2026-12-16T15:25:26Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "البرمجة والذكاء الاصطناعي",
+   "message_id": 559,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/1e26973553": {
+   "at": "2026-12-16T15:25:30Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "البرمجة والذكاء الاصطناعي",
+   "message_id": 560,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/23aea0d11a": {
+   "at": "2026-12-16T15:25:35Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "البرمجة والذكاء الاصطناعي",
+   "message_id": 561,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/edf2c7cc8a": {
+   "at": "2026-12-16T15:25:38Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "البرمجة والذكاء الاصطناعي",
+   "message_id": 562,
+   "posted_as": "document"
   }
  },
  "updated_at": "2026-12-16T15:14:29Z"
