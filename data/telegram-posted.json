@@ -3126,6 +3126,198 @@
    "subject": "البرمجة والذكاء الاصطناعي",
    "message_id": 562,
    "posted_as": "document"
+  },
+  "file://bac/sec2/eng/af2968b022": {
+   "at": "2026-12-16T15:29:03Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "البرمجة والذكاء الاصطناعي",
+   "message_id": 563,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/7dc48fe799": {
+   "at": "2026-12-16T15:29:08Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "البرمجة والذكاء الاصطناعي",
+   "message_id": 564,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/538ff66fcb": {
+   "at": "2026-12-16T15:29:15Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "الكيمياء",
+   "message_id": 565,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/a9690fe309": {
+   "at": "2026-12-16T15:29:21Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "الكيمياء",
+   "message_id": 566,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/c583927d76": {
+   "at": "2026-12-16T15:29:27Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "الكيمياء",
+   "message_id": 567,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/bf89f8f558": {
+   "at": "2026-12-16T15:29:33Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "الكيمياء",
+   "message_id": 568,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/b4ec97e5aa": {
+   "at": "2026-12-16T15:29:40Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "الكيمياء",
+   "message_id": 569,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/d81327acc3": {
+   "at": "2026-12-16T15:29:44Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "الكيمياء",
+   "message_id": 570,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/8aa4aaaf71": {
+   "at": "2026-12-16T15:29:49Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "الكيمياء",
+   "message_id": 571,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/33e7519f24": {
+   "at": "2026-12-16T15:29:54Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "الكيمياء",
+   "message_id": 572,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/e6769b6f2d": {
+   "at": "2026-12-16T15:29:59Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الرياضيات",
+   "message_id": 573,
+   "posted_as": "link"
+  },
+  "file://bac/sec2/med/fd7008c04e": {
+   "at": "2026-12-16T15:30:05Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الرياضيات",
+   "message_id": 574,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/6bab765d43": {
+   "at": "2026-12-16T15:30:12Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الرياضيات",
+   "message_id": 575,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/99f920ed9c": {
+   "at": "2026-12-16T15:30:19Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الرياضيات",
+   "message_id": 576,
+   "posted_as": "link"
+  },
+  "file://bac/sec2/med/37af67aee3": {
+   "at": "2026-12-16T15:30:24Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الرياضيات",
+   "message_id": 577,
+   "posted_as": "link"
+  },
+  "file://bac/sec2/med/bc60a9f0b9": {
+   "at": "2026-12-16T15:30:29Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الرياضيات",
+   "message_id": 578,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/2fabfc6e2a": {
+   "at": "2026-12-16T15:30:34Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الرياضيات",
+   "message_id": 579,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/e9b66a7970": {
+   "at": "2026-12-16T15:30:39Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الفيزياء",
+   "message_id": 580,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/66ba488746": {
+   "at": "2026-12-16T15:30:46Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الفيزياء",
+   "message_id": 581,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/2f71919fa7": {
+   "at": "2026-12-16T15:30:54Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الفيزياء",
+   "message_id": 582,
+   "posted_as": "link"
+  },
+  "file://bac/sec2/med/58c1855c30": {
+   "at": "2026-12-16T15:31:00Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الفيزياء",
+   "message_id": 583,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/81ebe5d4c2": {
+   "at": "2026-12-16T15:31:06Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الفيزياء",
+   "message_id": 584,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/4b3457d297": {
+   "at": "2026-12-16T15:31:10Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الفيزياء",
+   "message_id": 585,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/15386dbe4a": {
+   "at": "2026-12-16T15:31:15Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الفيزياء",
+   "message_id": 586,
+   "posted_as": "document"
   }
  },
  "updated_at": "2026-12-16T15:14:29Z"
