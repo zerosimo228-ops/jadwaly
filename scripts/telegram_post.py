@@ -20,6 +20,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "egypt-study-resources.json"
 RECORD_FILE = ROOT / "data" / "telegram-posted.json"
+MAP_FILE = ROOT / "data" / "telegram-posts.json"
 
 CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "@jadwalyplus")
 TOKEN = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
@@ -154,6 +155,78 @@ def kind_label(item):
     if item["_kind"] == "past_paper":
         return "ورقة الامتحان — من غير الإجابة"
     return "نموذج امتحان"
+
+
+def catalog_id(item):
+    """معرّف ثابت للملف من الفهرس: <كود الصف>-<النوع>-<اسم الملف>."""
+    base = os.path.splitext(os.path.basename(urllib.parse.urlparse(item["url"]).path))[0]
+    slug = "".join(ch if ch.isalnum() else "-" for ch in base).strip("-").lower()
+    slug = "-".join(part for part in slug.split("-") if part)
+    return "%s-%s-%s" % (item["_grade_id"], item["_kind"], slug or "file")
+
+
+def language_of(item):
+    """لغة المادة، مستخرجة من اسم المادة في الفهرس."""
+    subject = item.get("subject") or ""
+    low = subject.lower()
+    if "بالفرنسية" in subject or "اللغة الفرنسية" in subject or "franc" in low:
+        return "fr"
+    if ("بالإنجليزية" in subject or "باللغة الإنجليزية" in subject
+            or "اللغة الإنجليزية" in subject or "english" in low):
+        return "en"
+    return "ar"
+
+
+def doc_kind(item):
+    if is_answer_key(item):
+        return "answer_key"
+    if item["_kind"] in ("past_paper", "model_exam"):
+        return "paper"
+    return "book"
+
+
+def build_map(items, posted):
+    """خريطة دائمة: كل ملف اتنشر، بمعرّفه في الفهرس ورسالته في تيليجرام."""
+    by_url = {}
+    for item in items:
+        by_url.setdefault(item["url"], item)
+    posts = {}
+    for url, info in posted.items():
+        item = by_url.get(url)
+        entry = {
+            "url": url,
+            "message_id": info.get("message_id"),
+            "message_url": "https://t.me/%s/%s" % (CHAT_ID.lstrip("@"), info.get("message_id")),
+            "posted_as": info.get("mode"),
+            "posted_at": info.get("posted_at"),
+        }
+        if info.get("mode") == "link" and info.get("reason"):
+            entry["link_reason"] = info.get("reason")
+        if item is not None:
+            term = (item.get("term") or "").strip()
+            year = (item.get("year") or "").strip()
+            entry.update({
+                "catalog_id": catalog_id(item),
+                "grade": item["_grade"],
+                "grade_id": item["_grade_id"],
+                "stage": item["_stage"],
+                "subject": item.get("subject"),
+                "language": language_of(item),
+                "type": item["_kind"],
+                "doc_kind": doc_kind(item),
+                "is_answer_key": is_answer_key(item),
+                "title": display_title(item),
+                "term": None if term in NOT_SET else term,
+                "year": None if year in NOT_SET else year,
+            })
+        posts[url] = entry
+    return {
+        "chat": CHAT_ID,
+        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "count": len(posts),
+        "catalog_id_rule": "<grade_id>-<type>-<file name slug>",
+        "posts": posts,
+    }
 
 
 def body_lines(item):
@@ -442,7 +515,12 @@ def main():
         RECORD_FILE.write_text(
             json.dumps(record, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8"
         )
+        post_map = build_map(load_items(), posted)
+        MAP_FILE.write_text(
+            json.dumps(post_map, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8"
+        )
         log("اتسجل %d ملف في %s (الإجمالي المنشور: %d)." % (len(summary_rows), RECORD_FILE, len(posted)))
+        log("خريطة الملفات: %s (%d ملف)." % (MAP_FILE, post_map["count"]))
 
     summary(summary_rows, failures)
     if failures:
@@ -462,6 +540,18 @@ def summary(rows, failures=None):
         lines.append("تشغيلة تجربة: مفيش أي حاجة اتنشرت في القناة.")
         lines.append("")
     if rows:
+        totals = {}
+        for grade, title, mode, link in rows:
+            row = totals.setdefault(grade, {"مستند": 0, "رابط": 0})
+            row[mode] = row.get(mode, 0) + 1
+        lines.append("### الحصيلة في التشغيلة دي")
+        lines.append("")
+        lines.append("| الصف | الإجمالي | مستندات | روابط |")
+        lines.append("| --- | --- | --- | --- |")
+        for grade, row in totals.items():
+            lines.append("| %s | %d | %d | %d |" % (grade, row.get("مستند", 0) + row.get("رابط", 0),
+                                                     row.get("مستند", 0), row.get("رابط", 0)))
+        lines.append("")
         lines.append("| الصف | الملف | الشكل | الرسالة |")
         lines.append("| --- | --- | --- | --- |")
         for grade, title, mode, link in rows:
