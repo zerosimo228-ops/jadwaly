@@ -1308,7 +1308,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       return;
     }
     function item(t){
-      var sub = [(t.subject || []).join('، '), (t.grades || []).map(tGradeLabel).join('، ')].filter(Boolean).join(' · ');
+      var gr = (t.grades || []);
+      if (gr.length > 1) gr = gr.filter(function(g){ return g !== 'بكالوريا'; });
+      var sub = [(t.subject || []).join('، '), gr.map(tGradeLabel).join('، ')].filter(Boolean).join(' · ');
       return '<div class="t-item" data-item="' + esc(t.id) + '">'
         + '<button class="t-head" type="button" data-chan="' + esc(t.id) + '">'
         + '<span class="t-name"><b>' + esc(t.name) + '</b><small>' + esc(sub) + '</small></span>'
