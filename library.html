@@ -707,7 +707,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
 
   /* ---------------- data ---------------- */
   function load(){
-    var url = SB + '/rest/v1/library_files?select=id,title,grade,subject,kind,term,exam_year,source,storage_path,external_url,size_bytes,created_at&order=created_at.desc';
+    var url = SB + '/rest/v1/library_files?select=id,title,grade,subject,kind,term,exam_year,sys2,source,storage_path,external_url,size_bytes,created_at&order=created_at.desc';
     return fetch(url, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
       .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   }
