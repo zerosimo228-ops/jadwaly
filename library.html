@@ -1224,6 +1224,12 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     }
     return x;
   }
+  function nameTitle(fn){
+    var t = String(fn || '').replace(/\.pdf$/i, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!t) return '';
+    var letters = t.replace(/[^A-Za-z\u0600-\u06FF]/g, '');
+    return letters.length >= 3 ? t : '';
+  }
   function shortFileName(n){
     var t = String(n || '').replace(/\.pdf$/i, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
     if (!t) return '';
@@ -1241,13 +1247,14 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       html += '<div class="tf-group">' + esc(sub) + ' · ' + arNum(bySubject[sub].length) + ' ملف</div>';
       html += bySubject[sub].map(function(f){
         var post = f.link_type === 'telegram_post';
-        var title = cleanPostTitle(f.post_title);
+        var postTitle = cleanPostTitle(f.post_title);
+        var title = postTitle || nameTitle(f.file_name);
         var meta = [];
         var sz = f.size_bytes ? fmtSize(f.size_bytes) : (f.size || '');
         if (sz) meta.push(sz);
         var dt = f.posted_at ? fmtDate(f.posted_at) : '';
         if (dt) meta.push(dt);
-        var fnHtml = f.file_name ? '<span class="fn" dir="auto" title="' + esc(f.file_name) + '">' + esc(shortFileName(f.file_name)) + '</span>' : '';
+        var fnHtml = (!postTitle && f.file_name) ? '<span class="fn" dir="auto" title="' + esc(f.file_name) + '">' + esc(shortFileName(f.file_name)) + '</span>' : '';
         var metaHtml = fnHtml + (meta.length ? '<span class="md">' + esc(meta.join(' · ')) + '</span>' : '');
         return '<div class="tf-row">'
           + '<div class="tf-main"><b>' + (title ? esc(title) : 'بدون عنوان') + '</b>'
