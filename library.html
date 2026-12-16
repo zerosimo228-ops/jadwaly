@@ -821,8 +821,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       return head;
     }
     if (r.kind === 'assessment' && !r.title){
-      var a = 'تقييم' + (r.subject ? ' — ' + r.subject : '');
-      if (r.term) a += ' — ' + (termLabel(r.term) || 'المنهج كامل');
+      var a = 'تقييم ' + (String(r.cycle) === 'monthly' ? 'شهري' : 'أسبوعي');
+      if (r.assess_no) a += ' — الأسبوع ' + arNum(r.assess_no);
+      if (r.subject) a += ' — ' + r.subject;
       return a;
     }
     return String(r.title || r.subject || '');
@@ -830,7 +831,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
 
   /* ---------------- data ---------------- */
   function load(){
-    var url = SB + '/rest/v1/library_files?select=id,title,grade,subject,kind,term,exam_year,sys2,source,storage_path,external_url,size_bytes,created_at&order=created_at.desc';
+    var url = SB + '/rest/v1/library_files?select=id,title,grade,subject,kind,term,exam_year,sys2,source,storage_path,external_url,size_bytes,created_at,assess_type,assess_no,part,chapter,chapter_no,lesson,lesson_no&order=created_at.desc';
     return fetch(url, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
       .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function(rows){
@@ -841,6 +842,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
         (rows || []).forEach(function(r){
           var k = String(r.kind || '').trim().toLowerCase();
           if (alias[k]) r.kind = alias[k];
+          /* the uploaders write assess_type/assess_no; the page reads one field
+             name for the weekly/monthly step. */
+          if (!r.cycle && r.assess_type) r.cycle = String(r.assess_type).toLowerCase();
         });
         return rows;
       });
