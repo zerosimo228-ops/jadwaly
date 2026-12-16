@@ -253,6 +253,18 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
 .chan-btn{flex:0 0 auto;border:0;background:var(--brand);color:#fff;border-radius:999px;padding:9px 14px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .sheet-scope{padding:9px 16px 0;font-size:11.5px;font-weight:800;color:var(--brand)}
+.tlist{display:flex;flex-direction:column;gap:9px}
+.t-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.t-head{width:100%;display:flex;align-items:center;gap:10px;padding:13px 14px;background:none;border:0;font:inherit;color:inherit;text-align:right;cursor:pointer}
+.t-head .t-name{flex:1;min-width:0}
+.t-head .t-name b{display:block;font-size:13.5px;font-weight:800}
+.t-head .t-name small{display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-top:2px}
+.t-head .t-subs{font-size:11px;font-weight:800;color:var(--brand);white-space:nowrap}
+.t-head .t-chev{flex:0 0 18px;color:var(--muted);transition:transform .15s ease}
+.t-item.open .t-chev{transform:rotate(180deg)}
+.t-det{display:none;padding:0 14px 12px;border-top:1px solid var(--line)}
+.t-item.open .t-det{display:block}
+.t-det .tf-note{margin:10px 0}
 .chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;font-family:inherit;transition:background .12s ease,color .12s ease}
 .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .chip.sub{font-size:12px;padding:8px 13px}
@@ -318,10 +330,13 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
         رجوع
       </button>
       <h1>ملخصات المدرسين</h1>
-      <p>اختار المدرس الأول، وبعدها تشوف ملفاته.</p>
+      <p id="tSub">اختار السنة والمادة، وبعدها تفتح المدرس اللي عايزه.</p>
     </div>
+    <section class="filters" aria-label="السنة والمادة">
+      <div class="frow"><select id="tGrade" aria-label="الصف"></select><select id="tSubject" aria-label="المادة"></select></div>
+    </section>
     <div class="tf-note">الملفات دي المدرسين هما اللي نزّلوها مجاناً على قنواتهم. إحنا مش منزّلينها عندنا، وكل ملف بيفتح عند صاحبه. واللي لسه مفيش عنده ملفات مجانية بنسيبه في اللستة وبنقول عنده إيه.</div>
-    <div id="teacherList" class="subjects"></div>
+    <div id="teacherList" class="tlist"></div>
   </section>
 
   <section id="teacherFilesView" class="hidden">
@@ -1822,7 +1837,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   };
   var KIND_LABEL = {guide:'نموذج استرشادي', exam:'امتحان سنة سابقة', book:'كتاب', summary:'ملخص'};
 
-  var state = { rows: [], kind: '', grade: '', subject: '', term: '', q: '', system: 'aam', sys2: 'bac', shaba: '', track: '', stage: '', madhhab: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', pv: { page:1, pages:0, row:null } };
+  var state = { rows: [], kind: '', grade: '', subject: '', term: '', q: '', system: 'aam', sys2: 'bac', shaba: '', track: '', stage: '', madhhab: '', tGrade: '', tSubject: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', pv: { page:1, pages:0, row:null } };
   var tstate = { data: null, teacher: '', channels: null };
 
   function $(id){ return document.getElementById(id); }
@@ -2472,6 +2487,64 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   function tCount(name){
     return tfiles().filter(function(f){ return f.teacher === name; }).length;
   }
+  function teacherFilesHtml(rows){
+    var bySubject = {}, order = [];
+    rows.forEach(function(f){
+      var s = String(f.subject || 'عام');
+      if (!bySubject[s]) { bySubject[s] = []; order.push(s); }
+      bySubject[s].push(f);
+    });
+    var html = '';
+    order.sort(function(a,b){ return a.localeCompare(b,'ar'); }).forEach(function(sub){
+      html += '<div class="tf-group">' + esc(sub) + ' · ' + arNum(bySubject[sub].length) + ' ملف</div>';
+      html += bySubject[sub].map(function(f){
+        var post = f.link_type === 'telegram_post';
+        var meta = [];
+        if (f.size) meta.push(f.size);
+        if (f.posted_at) meta.push(f.posted_at);
+        meta.push(post ? 'بوست في قناة المدرس' : 'ملف على موقع المدرس');
+        return '<div class="tf-row">'
+          + '<div class="tf-main"><b>' + esc(f.file_name) + '</b>'
+          + '<span class="tf-meta">' + esc(meta.join(' · ')) + '</span>'
+          + (isUnclearName(f) ? '<span class="tf-flag">اسم الملف مش موضح محتواه</span>' : '')
+          + '</div>'
+          + '<span class="tf-src' + (post ? '' : ' cdn') + '">' + (post ? 'قناة المدرس' : 'موقع المدرس') + '</span>'
+          + '<a class="tf-open" href="' + esc(f.post_url) + '" target="_blank" rel="noopener">افتح</a>'
+          + '</div>';
+      }).join('');
+    });
+    return html;
+  }
+
+  function teacherHeadHtml(t){
+    return '<div class="tf-note">قناة المدرس: <a href="' + esc(t.channel_url) + '" target="_blank" rel="noopener">' + esc(t.channel_title || t.channel_url) + '</a>'
+      + (t.proof_post ? ' · <a href="' + esc(t.proof_post) + '" target="_blank" rel="noopener">بوست الدليل</a>' : '')
+      + '<br>إحنا مش بنستضيف ملفات المدرس، كل لينك بيفتح عند صاحبه.</div>';
+  }
+
+  function allChannelList(){
+    var a = allChannels();
+    return a.aam.concat(a.azhar);
+  }
+  function teacherGrades(){
+    var seen = {}, out = [];
+    allChannelList().forEach(function(t){ (t.grades || []).forEach(function(g){ if (!seen[g]) { seen[g] = 1; out.push(g); } }); });
+    return out;
+  }
+  function teacherSubjects(){
+    var seen = {}, out = [];
+    allChannelList().forEach(function(t){ (t.subject || []).forEach(function(s){ if (!seen[s]) { seen[s] = 1; out.push(s); } }); });
+    out.sort(function(a,b){ return a.localeCompare(b,'ar'); });
+    return out;
+  }
+  function teacherFiltered(){
+    return allChannelList().filter(function(t){
+      if (state.tGrade && (t.grades || []).indexOf(state.tGrade) < 0) return false;
+      if (state.tSubject && (t.subject || []).indexOf(state.tSubject) < 0) return false;
+      return true;
+    });
+  }
+
   function showTeachers(){
     hideViews();
     $('teacherView').classList.remove('hidden');
@@ -2484,25 +2557,53 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       });
       return;
     }
-    function teacherBtn(t){
-      var subs = t.subscribers_text ? t.subscribers_text + ' مشترك' : '';
-      var sub = [(t.subject || []).join('، '), (t.grades || []).join('، '), subs].filter(Boolean).join(' · ');
-      var n = tfilesForChannel(t.channel_url).length;
-      return '<button class="subject-btn" type="button" data-chan="' + esc(t.id) + '">'
-        + '<span class="s-n">' + esc(t.name) + '<small style="display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-top:2px">' + esc(sub) + '</small></span>'
-        + '<span class="s-c">' + (n ? arNum(n) + ' ملف' : 'قناته') + '</span>'
-        + '</button>';
+    var sel = $('tGrade');
+    var gl = teacherGrades();
+    sel.innerHTML = '<option value="">كل السنوات</option>' + gl.map(function(g){
+      return '<option value="' + esc(g) + '">' + esc(g) + '</option>';
+    }).join('');
+    if (state.tGrade && gl.indexOf(state.tGrade) < 0) state.tGrade = '';
+    sel.value = state.tGrade;
+    var subs = teacherSubjects();
+    var tsel = $('tSubject');
+    tsel.innerHTML = '<option value="">كل المواد</option>' + subs.map(function(s){
+      return '<option value="' + esc(s) + '">' + esc(s) + '</option>';
+    }).join('');
+    if (state.tSubject && subs.indexOf(state.tSubject) < 0) state.tSubject = '';
+    tsel.value = state.tSubject;
+    var rows = teacherFiltered();
+    var bits = [];
+    if (state.tGrade) bits.push(state.tGrade);
+    if (state.tSubject) bits.push(state.tSubject);
+    $('tSub').textContent = arNum(rows.length) + ' مدرس' + (bits.length ? ' · ' + bits.join(' · ') : '');
+    if (!rows.length){
+      list.className = '';
+      list.innerHTML = '<div class="state"><b>مفيش مدرسين بالسنة والمادة دول</b>جرّب سنة تانية أو مادة تانية.</div>';
+      return;
+    }
+    function item(t){
+      var sub = [(t.subject || []).join('، '), (t.grades || []).join('، ')].filter(Boolean).join(' · ');
+      return '<div class="t-item" data-item="' + esc(t.id) + '">'
+        + '<button class="t-head" type="button" data-chan="' + esc(t.id) + '">'
+        + '<span class="t-name"><b>' + esc(t.name) + '</b><small>' + esc(sub) + '</small></span>'
+        + '<span class="t-subs">' + esc(t.subscribers_text || '') + '</span>'
+        + '<span class="t-chev">▾</span>'
+        + '</button>'
+        + '<div class="t-det" id="det-' + esc(t.id) + '"></div>'
+        + '</div>';
     }
     function group(title, items){
       if (!items.length) return '';
-      return '<div class="tf-group">' + esc(title) + ' · ' + arNum(items.length) + '</div>' + items.map(teacherBtn).join('');
+      return '<div class="tf-group">' + esc(title) + ' · ' + arNum(items.length) + '</div>' + items.map(item).join('');
     }
-    var a = allChannels();
     var c = tstate.channels || {};
-    list.className = 'subjects';
-    list.innerHTML = group('مدرسين عام', a.aam)
-      + group('مدرسين أزهر', c['أزهر'] || [])
-      + group('قنوات الأزهر الرسمية', a.official);
+    var officialIds = (allChannels().official || []).map(function(t){ return t.id; });
+    var aam = rows.filter(function(t){ return (t.system || 'عام') === 'عام'; });
+    var az = rows.filter(function(t){ return (t.system || '') !== 'عام'; });
+    var azO = az.filter(function(t){ return officialIds.indexOf(t.id) >= 0; });
+    var azT = az.filter(function(t){ return officialIds.indexOf(t.id) < 0; });
+    list.className = 'tlist';
+    list.innerHTML = group('مدرسين عام', aam) + group('مدرسين أزهر', azT) + group('قنوات الأزهر الرسمية', azO);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -2740,7 +2841,35 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   $('backToTeachers').addEventListener('click', showTeachers);
   $('teacherList').addEventListener('click', function(e){
     var b = e.target.closest('[data-chan]');
-    if (b) showTeacher(b.getAttribute('data-chan'));
+    if (!b) return;
+    var id = b.getAttribute('data-chan');
+    var item = b.closest('.t-item');
+    if (!item) return;
+    var det = item.querySelector('.t-det');
+    if (!det) return;
+    if (!item.classList.contains('open')){
+      if (!det.getAttribute('data-filled')){
+        var t = chanById(id);
+        if (t){
+          var rows = tfilesForChannel(t.channel_url);
+          det.innerHTML = teacherHeadHtml(t) + (rows.length
+            ? teacherFilesHtml(rows)
+            : '<div class="state"><b>لسه مفيش ملفات مجانية متسجلة من المدرس ده</b>قناته وبوست الدليل فوق، وأول ما ينزّل ملفات مجانية هنضيفها هنا كلينكات لبوستاته.</div>');
+          det.setAttribute('data-filled', '1');
+        }
+      }
+      item.classList.add('open');
+    } else {
+      item.classList.remove('open');
+    }
+  });
+  $('tGrade').addEventListener('change', function(){
+    state.tGrade = this.value;
+    showTeachers();
+  });
+  $('tSubject').addEventListener('change', function(){
+    state.tSubject = this.value;
+    showTeachers();
   });
   $('backToTypes').addEventListener('click', showChoose);
   $('backToSubjects').addEventListener('click', showSubjects);
