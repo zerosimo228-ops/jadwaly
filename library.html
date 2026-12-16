@@ -1175,8 +1175,12 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     ]).then(function(j){ tstate.channels = j; return j; });
     return Promise.all([p1, p2]).then(function(){ return tstate.data; });
   }
+  function normChanUrl(u){
+    return String(u || '').trim().toLowerCase().replace(/^http:/, 'https:').replace(/\/+$/, '');
+  }
   function tfilesForChannel(url){
-    return tfiles().filter(function(f){ return f.channel_url === url; });
+    var k = normChanUrl(url);
+    return tfiles().filter(function(f){ return normChanUrl(f.channel_url) === k; });
   }
   function allChannels(){
     var c = tstate.channels || {};
