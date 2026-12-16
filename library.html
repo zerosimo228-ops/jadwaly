@@ -2096,8 +2096,14 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     sh.classList.toggle('hidden', !(showShaba || isTrackStep || azShaba));
     var mh = $('madhhabChips');
     var hasFiqh = false;
-    if (state.system === 'azhar'){
-      hasFiqh = allRows().some(function(r){ return r.madhhab && (!state.grade || r.grade === state.grade); });
+    if (state.system === 'azhar' && state.grade){
+      hasFiqh = allRows().some(function(r){
+        if (r.system !== 'azhar' || String(r.sys2) !== state.sys2) return false;
+        if (r.grade !== state.grade) return false;
+        if (state.kind && r.kind !== state.kind) return false;
+        if (state.shaba && r.shaba && r.shaba !== state.shaba) return false;
+        return !!r.madhhab;
+      });
     }
     if (!hasFiqh) state.madhhab = '';
     mh.classList.toggle('hidden', !hasFiqh);
