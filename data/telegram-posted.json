@@ -2280,7 +2280,457 @@
    "mode": "document",
    "posted_at": "2026-12-16T14:09:11Z",
    "title": "أزهر — التاريخ — بوكليت 1447-2026"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/043.pdf": {
+   "file_name": "043.pdf",
+   "file_size": 1253494,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 301,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:04Z",
+   "title": "أزهر — القرآن الكريم — مواد شرعية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/044.pdf": {
+   "file_name": "044.pdf",
+   "file_size": 1324645,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 302,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:07Z",
+   "title": "أزهر — القرآن الكريم — مواد شرعية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/045.pdf": {
+   "file_name": "045.pdf",
+   "file_size": 1365274,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 303,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:09Z",
+   "title": "أزهر — القرآن الكريم — مواد شرعية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/046.pdf": {
+   "file_name": "046.pdf",
+   "file_size": 1323515,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 304,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:12Z",
+   "title": "أزهر — القرآن الكريم — مواد شرعية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/047.pdf": {
+   "file_name": "047.pdf",
+   "file_size": 1362286,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 305,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:15Z",
+   "title": "أزهر — القرآن الكريم — مواد شرعية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/048.pdf": {
+   "file_name": "048.pdf",
+   "file_size": 1247678,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 306,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:18Z",
+   "title": "أزهر — الثقافة الإسلامية — مواد شرعية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/049.pdf": {
+   "file_name": "049.pdf",
+   "file_size": 1225255,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 307,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:20Z",
+   "title": "أزهر — الثقافة الإسلامية — مواد شرعية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/050.pdf": {
+   "file_name": "050.pdf",
+   "file_size": 1212676,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 308,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:23Z",
+   "title": "أزهر — الثقافة الإسلامية — مواد شرعية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/051.pdf": {
+   "file_name": "051.pdf",
+   "file_size": 1233832,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 309,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:26Z",
+   "title": "أزهر — الثقافة الإسلامية — مواد شرعية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/052.pdf": {
+   "file_name": "052.pdf",
+   "file_size": 1203073,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 310,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:28Z",
+   "title": "أزهر — الثقافة الإسلامية — مواد شرعية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/053.pdf": {
+   "file_name": "053.pdf",
+   "file_size": 1281341,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 311,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:32Z",
+   "title": "أزهر — التفسير — مواد شرعية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/054.pdf": {
+   "file_name": "054.pdf",
+   "file_size": 1293657,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 312,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:34Z",
+   "title": "أزهر — التفسير — مواد شرعية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/055.pdf": {
+   "file_name": "055.pdf",
+   "file_size": 1321689,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 313,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:37Z",
+   "title": "أزهر — التفسير — مواد شرعية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/056.pdf": {
+   "file_name": "056.pdf",
+   "file_size": 1318712,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 314,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:40Z",
+   "title": "أزهر — التفسير — مواد شرعية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/057.pdf": {
+   "file_name": "057.pdf",
+   "file_size": 1344165,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 315,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:42Z",
+   "title": "أزهر — التفسير — مواد شرعية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/058.pdf": {
+   "file_name": "058.pdf",
+   "file_size": 1179687,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 316,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:46Z",
+   "title": "أزهر — التوحيد والمنطق — مواد شرعية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/059.pdf": {
+   "file_name": "059.pdf",
+   "file_size": 1178789,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 317,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:48Z",
+   "title": "أزهر — التوحيد والمنطق — مواد شرعية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/060.pdf": {
+   "file_name": "060.pdf",
+   "file_size": 1167715,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 318,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:51Z",
+   "title": "أزهر — التوحيد والمنطق — مواد شرعية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/061.pdf": {
+   "file_name": "061.pdf",
+   "file_size": 1217787,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 319,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:54Z",
+   "title": "أزهر — التوحيد والمنطق — مواد شرعية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/062.pdf": {
+   "file_name": "062.pdf",
+   "file_size": 1205497,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 320,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:10:57Z",
+   "title": "أزهر — التوحيد والمنطق — مواد شرعية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/063.pdf": {
+   "file_name": "063.pdf",
+   "file_size": 1296098,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 321,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:00Z",
+   "title": "أزهر — الحديث — مواد شرعية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/064.pdf": {
+   "file_name": "064.pdf",
+   "file_size": 1292901,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 322,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:03Z",
+   "title": "أزهر — الحديث — مواد شرعية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/065.pdf": {
+   "file_name": "065.pdf",
+   "file_size": 1331284,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 323,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:05Z",
+   "title": "أزهر — الحديث — مواد شرعية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/066.pdf": {
+   "file_name": "066.pdf",
+   "file_size": 1272574,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 324,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:08Z",
+   "title": "أزهر — الحديث — مواد شرعية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/067.pdf": {
+   "file_name": "067.pdf",
+   "file_size": 1312493,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 325,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:10Z",
+   "title": "أزهر — الحديث — مواد شرعية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/068.pdf": {
+   "file_name": "068.pdf",
+   "file_size": 1339885,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 326,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:14Z",
+   "title": "أزهر — الفقه الشافعي — مواد شرعية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/069.pdf": {
+   "file_name": "069.pdf",
+   "file_size": 1322880,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 327,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:17Z",
+   "title": "أزهر — الفقه الشافعي — مواد شرعية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/070.pdf": {
+   "file_name": "070.pdf",
+   "file_size": 1149629,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 328,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:20Z",
+   "title": "أزهر — الفقه الشافعي — مواد شرعية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/071.pdf": {
+   "file_name": "071.pdf",
+   "file_size": 1268586,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 329,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:23Z",
+   "title": "أزهر — الفقه الشافعي — مواد شرعية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/072.pdf": {
+   "file_name": "072.pdf",
+   "file_size": 1260470,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 330,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:25Z",
+   "title": "أزهر — الفقه الشافعي — مواد شرعية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/073.pdf": {
+   "file_name": "073.pdf",
+   "file_size": 1056025,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 331,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:27Z",
+   "title": "أزهر — الفقه الحنفي — مواد شرعية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/074.pdf": {
+   "file_name": "074.pdf",
+   "file_size": 1077470,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 332,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:29Z",
+   "title": "أزهر — الفقه الحنفي — مواد شرعية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/075.pdf": {
+   "file_name": "075.pdf",
+   "file_size": 1180891,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 333,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:32Z",
+   "title": "أزهر — الفقه الحنفي — مواد شرعية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/076.pdf": {
+   "file_name": "076.pdf",
+   "file_size": 1190211,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 334,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:35Z",
+   "title": "أزهر — الفقه الحنفي — مواد شرعية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/077.pdf": {
+   "file_name": "077.pdf",
+   "file_size": 1155923,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 335,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:38Z",
+   "title": "أزهر — الفقه الحنفي — مواد شرعية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/078.pdf": {
+   "file_name": "078.pdf",
+   "file_size": 1194029,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 336,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:40Z",
+   "title": "أزهر — الفقه الحنبلي — مواد شرعية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/079.pdf": {
+   "file_name": "079.pdf",
+   "file_size": 1231152,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 337,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:42Z",
+   "title": "أزهر — الفقه الحنبلي — مواد شرعية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/080.pdf": {
+   "file_name": "080.pdf",
+   "file_size": 1196694,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 338,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:45Z",
+   "title": "أزهر — الفقه المالكي — مواد شرعية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/081.pdf": {
+   "file_name": "081.pdf",
+   "file_size": 1175101,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 339,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:48Z",
+   "title": "أزهر — الفقه المالكي — مواد شرعية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/082.pdf": {
+   "file_name": "082.pdf",
+   "file_size": 1179134,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 340,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:50Z",
+   "title": "أزهر — الفقه المالكي — مواد شرعية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/083.pdf": {
+   "file_name": "083.pdf",
+   "file_size": 1170507,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 341,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:53Z",
+   "title": "أزهر — الفقه المالكي — مواد شرعية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/084.pdf": {
+   "file_name": "084.pdf",
+   "file_size": 1173008,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 342,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:56Z",
+   "title": "أزهر — الفقه المالكي — مواد شرعية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/085.pdf": {
+   "file_name": "085.pdf",
+   "file_size": 517073,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 343,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:11:59Z",
+   "title": "أزهر — نحو — مواد عربية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/086.pdf": {
+   "file_name": "086.pdf",
+   "file_size": 503730,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 344,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:12:01Z",
+   "title": "أزهر — نحو — مواد عربية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/087.pdf": {
+   "file_name": "087.pdf",
+   "file_size": 491756,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 345,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:12:03Z",
+   "title": "أزهر — نحو — مواد عربية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/088.pdf": {
+   "file_name": "088.pdf",
+   "file_size": 494069,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 346,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:12:04Z",
+   "title": "أزهر — نحو — مواد عربية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/089.pdf": {
+   "file_name": "089.pdf",
+   "file_size": 494417,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 347,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:12:07Z",
+   "title": "أزهر — نحو — مواد عربية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/090.pdf": {
+   "file_name": "090.pdf",
+   "file_size": 430739,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 348,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:12:10Z",
+   "title": "أزهر — أدب — مواد عربية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/091.pdf": {
+   "file_name": "091.pdf",
+   "file_size": 437671,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 349,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:12:12Z",
+   "title": "أزهر — أدب — مواد عربية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/092.pdf": {
+   "file_name": "092.pdf",
+   "file_size": 432738,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 350,
+   "mode": "document",
+   "posted_at": "2026-12-16T14:12:14Z",
+   "title": "أزهر — أدب — مواد عربية — نموذج 3"
   }
  },
- "updated_at": "2026-12-16T14:09:12Z"
+ "updated_at": "2026-12-16T14:12:15Z"
 }
