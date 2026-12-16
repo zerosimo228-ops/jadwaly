@@ -362,6 +362,14 @@
    "reason": "download_failed",
    "title": "ورقة امتحان — الجغرافيا 2018"
   },
+  "https://moe.gov.eg/media/04zp4ygt/deutsch_-sec_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 105,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:49:10Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — اللغة الألمانية (لغة ثانية) 2018"
+  },
   "https://moe.gov.eg/media/2iongwci/physics_e_16-17.pdf": {
    "grade": "الصف الثالث الثانوي",
    "message_id": 62,
@@ -386,6 +394,14 @@
    "reason": "download_failed",
    "title": "ورقة امتحان — اللغة العربية 2017"
   },
+  "https://moe.gov.eg/media/3vrmv2qo/french1_ans_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 109,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:49:13Z",
+   "reason": "download_failed",
+   "title": "إجابة — اللغة الفرنسية (لغة أولى) 2018"
+  },
   "https://moe.gov.eg/media/3vshltbp/deutsch2_3sec.pdf": {
    "grade": "الصف الثالث الثانوي",
    "message_id": 70,
@@ -393,6 +409,14 @@
    "posted_at": "2026-12-16T11:47:35Z",
    "reason": "download_failed",
    "title": "ورقة امتحان — اللغة الألمانية (لغة ثانية) 2017"
+  },
+  "https://moe.gov.eg/media/401dkbix/arabic_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 107,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:49:12Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — اللغة العربية 2018"
   },
   "https://moe.gov.eg/media/40hbb22b/biology16-17answer.pdf": {
    "grade": "الصف الثالث الثانوي",
@@ -410,6 +434,14 @@
    "reason": "download_failed",
    "title": "إجابة — الكيمياء بالفرنسية 2017"
   },
+  "https://moe.gov.eg/media/4ohav314/french2_ans_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 111,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:49:15Z",
+   "reason": "download_failed",
+   "title": "إجابة — اللغة الفرنسية (لغة ثانية) 2018"
+  },
   "https://moe.gov.eg/media/52hnybcq/chemistry_e_18.pdf": {
    "grade": "الصف الثالث الثانوي",
    "message_id": 103,
@@ -425,6 +457,14 @@
    "posted_at": "2026-12-16T11:48:18Z",
    "reason": "download_failed",
    "title": "ورقة امتحان — الديناميكا 2018"
+  },
+  "https://moe.gov.eg/media/biklrqsq/french1_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 108,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:49:13Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — اللغة الفرنسية (لغة أولى) 2018"
   },
   "https://moe.gov.eg/media/bwsng0oe/biology_e_16-17answer.pdf": {
    "grade": "الصف الثالث الثانوي",
@@ -450,6 +490,14 @@
    "reason": "download_failed",
    "title": "ورقة امتحان — الجغرافيا 2018"
   },
+  "https://moe.gov.eg/media/c5pbg2fo/psychology_sociology_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 113,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:49:17Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — علم النفس والاجتماع 2018"
+  },
   "https://moe.gov.eg/media/cwmo2ciy/physics_16-17.pdf": {
    "grade": "الصف الثالث الثانوي",
    "message_id": 59,
@@ -457,6 +505,14 @@
    "posted_at": "2026-12-16T11:47:11Z",
    "reason": "download_failed",
    "title": "ورقة امتحان — الفيزياء 2017"
+  },
+  "https://moe.gov.eg/media/d1zjoyiu/italian_sec_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 106,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:49:11Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — اللغة الإيطالية (لغة ثانية) 2018"
   },
   "https://moe.gov.eg/media/dzhjqyue/tafadol_18.pdf": {
    "grade": "الصف الثالث الثانوي",
@@ -473,6 +529,14 @@
    "posted_at": "2026-12-16T11:47:34Z",
    "reason": "download_failed",
    "title": "ورقة امتحان — اللغة الألمانية (لغة أولى) 2017"
+  },
+  "https://moe.gov.eg/media/edujm4wi/psychology_sociology1_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 112,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:49:16Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — علم النفس والاجتماع 2018"
   },
   "https://moe.gov.eg/media/ez4ftpsl/geology_2018.pdf": {
    "grade": "الصف الثالث الثانوي",
@@ -553,6 +617,14 @@
    "posted_at": "2026-12-16T11:44:23Z",
    "reason": "download_failed",
    "title": "ورقة امتحان — الجبر والهندسة الفراغية 2017"
+  },
+  "https://moe.gov.eg/media/jjgbp2j3/french2_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 110,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:49:14Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — اللغة الفرنسية (لغة ثانية) 2018"
   },
   "https://moe.gov.eg/media/jkanj5ba/physics2017.pdf": {
    "grade": "الصف الثالث الثانوي",
@@ -843,5 +915,5 @@
    "title": "ورقة امتحان — الجبر والهندسة الفراغية بالإنجليزية 2017"
   }
  },
- "updated_at": "2026-12-16T11:48:37Z"
+ "updated_at": "2026-12-16T11:49:17Z"
 }
