@@ -1,0 +1,47 @@
+name: fix the download page title
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Drop the stale version from the page title
+        run: |
+          set -e
+          python3 - <<'PYX'
+          import io
+          p = 'download.html'
+          s = io.open(p, encoding='utf-8').read()
+
+          def rep(old, new):
+              global s
+              assert s.count(old) == 1, ('anchor', old[:60], s.count(old))
+              s = s.replace(old, new)
+
+          rep('<title>تحميل جدولي بلس 2.5 | أندرويد وويندوز</title>',
+              '<title>تحميل جدولي بلس | أندرويد وويندوز</title>')
+          rep('<meta property="og:title" content="تحميل جدولي بلس 2.4">',
+              '<meta property="og:title" content="تحميل جدولي بلس | أندرويد وويندوز">')
+
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print('download.html title fixed')
+          PYX
+          grep -o "<title>[^<]*</title>" download.html
+
+      - name: Commit and drop this helper
+        run: |
+          set -e
+          git config user.name "zerosimo228-ops"
+          git config user.email "zerosimo228@gmail.com"
+          git rm -q .github/workflows/fix-dl-title.yml
+          git add download.html
+          git commit -m "download page: drop the stale version from the title and og:title"
+          git push origin HEAD:main
