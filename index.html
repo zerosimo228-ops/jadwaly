@@ -55,14 +55,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .page-intro h2{margin:3px 0 7px;font-size:19px;color:var(--navy)}.page-intro p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}.intro-kicker{font-size:10px;font-weight:bold;color:var(--purple)}.intro-icon{width:54px;height:54px;flex:0 0 54px;border-radius:17px;display:grid;place-items:center;background:#ebe7ff;font-size:25px}
 .tab.active{animation:tabReveal .3s ease both}@keyframes tabReveal{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 button{transition:filter .18s ease,transform .18s ease,background .18s ease}button:active{transform:scale(.975)}.primary,.secondary,.mini{transition:background .18s ease,box-shadow .18s ease,transform .18s ease}
-.welcome-screen{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;padding:22px;background:radial-gradient(circle at 14% 18%,#7666dd55,transparent 32%),radial-gradient(circle at 88% 82%,#9b8cf355,transparent 30%),linear-gradient(140deg,#10142e,#23204e 56%,#342b68);opacity:1;transition:opacity .38s ease,visibility .38s ease}
-.welcome-screen[hidden]{display:none}.welcome-screen.leaving{opacity:0;visibility:hidden;pointer-events:none}.welcome-card{position:relative;z-index:2;width:min(510px,100%);padding:clamp(28px,6vw,48px) clamp(22px,6vw,46px);border:1px solid #ffffff28;border-radius:28px;text-align:center;color:#fff;background:linear-gradient(150deg,#ffffff19,#ffffff0b);box-shadow:0 28px 90px #05071970;backdrop-filter:blur(16px);animation:welcomeRise .65s cubic-bezier(.2,.8,.2,1) both}
-@keyframes welcomeRise{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-.welcome-mark{width:64px;height:64px;margin:0 auto 18px;border-radius:21px;display:grid;place-items:center;background:linear-gradient(135deg,#a99cff,#6956d2);font-size:34px;box-shadow:0 12px 34px #6758cf66}.welcome-overline{font-size:12px;color:#d2cdfc;margin-bottom:8px}.welcome-card h1{font-size:clamp(34px,8vw,48px);margin:0 0 16px;letter-spacing:.3px}.welcome-quote{font-size:clamp(14px,3.5vw,17px);line-height:2;color:#f0eeff;margin:0 auto 22px}.welcome-points{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:25px}.welcome-points span{padding:8px 12px;border:1px solid #ffffff25;background:#ffffff12;border-radius:30px;color:#e4e0ff;font-size:11px}.welcome-enter{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:15px 18px;border-radius:14px;color:#221d4f;background:linear-gradient(100deg,#c6bcff,#eeeaff);font-weight:bold;box-shadow:0 12px 28px #05071925}.welcome-enter span{font-size:19px;transition:transform .2s ease}.welcome-enter:hover span{transform:translateX(-4px)}.welcome-foot{display:block;margin-top:16px;color:#c2bee8;font-size:10px}.welcome-orb{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none;animation:orbFloat 8s ease-in-out infinite}.orb-one{width:230px;height:230px;left:-70px;top:8%;background:#8776ef22}.orb-two{width:300px;height:300px;right:-100px;bottom:-100px;background:#b09eff20;animation-delay:-4s}@keyframes orbFloat{50%{transform:translate3d(18px,-20px,0)}}
 .mobile-more-menu{display:none;position:fixed;z-index:15;right:12px;left:12px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:16px;border:1px solid var(--line);border-radius:19px;background:var(--card);box-shadow:0 18px 55px #0b0d2540;transform:translateY(10px);opacity:0}
 .mobile-more-menu.show{display:block;animation:moreReveal .2s ease forwards}@keyframes moreReveal{to{transform:translateY(0);opacity:1}}.more-menu-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px;color:var(--text);font-size:13px}.more-menu-head span{font-size:10px;color:var(--muted)}.more-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.more-menu-grid button{display:flex;align-items:center;gap:9px;text-align:right;padding:12px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font-size:11px}.more-menu-grid button span{font-size:18px}.dark .sidebar:not(.jw-custom *){background:#171a30;color:#f8f7ff}.dark .sidebar .brand strong:not(.jw-custom *),.dark .sidebar .nav button:not(.jw-custom *){color:#f1efff}.dark .sidebar .brand small:not(.jw-custom *){color:#b4b2d1}.dark .sidebar .nav button:not(.jw-custom *){color:#c9c7df}.dark .sidebar .nav button.active:not(.jw-custom *),.dark .sidebar .nav button:hover:not(.jw-custom *){background:#ffffff18;color:#fff}.dark .sidebar .nav-label:not(.jw-custom *){color:#aaa7cc;border-color:#ffffff19}.dark .sidebar .side-note:not(.jw-custom *){background:#ffffff10;color:#dcd9f3}.dark .page-intro:not(.jw-custom *){background:linear-gradient(115deg,#20243e,#252142);border-color:#373451}.dark .page-intro h2:not(.jw-custom *){color:#f0efff}.dark .intro-icon:not(.jw-custom *){background:#353052}.dark .day-name:not(.jw-custom *),.dark .field label:not(.jw-custom *),.dark .lesson-day-row label:not(.jw-custom *){color:#d5d3ed}.dark .day.today:not(.jw-custom *),.dark .calendar-day.selected:not(.jw-custom *){background:#2b2746;border-color:#998af0}.dark .lesson:not(.jw-custom *){background:#302b50!important;color:#f4f1ff;border-color:#a99cfb!important}.dark .lesson small:not(.jw-custom *){color:#d1c9f5}.dark .empty:not(.jw-custom *){color:#aeb1cb}.dark .list-item:not(.jw-custom *){background:#1c2037;color:#eef0ff}.dark .list-item b:not(.jw-custom *){color:#f0efff}.dark .list-item small:not(.jw-custom *){color:#afb3cf}.dark .mini.delete:not(.jw-custom *){background:#472733;color:#ffc1cb}.dark .notice:not(.jw-custom *){background:#3d3322;color:#ffe7ae}.dark .notice.good:not(.jw-custom *){background:#173b34;color:#a9f0d6}.dark .notice.bad:not(.jw-custom *){background:#472633;color:#ffc0cc}.dark .plan-row.study:not(.jw-custom *){background:#282441;color:#f0edff}.dark .plan-row.lesson:not(.jw-custom *){background:#19313c;color:#dcf5ff}.dark .plan-row.meal:not(.jw-custom *){background:#3a2b1c;color:#ffe8c8}.dark .plan-row.break:not(.jw-custom *){background:#19362e;color:#d8ffed}.dark .plan-desc:not(.jw-custom *),.dark .plan-kind:not(.jw-custom *){color:#c1c4dc}.dark .timer:not(.jw-custom *){color:#f0edff}.dark .timer-mode:not(.jw-custom *){color:#bdb2ff}.dark .quick-subjects button:not(.jw-custom *){background:#302b50;color:#e8e3ff;border-color:#454064}.dark .calendar-day.head:not(.jw-custom *){background:#302b50;color:#e7e2ff}.dark .calendar-events span:not(.jw-custom *){background:#302b50;color:#e8e2ff}.dark .grade-bar:not(.jw-custom *){background:#343951}.dark .progress-track:not(.jw-custom *){background:#343951}.dark .close:not(.jw-custom *){background:#30354f;color:#f2f0ff}.dark .modal-head h2:not(.jw-custom *){color:#f0efff}.dark .muted-note:not(.jw-custom *),.dark .note-preview:not(.jw-custom *),.dark .grade-trend:not(.jw-custom *){color:#b9bdd6}.dark .subject-card small:not(.jw-custom *){color:#b9bdd6}.dark .stat-icon:not(.jw-custom *){background:#302b50}.dark input::placeholder:not(.jw-custom *),.dark textarea::placeholder:not(.jw-custom *){color:#858ba9}
 @media(max-width:900px){.sidebar{width:218px}.nav-label{font-size:9px}}
-@media(max-width:650px){main{padding-top:16px}.page-intro{padding:16px;border-radius:15px}.page-intro h2{font-size:16px}.page-intro p{font-size:11px}.intro-icon{width:45px;height:45px;flex-basis:45px;font-size:21px;border-radius:14px}.top-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile-nav{gap:2px;padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px #11132a0d}.mobile-nav button{flex:1;min-width:0;font-size:10px;padding:6px 2px;border-radius:10px}.mobile-nav button span{font-size:18px}.mobile-nav button.active{background:#f0edff}.dark .mobile-nav button.active:not(.jw-custom *){background:#302b50}.welcome-card{border-radius:23px}.welcome-points{gap:6px}.welcome-points span{font-size:10px;padding:7px 10px}}
+@media(max-width:650px){main{padding-top:16px}.page-intro{padding:16px;border-radius:15px}.page-intro h2{font-size:16px}.page-intro p{font-size:11px}.intro-icon{width:45px;height:45px;flex-basis:45px;font-size:21px;border-radius:14px}.top-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile-nav{gap:2px;padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px #11132a0d}.mobile-nav button{flex:1;min-width:0;font-size:10px;padding:6px 2px;border-radius:10px}.mobile-nav button span{font-size:18px}.mobile-nav button.active{background:#f0edff}.dark .mobile-nav button.active:not(.jw-custom *){background:#302b50}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 
@@ -221,7 +217,7 @@ button.support-action{border:0;cursor:pointer}
  body.printing-planner #printStudioPage>.page-intro,
  body.printing-planner #printStudioPage>.panel:not(#printStudio),
  body.printing-planner #printStudio>*:not(#printPreview),
- body.printing-planner #welcomeScreen,body.printing-planner #pdfPagesOverlay,body.printing-planner .modal-backdrop,
+ body.printing-planner #pdfPagesOverlay,body.printing-planner .modal-backdrop,
  body.printing-planner .toast,body.printing-planner .print-fab
  {display:none!important}
  body.printing-planner #printStudioPage,body.printing-planner #printStudio,body.printing-planner #printPreview{display:block!important;position:static!important}
@@ -478,7 +474,7 @@ body.dark .paper-preview:not(.jw-custom),body.dark .paper-preview:not(.jw-custom
   background:#1b2036!important;border-color:#2c3250!important;color:#c9bcff!important;
 }body.dark .period-choice.active:not(.jw-custom *){background:#6a53e8!important;color:#fff!important;border-color:#6a53e8!important}body.dark .notice:not(.jw-custom *){background:#141a2e!important;border-color:#2a3050!important;color:#c6cae4!important}body.dark .notice.good:not(.jw-custom *){background:#0f231b!important;border-color:#1e4636!important;color:#9fe3c6!important}body.dark table:not(.jw-custom *),body.dark th:not(.jw-custom *),body.dark td:not(.jw-custom *){background:transparent!important;color:#dcdff2!important;border-color:#2a3050!important}body.dark .mobile-nav:not(.jw-custom *){background:#0b0e1bf2!important;border-top-color:#262b45!important}body.dark .mobile-nav *:not(.jw-custom *){color:#a2a7c2!important}body.dark .mobile-nav .active *:not(.jw-custom *){color:#c9bcff!important}body.dark .hero-app:not(.jw-custom *){background:linear-gradient(135deg,#3a2b8c,#5a46d6)!important}body.dark .welcome-screen:not(.jw-custom *){background:#0a0d19!important}body.dark .welcome-card:not(.jw-custom *){background:#141828!important;color:#eceefb!important}body.dark .modal-backdrop:not(.jw-custom *),body.dark .print-studio-panel:not(.jw-custom *){background:#141828!important;color:#eceefb!important}body.dark #zaghloolFloat .zaghlool-bubble:not(.jw-custom *){background:#1b2036!important;color:#eceefb!important;border-color:#2c3250!important}body.dark .primary:not(.jw-custom *),body.dark button.primary:not(.jw-custom *){background:#6a53e8!important;color:#fff!important}body.dark .planner-empty p:not(.jw-custom *){color:#a2a7c2!important}
 </style>
-<style>#zaghloolFloat,#zaghloolFloat.peek-left,#zaghloolFloat.peek-right,#zaghloolFloat.dragging,#zaghloolFloat.mascot-hidden{transform:none!important}</style>
+<style>#zaghloolFloat,#zaghloolFloat.peek-left,#zaghloolFloat.peek-right,#zaghloolFloat.dragging,#zaghloolFloat.mascot-hidden{transform:none!important}#zaghloolFloat.jw-mascot-no-space{opacity:0!important;pointer-events:none!important;transition:opacity .2s ease!important}#zaghloolFloat{z-index:31}</style>
 <style>
 #zaghloolDock{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));height:0;background:none;border:0;box-shadow:none;z-index:29;pointer-events:none}
 @media(min-width:651px){#zaghloolDock{display:none}}
@@ -826,7 +822,7 @@ body.dark .jw-dl-cta svg{color:#3a2fa0!important}
 </style>
 <style id="jw-welcome-css">
 html.jw-welcome #zaghloolFloat, html.jw-welcome .jw3-top, html.jw-welcome .top-actions {visibility:hidden!important;pointer-events:none!important}
-#welcomeScreen, #jwFlow {isolation:isolate}
+#jwFlow {isolation:isolate}
 </style>
 <style id="zg-big-mascot">#zaghloolFloat{width:108px!important;height:162px!important;max-width:108px!important;max-height:none!important}
 #zaghloolFloat .zaghlool-bubble{bottom:calc(100% + 6px)!important}
@@ -839,18 +835,6 @@ html.jw-welcome #zaghloolFloat, html.jw-welcome .jw3-top, html.jw-welcome .top-a
 </style>
 </head>
 <body>
-<div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" hidden>
-  <div class="welcome-orb orb-one"></div><div class="welcome-orb orb-two"></div>
-  <div class="welcome-card">
-    <div class="welcome-mark">✦</div>
-    <div class="welcome-overline">أهلاً بيك في مساحتك الجديدة</div>
-    <h1 id="welcomeTitle">جدولي بلس</h1>
-    <p class="welcome-quote">اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحَزن إذا شئت سهلاً.<br><br>مش لازم تنجز كل حاجة مرة واحدة؛<br>كل خطوة صغيرة ومنتظمة بتقرّبك من هدفك.</p>
-    <div class="welcome-points"><span>📚 دروسك</span><span>🎯 خطتك</span><span>✨ إنجازك</span></div>
-    <button class="welcome-enter" id="enterApp" type="button" onclick="document.getElementById(&quot;welcomeScreen&quot;).hidden=true;document.body.classList.remove(&quot;welcome-open&quot;);document.body.classList.add(&quot;app-entered&quot;)">اضغط هنا وابدأ <span>←</span></button>
-    <small class="welcome-foot">رتّب وقتك بطريقتك، وخلي البداية أسهل.</small>
-  </div>
-</div>
 <div class="app">
 <aside class="sidebar">
   <div class="brand"><div class="brand-mark">✦</div><div><strong>جدولي بلس</strong><small>نظّم وقتك وحقق هدفك</small></div></div>
@@ -889,6 +873,12 @@ html.jw-welcome #zaghloolFloat, html.jw-welcome .jw3-top, html.jw-welcome .top-a
 
   <div id="searchResults" class="search-results hidden"></div>
   <section id="home" class="tab active">
+<div class="jw-setup-prompt" id="jwSetupPrompt" hidden>
+  <div class="jw-setup-ico" aria-hidden="true">✦</div>
+  <div class="jw-setup-txt"><b>ظبّط جدولك على سنتك</b><small>اسمك ومرحلتك، دقيقة واحدة. مش لازم دلوقتي.</small></div>
+  <button class="jw-setup-go" type="button" id="jwSetupOpen">يلا</button>
+  <button class="jw-setup-x" type="button" id="jwSetupLater" aria-label="مش دلوقتي">✕</button>
+</div>
 <section class="jw-hero" aria-label="ملخص اليوم">
       <div class="jw-hero-head">
         <div class="jw-hero-text">
@@ -1278,7 +1268,7 @@ body.dark #jwDailyQ .dq-note{color:#8e94b8}
       <details class="jw-adv"><summary>إعدادات متقدمة</summary>
         <div class="jw-adv-body">
         
-        <div class="settings-option"><div><b>شوف التسجيل تاني</b><small>يعرض شاشات البداية من أول وجديد. بياناتك مش هتتأثر.</small></div><button class="secondary" type="button" id="jwReplayFlow">اعرض التسجيل</button></div>
+        <div class="settings-option"><div><b>بياناتي الدراسية</b><small>اسمك وسنتك ومرحلتك، اللي الجدول بيتظبط عليها. تعدّلها في أي وقت.</small></div><button class="secondary" type="button" id="jwProfileEdit">تعديل</button></div>
         </div>
       </details>
     </div>
@@ -1883,55 +1873,11 @@ document.addEventListener('click',e=>{
  }
 });
 
-// Welcome card: it shows once on a device and never again after it has been
-// dismissed. The card ships hidden in the markup, so a reload can never land
-// on it; this script opens it only on a device that has never closed it.
-// The flag lives on the device (see EXCLUDE in the sync block), so a sign-out
-// wipe, an account switch or a reload cannot bring the card back.
-const JW_WELCOME_SEEN='jadwaly_welcome_seen';
-function jwWelcomeSeen(){try{return localStorage.getItem(JW_WELCOME_SEEN)==='1'}catch(e){return true}}
-window.jwDismissWelcome=function(){
- const welcome=$('welcomeScreen');
- try{localStorage.setItem(JW_WELCOME_SEEN,'1')}catch(e){}
- document.body.classList.remove('welcome-open');
- document.body.classList.add('app-entered');
- if(!welcome)return;
- welcome.classList.add('leaving');
- setTimeout(()=>{welcome.hidden=true;welcome.classList.remove('leaving');},420);
-};
-$('enterApp').addEventListener('click',()=>window.jwDismissWelcome());
-// The sign-in gate and the first-run questions are the screen for a new
-// student; the card waits for them instead of covering them.
-window.jwWelcomeBusy=function(){
- if(document.getElementById('jwFlow'))return true;
- const gate=$('jwAcctBackdrop');
- return !!(gate&&gate.classList.contains('show'));
-};
-window.jwMaybeShowWelcome=function(){
- if(jwWelcomeSeen())return false;
- const welcome=$('welcomeScreen');
- if(!welcome||!welcome.hidden)return false;
- if(window.jwWelcomeBusy())return false;
- welcome.hidden=false;
- document.body.classList.add('welcome-open');
- return true;
-};
-// One sync point: the card is up exactly when nothing else owns the screen.
-window.jwWelcomeSync=function(){
- const welcome=$('welcomeScreen');
- if(!welcome)return;
- if(window.jwWelcomeBusy()){
-  if(!welcome.hidden){welcome.hidden=true;document.body.classList.remove('welcome-open');}
-  return;
- }
- window.jwMaybeShowWelcome();
-};
-document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>window.jwWelcomeSync(),80));
-try{
- new MutationObserver(()=>window.jwWelcomeSync()).observe(document.body,{childList:true});
- const gate=$('jwAcctBackdrop');
- if(gate)new MutationObserver(()=>window.jwWelcomeSync()).observe(gate,{attributes:true,attributeFilter:['class']});
-}catch(e){}
+// There is no welcome card and no sign-in gate in front of the app: a visitor
+// lands on the timetable. Both screens are gone from this file, so nothing
+// re-opens them; window.jwWelcomeSync stays a no-op for the blocks that still
+// call it when another screen closes.
+window.jwWelcomeSync=function(){};
 
 // Sound feature intentionally excluded from this release.
 localStorage.removeItem('jadwaly_ui_sound');
@@ -6026,22 +5972,13 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     var deepView = readHashSession();
     render();
 
-    var needsAccount = false;
-    try {
-      var hasProfile = false;
-      try {
-        var prof = JSON.parse(ls().getItem('jadwaly_profile') || 'null');
-        hasProfile = !!(prof && prof.name);
-      } catch (e4) {}
-      // A phone that already holds a timetable is never locked out of it: the
-      // account is the door for a new device, not a lock on someone's own data.
-      needsAccount = !session() && (justSignedOut || (!ls().getItem('jadwaly_flow_v1') && !hasProfile && !ls().getItem('jadwaly_local_only')));
-    } catch (e) {}
-    if (needsAccount && !deepView) {
-      setGate(true);
+    // The app opens on the timetable. An account is optional: it lives behind
+    // the 👤 button and Settings → «حسابك في جدولي بلس», never in front of a
+    // student's work. The one case worth a nudge is a sign-out, because the
+    // device is empty then: the sheet opens (closable) to sign back in.
+    if (justSignedOut && !deepView) {
       openSheet('auth');
-      if (justSignedOut) status('خرجت من حسابك. بياناتك محفوظة في حسابك على السحابة، والجهاز مفيهوش نسخة منها. سجّل دخولك تاني لما تحتاجها.', 'ok');
-      else status('');
+      status('خرجت من حسابك. بياناتك محفوظة في حسابك على السحابة، والجهاز مفيهوش نسخة منها. سجّل دخولك تاني لما تحتاجها.', 'ok');
       if (navigator.onLine === false) offerOffline();
     }
 
@@ -6086,121 +6023,21 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
 
 </script>
 <script id="jw-first-run">
-// Jadwaly Plus — first-run flow (replaces the old three onboarding slides).
-// One card, four frames, no account, nothing leaves the device.
+// Jadwaly Plus — the study profile card.
+// The app opens straight on the timetable, so nothing here is a step a visitor
+// has to pass. It is one card with no steps, opened on demand from the home
+// prompt or from Settings → «بياناتي الدراسية», and it writes the same
+// jadwaly_profile the old four-frame first-run flow wrote. Nothing leaves the
+// device, and the answers the schedule is built from (stage, year, system) all
+// stay here.
 (function () {
   var FLAG = 'jadwaly_flow_v1';
   var PROFILE = 'jadwaly_profile';
-  try {
-    if (localStorage.getItem(FLAG) === '1') return;
-    // A student who already has a profile, on this phone or pulled from their
-    // account, does not answer the same questions on every device.
-    try {
-      var jwProfile = JSON.parse(localStorage.getItem('jadwaly_profile') || 'null');
-      if (jwProfile && jwProfile.name) { localStorage.setItem(FLAG, '1'); return; }
-    } catch (e3) {}
-    // The account is the door: this flow runs once a student is signed in.
-    var jwSession = null;
-    try { jwSession = JSON.parse(localStorage.getItem('jadwaly_sb_session') || 'null'); } catch (e2) {}
-    var jwLocalOnly = localStorage.getItem('jadwaly_local_only') === '1';
-    if ((!jwSession || !jwSession.access_token) && !jwLocalOnly) {
-      window.addEventListener('jadwaly:signed-in', function () { window.location.reload(); }, { once: true });
-      return;
-    }
-  } catch (e) {
-    return;
-  }
-  if (document.getElementById('jwFlow')) return;
+  var state = { name: '', age: '', system: 'عام', stage: '', year: '' };
+  var root = null;
+  var prevHtmlOverflow = '';
+  var prevBodyOverflow = '';
 
-  var CSS =
-    '#jwFlow{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:26px 18px;' +
-    'font-family:Tajawal,Tahoma,Arial,sans-serif;background:#070B16;overflow:hidden;direction:rtl}' +
-    '#jwFlow::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:' +
-    'radial-gradient(78% 52% at 50% -6%,#2A3A78 0%,rgba(42,58,120,0) 62%),' +
-    'radial-gradient(60% 45% at 8% 104%,#2B1F5C 0%,rgba(43,31,92,0) 70%),' +
-    'radial-gradient(45% 40% at 96% 88%,#10254A 0%,rgba(16,37,74,0) 70%),' +
-    'linear-gradient(180deg,#080C18 0%,#0B1024 48%,#0A0A1A 100%)}' +
-    '#jwFlow .fw-shell{position:relative;z-index:2;width:100%;max-width:400px}' +
-    '#jwFlow .fw-brand{display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:18px}' +
-    '#jwFlow .fw-brand i{width:5px;height:5px;border-radius:50%;background:#5B68D8;box-shadow:0 0 12px #5B68D8}' +
-    '#jwFlow .fw-brand span{font-size:11.5px;font-weight:700;letter-spacing:.2em;color:#7E88B4}' +
-    '#jwFlow .fw-card{position:relative;background:#fff;border-radius:28px;padding:30px 24px 24px;color:#0E1226;' +
-    'box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(255,255,255,.14),0 70px 120px -50px rgba(2,5,18,.95),0 30px 60px -40px rgba(20,30,80,.65)}' +
-    '#jwFlow .fw-steps{display:flex;gap:6px;justify-content:center;margin:0 0 16px}' +
-    '#jwFlow .fw-steps i{width:22px;height:3px;border-radius:99px;background:#E3E5F0;display:block}' +
-    '#jwFlow .fw-steps i.on{background:#2F3BD6}#jwFlow .fw-steps i.done{background:#B9BEF3}' +
-    '#jwFlow .fw-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.14em;color:#8890B0;margin-bottom:11px}' +
-    '#jwFlow .fw-eyebrow b{color:#2F3BD6;font-weight:800}' +
-    '#jwFlow h2{font-size:28px;line-height:1.28;font-weight:800;letter-spacing:-.5px;color:#0B0F22;margin:0 0 10px}' +
-    '#jwFlow .fw-sub{font-size:13.5px;line-height:1.9;color:#6C7294;margin:0 0 22px;max-width:32ch}' +
-    '#jwFlow .fw-field{margin-bottom:14px}' +
-    '#jwFlow .fw-field label{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#6C7294;margin:0 2px 7px}' +
-    '#jwFlow .fw-field label em{font-style:normal;color:#A7ADC6;font-size:10px}' +
-    '#jwFlow .fw-box{min-height:52px;border-radius:15px;border:1px solid #E6E8F3;background:#FAFAFE;display:flex;align-items:center;padding:0 15px}' +
-    '#jwFlow .fw-box input{flex:1;min-width:0;border:0;background:transparent;font-family:inherit;font-size:14px;color:#242A44;' +
-    'direction:rtl;text-align:right;outline:none;height:50px}' +
-    '#jwFlow .fw-box input::placeholder{color:#A7ADC6;text-align:right;direction:rtl}' +
-    '#jwFlow .fw-chips{display:flex;flex-wrap:wrap;gap:8px}' +
-    '#jwFlow .fw-chip{font-family:inherit;font-size:12px;font-weight:700;color:#4A5070;background:#F5F6FC;border:1px solid #E6E8F3;' +
-    'border-radius:11px;padding:9px 13px;cursor:pointer}' +
-    '#jwFlow .fw-chip.on{background:#EDEEFE;border-color:#C3C7F7;color:#2430B8}' +
-    '#jwFlow .fw-choices{display:grid;gap:9px;margin-bottom:4px}' +
-    '#jwFlow .fw-choice{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid #E6E8F3;border-radius:15px;' +
-    'background:#FBFBFE;cursor:pointer;font-family:inherit;text-align:right;width:100%}' +
-    '#jwFlow .fw-choice .ico{width:34px;height:34px;border-radius:11px;background:#F0F1F8;display:grid;place-items:center;font-size:15px;flex:0 0 auto;color:#5A608A}' +
-    '#jwFlow .fw-choice .t{flex:1;min-width:0}' +
-    '#jwFlow .fw-choice .t b{display:block;font-size:13px;font-weight:800;color:#171C33}' +
-    '#jwFlow .fw-choice .t small{display:block;font-size:11px;color:#8288A8;margin-top:3px}' +
-    '#jwFlow .fw-choice .mark{width:19px;height:19px;border-radius:50%;border:1.6px solid #D6D9E8;flex:0 0 auto}' +
-    '#jwFlow .fw-choice.on{border-color:#B9BEF3;background:#F7F8FF;box-shadow:0 10px 24px -18px rgba(47,59,214,.9)}' +
-    '#jwFlow .fw-choice.on .ico{background:#EDEEFE;color:#2430B8}' +
-    '#jwFlow .fw-choice.on .mark{border-color:#2F3BD6;background:#2F3BD6;box-shadow:0 0 0 3px rgba(47,59,214,.14) inset}' +
-    '#jwFlow .fw-primary{width:100%;height:52px;border:0;border-radius:15px;margin-top:8px;font-family:inherit;font-size:15px;font-weight:700;' +
-    'background:linear-gradient(180deg,#3A46E2 0%,#2F3BD6 100%);color:#fff;' +
-    'box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 14px 26px -18px rgba(47,59,214,.55);cursor:pointer}' +
-    '#jwFlow .fw-divider{height:1px;background:linear-gradient(90deg,rgba(231,232,242,0),#E7E8F2 18%,#E7E8F2 82%,rgba(231,232,242,0));margin:18px 0 2px}' +
-    '#jwFlow .fw-quiet{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px}' +
-    '#jwFlow .fw-quiet button{background:none;border:0;font-family:inherit;font-size:12.5px;font-weight:700;color:#5A608A;padding:8px 0;cursor:pointer}' +
-    '#jwFlow .fw-summary{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}' +
-    '#jwFlow .fw-summary span{font-size:11.5px;font-weight:700;color:#3A4160;background:#F4F6FF;border-radius:10px;padding:8px 11px}' +
-    '#jwFlow .fw-state{display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 12px;border-radius:12px;background:#F4F6FF;font-size:11.5px;color:#3A4160}' +
-    '#jwFlow .fw-state .dot{width:7px;height:7px;border-radius:50%;background:#1F9D62;box-shadow:0 0 0 3px rgba(31,157,98,.16);flex:0 0 auto}' +
-    '#jwFlow .fw-state b{font-weight:800;color:#1B7F51}' +
-    '#jwFlow .fw-pair{display:flex;gap:9px}#jwFlow .fw-pair .fw-grow{flex:1;min-width:0}#jwFlow .fw-pair .fw-age{flex:0 0 88px}' +
-    '#jwFlow .fw-stages{gap:6px}#jwFlow .fw-stages .fw-chip{padding:8px 9px;font-size:11.5px}' +
-    '#jwFlow .fw-note{font-size:11.5px;color:#8B90AC;background:#F6F7FC;border-radius:11px;padding:10px 12px;margin-bottom:14px}' +
-    '#jwFlow .fw-primary.off{background:linear-gradient(180deg,#B9BEF3,#A9AEEA)!important;box-shadow:none!important}' +
-    '#jwFlow .fw-warn{font-size:11px;line-height:1.7;color:#9A6B18;background:#FFF7E6;border:1px solid #F3E3BE;border-radius:11px;padding:9px 11px;margin:0 0 12px}' +
-    '#jwFlow .fw-foot{margin-top:18px;text-align:center;font-size:10.5px;line-height:1.9;color:#5A6390}' +
-    '@media(max-height:620px){#jwFlow{align-items:flex-start;overflow-y:auto;padding:12px 16px}' +
-    '#jwFlow .fw-brand{display:none}#jwFlow .fw-card{padding:18px 20px 16px;border-radius:20px}' +
-    '#jwFlow h2{font-size:22px;margin-bottom:6px}#jwFlow .fw-sub{margin-bottom:12px;font-size:12px;line-height:1.7}' +
-    '#jwFlow .fw-eyebrow{margin-bottom:6px}#jwFlow .fw-steps{margin-bottom:10px}' +
-    '#jwFlow .fw-field{margin-bottom:9px}#jwFlow .fw-box{min-height:46px}#jwFlow .fw-box input{height:44px}' +
-    '#jwFlow .fw-chip{padding:7px 11px;font-size:11px}#jwFlow .fw-choice{padding:10px 12px}' +
-    '#jwFlow .fw-primary{height:46px;margin-top:6px}#jwFlow .fw-divider{margin:12px 0 2px}#jwFlow .fw-foot{display:none}}' +
-    '@media(min-width:760px){#jwFlow .fw-shell{max-width:470px}#jwFlow .fw-card{padding:42px 38px 34px;border-radius:30px}' +
-    '#jwFlow h2{font-size:33px;letter-spacing:-.7px}#jwFlow .fw-sub{font-size:14px}}';
-
-  var style = document.createElement('style');
-  style.id = 'jwFlowCss';
-  style.textContent = CSS;
-  document.head.appendChild(style);
-
-  var root = document.createElement('div');
-  root.id = 'jwFlow';
-  root.setAttribute('role', 'dialog');
-  root.setAttribute('aria-modal', 'true');
-  root.setAttribute('aria-label', 'بداية استخدام جدولي بلس');
-  document.body.appendChild(root);
-
-  // nothing behind the flow may scroll while it is open
-  var prevHtmlOverflow = document.documentElement.style.overflow;
-  var prevBodyOverflow = document.body.style.overflow;
-  document.documentElement.style.overflow = 'hidden';
-  document.body.style.overflow = 'hidden';
-
-  var state = { step: 0, mode: 'new', name: '', age: '', system: 'عام', stage: '', year: '' };
   var systems = ['عام', 'أزهري', 'خاص', 'تعليم عالي'];
   var HIGHER = { id: 'تعليم عالي', years: [], age: [17, 40] };
   // each stage brings its own years, and higher education has none
@@ -6214,17 +6051,41 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     return null;
   }
 
-  function stepsHtml() {
-    var d = state.step;
-    return (
-      '<div class="fw-steps">' +
-      [0, 1, 2].map(function (i) {
-        var cls = i < d ? 'done' : i === d ? 'on' : '';
-        return '<i class="' + cls + '"></i>';
-      }).join('') +
-      '</div>'
-    );
-  }
+  var CSS =
+    '#jwFlow{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px 16px;' +
+    'font-family:Tajawal,Tahoma,Arial,sans-serif;background:rgba(7,11,22,.72);backdrop-filter:blur(4px);overflow-y:auto;direction:rtl}' +
+    '#jwFlow[hidden]{display:none!important}' +
+    '#jwFlow .fw-shell{position:relative;z-index:2;width:100%;max-width:400px;margin:auto}' +
+    '#jwFlow .fw-brand{display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:12px}' +
+    '#jwFlow .fw-brand i{width:5px;height:5px;border-radius:50%;background:#5B68D8;box-shadow:0 0 12px #5B68D8}' +
+    '#jwFlow .fw-brand span{font-size:11.5px;font-weight:700;letter-spacing:.2em;color:#C7CCE8}' +
+    '#jwFlow .fw-card{position:relative;background:#fff;border-radius:24px;padding:24px 20px 18px;color:#0E1226;' +
+    'box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(255,255,255,.14),0 70px 120px -50px rgba(2,5,18,.95)}' +
+    '#jwFlow .fw-x{position:absolute;top:12px;left:12px;width:30px;height:30px;border:0;border-radius:50%;background:#F1F2F9;color:#6C7294;font-size:14px;line-height:1;cursor:pointer}' +
+    '#jwFlow .fw-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.14em;color:#8890B0;margin-bottom:8px}' +
+    '#jwFlow h2{font-size:24px;line-height:1.3;font-weight:800;letter-spacing:-.4px;color:#0B0F22;margin:0 0 8px}' +
+    '#jwFlow .fw-sub{font-size:12.5px;line-height:1.85;color:#6C7294;margin:0 0 16px}' +
+    '#jwFlow .fw-field{margin-bottom:12px}' +
+    '#jwFlow .fw-field label{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#6C7294;margin:0 2px 7px}' +
+    '#jwFlow .fw-box{min-height:50px;border-radius:14px;border:1px solid #E6E8F3;background:#FAFAFE;display:flex;align-items:center;padding:0 14px}' +
+    '#jwFlow .fw-box input{flex:1;min-width:0;border:0;background:transparent;font-family:inherit;font-size:14px;color:#242A44;height:48px}' +
+    '#jwFlow .fw-box input:focus{outline:none}' +
+    '#jwFlow .fw-box input::placeholder{color:#A7ADC6;text-align:right;direction:rtl}' +
+    '#jwFlow .fw-chips{display:flex;flex-wrap:wrap;gap:7px}' +
+    '#jwFlow .fw-chip{font-family:inherit;font-size:12px;font-weight:700;color:#4A5070;background:#F5F6FC;border:1px solid #E6E8F3;' +
+    'border-radius:11px;padding:9px 12px;cursor:pointer}' +
+    '#jwFlow .fw-chip.on{background:#EDEEFE;border-color:#C3C7F7;color:#2430B8}' +
+    '#jwFlow .fw-primary{width:100%;height:50px;border:0;border-radius:14px;margin-top:6px;font-family:inherit;font-size:15px;font-weight:700;' +
+    'color:#fff;background:linear-gradient(180deg,#3B47DE,#2F3BD6);cursor:pointer;box-shadow:0 16px 30px -18px rgba(47,59,214,.9)}' +
+    '#jwFlow .fw-primary.off{background:linear-gradient(180deg,#B9BEF3,#A9AEEA);box-shadow:none}' +
+    '#jwFlow .fw-quiet{display:flex;align-items:center;justify-content:center;gap:14px;padding-top:8px}' +
+    '#jwFlow .fw-quiet button{background:none;border:0;font-family:inherit;font-size:12.5px;font-weight:700;color:#5A608A;padding:8px 0;cursor:pointer}' +
+    '#jwFlow .fw-pair{display:flex;gap:9px}#jwFlow .fw-pair .fw-grow{flex:1;min-width:0}#jwFlow .fw-pair .fw-age{flex:0 0 84px}' +
+    '#jwFlow .fw-note{font-size:11.5px;color:#8B90AC;background:#F6F7FC;border-radius:11px;padding:9px 11px;margin-bottom:12px}' +
+    '#jwFlow .fw-warn{font-size:11px;line-height:1.7;color:#9A6B18;background:#FFF7E6;border:1px solid #F3E3BE;border-radius:11px;padding:9px 11px;margin:0 0 12px}' +
+    '#jwFlow .fw-foot{margin-top:12px;text-align:center;font-size:10.5px;line-height:1.9;color:#5A6390}' +
+    '@media(max-height:620px){#jwFlow{align-items:flex-start}#jwFlow .fw-card{padding:18px 16px 14px;border-radius:20px}' +
+    '#jwFlow h2{font-size:21px}#jwFlow .fw-sub{margin-bottom:12px;font-size:12px}#jwFlow .fw-field{margin-bottom:9px}}';
 
   function chips(list, active, kind) {
     return list.map(function (v) {
@@ -6233,104 +6094,52 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
   }
 
   function screen() {
-    var s = state.step;
-    if (s === 0) {
-      return (
-        stepsHtml() +
-        '<div class="fw-eyebrow"><b>١</b> من ٣</div>' +
-        '<h2>جدولك بيبدأ من هنا</h2>' +
-        '<p class="fw-sub">دروسك ومهامك وامتحاناتك في مكان واحد، ويفتح من غير إنترنت.</p>' +
-        '<div class="fw-choices">' +
-        '<button type="button" class="fw-choice' + (state.mode === 'new' ? ' on' : '') + '" data-mode="new">' +
-        '<div class="ico">✦</div><div class="t"><b>أول مرة أستخدم جدولي بلس</b><small>نظّم جدولك في دقيقتين</small></div><span class="mark"></span></button>' +
-        '<button type="button" class="fw-choice' + (state.mode === 'restore' ? ' on' : '') + '" data-mode="restore">' +
-        '<div class="ico">⤓</div><div class="t"><b>عندي نسخة احتياطية</b><small>استرجع بياناتك من ملف</small></div><span class="mark"></span></button>' +
-        '</div>' +
-        '<button type="button" class="fw-primary" data-go="next">' + (state.mode === 'restore' ? 'اختار ملف النسخة' : 'يلا نبدأ') + '</button>' +
-        '<div class="fw-divider"></div>' +
-        '<div class="fw-quiet"><button type="button" data-go="skip">مش عايز أظبط دلوقتي</button></div>' +
-        '<div class="fw-foot">حسابك اتفتح. بياناتك بتتزامن على أجهزتك.</div>'
-      );
+    var higher = state.system === 'تعليم عالي';
+    var st = higher ? HIGHER : stageOf(state.stage);
+    var ageNum = parseInt(state.age, 10);
+    var odd = false;
+    if (st && state.age !== '' && !isNaN(ageNum)) {
+      odd = ageNum < st.age[0] - 1 || ageNum > st.age[1] + 3;
     }
-    if (s === 1) {
-      var higher = state.system === 'تعليم عالي';
-      var st = higher ? HIGHER : stageOf(state.stage);
-      var ageNum = parseInt(state.age, 10);
-      var odd = false;
-      if (st && state.age !== '' && !isNaN(ageNum)) {
-        odd = ageNum < st.age[0] - 1 || ageNum > st.age[1] + 3;
-      }
-      var yearRow = st && st.years.length
-        ? '<div class="fw-field"><label>السنة الدراسية</label><div class="fw-chips">' +
-          st.years.map(function (y) {
-            return '<button type="button" class="fw-chip' + (y === state.year ? ' on' : '') + '" data-year="' + y + '">' + y + '</button>';
-          }).join('') + '</div></div>'
-        : '';
-      // school type belongs to setup: it changes the curriculum for an Azhari student
-      var schoolRow = '<div class="fw-field"><label>نوع التعليم</label><div class="fw-chips">' + chips(systems, state.system, 'system') + '</div></div>';
-      return (
-        stepsHtml() +
-        '<div class="fw-eyebrow"><b>٢</b> من ٣</div>' +
-        '<h2>نعرّف بيك</h2>' +
-        '<p class="fw-sub">عشان نظبّط الجدول على سنتك ومرحلتك.</p>' +
-        '<div class="fw-pair">' +
-        '<div class="fw-field fw-grow"><label>اسمك</label>' +
-        '<div class="fw-box"><input id="fwName" type="text" placeholder="اسمك" value="' + (state.name || '').replace(/"/g, '&quot;') + '" maxlength="40"></div></div>' +
-        '<div class="fw-field fw-age"><label>السن</label>' +
-        '<div class="fw-box"><input id="fwAge" type="text" inputmode="numeric" placeholder="16" value="' + (state.age || '') + '" maxlength="2"></div></div>' +
-        '</div>' +
-        schoolRow +
-        (higher
-          ? ''
-          : '<div class="fw-field"><label>المرحلة</label><div class="fw-chips fw-stages">' +
-            STAGES.map(function (g) {
-              return '<button type="button" class="fw-chip' + (g.id === state.stage ? ' on' : '') + '" data-stage="' + g.id + '">' + g.id + '</button>';
-            }).join('') + '</div></div>') +
-        (higher ? '<div class="fw-note">تعليم عالي من غير مرحلة ولا سنة دراسية.</div>' : yearRow) +
-        (odd ? '<div class="fw-warn">السن ده مش متوقع لمرحلة ' + st.id + '، بس مفيش مشكلة، كمّل عادي.</div>' : '') +
-        (state.name.trim() ? '' : '<div class="fw-warn" id="fwNameHint">اكتب اسمك الأول عشان نكمّل.</div>') +
-        '<button type="button" class="fw-primary' + (state.name.trim() ? '' : ' off') + '" data-go="next">التالي</button>' +
-        '<div class="fw-divider"></div>' +
-        '<div class="fw-quiet"><button type="button" data-go="back">رجوع</button><button type="button" data-go="skip">تخطي</button></div>'
-      );
-    }
-    if (s === 2) {
-      return (
-        stepsHtml() +
-        '<div class="fw-eyebrow"><b>٣</b> من ٣</div>' +
-        '<h2>أول جدول</h2>' +
-        '<p class="fw-sub">اختار نقطة البداية، وتقدر تغيّرها في أي وقت.</p>' +
-        '<div class="fw-choices">' +
-        '<button type="button" class="fw-choice' + (state.start === 'template' ? ' on' : '') + '" data-start="template">' +
-        '<div class="ico">▦</div><div class="t"><b>قالب أسبوعي جاهز</b><small>أبدأ من تصميم جاهز وأعدّله</small></div><span class="mark"></span></button>' +
-        '<button type="button" class="fw-choice' + (state.start === 'blank' ? ' on' : '') + '" data-start="blank">' +
-        '<div class="ico">＋</div><div class="t"><b>أبدأ من الصفر</b><small>أضيف حصصي بنفسي</small></div><span class="mark"></span></button>' +
-        '<button type="button" class="fw-choice' + (state.start === 'print' ? ' on' : '') + '" data-start="print">' +
-        '<div class="ico">🖨</div><div class="t"><b>أطبع جدولي الأول</b><small>أظبطه على الورق وأكتبه بإيدي</small></div><span class="mark"></span></button>' +
-        '</div>' +
-        '<button type="button" class="fw-primary" data-go="next">كمّل</button>' +
-        '<div class="fw-divider"></div>' +
-        '<div class="fw-quiet"><button type="button" data-go="back">رجوع</button><button type="button" data-go="skip">تخطي</button></div>'
-      );
-    }
+    var yearRow = st && st.years.length
+      ? '<div class="fw-field"><label>السنة الدراسية</label><div class="fw-chips">' + chips(st.years, state.year, 'year') + '</div></div>'
+      : '';
+    var named = !!state.name.trim();
     return (
-      stepsHtml() +
-      '<div class="fw-eyebrow"><b>✓</b> خلاص</div>' +
-      '<h2>جدولك جاهز</h2>' +
-      '<p class="fw-sub">افتح دروسك وضيف أول حصة، وبعدها المهام والامتحانات هتلاقيها مستنياك.</p>' +
-      '<div class="fw-summary"><span>حفظ تلقائي</span><span>من غير إنترنت</span>' + (state.stage ? '<span>' + state.stage + (state.year ? ' · ' + state.year : '') + '</span>' : '') + '</div>' +
-      '<button type="button" class="fw-primary" data-go="finish">افتح جدولي</button>' +
-      '<div class="fw-state"><span class="dot"></span><span><b>حفظ تلقائي</b> · على جهازك، من غير إنترنت</span></div>' +
-      '<div class="fw-divider"></div>' +
-      '<div class="fw-quiet"><button type="button" data-go="back">رجوع</button></div>' +
-      '<div class="fw-foot">حسابك بيمشي معاك على أي جهاز تدخل منه، ولو حبيت تسجّل حسابك بعدين، الإعدادات فيها «حسابك في جدولي بلس».</div>'
+      '<button type="button" class="fw-x" data-go="later" aria-label="إغلاق">✕</button>' +
+      '<div class="fw-eyebrow">بياناتك الدراسية</div>' +
+      '<h2>ظبّط جدولك على سنتك</h2>' +
+      '<p class="fw-sub">الاسم والمرحلة بس، والباقي بيتظبط لوحده. تقدر تعدّلها في أي وقت من الإعدادات.</p>' +
+      '<div class="fw-pair">' +
+      '<div class="fw-field fw-grow"><label>اسمك</label>' +
+      '<div class="fw-box"><input id="fwName" type="text" placeholder="اسمك" value="' + (state.name || '').replace(/"/g, '&quot;') + '" maxlength="40"></div></div>' +
+      '<div class="fw-field fw-age"><label>السن</label>' +
+      '<div class="fw-box"><input id="fwAge" type="text" inputmode="numeric" placeholder="16" value="' + (state.age || '') + '" maxlength="2"></div></div>' +
+      '</div>' +
+      '<div class="fw-field"><label>نوع التعليم</label><div class="fw-chips">' + chips(systems, state.system, 'system') + '</div></div>' +
+      (higher
+        ? '<div class="fw-note">تعليم عالي من غير مرحلة ولا سنة دراسية.</div>'
+        : '<div class="fw-field"><label>المرحلة</label><div class="fw-chips">' + chips(STAGES.map(function (g) { return g.id; }), state.stage, 'stage') + '</div></div>' + yearRow) +
+      (odd ? '<div class="fw-warn">السن ده مش متوقع لمرحلة ' + st.id + '، بس مفيش مشكلة، كمّل عادي.</div>' : '') +
+      (named ? '' : '<div class="fw-warn" id="fwNameHint">اكتب اسمك الأول عشان نحفظ.</div>') +
+      '<button type="button" class="fw-primary' + (named ? '' : ' off') + '" data-go="save">احفظ</button>' +
+      '<div class="fw-quiet"><button type="button" data-go="later">مش دلوقتي</button></div>' +
+      '<div class="fw-foot">البيانات دي على جهازك، وبتتزامن لو عملت حساب.</div>'
     );
   }
 
   function paint() {
+    if (!root) return;
     root.innerHTML =
       '<div class="fw-shell"><div class="fw-brand"><i></i><span>جدولي بلس</span></div>' +
       '<div class="fw-card">' + screen() + '</div></div>';
+  }
+
+  function readProfile() {
+    try {
+      var p = JSON.parse(localStorage.getItem(PROFILE) || 'null');
+      return p && typeof p === 'object' ? p : null;
+    } catch (e) { return null; }
   }
 
   function saveProfile() {
@@ -6345,131 +6154,165 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     } catch (e) {}
   }
 
-  function finish() {
-    saveProfile();
+  function markSeen() {
     try {
       localStorage.setItem(FLAG, '1');
       localStorage.setItem('jadwaly_onboard_v2', '1');
     } catch (e) {}
-    document.documentElement.style.overflow = prevHtmlOverflow;
-    document.body.style.overflow = prevBodyOverflow;
-    root.style.transition = 'opacity .28s ease';
-    root.style.opacity = '0';
-    setTimeout(function () {
-      if (root.parentNode) root.parentNode.removeChild(root);
-    }, 300);
-    // The first-run questions are the screen for a new student; the welcome
-    // card follows them instead of being dismissed behind the flow.
-    setTimeout(function () {
-      if (window.jwWelcomeSync) window.jwWelcomeSync();
-    }, 340);
-    var target = state.start === 'print' ? 'printStudioPage' : 'lessons';
-    setTimeout(function () {
-      var tab = document.querySelector('[data-tab="' + target + '"]');
-      if (tab) tab.click();
-    }, 380);
   }
 
-  root.addEventListener('click', function (e) {
-    var t = e.target;
-    var go = t.closest('[data-go]');
-    if (go) {
-      var action = go.getAttribute('data-go');
-      if (action === 'next') {
-        if (state.step === 1 && !state.name.trim()) {
-          var hint = document.getElementById('fwNameHint');
-          if (hint) hint.style.display = '';
-          var nm = document.getElementById('fwName');
-          if (nm) nm.focus();
+  function refreshPrompt() {
+    var el = document.getElementById('jwSetupPrompt');
+    if (!el) return;
+    var p = readProfile();
+    var seen = false;
+    try { seen = localStorage.getItem(FLAG) === '1'; } catch (e) {}
+    el.hidden = seen || !!(p && p.name);
+  }
+
+  function close() {
+    if (!root) return;
+    root.hidden = true;
+    document.documentElement.style.overflow = prevHtmlOverflow;
+    document.body.style.overflow = prevBodyOverflow;
+    document.body.classList.remove('auth-open');
+    refreshPrompt();
+  }
+
+  function build() {
+    var style = document.createElement('style');
+    style.id = 'jwFlowCss';
+    style.textContent = CSS;
+    document.head.appendChild(style);
+    root = document.createElement('div');
+    root.id = 'jwFlow';
+    root.hidden = true;
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+    root.setAttribute('aria-label', 'بياناتك الدراسية');
+    document.body.appendChild(root);
+    root.addEventListener('click', function (e) {
+      if (e.target === root) { close(); return; }
+      var go = e.target.closest('[data-go]');
+      if (go) {
+        var action = go.getAttribute('data-go');
+        if (action === 'later') { markSeen(); close(); return; }
+        if (action === 'save') {
+          if (!state.name.trim()) {
+            var hint = document.getElementById('fwNameHint');
+            if (hint) hint.style.display = '';
+            var nm = document.getElementById('fwName');
+            if (nm) nm.focus();
+            return;
+          }
+          saveProfile();
+          markSeen();
+          close();
+          if (window.jadwalyCloudScheduleSave) { try { window.jadwalyCloudScheduleSave(); } catch (err) {} }
+          try { window.dispatchEvent(new Event('jadwaly:profile-saved')); } catch (err) {}
           return;
         }
-        if (state.step === 0 && state.mode === 'restore') {
-          var input = document.getElementById('importBackup');
-          finish(false);
-          if (input) setTimeout(function () { input.click(); }, 420);
-          return;
-        }
-        if (state.step < 3) {
-          state.step++;
-          paint();
-        }
+      }
+      var chipSystem = e.target.closest('[data-system]');
+      if (chipSystem) {
+        state.system = chipSystem.getAttribute('data-system');
+        saveProfile();
+        paint();
         return;
       }
-      if (action === 'back') {
-        if (state.step > 0) {
-          state.step--;
-          paint();
-        }
+      var chipStage = e.target.closest('[data-stage]');
+      if (chipStage) {
+        var next = chipStage.getAttribute('data-stage');
+        if (next !== state.stage) { state.stage = next; state.year = ''; }
+        saveProfile();
+        paint();
         return;
       }
-      if (action === 'skip') {
-        finish(false);
-        return;
+      var chipYear = e.target.closest('[data-year]');
+      if (chipYear) {
+        state.year = chipYear.getAttribute('data-year');
+        saveProfile();
+        paint();
       }
-      if (action === 'finish') {
-        finish(false);
-        return;
+    });
+    root.addEventListener('input', function (e) {
+      if (e.target && e.target.id === 'fwName') {
+        state.name = e.target.value;
+        saveProfile();
+        var hint = document.getElementById('fwNameHint');
+        if (hint) hint.style.display = state.name.trim() ? 'none' : '';
+        var btn = root.querySelector('.fw-primary[data-go="save"]');
+        if (btn) btn.classList.toggle('off', !state.name.trim());
       }
-    }
-    var mode = t.closest('[data-mode]');
-    if (mode) {
-      state.mode = mode.getAttribute('data-mode');
-      paint();
-      return;
-    }
-    var chipStage = t.closest('[data-stage]');
-    if (chipStage) {
-      var next = chipStage.getAttribute('data-stage');
-      if (next !== state.stage) {
-        state.stage = next;
-        state.year = '';
+      if (e.target && e.target.id === 'fwAge') {
+        state.age = e.target.value.replace(/[^0-9]/g, '').slice(0, 2);
+        if (e.target.value !== state.age) e.target.value = state.age;
+        saveProfile();
       }
-      saveProfile();
-      paint();
-      return;
-    }
-    var chipSystem = t.closest('[data-system]');
-    if (chipSystem) {
-      state.system = chipSystem.getAttribute('data-system');
-      saveProfile();
-      paint();
-      return;
-    }
-    var chipYear = t.closest('[data-year]');
-    if (chipYear) {
-      state.year = chipYear.getAttribute('data-year');
-      saveProfile();
-      paint();
-      return;
-    }
-    var start = t.closest('[data-start]');
-    if (start) {
-      state.start = start.getAttribute('data-start');
-      paint();
-    }
-  });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && root && !root.hidden) close();
+    });
+  }
 
-  root.addEventListener('input', function (e) {
-    if (e.target && e.target.id === 'fwName') {
-      state.name = e.target.value;
-      saveProfile();
-      var hint = document.getElementById('fwNameHint');
-      if (hint) hint.style.display = state.name.trim() ? 'none' : '';
-      var nextBtn = document.querySelector('#jwFlow .fw-primary[data-go="next"]');
-      if (nextBtn) nextBtn.classList.toggle('off', !state.name.trim());
+  function open() {
+    var p = readProfile();
+    if (p) {
+      state.name = p.name || '';
+      state.age = p.age === null || p.age === undefined ? '' : String(p.age);
+      state.system = p.system || 'عام';
+      state.stage = p.stage || '';
+      state.year = p.year || '';
     }
-    if (e.target && e.target.id === 'fwAge') {
-      state.age = e.target.value.replace(/[^0-9]/g, '').slice(0, 2);
-      if (e.target.value !== state.age) e.target.value = state.age;
-      saveProfile();
-    }
-  });
+    if (!root) build();
+    paint();
+    prevHtmlOverflow = document.documentElement.style.overflow;
+    prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    root.hidden = false;
+    var nm = document.getElementById('fwName');
+    if (nm && !state.name) setTimeout(function () { try { nm.focus(); } catch (e) {} }, 60);
+  }
 
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && document.getElementById('jwFlow')) finish(false);
-  });
+  window.jwOpenProfile = open;
+  window.jwRefreshProfilePrompt = refreshPrompt;
 
-  paint();
+  // The home prompt ships hidden in the markup; this is its styling, injected
+  // whether or not the card is ever opened.
+  var PROMPT_CSS =
+    '.jw-setup-prompt{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:12px 13px;border-radius:16px;direction:rtl;' +
+    'background:var(--surface,#fff);border:1px solid var(--line,#ececf5);box-shadow:var(--sh-1,0 1px 2px rgba(20,25,54,.05))}' +
+    '.jw-setup-prompt[hidden]{display:none!important}' +
+    '.jw-setup-ico{width:34px;height:34px;border-radius:11px;background:#EDEEFE;color:#2F3BD6;display:grid;place-items:center;font-size:16px;flex:0 0 auto}' +
+    '.jw-setup-txt{flex:1;min-width:0}' +
+    '.jw-setup-txt b{display:block;font-size:13px;font-weight:800;color:var(--ink,#141936)}' +
+    '.jw-setup-txt small{display:block;font-size:11px;line-height:1.7;color:var(--ink-2,#3B4066);margin-top:2px}' +
+    '.jw-setup-go{flex:0 0 auto;font-family:inherit;font-size:12px;font-weight:800;color:#fff;background:#2F3BD6;border:0;border-radius:11px;padding:9px 14px;cursor:pointer}' +
+    '.jw-setup-x{flex:0 0 auto;background:none;border:0;color:#8B90AC;font-size:13px;padding:4px 2px;cursor:pointer}' +
+    'body.dark .jw-setup-ico{background:#2a2f52;color:#b9bef3}';
+
+  function ensurePromptCss() {
+    if (document.getElementById('jwSetupCss')) return;
+    var st = document.createElement('style');
+    st.id = 'jwSetupCss';
+    st.textContent = PROMPT_CSS;
+    document.head.appendChild(st);
+  }
+
+  function wire() {
+    ensurePromptCss();
+    var go = document.getElementById('jwSetupOpen');
+    if (go) go.addEventListener('click', function () { open(); });
+    var later = document.getElementById('jwSetupLater');
+    if (later) later.addEventListener('click', function () { markSeen(); refreshPrompt(); });
+    refreshPrompt();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+  else wire();
+  // a signed-in account can pull a profile onto this device while the page is open
+  window.addEventListener('jadwaly:signed-in', refreshPrompt);
+  document.addEventListener('visibilitychange', refreshPrompt);
 })();
 
 </script>
@@ -6557,11 +6400,9 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     var b=document.getElementById('jadwalyCloudOpen');
     if(b) b.click();
   });
-  var replay=document.getElementById('jwReplayFlow');
-  if(replay) replay.addEventListener('click',function(){
-    if(!confirm('هيظهر لك تسجيل البداية من أول وجديد. بياناتك مش هتتأثر. تحب تكمل؟')) return;
-    try{ localStorage.removeItem('jadwaly_flow_v1'); localStorage.removeItem('jadwaly_onboard_v2'); localStorage.removeItem('jadwaly_welcome_seen'); }catch(e){}
-    location.reload();
+  var edit=document.getElementById('jwProfileEdit');
+  if(edit) edit.addEventListener('click',function(){
+    if(window.jwOpenProfile) window.jwOpenProfile();
   });
 })();
 
@@ -8015,6 +7856,87 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     }
     return best;
   }
+  /* ---- النص مقدّس ----
+     زغلول ميقفش على كلام الطالب ولا على زرار. عند السكون بنقيس اللي تحته فعلًا: لو فيه نص،
+     بيدوّر على أقرب مكان فاضي بنفس حجمه، ولو مفيش بيصغّر شوية لحد ما يلاقي، ولو لسه مفيش
+     بيفضل مستخبي بدل ما يغطي كلام. اللي الطالب بيسحبه بنفسه هو اللي بيفضل زي ما هو. */
+  var SIZES=[[108,162],[88,132],[72,108],[56,84]];
+  var lastScrollAt=0, obstaclesAt=0, userPinned=false, settleTimer=0, natSize=null, lastTabId='';
+  function applySize(w,h){
+    var f=document.getElementById('zg-floor');
+    b.style.setProperty('width',w+'px','important');
+    b.style.setProperty('height',h+'px','important');
+    b.style.setProperty('max-width','none','important');
+    b.style.setProperty('max-height','none','important');
+    if(f){f.style.setProperty('width',w+'px','important');f.style.setProperty('height',h+'px','important');}
+  }
+  function naturalSize(){
+    if(natSize) return natSize;
+    var z=box();
+    natSize=[Math.round(z.w)||108,Math.round(z.h)||162];
+    return natSize;
+  }
+  function obstaclesFresh(){
+    var now=Date.now();
+    /* لما الشاشة بتتغيّر، اللي كان متقاس على الشاشة القديمة مبيصلحش */
+    var tabEl=document.querySelector('section.tab.active'), tabId=tabEl?tabEl.id:'';
+    if(tabId!==lastTabId){ lastTabId=tabId; obstaclesAt=0; }
+    if(now-obstaclesAt<260) return;
+    obstaclesAt=now;
+    readObstacles();
+  }
+  function spotClear(x,y,w,h){
+    obstaclesFresh();
+    /* شاشة لسه مااترسمتش: مفيش قياس يتحسب، فبلاش نخمّن */
+    if(!obstacles.length) return false;
+    if(!areaClear(x,y,w,h)) return false;
+    if(hitsControl(x,y,w,h,controlRects())) return false;
+    /* مش واقف على صورة ولا جوه كارت الهيرو: مكانه يبقى فاضي فعلًا */
+    try{
+      b.style.setProperty('pointer-events','none','important');
+      var el=document.elementFromPoint(Math.round(x+w/2),Math.round(y+h/2));
+      b.style.removeProperty('pointer-events');
+      if(el&&el!==b&&!b.contains(el)){
+        if(el.closest&&el.closest('img,svg,canvas,picture,video,.jw-hero,.jw-dl-card')) return false;
+      }
+    }catch(e){}
+    return true;
+  }
+  function ringSpot(x,y,grid){
+    var z=box(), ring=[0,20,40,60,80,100,120,140], i, j, pts=[[0,0]];
+    for(i=1;i<ring.length;i++){
+      var d=ring[i];
+      pts.push([d,0],[-d,0],[0,d],[0,-d],[d,d],[-d,-d],[d,-d],[-d,d]);
+    }
+    for(j=0;j<pts.length;j++){
+      var nx=Math.min(Math.max(x+pts[j][0],4),Math.max(4,ceEdge().r-z.w-4));
+      var ny=Math.min(Math.max(y+pts[j][1],8),Math.max(8,navTop()-z.h-6));
+      if(spotClear(nx,ny,z.w,z.h)) return {x:nx,y:ny};
+    }
+    if(!grid) return null;
+    var maxY=Math.max(8,navTop()-z.h-6),maxX=Math.max(4,ceEdge().r-z.w-4),best=null,dist=Infinity;
+    for(var yy=8;yy<=maxY;yy+=12) for(var xx=4;xx<=maxX;xx+=12){
+      var dd=(xx-x)*(xx-x)+(yy-y)*(yy-y);
+      if(dd<dist&&spotClear(xx,yy,z.w,z.h)){dist=dd;best={x:xx,y:yy}}
+    }
+    return best;
+  }
+  /* نفس الحجم لو ينفع، وبعده أصغر — ولو مفيش مكان فاضي خالص بيرجّع null (يستخبى) */
+  function fitToClearSpace(x,y){
+    var nat=naturalSize(), i, s;
+    applySize(nat[0],nat[1]);
+    var spot=ringSpot(x,y,false);
+    if(spot) return spot;
+    for(i=1;i<SIZES.length;i++){
+      s=SIZES[i];
+      if(s[0]>=nat[0]) continue;
+      applySize(s[0],s[1]);
+      spot=ringSpot(x,y,true);
+      if(spot) return spot;
+    }
+    applySize(nat[0],nat[1]);
+    return null;
+  }
   function draw(){
     if(dragging||popping)return;
     if(!b.dataset.edgepeek && saved && (saved.dock==='left'||saved.dock==='right')){ edgePeekSet(saved.dock); edgePeekPlace(); return; }
@@ -8053,6 +7975,13 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
         if(best)d=best;
       }
     }
+    /* عند السكون: مكانه لازم يكون فاضي من النص والأزرار (إلا لو هو اللي سحبه بنفسه) */
+    var noTextRoom=false;
+    if(!peeked && !p.dock && !userPinned && !dragging && !wandering && Date.now()-lastScrollAt>180){
+      var fit=fitToClearSpace(d.x,d.y);
+      if(fit){ d.x=fit.x; d.y=fit.y; } else { noTextRoom=true; }
+      z=box();
+    }
     b.classList.remove('jw-mascot-no-space');
     b.style.setProperty('transform','','important');
     b.style.setProperty('z-index','95','important');
@@ -8067,6 +7996,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
       b.dataset.mode='visible';
     }
     put(d.x,d.y,true);
+    if(noTextRoom) b.classList.add('jw-mascot-no-space');
     lastDraw={x:d.x,y:d.y};
     placeSpeech();
     assertLater();
@@ -8135,6 +8065,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     if(dock==='left'||dock==='right'){ c.y=Math.min(Math.max(c.y,8),navTop()-headH()-6); }
     else if(dock==='bottom'){ c.x=Math.min(Math.max(c.x,4),ceEdge().r-z.w-4); }
     else { var g=clamp(c.x,c.y); c.x=g.x; c.y=Math.min(g.y,Math.max(8,navTop()-z.h-6)); }
+    userPinned=true;
     save(c.x,c.y,dock); if(dock){ edgePeekSet(dock); edgePeekPlace(); } else { edgePeekSet(null); } try{ say(dock?'peek':'drag'); }catch(e){}
     lastTouch=Date.now();
     draw();
@@ -8202,7 +8133,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
         if(Math.abs(x-origin.x)>34)cands.push(x);
       }
     }
-    for(i=0;i<cands.length;i++){ if(!busyAt(cands[i],laneY)){ pts.push({x:cands[i],y:laneY}); } }
+    for(i=0;i<cands.length;i++){ if(!busyAt(cands[i],laneY)&&spotClear(cands[i],laneY,z.w,z.h)){ pts.push({x:cands[i],y:laneY}); } }
     if(!pts.length&&cands.length) pts.push({x:cands[0],y:laneY});
     if(!pts.length)return;
     pts.push(origin); wandering=true;
@@ -8224,7 +8155,11 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     }
     next();
   }
-  window.addEventListener('scroll',function(){window.__zgScrollTs=Date.now()},{passive:true,capture:true});
+  window.addEventListener('scroll',function(){
+    window.__zgScrollTs=Date.now(); lastScrollAt=Date.now();
+    clearTimeout(settleTimer);
+    settleTimer=setTimeout(function(){ try{ draw(); }catch(e){} },260);
+  },{passive:true,capture:true});
   setInterval(function(){if(window.__zgScrollTs&&Date.now()-window.__zgScrollTs<1500)return;wander(false)},5000);
 
   ['pointerdown','keydown','touchstart'].forEach(function(ev){
@@ -8239,7 +8174,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
   if(window.ResizeObserver){try{new ResizeObserver(watchWidth).observe(document.documentElement)}catch(e){}}
   document.addEventListener('scroll',queueDraw,{capture:true,passive:true});
   if(window.MutationObserver){new MutationObserver(function(rows){if(rows.some(function(r){return r.type==='childList'?r.target.closest&&r.target.closest('.tab.active'):r.target.matches&&r.target.matches('.tab')}))queueDraw()}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});}
-  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.mobile-nav button,.nav button,[data-tab]')) setTimeout(draw,120); },true);
+  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.mobile-nav button,.nav button,[data-tab]')){ setTimeout(draw,120); setTimeout(draw,700); } },true);
 
   draw(); setTimeout(draw,400); setTimeout(draw,1200);
   /* سكربت قديم في الصفحة بيحاول يرجّعه لمكانه؛ بنأكد مكاننا كام مرة وبعدها بطلنا */
