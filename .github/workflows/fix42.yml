@@ -1,0 +1,29 @@
+name: fix 4.2 workflow file
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Keep one copy of build42.yml and drop the stray nested file
+        run: |
+          set -e
+          F=.github/workflows/build42.yml
+          head -n 275 "$F" > /tmp/b42.yml
+          test "$(grep -c '^name: Build 4.2' /tmp/b42.yml)" = "1"
+          test "$(grep -c '^jobs:' /tmp/b42.yml)" = "1"
+          tail -n 1 /tmp/b42.yml | grep -q 'git push origin HEAD:main'
+          cp /tmp/b42.yml "$F"
+          rm -rf .github/workflows/.github
+          git rm -q .github/workflows/fix42.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A .github
+          git commit -m "build: keep one copy of the 4.2 workflow, drop the stray nested file and this helper"
+          git push origin HEAD:main
