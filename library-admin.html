@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>إدارة المكتبة | جدولي بلس</title>
+<style>
+:root{--paper:#F5F4FA;--surface:#fff;--surface-2:#FAF9FE;--ink:#141936;--muted:#6C7190;--line:#E6E4F1;--brand:#4A3BD0;--brand-soft:#EEEBFF;--danger:#CF4A5C;--ok:#0E9E77;--r:14px}
+body.dark{--paper:#0E1124;--surface:#171B33;--surface-2:#1D2140;--ink:#EDEEF9;--muted:#A6ABC9;--line:#2A2F52;--brand:#7C6CF0;--brand-soft:#232049;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Tajawal,Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:12.5px;margin:0 0 18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.panel h2{font-size:15px;margin:0 0 12px}
+label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;color:inherit}
+input[type=file]{padding:7px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.f{margin-bottom:10px}
+button{border:0;border-radius:10px;padding:10px 15px;font:inherit;font-weight:800;cursor:pointer}
+.primary{background:var(--brand);color:#fff}
+.ghost{background:var(--brand-soft);color:var(--brand)}
+.danger{background:#FDEBEE;color:var(--danger)}
+body.dark .danger{background:#33161c;color:#FF9AA8}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.msg{margin-top:10px;font-size:12.5px;padding:9px 12px;border-radius:10px;display:none}
+.msg.show{display:block}
+.msg.ok{background:#E7F7F1;color:#0B6B51}
+.msg.bad{background:#FDEBEE;color:#A32C40}
+body.dark .msg.ok{background:#12291F;color:#7FD9BC}
+body.dark .msg.bad{background:#33161c;color:#FF9AA8}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:11px;font-weight:700}
+td b{font-weight:700}
+.hint{font-size:11.5px;color:var(--muted);margin-top:6px}
+code{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:11px;word-break:break-all}
+.token{width:100%;font-family:monospace;font-size:11px;min-height:64px}
+.hidden{display:none!important}
+@media(max-width:620px){.grid2,.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>إدارة المكتبة</h1>
+  <p class="sub">صفحة داخلية: رفع الملفات واستبدالها وحذفها. مش مربوطة بالموقع ومش باينة للطلبة.</p>
+
+  <!-- sign in -->
+  <section class="panel" id="loginPanel">
+    <h2>دخول المسؤول</h2>
+    <form id="loginForm">
+      <div class="f"><label for="email">الإيميل</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="f"><label for="pass">الباسورد</label><input id="pass" type="password" autocomplete="current-password" required></div>
+      <button class="primary" type="submit">دخول</button>
+    </form>
+    <div class="msg" id="loginMsg"></div>
+  </section>
+
+  <!-- app -->
+  <div id="appPanel" class="hidden">
+    <section class="panel">
+      <div class="row" style="justify-content:space-between">
+        <div><b id="whoami">—</b><div class="hint" id="usage">—</div></div>
+        <button class="ghost" id="logout" type="button">خروج</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>رفع ملف</h2>
+      <form id="upForm">
+        <div class="f"><label for="title">العنوان اللي الطالب هيشوفه</label><input id="title" required maxlength="120" placeholder="مثال: نموذج استرشادي في الفيزياء 2026"></div>
+        <div class="grid2">
+          <div class="f"><label for="grade">الصف</label><select id="grade" required></select></div>
+          <div class="f"><label for="subject">المادة</label><input id="subject" required maxlength="40" placeholder="فيزياء"></div>
+        </div>
+        <div class="grid3">
+          <div class="f"><label for="kind">النوع</label><select id="kind">
+            <option value="guide">نموذج استرشادي</option>
+            <option value="exam">امتحان سنة سابقة</option>
+            <option value="book">كتاب</option>
+            <option value="summary">ملخص</option>
+          </select></div>
+          <div class="f"><label for="term">الترم (اختياري)</label><select id="term">
+            <option value="">—</option><option value="first">الترم الأول</option><option value="second">الترم الثاني</option>
+          </select></div>
+          <div class="f"><label for="examYear">سنة الامتحان (اختياري)</label><input id="examYear" type="number" min="1990" max="2100" placeholder="2025"></div>
+        </div>
+        <div class="f">
+          <label for="mode">طريقة الإضافة</label>
+          <select id="mode">
+            <option value="file">ملف PDF بنرفعه على التخزين</option>
+            <option value="link">رابط خارجي (مثلاً قناة تلجرام أو جوجل درايف)</option>
+          </select>
+        </div>
+        <div class="f" id="fileRow"><label for="file">الملف (PDF)</label><input id="file" type="file" accept="application/pdf,.pdf"></div>
+        <div class="f hidden" id="urlRow"><label for="url">الرابط</label><input id="url" type="url" placeholder="https://t.me/..." inputmode="url"></div>
+        <button class="primary" type="submit">أضف للمكتبة</button>
+      </form>
+      <div class="msg" id="upMsg"></div>
+      <div id="progress" class="hint"></div>
+    </section>
+
+    <section class="panel">
+      <h2>الملفات في المكتبة</h2>
+      <div class="msg" id="listMsg"></div>
+      <div style="overflow:auto"><table id="tbl"><thead><tr>
+        <th>العنوان</th><th>الصف</th><th>المادة</th><th>النوع</th><th>الحجم / المصدر</th><th></th>
+      </tr></thead><tbody id="tbody"></tbody></table></div>
+    </section>
+
+    <section class="panel">
+      <h2>ملفات أكبر من 25 ميجا</h2>
+      <p class="hint">المتصفح بيرفض يرفع ملف أكبر من 25 ميجا. للملفات الكبيرة: ارفعها بأمر من برّه بنفس الجلسة، وبعدها اضغط «أضف للسجل» في الصف اللي تحت. الجلسة بتخلص بعد ساعة.</p>
+      <div class="f"><label for="tokenBox">توكن الجلسة (بيتغير كل شوية)</label><textarea class="token" id="tokenBox" readonly></textarea></div>
+      <div class="f"><label for="bigPath">مسار التخزين</label><input id="bigPath" placeholder="sec3/book/physics-2026.pdf"></div>
+      <div class="f"><label for="bigCmd">الأمر</label><textarea class="token" id="bigCmd" readonly></textarea></div>
+      <div class="row">
+        <button class="ghost" id="mkToken" type="button">اعمل توكن + أمر</button>
+        <button class="ghost" id="addRow" type="button">أضف للسجل</button>
+      </div>
+      <div class="msg" id="bigMsg"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var SB = 'https://yepvyqctkdgwovjsiely.supabase.co';
+  var KEY = 'sb_publishable_pzpqGxg4IvftFdb4YvQwDw_8nwqftE4';
+  var SESS = 'jw_library_admin_session';
+  var GRADES = [['prep1','الأول الإعدادي'],['prep2','الثاني الإعدادي'],['prep3','الثالث الإعدادي'],['sec1','الأول الثانوي'],['sec2','الثاني الثانوي'],['sec3','الثالث الثانوي']];
+  var KIND = {guide:'نموذج استرشادي',exam:'امتحان سنة سابقة',book:'كتاب',summary:'ملخص'};
+  var session = null;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function msg(id, text, ok){
+    var el = $(id); el.textContent = text; el.className = 'msg show ' + (ok ? 'ok' : 'bad');
+  }
+  function hideMsg(id){ $(id).className = 'msg'; }
+  function saveSession(s){ session = s; try{ localStorage.setItem(SESS, JSON.stringify(s)); }catch(e){} }
+  function clearSession(){ session = null; try{ localStorage.removeItem(SESS); }catch(e){} }
+  function loadSession(){ try{ var s = JSON.parse(localStorage.getItem(SESS) || 'null'); if (s && s.access_token && s.expires_at > Date.now()/1000) return s; }catch(e){} return null; }
+  function authHeaders(){ return { apikey: KEY, Authorization: 'Bearer ' + session.access_token }; }
+
+  /* ---------- auth ---------- */
+  function signIn(email, password){
+    return fetch(SB + '/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      headers: { apikey: KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, password: password })
+    }).then(function(r){
+      return r.json().then(function(j){
+        if (!r.ok) throw new Error(j.error_description || j.msg || j.error || ('HTTP ' + r.status));
+        return { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now()/1000) + (j.expires_in||3600), email: (j.user&&j.user.email)||email, user_id: (j.user&&j.user.id)||'' };
+      });
+    });
+  }
+  function refresh(){
+    if (!session || !session.refresh_token) return Promise.reject(new Error('no session'));
+    return fetch(SB + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: session.refresh_token })
+    }).then(function(r){ return r.json(); }).then(function(j){
+      if (!j.access_token) throw new Error('refresh failed');
+      saveSession({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now()/1000)+(j.expires_in||3600), email: session.email, user_id: (j.user&&j.user.id)||session.user_id });
+      return session;
+    });
+  }
+  function ensureSession(){
+    if (session && session.expires_at - 60 > Date.now()/1000) return Promise.resolve(session);
+    return refresh().catch(function(){ clearSession(); throw new Error('الجلسة خلصت، سجّل دخول تاني'); });
+  }
+
+  /* ---------- ui ---------- */
+  function showApp(){
+    $('loginPanel').classList.add('hidden');
+    $('appPanel').classList.remove('hidden');
+    $('whoami').textContent = session.email || 'مسؤول';
+    loadRows();
+  }
+  function showLogin(){
+    $('appPanel').classList.add('hidden');
+    $('loginPanel').classList.remove('hidden');
+  }
+
+  $('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    hideMsg('loginMsg');
+    var b = this.querySelector('button'); b.disabled = true; b.textContent = 'بيدخل...';
+    signIn($('email').value.trim(), $('pass').value).then(function(s){
+      saveSession(s); showApp();
+    }).catch(function(err){
+      msg('loginMsg', 'الدخول فشل: ' + err.message, false);
+    }).then(function(){ b.disabled = false; b.textContent = 'دخول'; });
+  });
+
+  $('logout').addEventListener('click', function(){ clearSession(); showLogin(); });
+
+  $('grade').innerHTML = GRADES.map(function(g){ return '<option value="'+g[0]+'">'+esc(g[1])+'</option>'; }).join('');
+  $('grade').value = 'sec3';
+
+  /* ---------- rows ---------- */
+  var rows = [];
+  function loadRows(){
+    hideMsg('listMsg');
+    return ensureSession().then(function(){
+      return fetch(SB + '/rest/v1/library_files?select=*&order=created_at.desc', { headers: authHeaders() });
+    }).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(list){
+      rows = Array.isArray(list) ? list : [];
+      var total = rows.reduce(function(a,r){ return a + (Number(r.size_bytes)||0); }, 0);
+      $('usage').textContent = rows.length + ' ملف · ' + (total/1048576).toFixed(1) + ' ميجا مستخدمة';
+      paint();
+    }).catch(function(err){ msg('listMsg', 'مش قادر أجيب الملفات: ' + err.message, false); });
+  }
+
+  function fmt(b){ b = Number(b)||0; return b >= 1048576 ? (b/1048576).toFixed(1)+' ميجا' : Math.round(b/1024)+' كيلو'; }
+
+  function paint(){
+    var tb = $('tbody');
+    if (!rows.length){ tb.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">مفيش ملفات لسه.</td></tr>'; return; }
+    tb.innerHTML = rows.map(function(r){
+      return '<tr data-id="'+esc(r.id)+'">'
+        + '<td><b>'+esc(r.title)+'</b><div class="hint">'+esc(r.storage_path)+'</div></td>'
+        + '<td>'+esc((GRADES.filter(function(g){return g[0]===r.grade;})[0]||['','—'])[1])+'</td>'
+        + '<td>'+esc(r.subject)+'</td>'
+        + '<td>'+esc(KIND[r.kind]||r.kind)+'</td>'
+        + '<td>'+(r.source === 'link' ? 'رابط: '+esc((function(){try{return new URL(r.external_url).hostname.replace(/^www\./,'');}catch(e){return 'خارجي';}})()) : fmt(r.size_bytes))+'</td>'
+        + '<td><div class="row">'
+        +   (r.source === 'link'
+              ? '<button class="ghost" data-act="editlink" type="button">تعديل الرابط</button>'
+              : '<button class="ghost" data-act="replace" type="button">استبدال</button>')
+        +   '<button class="danger" data-act="del" type="button">حذف</button></div></td>'
+        + '</tr>';
+    }).join('');
+  }
+
+  function objectUrl(path){ return SB + '/storage/v1/object/library/' + path.split('/').map(encodeURIComponent).join('/'); }
+
+  function uploadBytes(path, file){
+    return ensureSession().then(function(){
+      return fetch(objectUrl(path), {
+        method: 'POST',
+        headers: { apikey: KEY, Authorization: 'Bearer ' + session.access_token, 'Content-Type': file.type || 'application/pdf', 'x-upsert': 'true', 'cache-control': 'max-age=3600' },
+        body: file
+      });
+    }).then(function(r){
+      if (!r.ok) return r.text().then(function(t){ throw new Error('الرفع فشل: ' + t.slice(0,200)); });
+      return true;
+    });
+  }
+
+  function deleteObject(path){
+    return ensureSession().then(function(){
+      return fetch(SB + '/storage/v1/object/library', {
+        method: 'DELETE',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+        body: JSON.stringify({ prefixes: [path] })
+      });
+    });
+  }
+
+  function insertRow(rec){
+    return ensureSession().then(function(){
+      return fetch(SB + '/rest/v1/library_files', {
+        method: 'POST',
+        headers: Object.assign({ 'Content-Type': 'application/json', Prefer: 'return=representation' }, authHeaders()),
+        body: JSON.stringify(rec)
+      });
+    }).then(function(r){
+      if (!r.ok) return r.text().then(function(t){ throw new Error('حفظ السجل فشل: ' + t.slice(0,200)); });
+      return r.json();
+    });
+  }
+
+  function patchRow(id, rec){
+    return ensureSession().then(function(){
+      return fetch(SB + '/rest/v1/library_files?id=eq.' + encodeURIComponent(id), {
+        method: 'PATCH',
+        headers: Object.assign({ 'Content-Type': 'application/json', Prefer: 'return=representation' }, authHeaders()),
+        body: JSON.stringify(rec)
+      });
+    }).then(function(r){
+      if (!r.ok) return r.text().then(function(t){ throw new Error('التحديث فشل: ' + t.slice(0,200)); });
+      return r.json();
+    });
+  }
+
+  function deleteRow(id){
+    return ensureSession().then(function(){
+      return fetch(SB + '/rest/v1/library_files?id=eq.' + encodeURIComponent(id), { method: 'DELETE', headers: authHeaders() });
+    }).then(function(r){
+      if (!r.ok) return r.text().then(function(t){ throw new Error('الحذف فشل: ' + t.slice(0,200)); });
+      return true;
+    });
+  }
+
+  function newPath(grade, kind){
+    return grade + '/' + kind + '/' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,6) + '.pdf';
+  }
+
+  /* ---------- mode ---------- */
+  $('mode').addEventListener('change', function(){
+    var link = this.value === 'link';
+    $('fileRow').classList.toggle('hidden', link);
+    $('urlRow').classList.toggle('hidden', !link);
+  });
+
+  /* ---------- upload ---------- */
+  $('upForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    hideMsg('upMsg');
+
+    if ($('mode').value === 'link'){
+      var u = $('url').value.trim();
+      if (!/^https?:\/\//i.test(u)) return msg('upMsg', 'الرابط لازم يبدأ بـ http أو https.', false);
+      var btnL = this.querySelector('button'); btnL.disabled = true;
+      insertRow({
+        title: $('title').value.trim(), grade: $('grade').value, subject: $('subject').value.trim(),
+        kind: $('kind').value, term: $('term').value || null,
+        exam_year: $('examYear').value ? Number($('examYear').value) : null,
+        source: 'link', storage_path: null, external_url: u, size_bytes: 0, mime: ''
+      }).then(function(){
+        msg('upMsg', 'تمت إضافة الرابط ✓', true);
+        $('upForm').reset(); $('grade').value = 'sec3';
+        $('fileRow').classList.remove('hidden'); $('urlRow').classList.add('hidden');
+        return loadRows();
+      }).catch(function(err){ msg('upMsg', err.message, false); })
+        .then(function(){ btnL.disabled = false; });
+      return;
+    }
+
+    var file = $('file').files[0];
+    if (!file) return msg('upMsg', 'اختار ملف الأول.', false);
+    if (file.type && file.type.indexOf('pdf') === -1 && !/\.pdf$/i.test(file.name)) return msg('upMsg', 'الملف لازم يكون PDF.', false);
+    if (file.size > 25*1024*1024) return msg('upMsg', 'الملف أكبر من 25 ميجا — استخدم قسم الملفات الكبيرة تحت.', false);
+
+    var path = newPath($('grade').value, $('kind').value);
+    var btn = this.querySelector('button'); btn.disabled = true;
+    $('progress').textContent = 'بيرفع ' + (file.size/1048576).toFixed(1) + ' ميجا...';
+
+    uploadBytes(path, file).then(function(){
+      return insertRow({
+        title: $('title').value.trim(), grade: $('grade').value, subject: $('subject').value.trim(),
+        kind: $('kind').value, term: $('term').value || null,
+        exam_year: $('examYear').value ? Number($('examYear').value) : null,
+        source: 'file', storage_path: path, external_url: null, size_bytes: file.size, mime: 'application/pdf'
+      });
+    }).then(function(){
+      msg('upMsg', 'تم الرفع ✓ ظهر في المكتبة.', true);
+      $('upForm').reset(); $('grade').value = 'sec3';
+      $('progress').textContent = '';
+      return loadRows();
+    }).catch(function(err){
+      msg('upMsg', err.message, false);
+      $('progress').textContent = '';
+    }).then(function(){ btn.disabled = false; });
+  });
+
+  /* ---------- row actions ---------- */
+  $('tbody').addEventListener('click', function(e){
+    var b = e.target.closest('[data-act]');
+    if (!b) return;
+    var tr = b.closest('tr');
+    var id = tr.getAttribute('data-id');
+    var rec = rows.filter(function(r){ return r.id === id; })[0];
+    if (!rec) return;
+
+    if (b.getAttribute('data-act') === 'del'){
+      if (!confirm('تحذف «' + rec.title + '» من المكتبة نهائيًا؟')) return;
+      b.disabled = true;
+      (rec.source === 'link' ? Promise.resolve() : deleteObject(rec.storage_path))
+        .then(function(){ return deleteRow(id); })
+        .then(function(){ hideMsg('listMsg'); return loadRows(); })
+        .catch(function(err){ msg('listMsg', err.message, false); b.disabled = false; });
+      return;
+    }
+
+    if (b.getAttribute('data-act') === 'editlink'){
+      var nu = prompt('الرابط الجديد:', rec.external_url);
+      if (!nu || !/^https?:\/\//i.test(nu.trim())) return;
+      b.disabled = true;
+      patchRow(id, { external_url: nu.trim(), updated_at: new Date().toISOString() })
+        .then(function(){ msg('listMsg', 'تم تعديل الرابط ✓', true); return loadRows(); })
+        .catch(function(err){ msg('listMsg', err.message, false); b.disabled = false; });
+      return;
+    }
+
+    if (b.getAttribute('data-act') === 'replace'){
+      var inp = document.createElement('input');
+      inp.type = 'file'; inp.accept = 'application/pdf,.pdf';
+      inp.addEventListener('change', function(){
+        var f = inp.files && inp.files[0];
+        if (!f) return;
+        if (f.size > 25*1024*1024) { msg('listMsg', 'الملف أكبر من 25 ميجا — ارفعه من قسم الملفات الكبيرة.', false); return; }
+        if (!confirm('تستبدل ملف «' + rec.title + '» بالملف الجديد؟')) return;
+        var newP = newPath(rec.grade, rec.kind);
+        b.disabled = true;
+        uploadBytes(newP, f)
+          .then(function(){ return patchRow(id, { storage_path: newP, size_bytes: f.size, mime: 'application/pdf', updated_at: new Date().toISOString() }); })
+          .then(function(){ return deleteObject(rec.storage_path); })
+          .then(function(){ msg('listMsg', 'تم الاستبدال ✓', true); return loadRows(); })
+          .catch(function(err){ msg('listMsg', err.message, false); b.disabled = false; });
+      });
+      inp.click();
+    }
+  });
+
+  /* ---------- big files ---------- */
+  $('mkToken').addEventListener('click', function(){
+    hideMsg('bigMsg');
+    ensureSession().then(function(){
+      $('tokenBox').value = session.access_token;
+      var path = $('bigPath').value.trim() || '<المسار>';
+      $('bigCmd').value =
+        'curl -X POST "' + SB + '/storage/v1/object/library/' + path + '" \\\n' +
+        '  -H "apikey: ' + KEY + '" \\\n' +
+        '  -H "Authorization: Bearer <التوكن>" \\\n' +
+        '  -H "Content-Type: application/pdf" \\\n' +
+        '  --data-binary @file.pdf';
+      msg('bigMsg', 'التوكن جاهز. انسخه في الأمر.', true);
+    }).catch(function(err){ msg('bigMsg', err.message, false); });
+  });
+
+  $('addRow').addEventListener('click', function(){
+    hideMsg('bigMsg');
+    var path = $('bigPath').value.trim();
+    if (!path) return msg('bigMsg', 'اكتب مسار التخزين الأول.', false);
+    fetch(objectUrl(path) + '?t=' + Date.now(), { method: 'HEAD' }).then(function(r){
+      var size = Number(r.headers.get('content-length') || 0);
+      return insertRow({
+        title: $('title').value.trim() || path.split('/').pop(), grade: $('grade').value, subject: $('subject').value.trim() || 'عام',
+        kind: $('kind').value, term: $('term').value || null,
+        exam_year: $('examYear').value ? Number($('examYear').value) : null,
+        storage_path: path, size_bytes: size, mime: 'application/pdf'
+      });
+    }).then(function(){ msg('bigMsg', 'تمت الإضافة ✓', true); return loadRows(); })
+      .catch(function(err){ msg('bigMsg', err.message, false); });
+  });
+
+  /* ---------- boot ---------- */
+  try{ if (localStorage.getItem('jadwaly_theme') === 'dark') document.body.classList.add('dark'); }catch(e){}
+  var s = loadSession();
+  if (s){ session = s; showApp(); } else { showLogin(); }
+})();
+</script>
+</body>
+</html>
