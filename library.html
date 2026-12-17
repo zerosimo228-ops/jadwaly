@@ -787,11 +787,40 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       };
     });
   }
+  /* الكتالوج (data/*.json) فيه صفوف ملفها موجود في المكتبة بنفس الرابط بالحرف
+     (كتالوج البكالوريا مثلًا). الصف ده مايتعدّش ولا يظهر مرتين: بنسيب صف
+     المكتبة (اللي بيعرض ويحمّل) ونشيل صف الكتالوج المكرر. */
+  function rowKeys(r){
+    var ks = [], p = String(r.storage_path || '').trim(), u = String(r.external_url || '').trim();
+    if (p) ks.push('p:' + p);
+    if (u) ks.push('u:' + u);
+    return ks;
+  }
+  var dbKeyMemo = null, catMemo = null;
+  function dbKeys(){
+    if (dbKeyMemo) return dbKeyMemo;
+    var seen = {};
+    state.rows.forEach(function(r){ rowKeys(r).forEach(function(k){ seen[k] = 1; }); });
+    dbKeyMemo = seen;
+    return seen;
+  }
+  function catalogueRows(){
+    if (state.loaded && catMemo) return catMemo;
+    var base = dbKeys(), seen = {}, k, out = [];
+    for (k in base) if (Object.prototype.hasOwnProperty.call(base, k)) seen[k] = base[k];
+    aamRows().concat(bcRows()).forEach(function(r){
+      var ks = rowKeys(r);
+      if (ks.some(function(x){ return seen[x]; })) return;
+      ks.forEach(function(x){ seen[x] = 1; });
+      out.push(r);
+    });
+    if (state.loaded) catMemo = out;
+    return out;
+  }
   function allRows(){
     if (state.system === 'azhar') return azRows();
     return state.rows.map(function(r){ if (!r.sys2) r.sys2 = rowSystem(r); r.system = 'aam'; return r; })
-      .concat(aamRows().map(function(r){ r.system = 'aam'; return r; }))
-      .concat(bcRows().map(function(r){ r.system = 'aam'; return r; }));
+      .concat(catalogueRows().map(function(r){ r.system = 'aam'; return r; }));
   }
   function gradesFor(sys){ return sys === 'azhar' ? GRADES_AZHAR : GRADES; }
   /* Only offer year × system combinations that actually have files.
@@ -964,17 +993,18 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   function paintCounts(){
     if (!state.loaded) return;
     var counts = {summary:0, assessment:0, exam:0, guide:0, book:0};
-    /* الكروت بتعدّ صفوف المكتبة الحقيقية بس — الصفوف المولّدة من ملفات الداتا
-       (bc-/aam-/az-) مش صفوف في library_files، فكانت بتضخّم الأرقام. */
-    var countSrc = (state.system === 'azhar') ? azRows() : state.rows;
-    countSrc.forEach(function(r){ if (counts[r.kind] !== undefined) counts[r.kind]++; });
+    /* الكارت والليستة لازم يعدّوا نفس الحاجة: كل صف الصفحة بتعرضه
+       (صفوف المكتبة + صفوف الكتالوج، بعد شيل المكرر). */
+    allRows().forEach(function(r){ if (counts[r.kind] !== undefined) counts[r.kind]++; });
     [].forEach.call(document.querySelectorAll('[data-count]'), function(el){
       var k = el.getAttribute('data-count');
       el.textContent = counts[k] ? arFiles(counts[k]) : 'لسه فاضي';
       if (!counts[k]) el.style.opacity = '.65';
     });
+    /* كتب الوزارة: نفس عدّاد النافذة بالظبط (الكتب اللي ليها ملف فعلًا) */
     var bc = $('bookCount');
-    if (bc) bc.textContent = counts.book ? arBooks(counts.book) : 'لسه فاضي';
+    var nBooks = availableBooks().length;
+    if (bc) bc.textContent = nBooks ? arBooks(nBooks) : 'لسه فاضي';
   }
 
   function hideViews(){
@@ -2061,10 +2091,18 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     box.className = 'sheet-body';
     paintBookShaba();
     if (!state.booksSubject){
-      var list = bookSubjects();
       search.classList.add('hidden');
       $('bookBack').classList.add('hidden');
       $('sheetFoot').textContent = 'اختار المادة، وبعدها الكتاب، واضغط «تأكيد».';
+      /* الصفوف اللي عدّادها صفر في النطاق المعروض مش بتظهر خالص: بنعدّ ملفات
+         كل مادة الأول، وبعدها نبني الليستة من المواد اللي ليها ملف واحد على الأقل. */
+      var counts = {};
+      bookPool().forEach(function(b){
+        if (b.missing) return;
+        var k = normAr(bookSubjectName(b));
+        counts[k] = (counts[k] || 0) + 1;
+      });
+      var list = bookSubjects().filter(function(s){ return counts[normAr(s)] > 0; });
       if (!list.length && !state.loaded){
         box.innerHTML = '<div class="empty-books">بنحمّل الكتب… لحظة.</div>';
         return;
@@ -2078,18 +2116,11 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
         $('sheetSub').textContent = 'كل كتب الوزارة، مرتبة بالمادة.';
         return;
       }
-      var counts = {};
-      bookPool().forEach(function(b){
-        if (b.missing) return;
-        var k = normAr(bookSubjectName(b));
-        counts[k] = (counts[k] || 0) + 1;
-      });
       box.className = 'sheet-body subjects';
       box.innerHTML = list.map(function(s){
-        var n = counts[normAr(s)] || 0;
         return '<button class="subject-btn" type="button" data-book-subject="' + esc(s) + '">'
           + '<span class="s-n">' + esc(s) + '</span>'
-          + '<span class="s-c">' + (n ? arBooks(n) : 'مفيش ملف منشور') + '</span>'
+          + '<span class="s-c">' + arBooks(counts[normAr(s)]) + '</span>'
           + '</button>';
       }).join('');
       $('sheetSub').textContent = arBooks(availableBooks().length) + ' · اختار المادة الأول.';
@@ -2100,6 +2131,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     var q = state.booksQ.toLowerCase();
     var want = normAr(state.booksSubject);
     var rows = bookPool().filter(function(b){
+      if (b.missing) return false;
       if (normAr(bookSubjectName(b)) !== want) return false;
       if (!q) return true;
       return (b.title + ' ' + gradeLabel(b.grade) + ' ' + gradeDisplay(b.grade)).toLowerCase().indexOf(q) !== -1;
@@ -2434,6 +2466,8 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   Promise.all([load(), loadTg(), loadCatalogue(), loadAzhar(), loadAzharExams(), loadAamExams()]).then(function(res){
     state.rows = Array.isArray(res[0]) ? res[0] : [];
     state.tg = res[1] || {};
+    dbKeyMemo = null;
+    catMemo = null;
     state.loaded = true;
     paintCounts();
     if ($('booksSheet').classList.contains('open')){ paintBookFilters(); paintBookScope(); paintBooks(); }
