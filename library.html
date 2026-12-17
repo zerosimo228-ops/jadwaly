@@ -424,7 +424,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       </button>
       <button class="type-tile" type="button" data-kind="teacher">
         <span class="t-ic k-teacher" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.6-3.5 3.3-5.5 6.5-5.5s5.9 2 6.5 5.5"/></svg></span>
-        <span class="t-copy"><b>ملخصات المدرسين</b><span class="t-meta">ملفات مجانية بقت عند المدرسين نفسهم<span class="sep">·</span><span id="teacherCount">—</span></span></span>
+        <span class="t-copy"><b>قنوات المدرسين</b><span class="t-meta">ملفات مجانية بقت عند المدرسين نفسهم<span class="sep">·</span><span id="teacherCount">—</span></span></span>
         <span class="t-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></span>
       </button>
       <button class="type-tile tg" type="button" id="openBooks">
@@ -443,7 +443,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>
         كل الأنواع
       </button>
-      <h1>ملخصات المدرسين</h1>
+      <h1>قنوات المدرسين</h1>
       <p id="tSub">اختار السنة والمادة، وبعدها تفتح المدرس اللي عايزه.</p>
     </div>
     <section class="filters" aria-label="السنة والمادة">
@@ -2438,7 +2438,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     else if (state.kind) showSubjects();
     loadTeachers().then(function(d){
       var el = $('teacherCount');
-      if (el) el.textContent = arNum((d.files || []).length) + ' ملف';
+      if (el) el.textContent = arNum(allChannelList().length) + ' قناة';
     }).catch(function(){});
   }).catch(function(){
     $('list').className = '';
