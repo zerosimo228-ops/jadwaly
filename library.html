@@ -335,6 +335,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   .book-shaba .lbl{font-size:12px;font-weight:800;color:var(--muted);align-self:center;margin-inline-end:2px}
   /* ملخصات «قريباً» — سطر زي المدرسين */
   .badge.b-soon{background:#FFF4E0;color:#9A6100;border:1px solid #F3D9A8;margin-inline-start:6px}
+  /* ترم الملف: لازم يبان قبل ما الطالب يفتح الملف */
+  .badge.b-term{background:#EEF2FF;color:#3B4AA8;border:1px solid #D5DCFB;margin-inline-start:6px;white-space:nowrap}
+  body.dark .badge.b-term{background:#252A48;color:#C7CEFF;border-color:#3A4270}
   .card.srow{padding:0;display:block;overflow:hidden;grid-column:1/-1}
   .srow-btn{display:flex;align-items:center;gap:11px;width:100%;padding:12px 14px;background:transparent;border:0;text-align:start;cursor:pointer;font-family:inherit}
   .srow-btn:hover{background:var(--surface-2)}
@@ -686,7 +689,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   };
   var KIND_LABEL = {guide:'نموذج استرشادي', exam:'امتحان سنة سابقة', book:'كتاب', summary:'ملخص', assessment:'تقييم'};
 
-  var state = { rows: [], loaded: false, kind: '', grade: '', subject: '', term: '', q: '', system: 'aam', sys2: '', scopeOpen: false, bookScopeOpen: false, shaba: '', bshaba: '', track: '', stage: '', madhhab: '', tGrade: '', tSubject: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', pv: { page:1, pages:0, row:null }, part: '', partNo: 0, chapterNo: 0, cycle: '', lessonNo: 0, stepCfg: null, partMode: '' };
+  var state = { rows: [], loaded: false, kind: '', grade: '', subject: '', term: '', q: '', system: 'aam', sys2: '', scopeOpen: false, bookScopeOpen: false, shaba: '', bshaba: '', track: '', stage: '', madhhab: '', tGrade: '', tSubject: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', pv: { page:1, pages:0, row:null }, part: '', partNo: 0, chapterNo: 0, cycle: '', lessonNo: 0, stepCfg: null, partMode: '', termYear: false };
   var tstate = { data: null, teacher: '', channels: null };
 
   function $(id){ return document.getElementById(id); }
@@ -1011,6 +1014,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   }
   function resetBranch(){
     state.part = ''; state.partNo = 0; state.chapterNo = 0; state.cycle = ''; state.lessonNo = 0; state.lessonName = ''; state.stepCfg = null;
+    state.termYear = false;
   }
   function subjectPool(){
     return gradePool().filter(function(r){ return !state.subject || String(r.subject || '') === state.subject; });
@@ -1300,7 +1304,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       return;
     }
     var termN = lessonRows.length ? 0 : rows.filter(function(r){ return String(r.part) === 'term'; }).length;
-    if (termN) opts.push({ label: 'المنهج كله', count: termN, run: function(){ state.part = 'term'; showList(); } });
+    if (termN) opts.push({ label: 'ملف الترم كامل', count: termN, run: function(){ state.part = 'term'; showList(); } });
     var halfN = lessonRows.length ? 0 : rows.filter(function(r){ return String(r.part) === 'half'; }).length;
     if (halfN) opts.push({ label: 'نص المنهج', count: halfN, run: function(){ showRangeStep('half', 'نص المنهج', 2, ['النص الأول','النص التاني']); } });
     var quartN = lessonRows.length ? 0 : rows.filter(function(r){ return String(r.part) === 'quarter'; }).length;
@@ -1318,10 +1322,10 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       opts.push({ label: 'الفصل ' + chapterWord(n), count: chapters[n], run: function(){ showChapterStep(n); } });
     });
     var plainN = lessonRows.length ? 0 : rows.filter(function(r){ return !r.part; }).length;
-    if (plainN) opts.push({ label: 'ملفات تانية', count: plainN, run: function(){ state.part = 'none'; showList(); } });
+    if (plainN) opts.push({ label: 'ملفات إضافية', count: plainN, run: function(){ state.part = 'none'; showList(); } });
     if (opts.length === 1){ opts[0].run(); return; }
     if (!opts.length){ showList(); return; }
-    showSteps({ title: state.subject || '', sub: 'المنهج كله، نص، ربع، ولا فصل؟', back: 'المواد', backRun: showSubjects, options: opts });
+    showSteps({ title: state.subject || '', sub: 'ملف الترم كامل، نص، ربع، ولا فصل؟', back: 'المواد', backRun: showSubjects, options: opts });
   }
 
   function showRangeStep(kind, title, max, labels){
@@ -1503,7 +1507,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
 
   function matches(r){
     if (state.subject && String(r.subject || '') !== state.subject) return false;
-    if (state.term && String(r.term || '') !== state.term) return false;
+    /* بند «المنهج كامل» معناه ملفات السنة كلها بس، مش كل ملفات المادة */
+    if (state.termYear){ if (String(r.term || '') !== '') return false; }
+    else if (state.term && String(r.term || '') !== state.term) return false;
     if (state.q){
       var q = state.q.toLowerCase();
       var hay = (displayName(r) + ' ' + r.title + ' ' + r.subject + ' ' + (r.exam_year || '')).toLowerCase();
@@ -1531,8 +1537,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
         + '<div class="actions">' + act + '</div></article>';
     }
     var hosted = !!r.storage_path;
+    var termTxt = r.term ? termLabel(r.term) : '';
+    var termBadge = termTxt ? '<span class="badge b-term">' + esc(termTxt) + '</span>' : '';
     var meta = ['<li>' + esc(gradeDisplay(r.grade)) + '</li>', '<li>' + esc(r.subject) + '</li>'];
-    if (r.term) meta.push('<li>' + esc(termLabel(r.term)) + '</li>');
     if (r.exam_year) meta.push('<li>سنة ' + arNum(r.exam_year) + '</li>');
     var size = fmtSize(r.size_bytes);
     if (size) meta.push('<li>' + size + '</li>');
@@ -1540,18 +1547,21 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     if (d) meta.push('<li>' + d + '</li>');
     /* الملخصات لسه مش متاحة للطلاب — سطر على نمط المدرسين بس مقفول */
     if (r.kind === 'summary'){
-      var subBits = [r.subject, r.chapter, r.term ? termLabel(r.term) : ''].filter(Boolean);
+      var subBits = [r.subject, r.chapter].filter(Boolean);
+      /* ملف الملخص من غير ترم = ملف السنة كلها، ولازم يبان كده قبل ما يفتح */
+      var sTerm = termTxt || 'سنة كاملة';
       return '<article class="card is-soon srow" data-row="' + esc(r.id) + '">'
-        + '<button class="srow-btn" type="button" data-soon="' + esc(r.id) + '" aria-label="' + esc(name) + ' — قريباً">'
+        + '<button class="srow-btn" type="button" data-soon="' + esc(r.id) + '" aria-label="' + esc(name) + ' — ' + esc(sTerm) + ' — قريباً">'
         +   '<span class="ficon k-' + esc(r.kind) + '" aria-hidden="true">' + DOC + '</span>'
         +   '<span class="srow-main"><b>' + esc(name) + '</b><small>' + esc(subBits.join(' · ')) + '</small></span>'
+        +   '<span class="badge b-term">' + esc(sTerm) + '</span>'
         +   '<span class="badge b-soon">قريباً</span>'
         +   '<span class="srow-chev" aria-hidden="true">↗</span>'
         + '</button></article>';
     }
     return '<article class="card" data-row="' + esc(r.id) + '">'
       + '<div class="card-top"><span class="ficon k-' + esc(r.kind) + '" aria-hidden="true">' + DOC + '</span>'
-      +   '<div style="min-width:0;flex:1"><span class="badge b-' + esc(r.kind) + '">' + esc(KIND_LABEL[r.kind] || r.kind) + '</span>'
+      +   '<div style="min-width:0;flex:1"><span class="badge b-' + esc(r.kind) + '">' + esc(KIND_LABEL[r.kind] || r.kind) + '</span>' + termBadge
       +   '<h3>' + esc(name) + '</h3></div>'
       + '</div>'
       + '<ul class="meta">' + meta.join('') + '</ul>'
@@ -2307,6 +2317,8 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     var b = e.target.closest('[data-term]');
     if (!b) return;
     state.term = b.getAttribute('data-term');
+    /* الترم الفاضي هو بند «المنهج كامل» — بيفلتر ملفات السنة كلها بس */
+    state.termYear = !state.term;
     showList();
   });
 
