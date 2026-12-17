@@ -1,0 +1,45 @@
+name: Archive additions (one-off)
+on:
+  push:
+    paths:
+      - 'scripts/apply_archive_additions.py'
+      - '.github/workflows/archive-additions.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive-additions
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: github.repository == 'zerosimo228-ops/jadwaly'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Apply additions to the library index
+        run: |
+          set -euo pipefail
+          python scripts/apply_archive_additions.py
+      - name: Commit if changed
+        run: |
+          set -euo pipefail
+          git config user.name  "jadwaly-bot"
+          git config user.email "jadwaly-bot@users.noreply.github.com"
+          if git diff --quiet -- data/egypt-study-resources.json; then
+            echo "no change"; exit 0
+          fi
+          git add data/egypt-study-resources.json
+          git commit -m "data: archive additions (3rd-secondary non-adaptive papers + Azhar 2026 booklet)"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            echo "push attempt $i failed, retrying"; sleep 3
+          done
+          echo "push failed"; exit 1

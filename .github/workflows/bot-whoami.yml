@@ -1,0 +1,44 @@
+name: Bot identity check (one-off)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  whoami:
+    if: github.repository == 'zerosimo228-ops/jadwaly'
+    runs-on: ubuntu-latest
+    steps:
+      - name: getMe + getWebhookInfo
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, urllib.error, urllib.request
+          tok = os.environ["TELEGRAM_BOT_TOKEN"]
+          def call(m):
+              try:
+                  with urllib.request.urlopen("https://api.telegram.org/bot%s/%s" % (tok, m), timeout=30) as r:
+                      return json.loads(r.read().decode())
+              except urllib.error.HTTPError as exc:
+                  return json.loads(exc.read().decode())
+          me = call("getMe")
+          if me.get("ok"):
+              b = me["result"]
+              keep = {k: b.get(k) for k in ("id","username","first_name","active_usernames","can_join_groups","can_read_all_group_messages","supports_inline_queries","supports_guest_queries","is_bot","can_manage_bots")}
+              print("GETME:", json.dumps(keep, ensure_ascii=False))
+          else:
+              print("GETME FAILED:", me.get("description"))
+          wh = call("getWebhookInfo")
+          if wh.get("ok"):
+              w = wh["result"]
+              print("WEBHOOK:", json.dumps({k: w.get(k) for k in ("url","has_custom_certificate","pending_update_count","last_error_date","last_error_message","max_connections","ip_address","allowed_updates")}, ensure_ascii=False))
+          else:
+              print("WEBHOOK FAILED:", wh.get("description"))
+          import os
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+              fh.write("### BOT\n\n")
+              fh.write("```\n%s\n%s\n```\n" % (json.dumps(me.get("result", {}).get("username")), json.dumps(me.get("result", {}).get("can_read_all_group_messages"))))
+          PY
