@@ -327,6 +327,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   .types{grid-template-columns:repeat(2,1fr)}
   .type-tile.tg{grid-column:1/-1}
 }
+  /* شعبة الكتب */
+  .book-shaba{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}
+  .book-shaba .lbl{font-size:12px;font-weight:800;color:var(--muted);align-self:center;margin-inline-end:2px}
   /* ملخصات «قريباً» */
   .badge.b-soon{background:#FFF4E0;color:#9A6100;border:1px solid #F3D9A8;margin-inline-start:6px}
   .card.is-soon .ficon{opacity:.55}
@@ -431,20 +434,8 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     <section class="filters" aria-label="السنة والمادة">
       <div class="frow"><select id="tGrade" aria-label="الصف"></select><select id="tSubject" aria-label="المادة"></select></div>
     </section>
-    <div class="tf-note">الملفات دي المدرسين هما اللي نزّلوها مجاناً على قنواتهم. إحنا مش منزّلينها عندنا، وكل ملف بيفتح عند صاحبه. واللي لسه مفيش عنده ملفات مجانية بنسيبه في اللستة وبنقول عنده إيه.</div>
+    <div class="tf-note">دي قنوات المدرسين نفسهم على تيليجرام. اضغط على أي مدرس يفتحلك قناته، وكل ملفات مجانية بتنزل هناك عند صاحبها — إحنا مش بنستضيفها.</div>
     <div id="teacherList" class="tlist"></div>
-  </section>
-
-  <section id="teacherFilesView" class="hidden">
-    <div class="list-head">
-      <button class="back-chip" type="button" id="backToTeachers">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>
-        كل المدرسين
-      </button>
-      <h1 id="tfTitle">—</h1>
-      <p id="tfSub">—</p>
-    </div>
-    <div id="tfList" class="tfiles"></div>
   </section>
 
   <!-- 2) subject step -->
@@ -582,6 +573,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
         <button class="back-chip hidden" type="button" id="bookBack">المواد</button>
       </div>
     </div>
+    <div class="chips book-shaba hidden" id="bookShaba" role="group" aria-label="الشعبة"></div>
     <div class="sheet-body" id="booksList"></div>
     <footer class="sheet-foot" id="sheetFoot">اختار الكتاب واضغط «تأكيد».</footer>
   </div>
@@ -684,7 +676,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   };
   var KIND_LABEL = {guide:'نموذج استرشادي', exam:'امتحان سنة سابقة', book:'كتاب', summary:'ملخص', assessment:'تقييم'};
 
-  var state = { rows: [], loaded: false, kind: '', grade: '', subject: '', term: '', q: '', system: 'aam', sys2: '', scopeOpen: false, bookScopeOpen: false, shaba: '', track: '', stage: '', madhhab: '', tGrade: '', tSubject: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', pv: { page:1, pages:0, row:null }, part: '', partNo: 0, chapterNo: 0, cycle: '', lessonNo: 0, stepCfg: null, partMode: '' };
+  var state = { rows: [], loaded: false, kind: '', grade: '', subject: '', term: '', q: '', system: 'aam', sys2: '', scopeOpen: false, bookScopeOpen: false, shaba: '', bshaba: '', track: '', stage: '', madhhab: '', tGrade: '', tSubject: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', pv: { page:1, pages:0, row:null }, part: '', partNo: 0, chapterNo: 0, cycle: '', lessonNo: 0, stepCfg: null, partMode: '' };
   var tstate = { data: null, teacher: '', channels: null };
 
   function $(id){ return document.getElementById(id); }
@@ -946,7 +938,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   }
 
   function hideViews(){
-    ['chooseView','yearView','subjectView','termView','stepView','listView','teacherView','teacherFilesView'].forEach(function(id){ $(id).classList.add('hidden'); });
+    ['chooseView','yearView','subjectView','termView','stepView','listView','teacherView'].forEach(function(id){ $(id).classList.add('hidden'); });
   }
   function showChoose(){
     hideViews();
@@ -1793,109 +1785,18 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   }
 
   /* ---------------- teachers ---------------- */
+  /* المدرسين بقوا قنوات بس — مفيش ملفات مجانية بنعرضها، كل ملف بيفتح عند صاحبه */
   function loadTeachers(){
-    var p1 = tstate.data ? Promise.resolve(tstate.data) : Promise.all([
-      fetchJson(['./data/teacher-free-files-1.json','https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/feat/library/data/teacher-free-files-1.json']),
-      fetchJson(['./data/teacher-free-files-2.json','https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/feat/library/data/teacher-free-files-2.json'])
-    ]).then(function(parts){
-      var a = (parts[0] && parts[0].files) || [];
-      var b = (parts[1] && parts[1].files) || [];
-      if (!a.length && !b.length) throw new Error('no data');
-      var merged = Object.assign({}, parts[0] || {});
-      merged.files = a.concat(b);
-      tstate.data = merged;
-      return merged;
-    });
-    var p2 = tstate.channels ? Promise.resolve(tstate.channels) : fetchJson([
+    if (tstate.channels) return Promise.resolve(tstate.channels);
+    return fetchJson([
       './data/teacher-channels.json',
-      'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/feat/library/data/teacher-channels.json'
+      'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/library-release/data/teacher-channels.json'
     ]).then(function(j){ tstate.channels = j; return j; });
-    return Promise.all([p1, p2]).then(function(){ return tstate.data; });
-  }
-  function normChanUrl(u){
-    return String(u || '').trim().toLowerCase().replace(/^http:/, 'https:').replace(/\/+$/, '');
-  }
-  function tfilesForChannel(url){
-    var k = normChanUrl(url);
-    return tfiles().filter(function(f){ return normChanUrl(f.channel_url) === k; });
   }
   function allChannels(){
     var c = tstate.channels || {};
     return {aam: c['عام'] || [], azhar: (c['أزهر'] || []).concat(c['أزهر_رسمي'] || []), official: c['أزهر_رسمي'] || []};
   }
-  function chanById(id){
-    var a = allChannels();
-    var list = a.aam.concat(a.azhar);
-    for (var i=0;i<list.length;i++) if (list[i].id === id) return list[i];
-    return null;
-  }
-  function tfiles(){
-    var d = tstate.data;
-    return d && Array.isArray(d.files) ? d.files : [];
-  }
-  function tCount(name){
-    return tfiles().filter(function(f){ return f.teacher === name; }).length;
-  }
-  function cleanPostTitle(t){
-    var x = String(t || '').trim();
-    for (var i = 0; i < 3; i++){
-      var y = x.replace(/^(pdf|ملف|file)\s*[:\-–—]?\s+/i, '').trim();
-      if (y === x) break;
-      x = y;
-    }
-    return x;
-  }
-  function nameTitle(fn){
-    var t = String(fn || '').replace(/\.pdf$/i, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
-    if (!t) return '';
-    var letters = t.replace(/[^A-Za-z\u0600-\u06FF]/g, '');
-    return letters.length >= 3 ? t : '';
-  }
-  function shortFileName(n){
-    var t = String(n || '').replace(/\.pdf$/i, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
-    if (!t) return '';
-    return t.length > 42 ? (t.slice(0, 42).trim() + '…') : t;
-  }
-  function teacherFilesHtml(rows){
-    var bySubject = {}, order = [];
-    rows.forEach(function(f){
-      var s = String(f.subject || 'عام');
-      if (!bySubject[s]) { bySubject[s] = []; order.push(s); }
-      bySubject[s].push(f);
-    });
-    var html = '';
-    order.sort(function(a,b){ return a.localeCompare(b,'ar'); }).forEach(function(sub){
-      html += '<div class="tf-group">' + esc(sub) + ' · ' + arNum(bySubject[sub].length) + ' ملف</div>';
-      html += bySubject[sub].map(function(f){
-        var post = f.link_type === 'telegram_post';
-        var postTitle = cleanPostTitle(f.post_title);
-        var title = postTitle || nameTitle(f.file_name);
-        var meta = [];
-        var sz = f.size_bytes ? fmtSize(f.size_bytes) : (f.size || '');
-        if (sz) meta.push(sz);
-        var dt = f.posted_at ? fmtDate(f.posted_at) : '';
-        if (dt) meta.push(dt);
-        var fnHtml = (!postTitle && f.file_name) ? '<span class="fn" dir="auto" title="' + esc(f.file_name) + '">' + esc(shortFileName(f.file_name)) + '</span>' : '';
-        var metaHtml = fnHtml + (meta.length ? '<span class="md">' + esc(meta.join(' · ')) + '</span>' : '');
-        return '<div class="tf-row">'
-          + '<div class="tf-main"><b>' + (title ? esc(title) : 'بدون عنوان') + '</b>'
-          + '<span class="tf-meta">' + metaHtml + '</span>'
-          + (!title && isUnclearName(f) ? '<span class="tf-flag">اسم الملف مش موضح محتواه</span>' : '')
-          + '</div>'
-          + '<span class="tf-src' + (post ? '' : ' cdn') + '">' + (post ? 'قناة المدرس' : 'موقع المدرس') + '</span>'
-          + '<a class="tf-open" href="' + esc(f.post_url) + '" target="_blank" rel="noopener">اضغط هنا</a>'
-          + '</div>';
-      }).join('');
-    });
-    return html;
-  }
-
-  function teacherHeadHtml(t){
-    var isTg = /(^|\.)t\.me$/.test(hostOf(t.channel_url));
-    var where = isTg ? 'قناته على تيليجرام' : 'صفحة المدرس';
-    return '<div class="tf-note">الملفات دي بتفتح على بوستات المدرس الأصلية في <a href="' + esc(t.channel_url) + '" target="_blank" rel="noopener">' + where + '</a>، وإحنا مش بنستضيفها عندنا.</div>';
-  }
-
   function allChannelList(){
     var a = allChannels();
     return a.aam.concat(a.azhar);
@@ -1978,14 +1879,13 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       var gr = (t.grades || []);
       if (gr.length > 1) gr = gr.filter(function(g){ return g !== 'بكالوريا'; });
       var sub = [(t.subject || []).join('، '), gr.map(tGradeLabel).join('، ')].filter(Boolean).join(' · ');
-      return '<div class="t-item" data-item="' + esc(t.id) + '">'
-        + '<button class="t-head" type="button" data-chan="' + esc(t.id) + '">'
+      return '<a class="t-item" href="' + esc(t.channel_url) + '" target="_blank" rel="noopener">'
+        + '<span class="t-head">'
         + '<span class="t-name"><b>' + esc(t.name) + '</b><small>' + esc(sub) + '</small></span>'
         + '<span class="t-subs">' + esc(t.subscribers_text || '') + '</span>'
-        + '<span class="t-chev">▾</span>'
-        + '</button>'
-        + '<div class="t-det" id="det-' + esc(t.id) + '"></div>'
-        + '</div>';
+        + '<span class="t-chev">↗</span>'
+        + '</span>'
+        + '</a>';
     }
     function group(title, items){
       if (!items.length) return '';
@@ -2001,13 +1901,6 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     list.innerHTML = group('مدرسين عام', aam) + group('مدرسين أزهر', azT) + group('قنوات الأزهر الرسمية', azO);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-
-  function isUnclearName(f){
-    if (f.note && f.note.indexOf('اسم الملف') === 0) return true;
-    var n = String(f.file_name || '').replace(/\.pdf$/i, '').trim();
-    return /^[0-9\-_. ]+$/.test(n) || n.length < 6;
-  }
-
 
   /* ---------------- books sheet ---------------- */
   function bookRow(b){
@@ -2043,13 +1936,35 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     });
   }
 
-  function bookPool(){
+  function bookPoolBase(){
     return books().filter(function(b){
       if (state.grade && b.grade !== state.grade) return false;
       if (state.track && b.track && b.track !== state.track) return false;
       if (state.sys2 === 'old' && !shabaOkFor(b, state.shaba)) return false;
       return true;
     });
+  }
+  /* الشعبة في الكتب: مفيش عمود في الجدول، فالتقسيم بيتبني على اسم المادة */
+  function bookPool(){
+    var base = bookPoolBase();
+    if (!state.bshaba) return base;
+    return base.filter(function(b){ return shabaOkFor(b, state.bshaba); });
+  }
+  function bookShabaCount(val){
+    return bookPoolBase().filter(function(b){ return shabaOkFor(b, val); }).length;
+  }
+  function paintBookShaba(){
+    var el = $('bookShaba');
+    if (!el) return;
+    var show = !state.booksSubject && bookPoolBase().some(function(b){ return shabaOf(b.subject).length > 0; });
+    el.classList.toggle('hidden', !show);
+    if (!show){ el.innerHTML = ''; return; }
+    var opts = [['', 'كل الشعب'], ['elmi-3olom', 'علمي علوم'], ['elmi-riyada', 'علمي رياضة'], ['adabi', 'أدبي']];
+    el.innerHTML = '<span class="lbl">الشعبة</span>' + opts.filter(function(o){
+      return !o[0] || bookShabaCount(o[0]) > 0;
+    }).map(function(o){
+      return '<button class="chip' + (state.bshaba === o[0] ? ' on' : '') + '" type="button" data-bshaba="' + o[0] + '">' + esc(o[1]) + '</button>';
+    }).join('');
   }
   function bookSubjectName(b){ return String(b.subject || 'عام').trim(); }
   function bookSubjects(){
@@ -2101,6 +2016,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     var box = $('booksList');
     var search = $('bookSearch').parentNode;
     box.className = 'sheet-body';
+    paintBookShaba();
     if (!state.booksSubject){
       var list = bookSubjects();
       search.classList.add('hidden');
@@ -2198,6 +2114,13 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   $('closeBooks').addEventListener('click', function(){ closeSheet('booksSheet'); });
   $('booksSheet').addEventListener('click', function(e){ if (e.target === $('booksSheet')) closeSheet('booksSheet'); });
   $('bookSearch').addEventListener('input', function(){ state.booksQ = this.value.trim(); paintBooks(); });
+  $('bookShaba').addEventListener('click', function(e){
+    var b = e.target.closest('[data-bshaba]');
+    if (!b) return;
+    state.bshaba = b.getAttribute('data-bshaba') || '';
+    state.booksSubject = '';
+    paintBooks();
+  });
   $('booksList').addEventListener('click', function(e){
     var s = e.target.closest('[data-book-subject]');
     if (s){
@@ -2249,31 +2172,6 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   });
 
   $('backFromTeachers').addEventListener('click', showChoose);
-  $('backToTeachers').addEventListener('click', showTeachers);
-  $('teacherList').addEventListener('click', function(e){
-    var b = e.target.closest('[data-chan]');
-    if (!b) return;
-    var id = b.getAttribute('data-chan');
-    var item = b.closest('.t-item');
-    if (!item) return;
-    var det = item.querySelector('.t-det');
-    if (!det) return;
-    if (!item.classList.contains('open')){
-      if (!det.getAttribute('data-filled')){
-        var t = chanById(id);
-        if (t){
-          var rows = tfilesForChannel(t.channel_url);
-          det.innerHTML = teacherHeadHtml(t) + (rows.length
-            ? teacherFilesHtml(rows)
-            : '<div class="state"><b>لسه مفيش ملفات مجانية متسجلة من المدرس ده</b>قناته فوق، وأول ما ينزّل ملفات مجانية هنضيفها هنا كلينكات لبوستاته.</div>');
-          det.setAttribute('data-filled', '1');
-        }
-      }
-      item.classList.add('open');
-    } else {
-      item.classList.remove('open');
-    }
-  });
   $('tGrade').addEventListener('change', function(){
     state.tGrade = this.value;
     showTeachers();
@@ -2338,10 +2236,10 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     else if (id === 'pSys2'){ state.sys2 = e.target.value; state.shaba=''; state.track=''; state.subject=''; state.term=''; scoped = true; }
     else if (id === 'pStage'){ state.stage = e.target.value; state.grade=''; state.shaba=''; state.madhhab=''; state.subject=''; state.term=''; scoped = true; }
     else if (id === 'pGrade'){ state.grade = e.target.value; ls(GRADE_KEY, state.grade); if (!SHABA_GRADES[state.grade]) state.shaba=''; if (state.grade !== 'sec2') state.track=''; state.subject=''; state.term=''; scoped = true; }
-    else if (id === 'bSys'){ state.system = e.target.value; state.grade=''; state.stage=''; state.shaba=''; state.track=''; state.booksSubject=''; book = true; }
-    else if (id === 'bSys2'){ state.sys2 = e.target.value; state.shaba=''; state.track=''; state.booksSubject=''; book = true; }
-    else if (id === 'bStage'){ state.stage = e.target.value; state.grade=''; state.booksSubject=''; book = true; }
-    else if (id === 'bGrade'){ state.grade = e.target.value; state.booksSubject=''; book = true; }
+    else if (id === 'bSys'){ state.system = e.target.value; state.grade=''; state.stage=''; state.shaba=''; state.track=''; state.bshaba=''; state.booksSubject=''; book = true; }
+    else if (id === 'bSys2'){ state.sys2 = e.target.value; state.shaba=''; state.track=''; state.bshaba=''; state.booksSubject=''; book = true; }
+    else if (id === 'bStage'){ state.stage = e.target.value; state.grade=''; state.bshaba=''; state.booksSubject=''; book = true; }
+    else if (id === 'bGrade'){ state.grade = e.target.value; state.bshaba=''; state.booksSubject=''; book = true; }
     if (scoped){ state.scopeOpen = false; showSubjects(); }
     if (book){ state.bookScopeOpen = false; paintBookFilters(); paintBookScope(); paintBooks(); }
   });
