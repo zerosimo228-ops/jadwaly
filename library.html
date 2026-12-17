@@ -327,6 +327,17 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   .types{grid-template-columns:repeat(2,1fr)}
   .type-tile.tg{grid-column:1/-1}
 }
+  /* اختيار السنة/النظام: chips أفقية مضغوطة بدل القايمة الرأسية */
+  .year-wrap{display:block}
+  .year-sys{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .sys-chip{border:1px solid #E2E7F3;background:#fff;color:#43506B;font:inherit;font-weight:800;font-size:13px;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+  .sys-chip.on{background:#1B3A8B;border-color:#1B3A8B;color:#fff}
+  .year-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+  .year-chip{border:1px solid #E2E7F3;background:#fff;color:#17244A;font:inherit;font-weight:800;font-size:13.5px;padding:11px 14px;border-radius:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;text-align:right}
+  .year-chip span{font-weight:700;font-size:12px;color:#5A6A8C;background:#F1F4FB;border-radius:999px;padding:2px 8px}
+  body.dark .sys-chip,body.dark .year-chip{background:#1A2338;border-color:#26314B;color:#DCE6FF}
+  body.dark .year-chip span{background:#243052;color:#A9B6D4}
+  body.dark .sys-chip.on{background:#3A5BD9;border-color:#3A5BD9;color:#fff}
   /* ملخصات: اختيار «درس درس» / «الفصل كامل» */
   .seg{display:flex;gap:6px;background:#EEF1F8;border:1px solid #E2E7F3;border-radius:14px;padding:5px;margin:2px 0 14px}
   .seg-btn{flex:1;border:0;background:transparent;color:#43506B;font:inherit;font-weight:800;font-size:13.5px;padding:11px 8px;border-radius:11px;cursor:pointer;line-height:1.3;min-height:42px}
@@ -1145,11 +1156,12 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   var CHAPTER_WORDS = ['الأول','التاني','التالت','الرابع','الخامس','السادس','السابع','التامن','التاسع','العاشر','الحادي عشر','الاتناشر'];
   function chapterWord(n){ return CHAPTER_WORDS[n-1] || ('رقم ' + arNum(n)); }
 
-  function showYears(){
+  function showYears(keepSys){
     hideViews();
     $('yearView').classList.remove('hidden');
     resetBranch();
-    state.subject = ''; state.term = ''; state.q = ''; state.grade = ''; state.sys2 = '';
+    state.subject = ''; state.term = ''; state.q = ''; state.grade = '';
+    if (!keepSys) state.sys2 = '';
     state.listBack = null;
     $('yearTitle').textContent = 'اختار السنة';
     $('yearSub').textContent = 'السنة الأول، وبعدها المادة.';
@@ -1162,16 +1174,25 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       counts[r.grade] = (counts[r.grade] || 0) + 1;
     });
     var html = [];
+    /* النظام (جديد/قديم) كـ chips فوق، ويظهر بس لو الاتنين عندهم ملفات في النوع ده */
+    var seenSys2 = sys2WithRows();
+    var sysOpts = [['', 'جديد وقديم']].concat(SYS2.filter(function(x){ return seenSys2[x[0]]; }));
+    if (sysOpts.length > 2){
+      html.push('<div class="year-sys">' + sysOpts.map(function(x){
+        var on = String(state.sys2 || '') === x[0];
+        return '<button type="button" class="sys-chip' + (on ? ' on' : '') + '" data-ysys2="' + esc(x[0]) + '" aria-pressed="' + on + '">' + esc(x[1]) + '</button>';
+      }).join('') + '</div>');
+    }
     stagesFor(state.system).forEach(function(st){
       var shown = st[1].filter(function(id){ return counts[id]; });
       if (!shown.length) return;
       html.push('<div class="s-head">' + esc(st[0]) + '</div>');
-      shown.forEach(function(id){
-        html.push('<button class="subject-btn" type="button" data-year="' + esc(id) + '">'
-          + '<span class="s-n">' + esc(gradeDisplay(id)) + '</span>'
-          + '<span class="s-c">' + arFiles(counts[id]) + '</span></button>');
-      });
+      html.push('<div class="year-chips">' + shown.map(function(id){
+        return '<button class="year-chip" type="button" data-year="' + esc(id) + '">'
+          + esc(gradeDisplay(id)) + '<span>' + arFiles(counts[id]) + '</span></button>';
+      }).join('') + '</div>');
     });
+    $('yearBox').className = 'year-wrap';
     $('yearBox').innerHTML = html.length ? html.join('')
       : '<div class="state"><b>مفيش ملفات هنا لسه</b>اختار نوع تاني، أو جرّب بعد شوية.</div>';
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2337,6 +2358,12 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     state.partMode = pm.getAttribute('data-partmode');
     resetBranch();
     showContentStep();
+  });
+  document.addEventListener('click', function(e){
+    var ys = e.target.closest('[data-ysys2]');
+    if (!ys) return;
+    state.sys2 = ys.getAttribute('data-ysys2') || '';
+    showYears(true);
   });
   $('openChannel').addEventListener('click', function(){
     window.open('https://t.me/' + TG_CHAT, '_blank', 'noopener');
