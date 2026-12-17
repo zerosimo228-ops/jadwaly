@@ -1,0 +1,28 @@
+name: merge library-release into main
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Merge the library branch and drop this helper
+        run: |
+          set -e
+          git config user.name "zerosimo228-ops"
+          git config user.email "zerosimo228@gmail.com"
+          git fetch origin library-release
+          git merge --no-ff origin/library-release -m "Merge the library into main (4.2 / 2.9)"
+          test -f library.html
+          grep -q "library.html" index.html
+          git rm -q .github/workflows/merge-lib.yml
+          git commit -m "ci: drop the one-off merge helper"
+          git push origin HEAD:main
