@@ -332,11 +332,11 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   .book-shaba .lbl{font-size:12px;font-weight:800;color:var(--muted);align-self:center;margin-inline-end:2px}
   /* ملخصات «قريباً» — سطر زي المدرسين */
   .badge.b-soon{background:#FFF4E0;color:#9A6100;border:1px solid #F3D9A8;margin-inline-start:6px}
-  .card.srow{padding:0;display:block;overflow:hidden}
+  .card.srow{padding:0;display:block;overflow:hidden;grid-column:1/-1}
   .srow-btn{display:flex;align-items:center;gap:11px;width:100%;padding:12px 14px;background:transparent;border:0;text-align:start;cursor:pointer;font-family:inherit}
   .srow-btn:hover{background:var(--surface-2)}
   .srow-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
-  .srow-main b{font-size:13.5px;font-weight:800;color:var(--text);line-height:1.55;overflow-wrap:anywhere}
+  .srow-main b{font-size:13.5px;font-weight:800;color:var(--text);line-height:1.55;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .srow-main small{font-size:11.5px;color:var(--muted);font-weight:700;overflow-wrap:anywhere}
   .srow-chev{color:var(--brand);font-size:15px;font-weight:800;flex:none}
   .card.is-soon .ficon{opacity:.85}
