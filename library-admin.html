@@ -207,17 +207,38 @@ code{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;
 
   /* ---------- rows ---------- */
   var rows = [];
+  /* المكتبة عدّت 1000 صف، وSupabase بيرجّع 1000 صف كحد أقصى في الطلب الواحد.
+     فبنقرا صفحة ورا صفحة لحد ما نوصل للعدد الكلي اللي جاي في Content-Range،
+     عشان الصفوف القديمة تبان وتقدر تتعدل وتتحذف زي الباقي. */
+  var PAGE = 1000;
+  function fetchPage(from){
+    return fetch(SB + '/rest/v1/library_files?select=*&order=created_at.desc&limit=' + PAGE + '&offset=' + from, {
+      headers: Object.assign({ Prefer: 'count=exact' }, authHeaders())
+    }).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      var m = (r.headers.get('content-range') || '').match(/\/(\d+)\s*$/);
+      return r.json().then(function(list){
+        return { list: Array.isArray(list) ? list : [], total: m ? Number(m[1]) : null };
+      });
+    });
+  }
   function loadRows(){
     hideMsg('listMsg');
     return ensureSession().then(function(){
-      return fetch(SB + '/rest/v1/library_files?select=*&order=created_at.desc', { headers: authHeaders() });
-    }).then(function(r){
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
+      var all = [], total = null;
+      function next(from){
+        return fetchPage(from).then(function(res){
+          all = all.concat(res.list);
+          if (res.total !== null) total = res.total;
+          if (res.list.length === PAGE && (total === null || all.length < total)) return next(from + PAGE);
+          return all;
+        });
+      }
+      return next(0);
     }).then(function(list){
-      rows = Array.isArray(list) ? list : [];
-      var total = rows.reduce(function(a,r){ return a + (Number(r.size_bytes)||0); }, 0);
-      $('usage').textContent = rows.length + ' ملف · ' + (total/1048576).toFixed(1) + ' ميجا مستخدمة';
+      rows = list;
+      var bytes = rows.reduce(function(a,r){ return a + (Number(r.size_bytes)||0); }, 0);
+      $('usage').textContent = rows.length + ' ملف · ' + (bytes/1048576).toFixed(1) + ' ميجا مستخدمة';
       paint();
     }).catch(function(err){ msg('listMsg', 'مش قادر أجيب الملفات: ' + err.message, false); });
   }
