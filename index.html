@@ -829,6 +829,11 @@ html.jw-welcome #zaghloolFloat, html.jw-welcome .jw3-top, html.jw-welcome .top-a
 #zaghloolFloat .zaghlool-bubble{bottom:calc(100% + 6px)!important}
 </style>
 <style id="zg-floor-css">#zaghloolFloat{isolation:isolate}#zg-floor{position:absolute!important;left:0!important;top:0!important;width:108px!important;height:162px!important;object-fit:contain!important;pointer-events:none!important;z-index:0!important;animation:zgBob 3.4s ease-in-out infinite}@keyframes zgBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1.5deg)}}#zaghloolFloat canvas.zaghlool-character{position:relative!important;z-index:1!important;background:transparent!important}</style>
+<style id="jw-library-css">
+.jw-lib-card .panel-head{margin-bottom:0;align-items:center}
+.jw-lib-card .panel-head p{margin:6px 0 0}
+@media(max-width:650px){.jw-lib-card .panel-head{flex-direction:column;align-items:stretch;gap:10px}.jw-lib-card .panel-head button{width:100%}}
+</style>
 </head>
 <body>
 <div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" hidden>
@@ -863,6 +868,7 @@ html.jw-welcome #zaghloolFloat, html.jw-welcome .jw3-top, html.jw-welcome .top-a
     <button data-tab="calendar"><span class="ico">📅</span>التقويم</button>
     <div class="nav-label">أدوات إضافية</div>
     <button data-tab="tools"><span class="ico">🧰</span>الأدوات والنسخ الاحتياطي</button>
+    <button type="button" onclick="location.href='./library.html'"><span class="ico">📚</span>المكتبة</button>
     <button data-tab="notes"><span class="ico">🗒️</span>دفتر الملاحظات</button>
     <button data-tab="helpGuide"><span class="ico">❔</span>شرح استخدام الموقع</button>
     <button data-tab="download"><span class="ico">⬇️</span>تحميل التطبيق</button>
@@ -904,6 +910,9 @@ html.jw-welcome #zaghloolFloat, html.jw-welcome .jw3-top, html.jw-welcome .top-a
     <div class="jw-strip-item" role="listitem"><strong id="statFree">—</strong><span>وقت فراغ</span></div>
   </div>
 
+    <div class="panel jw-lib-card" id="homeLibraryCard">
+      <div class="panel-head"><div><h2>المكتبة 📚</h2><p>النماذج الاسترشادية وامتحانات السنين اللي فاتت والكتب والملخصات، كلها في مكان واحد وتفتح من غير حساب.</p></div><button class="secondary" type="button" onclick="location.href='./library.html'">افتح المكتبة</button></div>
+    </div>
     <div class="panel" id="zaghloolPanel"><div class="zaghlool-card"><img src="zaghlool.png" alt="زغلول" loading="lazy" decoding="async"><div class="zaghlool-copy"><span class="intro-kicker">رفيق المذاكرة</span><h2>زغلول</h2><p id="zaghloolMessage">أهلًا! خلّينا نبدأ بمهمة واحدة وننجزها.</p><div class="tool-row"><button class="primary" type="button" id="zaghloolTip">نصيحة من زغلول</button><button class="secondary" type="button" id="zaghloolCheer">شجّعني</button></div></div></div></div>
     <div class="panel"><div class="panel-head"><div><h2>إنجازاتك</h2><p>بتتفتح مع تقدمك في المهام والدروس وجلسات التركيز.</p></div></div><div id="achievementsGrid" class="achievements-grid"></div></div>
     <div class="jw-mid">
@@ -1323,6 +1332,7 @@ body.dark #jwDailyQ .dq-note{color:#8e94b8}
 <div class="mobile-more-menu" id="mobileMoreMenu" aria-label="باقي أقسام الموقع" aria-hidden="true">
   <div class="more-menu-head"><strong>باقي الأقسام</strong><span>اختار الصفحة اللي محتاجها</span></div>
   <div class="more-menu-grid">
+    <button type="button" onclick="location.href='./library.html'"><span>📚</span>المكتبة</button>
     <button type="button" data-tab="printStudioPage"><span>🖨️</span>طباعة الجداول</button>
     <button type="button" data-tab="subjects"><span>📘</span>خطة المواد</button>
     <button type="button" data-tab="exams"><span>📝</span>الامتحانات</button>
