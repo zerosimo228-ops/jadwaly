@@ -1,0 +1,107 @@
+name: 4.2 site update (library in the drawer, home card removed)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/site42b.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Move the library entry into the drawer and drop the home card
+        run: |
+          set -e
+          python3 - <<'PY'
+          import io, sys
+          p = 'index.html'
+          s = io.open(p, encoding='utf-8').read()
+          changed = []
+
+          def rep(old, new, label):
+              global s
+              n = s.count(old)
+              if n != 1:
+                  print('::error::anchor %s matched %d times' % (label, n))
+                  sys.exit(1)
+              s = s.replace(old, new)
+              changed.append(label)
+
+          CLOUD = "    cloud:'<path d=\"M7 18.5h9.5a3.5 3.5 0 0 0 .4-6.98A5 5 0 0 0 7.3 10.2 4.15 4.15 0 0 0 7 18.5z\"/>',"
+          BOOK = "    book:'<path d=\"M12 6.6C10.4 5 8.4 4.4 4.5 4.4v13.1c3.9 0 5.9.6 7.5 2.1 1.6-1.5 3.6-2.1 7.5-2.1V4.4c-3.9 0-5.9.6-7.5 2.2z\"/><path d=\"M12 6.6v13\"/>',"
+          rep(CLOUD, CLOUD + "\n" + BOOK, 'drawer icon')
+
+          PRINT = "          item('print','طباعة الجداول','data-tab=\"printStudioPage\"')+"
+          LIB = "          item('book','المكتبة','data-jw-go=\"./library.html\"')+"
+          rep(PRINT, LIB + "\n" + PRINT, 'drawer item')
+
+          LISTENER = "    drawer.addEventListener('click',function(e){"
+          HANDLER = "\n".join([
+              "      var jwGo=e.target.closest?e.target.closest('[data-jw-go]'):null;",
+              "      if(jwGo){",
+              "        close();",
+              "        var jwDest=jwGo.getAttribute('data-jw-go');",
+              "        setTimeout(function(){ location.href=jwDest; },40);",
+              "        return;",
+              "      }",
+          ])
+          rep(LISTENER, LISTENER + "\n" + HANDLER, 'drawer navigation')
+
+          lines = s.split('\n')
+          hits = [k for k, l in enumerate(lines) if 'id="homeLibraryCard"' in l]
+          if len(hits) != 1:
+              print('::error::the home library card anchor matched %d times' % len(hits))
+              sys.exit(1)
+          k = hits[0]
+          if 'panel-head' not in lines[k+1] or lines[k+2].strip() != '</div>':
+              print('::error::unexpected home library card block')
+              sys.exit(1)
+          del lines[k:k+3]
+          s = '\n'.join(lines)
+          changed.append('home card removed')
+
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print('patched index.html: ' + ', '.join(changed))
+          PY
+          echo "home card still present: $(grep -c 'id=\"homeLibraryCard\"' index.html || true)"
+          echo "drawer library entries: $(grep -c 'data-jw-go=\"./library.html\"' index.html)"
+
+      - name: Point the site files at 4.2 build 36
+        env:
+          APK_MB: '6.0'
+        run: |
+          set -e
+          python3 - <<'PY'
+          import io, json, os, re
+          apk_mb = (os.environ.get('APK_MB') or '').strip() or '6.0'
+
+          v = json.load(io.open('version.json', encoding='utf-8'))
+          v['version'] = '4.2'
+          v['versionCode'] = 36
+          io.open('version.json', 'w', encoding='utf-8').write(json.dumps(v, ensure_ascii=False, indent=2) + "\n")
+
+          p = 'download.html'
+          s = io.open(p, encoding='utf-8').read()
+          s2, n = re.subn('حجم الملف حوالي [0-9.]+ ميجابايت', 'حجم الملف حوالي ' + apk_mb + ' ميجابايت', s)
+          if n != 1:
+              print('::error::the size line in download.html matched %d times' % n)
+              raise SystemExit(1)
+          io.open(p, 'w', encoding='utf-8').write(s2)
+          print('version.json -> 4.2 build 36, apk size ' + apk_mb + ' MB')
+          PY
+
+      - name: Commit and push to main
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html version.json download.html
+          git diff --cached --stat
+          git commit -m "4.2 site: library button in the all-sections drawer, home card removed"
+          git push origin HEAD:main
