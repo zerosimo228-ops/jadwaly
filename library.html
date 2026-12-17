@@ -905,7 +905,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       if (!counts[k]) el.style.opacity = '.65';
     });
     var bc = $('bookCount');
-    if (bc) bc.textContent = counts.book ? arBooks(counts.book) : 'لسه فاضي';
+    if (bc) bc.textContent = availableBooks().length ? arBooks(availableBooks().length) : 'لسه فاضي';
   }
 
   function hideViews(){
@@ -1136,7 +1136,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     hideViews();
     $('yearView').classList.remove('hidden');
     resetBranch();
-    state.subject = ''; state.term = ''; state.q = ''; state.grade = '';
+    state.subject = ''; state.term = ''; state.q = ''; state.grade = ''; state.sys2 = '';
     state.listBack = null;
     $('yearTitle').textContent = 'اختار السنة';
     $('yearSub').textContent = 'السنة الأول، وبعدها المادة.';
@@ -1929,6 +1929,13 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     if (state.system === 'azhar') return [];
     return kindPool().filter(function(r){ return r.kind === 'book'; });
   }
+  /* the pool the books card and the books dialog both count, so the two
+     numbers can never disagree (books flagged missing have no file) */
+  function availableBooks(){
+    return allRows().filter(function(r){
+      return r.kind === 'book' && !r.missing && String(r.system) !== 'azhar';
+    });
+  }
 
   function bookPool(){
     return books().filter(function(b){
@@ -2020,7 +2027,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
           + '<span class="s-c">' + (n ? arBooks(n) : 'مفيش ملف منشور') + '</span>'
           + '</button>';
       }).join('');
-      $('sheetSub').textContent = arBooks(bookPool().filter(function(b){ return !b.missing; }).length) + ' · اختار المادة الأول.';
+      $('sheetSub').textContent = arBooks(availableBooks().length) + ' · اختار المادة الأول.';
       return;
     }
     search.classList.remove('hidden');
