@@ -744,7 +744,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     return bcItems().map(function(it, i){
       return {
         id: 'bc-' + i, bc: true, system: 'bac', grade: it.grade, subject: it.subject,
-        kind: (it.kind === 'book' || it.kind === 'exam') ? it.kind : 'guide', part: it.part || '', track: it.track || '',
+        kind: it.kind || 'guide', part: it.part || '', track: it.track || '',
         title: it.subject + (it.part ? ' — ' + it.part : '') + (it.lang === 'en' ? ' (إنجليزي)' : (it.lang === 'fr' ? ' (فرنسي)' : '')),
         term: it.term || '', source: 'link', external_url: it.url || '', missing: !!it.missing,
         lang: it.lang || '', source_page: it.source_page || '', checked: it.checked || '', created_at: ''
@@ -760,7 +760,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     return azItems().map(function(it, i){
       return {
         id: 'az-' + i, bc: true, system: 'azhar', sys2: it.sys2, grade: it.grade, subject: it.subject,
-        kind: (it.kind === 'book' || it.kind === 'exam') ? it.kind : 'guide', part: it.part || '', track: '',
+        kind: it.kind || 'guide', part: it.part || '', track: '',
         shaba: it.shaba || '', madhhab: it.madhhab || '', section: it.section || '',
         title: it.title || (it.subject + (it.part ? ' — ' + it.part : '')),
         term: '', source: 'storage',
@@ -778,7 +778,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     return aamItems().map(function(it, i){
       return {
         id: 'aam-' + i, system: 'aam', sys2: it.sys2 || 'old', grade: it.grade, subject: it.subject,
-        kind: (it.kind === 'book' || it.kind === 'exam') ? it.kind : 'guide',
+        kind: it.kind || 'guide',
         part: it.part || '', track: '', shaba: '', madhhab: '', section: '',
         title: it.title || '', term: it.term || '', exam_year: it.exam_year || '',
         source: 'storage', external_url: it.storage_url || '', lang: it.lang || '',
@@ -964,7 +964,10 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   function paintCounts(){
     if (!state.loaded) return;
     var counts = {summary:0, assessment:0, exam:0, guide:0, book:0};
-    allRows().forEach(function(r){ if (counts[r.kind] !== undefined) counts[r.kind]++; });
+    /* الكروت بتعدّ صفوف المكتبة الحقيقية بس — الصفوف المولّدة من ملفات الداتا
+       (bc-/aam-/az-) مش صفوف في library_files، فكانت بتضخّم الأرقام. */
+    var countSrc = (state.system === 'azhar') ? azRows() : state.rows;
+    countSrc.forEach(function(r){ if (counts[r.kind] !== undefined) counts[r.kind]++; });
     [].forEach.call(document.querySelectorAll('[data-count]'), function(el){
       var k = el.getAttribute('data-count');
       el.textContent = counts[k] ? arFiles(counts[k]) : 'لسه فاضي';
