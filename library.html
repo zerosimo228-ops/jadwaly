@@ -1181,7 +1181,12 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
      مفيهاش غير نوع واحد من الملفات. */
   function paintPartToggle(){
     var boxes = document.querySelectorAll('.part-toggle');
+    /* العدّ لازم يكون على المادة كلها، مش على الجزء المفتوح دلوقتي،
+       وإلا الاختيار يختفي وهو جوّه قايمة «كامل» أو جوّه درس. */
+    var saved = { part: state.part, partNo: state.partNo, chapterNo: state.chapterNo, lessonNo: state.lessonNo, lessonName: state.lessonName };
+    state.part = ''; state.partNo = 0; state.chapterNo = 0; state.lessonNo = 0; state.lessonName = '';
     var rows = state.subject ? subjectPool() : [];
+    state.part = saved.part; state.partNo = saved.partNo; state.chapterNo = saved.chapterNo; state.lessonNo = saved.lessonNo; state.lessonName = saved.lessonName;
     var lessonN = rows.filter(function(r){ return String(r.part) === 'lesson'; }).length;
     var fullN = rows.filter(function(r){ return String(r.part) !== 'lesson'; }).length;
     var show = state.kind === 'summary' && !!state.subject && lessonN > 0 && fullN > 0;
