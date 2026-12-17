@@ -474,7 +474,7 @@ body.dark .paper-preview:not(.jw-custom),body.dark .paper-preview:not(.jw-custom
   background:#1b2036!important;border-color:#2c3250!important;color:#c9bcff!important;
 }body.dark .period-choice.active:not(.jw-custom *){background:#6a53e8!important;color:#fff!important;border-color:#6a53e8!important}body.dark .notice:not(.jw-custom *){background:#141a2e!important;border-color:#2a3050!important;color:#c6cae4!important}body.dark .notice.good:not(.jw-custom *){background:#0f231b!important;border-color:#1e4636!important;color:#9fe3c6!important}body.dark table:not(.jw-custom *),body.dark th:not(.jw-custom *),body.dark td:not(.jw-custom *){background:transparent!important;color:#dcdff2!important;border-color:#2a3050!important}body.dark .mobile-nav:not(.jw-custom *){background:#0b0e1bf2!important;border-top-color:#262b45!important}body.dark .mobile-nav *:not(.jw-custom *){color:#a2a7c2!important}body.dark .mobile-nav .active *:not(.jw-custom *){color:#c9bcff!important}body.dark .hero-app:not(.jw-custom *){background:linear-gradient(135deg,#3a2b8c,#5a46d6)!important}body.dark .welcome-screen:not(.jw-custom *){background:#0a0d19!important}body.dark .welcome-card:not(.jw-custom *){background:#141828!important;color:#eceefb!important}body.dark .modal-backdrop:not(.jw-custom *),body.dark .print-studio-panel:not(.jw-custom *){background:#141828!important;color:#eceefb!important}body.dark #zaghloolFloat .zaghlool-bubble:not(.jw-custom *){background:#1b2036!important;color:#eceefb!important;border-color:#2c3250!important}body.dark .primary:not(.jw-custom *),body.dark button.primary:not(.jw-custom *){background:#6a53e8!important;color:#fff!important}body.dark .planner-empty p:not(.jw-custom *){color:#a2a7c2!important}
 </style>
-<style>#zaghloolFloat,#zaghloolFloat.peek-left,#zaghloolFloat.peek-right,#zaghloolFloat.dragging,#zaghloolFloat.mascot-hidden{transform:none!important}</style>
+<style>#zaghloolFloat,#zaghloolFloat.peek-left,#zaghloolFloat.peek-right,#zaghloolFloat.dragging,#zaghloolFloat.mascot-hidden{transform:none!important}#zaghloolFloat.jw-mascot-no-space{opacity:0!important;pointer-events:none!important;transition:opacity .2s ease!important}#zaghloolFloat{z-index:31}</style>
 <style>
 #zaghloolDock{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));height:0;background:none;border:0;box-shadow:none;z-index:29;pointer-events:none}
 @media(min-width:651px){#zaghloolDock{display:none}}
@@ -7856,6 +7856,87 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     }
     return best;
   }
+  /* ---- النص مقدّس ----
+     زغلول ميقفش على كلام الطالب ولا على زرار. عند السكون بنقيس اللي تحته فعلًا: لو فيه نص،
+     بيدوّر على أقرب مكان فاضي بنفس حجمه، ولو مفيش بيصغّر شوية لحد ما يلاقي، ولو لسه مفيش
+     بيفضل مستخبي بدل ما يغطي كلام. اللي الطالب بيسحبه بنفسه هو اللي بيفضل زي ما هو. */
+  var SIZES=[[108,162],[88,132],[72,108],[56,84]];
+  var lastScrollAt=0, obstaclesAt=0, userPinned=false, settleTimer=0, natSize=null, lastTabId='';
+  function applySize(w,h){
+    var f=document.getElementById('zg-floor');
+    b.style.setProperty('width',w+'px','important');
+    b.style.setProperty('height',h+'px','important');
+    b.style.setProperty('max-width','none','important');
+    b.style.setProperty('max-height','none','important');
+    if(f){f.style.setProperty('width',w+'px','important');f.style.setProperty('height',h+'px','important');}
+  }
+  function naturalSize(){
+    if(natSize) return natSize;
+    var z=box();
+    natSize=[Math.round(z.w)||108,Math.round(z.h)||162];
+    return natSize;
+  }
+  function obstaclesFresh(){
+    var now=Date.now();
+    /* لما الشاشة بتتغيّر، اللي كان متقاس على الشاشة القديمة مبيصلحش */
+    var tabEl=document.querySelector('section.tab.active'), tabId=tabEl?tabEl.id:'';
+    if(tabId!==lastTabId){ lastTabId=tabId; obstaclesAt=0; }
+    if(now-obstaclesAt<260) return;
+    obstaclesAt=now;
+    readObstacles();
+  }
+  function spotClear(x,y,w,h){
+    obstaclesFresh();
+    /* شاشة لسه مااترسمتش: مفيش قياس يتحسب، فبلاش نخمّن */
+    if(!obstacles.length) return false;
+    if(!areaClear(x,y,w,h)) return false;
+    if(hitsControl(x,y,w,h,controlRects())) return false;
+    /* مش واقف على صورة ولا جوه كارت الهيرو: مكانه يبقى فاضي فعلًا */
+    try{
+      b.style.setProperty('pointer-events','none','important');
+      var el=document.elementFromPoint(Math.round(x+w/2),Math.round(y+h/2));
+      b.style.removeProperty('pointer-events');
+      if(el&&el!==b&&!b.contains(el)){
+        if(el.closest&&el.closest('img,svg,canvas,picture,video,.jw-hero,.jw-dl-card')) return false;
+      }
+    }catch(e){}
+    return true;
+  }
+  function ringSpot(x,y,grid){
+    var z=box(), ring=[0,20,40,60,80,100,120,140], i, j, pts=[[0,0]];
+    for(i=1;i<ring.length;i++){
+      var d=ring[i];
+      pts.push([d,0],[-d,0],[0,d],[0,-d],[d,d],[-d,-d],[d,-d],[-d,d]);
+    }
+    for(j=0;j<pts.length;j++){
+      var nx=Math.min(Math.max(x+pts[j][0],4),Math.max(4,ceEdge().r-z.w-4));
+      var ny=Math.min(Math.max(y+pts[j][1],8),Math.max(8,navTop()-z.h-6));
+      if(spotClear(nx,ny,z.w,z.h)) return {x:nx,y:ny};
+    }
+    if(!grid) return null;
+    var maxY=Math.max(8,navTop()-z.h-6),maxX=Math.max(4,ceEdge().r-z.w-4),best=null,dist=Infinity;
+    for(var yy=8;yy<=maxY;yy+=12) for(var xx=4;xx<=maxX;xx+=12){
+      var dd=(xx-x)*(xx-x)+(yy-y)*(yy-y);
+      if(dd<dist&&spotClear(xx,yy,z.w,z.h)){dist=dd;best={x:xx,y:yy}}
+    }
+    return best;
+  }
+  /* نفس الحجم لو ينفع، وبعده أصغر — ولو مفيش مكان فاضي خالص بيرجّع null (يستخبى) */
+  function fitToClearSpace(x,y){
+    var nat=naturalSize(), i, s;
+    applySize(nat[0],nat[1]);
+    var spot=ringSpot(x,y,false);
+    if(spot) return spot;
+    for(i=1;i<SIZES.length;i++){
+      s=SIZES[i];
+      if(s[0]>=nat[0]) continue;
+      applySize(s[0],s[1]);
+      spot=ringSpot(x,y,true);
+      if(spot) return spot;
+    }
+    applySize(nat[0],nat[1]);
+    return null;
+  }
   function draw(){
     if(dragging||popping)return;
     if(!b.dataset.edgepeek && saved && (saved.dock==='left'||saved.dock==='right')){ edgePeekSet(saved.dock); edgePeekPlace(); return; }
@@ -7894,6 +7975,13 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
         if(best)d=best;
       }
     }
+    /* عند السكون: مكانه لازم يكون فاضي من النص والأزرار (إلا لو هو اللي سحبه بنفسه) */
+    var noTextRoom=false;
+    if(!peeked && !p.dock && !userPinned && !dragging && !wandering && Date.now()-lastScrollAt>180){
+      var fit=fitToClearSpace(d.x,d.y);
+      if(fit){ d.x=fit.x; d.y=fit.y; } else { noTextRoom=true; }
+      z=box();
+    }
     b.classList.remove('jw-mascot-no-space');
     b.style.setProperty('transform','','important');
     b.style.setProperty('z-index','95','important');
@@ -7908,6 +7996,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
       b.dataset.mode='visible';
     }
     put(d.x,d.y,true);
+    if(noTextRoom) b.classList.add('jw-mascot-no-space');
     lastDraw={x:d.x,y:d.y};
     placeSpeech();
     assertLater();
@@ -7976,6 +8065,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     if(dock==='left'||dock==='right'){ c.y=Math.min(Math.max(c.y,8),navTop()-headH()-6); }
     else if(dock==='bottom'){ c.x=Math.min(Math.max(c.x,4),ceEdge().r-z.w-4); }
     else { var g=clamp(c.x,c.y); c.x=g.x; c.y=Math.min(g.y,Math.max(8,navTop()-z.h-6)); }
+    userPinned=true;
     save(c.x,c.y,dock); if(dock){ edgePeekSet(dock); edgePeekPlace(); } else { edgePeekSet(null); } try{ say(dock?'peek':'drag'); }catch(e){}
     lastTouch=Date.now();
     draw();
@@ -8043,7 +8133,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
         if(Math.abs(x-origin.x)>34)cands.push(x);
       }
     }
-    for(i=0;i<cands.length;i++){ if(!busyAt(cands[i],laneY)){ pts.push({x:cands[i],y:laneY}); } }
+    for(i=0;i<cands.length;i++){ if(!busyAt(cands[i],laneY)&&spotClear(cands[i],laneY,z.w,z.h)){ pts.push({x:cands[i],y:laneY}); } }
     if(!pts.length&&cands.length) pts.push({x:cands[0],y:laneY});
     if(!pts.length)return;
     pts.push(origin); wandering=true;
@@ -8065,7 +8155,11 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     }
     next();
   }
-  window.addEventListener('scroll',function(){window.__zgScrollTs=Date.now()},{passive:true,capture:true});
+  window.addEventListener('scroll',function(){
+    window.__zgScrollTs=Date.now(); lastScrollAt=Date.now();
+    clearTimeout(settleTimer);
+    settleTimer=setTimeout(function(){ try{ draw(); }catch(e){} },260);
+  },{passive:true,capture:true});
   setInterval(function(){if(window.__zgScrollTs&&Date.now()-window.__zgScrollTs<1500)return;wander(false)},5000);
 
   ['pointerdown','keydown','touchstart'].forEach(function(ev){
@@ -8080,7 +8174,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
   if(window.ResizeObserver){try{new ResizeObserver(watchWidth).observe(document.documentElement)}catch(e){}}
   document.addEventListener('scroll',queueDraw,{capture:true,passive:true});
   if(window.MutationObserver){new MutationObserver(function(rows){if(rows.some(function(r){return r.type==='childList'?r.target.closest&&r.target.closest('.tab.active'):r.target.matches&&r.target.matches('.tab')}))queueDraw()}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});}
-  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.mobile-nav button,.nav button,[data-tab]')) setTimeout(draw,120); },true);
+  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.mobile-nav button,.nav button,[data-tab]')){ setTimeout(draw,120); setTimeout(draw,700); } },true);
 
   draw(); setTimeout(draw,400); setTimeout(draw,1200);
   /* سكربت قديم في الصفحة بيحاول يرجّعه لمكانه؛ بنأكد مكاننا كام مرة وبعدها بطلنا */
