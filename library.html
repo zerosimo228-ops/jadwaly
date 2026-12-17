@@ -898,10 +898,32 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
 
   /* ---------------- data ---------------- */
   function load(){
-    var url = SB + '/rest/v1/library_files?select=id,title,grade,subject,kind,term,exam_year,sys2,source,storage_path,external_url,size_bytes,created_at,assess_type,assess_no,part,chapter,chapter_no,lesson,lesson_no&order=created_at.desc';
-    return fetch(url, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
-      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function(rows){
+    /* المكتبة عدّت 1000 صف، وSupabase بيرجّع 1000 صف كحد أقصى في الطلب الواحد.
+       بنقرا الصفحات بـlimit/offset لحد ما نوصل للعدد الكلي اللي جاي في Content-Range،
+       وبنثبّت الترتيب بـid عشان الصفوف اللي ليها نفس created_at ما تتكررش ولا تضيع. */
+    var PAGE = 1000;
+    var SEL = 'id,title,grade,subject,kind,term,exam_year,sys2,source,storage_path,external_url,size_bytes,created_at,assess_type,assess_no,part,chapter,chapter_no,lesson,lesson_no';
+    function page(from){
+      var url = SB + '/rest/v1/library_files?select=' + SEL + '&order=created_at.desc,id.asc&limit=' + PAGE + '&offset=' + from;
+      return fetch(url, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, Prefer: 'count=exact' } })
+        .then(function(r){
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          var m = (r.headers.get('content-range') || '').match(/\/(\d+)\s*$/);
+          return r.json().then(function(list){
+            return { list: Array.isArray(list) ? list : [], total: m ? Number(m[1]) : null };
+          });
+        });
+    }
+    var all = [], total = null;
+    function next(from){
+      return page(from).then(function(res){
+        all = all.concat(res.list);
+        if (res.total !== null) total = res.total;
+        if (res.list.length === PAGE && (total === null || all.length < total)) return next(from + PAGE);
+        return all;
+      });
+    }
+    return next(0).then(function(rows){
         /* the assessments uploader may write the kind in a few shapes; the page
            keeps one canonical value so the section never silently goes missing. */
         var alias = {assessments:'assessment', weekly_assessment:'assessment', 'weekly-assessment':'assessment',
