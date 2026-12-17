@@ -910,9 +910,6 @@ html.jw-welcome #zaghloolFloat, html.jw-welcome .jw3-top, html.jw-welcome .top-a
     <div class="jw-strip-item" role="listitem"><strong id="statFree">—</strong><span>وقت فراغ</span></div>
   </div>
 
-    <div class="panel jw-lib-card" id="homeLibraryCard">
-      <div class="panel-head"><div><h2>المكتبة 📚</h2><p>النماذج الاسترشادية وامتحانات السنين اللي فاتت والكتب والملخصات، كلها في مكان واحد وتفتح من غير حساب.</p></div><button class="secondary" type="button" onclick="location.href='./library.html'">افتح المكتبة</button></div>
-    </div>
     <div class="panel" id="zaghloolPanel"><div class="zaghlool-card"><img src="zaghlool.png" alt="زغلول" loading="lazy" decoding="async"><div class="zaghlool-copy"><span class="intro-kicker">رفيق المذاكرة</span><h2>زغلول</h2><p id="zaghloolMessage">أهلًا! خلّينا نبدأ بمهمة واحدة وننجزها.</p><div class="tool-row"><button class="primary" type="button" id="zaghloolTip">نصيحة من زغلول</button><button class="secondary" type="button" id="zaghloolCheer">شجّعني</button></div></div></div></div>
     <div class="panel"><div class="panel-head"><div><h2>إنجازاتك</h2><p>بتتفتح مع تقدمك في المهام والدروس وجلسات التركيز.</p></div></div><div id="achievementsGrid" class="achievements-grid"></div></div>
     <div class="jw-mid">
@@ -4241,6 +4238,7 @@ body.jw-on-home #jadwalyCloudWidget{display:flex!important}
     backup:'<path d="M12 3.5 20 7.5v9L12 20.5 4 16.5v-9z"/><path d="M4 7.5l8 4 8-4"/><path d="M12 11.5v9"/>',
     download:'<path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 19.5h15"/>',
     cloud:'<path d="M7 18.5h9.5a3.5 3.5 0 0 0 .4-6.98A5 5 0 0 0 7.3 10.2 4.15 4.15 0 0 0 7 18.5z"/>',
+    book:'<path d="M12 6.6C10.4 5 8.4 4.4 4.5 4.4v13.1c3.9 0 5.9.6 7.5 2.1 1.6-1.5 3.6-2.1 7.5-2.1V4.4c-3.9 0-5.9.6-7.5 2.2z"/><path d="M12 6.6v13"/>',
     ask:'<path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16H9l-4.5 4z"/><path d="M9 9.5h6M9 12.5h4"/>',
     heart:'<path d="M12 20s-7.5-4.6-7.5-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 3C19.5 15.4 12 20 12 20z"/>',
     help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9"/><path d="M12 16.9v.1"/>'
@@ -4279,6 +4277,7 @@ body.jw-on-home #jadwalyCloudWidget{display:flex!important}
           item('notes','الملاحظات','data-tab="notes"')+
         '</div></div>'+
         '<div class="jw3-group"><span>أدوات</span><div class="jw3-grid">'+
+          item('book','المكتبة','data-jw-go="./library.html"')+
           item('print','طباعة الجداول','data-tab="printStudioPage"')+
           item('backup','النسخ الاحتياطي','data-tab="tools"')+
           item('download','تحميل التطبيق','data-tab="download"')+
@@ -4319,6 +4318,13 @@ body.jw-on-home #jadwalyCloudWidget{display:flex!important}
     var gear=doc.getElementById('jw3Gear');
     if(gear) gear.addEventListener('click',function(){ goSettings(); });
     drawer.addEventListener('click',function(e){
+      var jwGo=e.target.closest?e.target.closest('[data-jw-go]'):null;
+      if(jwGo){
+        close();
+        var jwDest=jwGo.getAttribute('data-jw-go');
+        setTimeout(function(){ location.href=jwDest; },40);
+        return;
+      }
       if(e.target===drawer||e.target.id==='jw3Close'){ close(); return; }
       if(e.target.closest('[data-tab],[data-jw-proxy]')){
         close();
