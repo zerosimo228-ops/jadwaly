@@ -7922,6 +7922,18 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     return best;
   }
   /* نفس الحجم لو ينفع، وبعده أصغر — ولو مفيش مكان فاضي خالص بيرجّع null (يستخبى) */
+  /* محتوى التاب بيرسم بعد أول قياس، فبنعيد التأكد مرة واحدة بعد ما الصفحة تستقر */
+  var verifyTimer=0, verifyPass=false;
+  function scheduleVerify(){
+    if(verifyPass) return;
+    clearTimeout(verifyTimer);
+    verifyTimer=setTimeout(function(){
+      if(dragging||userPinned) return;
+      verifyPass=true; obstaclesAt=0;
+      try{ draw(); }catch(e){}
+      verifyPass=false;
+    },900);
+  }
   function fitToClearSpace(x,y){
     var nat=naturalSize(), i, s;
     applySize(nat[0],nat[1]);
@@ -7998,6 +8010,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     put(d.x,d.y,true);
     if(noTextRoom) b.classList.add('jw-mascot-no-space');
     lastDraw={x:d.x,y:d.y};
+    scheduleVerify();
     placeSpeech();
     assertLater();
   }
