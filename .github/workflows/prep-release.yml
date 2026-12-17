@@ -1,0 +1,73 @@
+name: prep the 4.2 release
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Merge the library branch
+        run: |
+          set -e
+          git config user.name "zerosimo228-ops"
+          git config user.email "zerosimo228@gmail.com"
+          git fetch origin library-release
+          git merge --no-ff origin/library-release -m "Merge the library into main (4.2 / 2.9)"
+          test -f library.html
+          grep -c "library.html" index.html
+
+      - name: Summaries section shows قريبًا and stays locked
+        run: |
+          set -e
+          python3 - <<'PYX'
+          import io
+          p = 'library.html'
+          s = io.open(p, encoding='utf-8').read()
+
+          def rep(old, new):
+              global s
+              assert s.count(old) == 1, ('anchor', old[:60], s.count(old))
+              s = s.replace(old, new)
+
+          rep(".type-tile.tg .t-chev{color:#fff}",
+              ".type-tile.tg .t-chev{color:#fff}\n"
+              ".type-tile.is-soon{cursor:default}\n"
+              ".type-tile.is-soon:hover{border-color:var(--line);transform:none}\n"
+              ".type-tile .t-badge{flex:0 0 auto;margin-inline-start:auto}")
+
+          rep('      <button class="type-tile" type="button" data-kind="summary">',
+              '      <button class="type-tile is-soon" type="button" data-kind="summary" aria-disabled="true">')
+
+          rep('        <span class="t-copy"><b>ملخصات</b><span class="t-meta">ملخصات المواد والمراجعات<span class="sep">·</span><span data-count="summary">—</span></span></span>',
+              '        <span class="t-copy"><b>ملخصات</b><span class="t-meta">ملخصات المواد والمراجعات<span class="sep">·</span><span data-count="summary">—</span></span></span>\n'
+              '        <span class="badge b-soon t-badge">قريبًا</span>')
+
+          rep("  [].forEach.call(document.querySelectorAll('#typeTiles .type-tile'), function(t){\n"
+              "    t.addEventListener('click', function(){\n"
+              "      var k = t.getAttribute('data-kind');",
+              "  [].forEach.call(document.querySelectorAll('#typeTiles .type-tile'), function(t){\n"
+              "    t.addEventListener('click', function(){\n"
+              "      if (t.classList.contains('is-soon')){ soonToast('قسم الملخصات لسه بيتجهّز وهيتاح هنا قريب.'); return; }\n"
+              "      var k = t.getAttribute('data-kind');")
+
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print('patched library.html')
+          PYX
+          echo "is-soon: $(grep -c 'is-soon' library.html)"
+
+      - name: Commit and drop the helpers
+        run: |
+          set -e
+          git rm -q -f .github/workflows/lib-soon-summary.yml .github/workflows/lib-soon2.yml .github/workflows/prep-release.yml
+          git add library.html
+          git commit -m "library: the summaries section shows قريبًا and stays locked; drop the one-off helpers"
+          git push origin HEAD:main
+          git log --oneline -3
