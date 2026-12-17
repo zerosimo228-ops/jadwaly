@@ -1,4 +1,4 @@
-name: Build 4.2 (library button in the new drawer)
+name: Build 4.2 (library in the drawer, home card removed)
 
 on:
   workflow_dispatch:
@@ -24,7 +24,7 @@ jobs:
             https://github.com/zerosimo228-ops/jadwaly/releases/download/v1.1/jadwaly-1.1-inputs-v2.zip
           unzip -o /tmp/android-inputs.zip -d .
 
-      - name: Add the library entry to the new all-sections drawer
+      - name: Move the library entry into the drawer and drop the home card
         run: |
           set -e
           python3 - <<'PY'
@@ -61,6 +61,19 @@ jobs:
               "      }",
           ])
           rep(LISTENER, LISTENER + "\n" + HANDLER, 'drawer navigation')
+
+          lines = s.split('\n')
+          hits = [k for k, l in enumerate(lines) if 'id="homeLibraryCard"' in l]
+          if len(hits) != 1:
+              print('::error::the home library card anchor matched %d times' % len(hits))
+              sys.exit(1)
+          k = hits[0]
+          if 'panel-head' not in lines[k+1] or lines[k+2].strip() != '</div>':
+              print('::error::unexpected home library card block')
+              sys.exit(1)
+          del lines[k:k+3]
+          s = '\n'.join(lines)
+          changed.append('home card removed')
 
           io.open(p, 'w', encoding='utf-8').write(s)
           print('patched index.html: ' + ', '.join(changed))
@@ -155,6 +168,7 @@ jobs:
           echo "--- library entries inside the packaged page:"
           unzip -p "$APK" assets/public/index.html | grep -c 'library.html' || true
           unzip -p "$APK" assets/public/index.html | grep -q 'data-jw-go="./library.html"' || { echo "::error::the library drawer entry is missing from the packaged page"; exit 1; }
+          if unzip -p "$APK" assets/public/index.html | grep -q 'id="homeLibraryCard"'; then echo "::error::the home library card is still in the packaged page"; exit 1; fi
           echo "--- older features still inside the packaged page:"
           for marker in 'jw-quiz-one' 'jw-dayq-js' 'SEEN_MS' 'lastSync' 'jadwaly_flow_v1' 'jw3Drawer'; do
             if unzip -p "$APK" assets/public/index.html | grep -q "$marker"; then echo "OK  $marker"; else echo "::error::$marker missing from the packaged page"; exit 1; fi
@@ -206,5 +220,5 @@ jobs:
           PY
           git add index.html version.json download.html .github/workflows/build42.yml
           git diff --cached --stat
-          git commit -m "4.2 (versionCode 36): add the library button to the new all-sections drawer"
+          git commit -m "4.2 (versionCode 36): library in the all-sections drawer, home card removed"
           git push origin HEAD:main
