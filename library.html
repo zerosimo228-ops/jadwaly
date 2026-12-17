@@ -974,7 +974,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       if (!counts[k]) el.style.opacity = '.65';
     });
     var bc = $('bookCount');
-    if (bc) bc.textContent = availableBooks().length ? arBooks(availableBooks().length) : 'لسه فاضي';
+    if (bc) bc.textContent = counts.book ? arBooks(counts.book) : 'لسه فاضي';
   }
 
   function hideViews(){
