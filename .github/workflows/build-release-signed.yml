@@ -16,6 +16,11 @@ on:
         description: 'versionName'
         required: true
         default: '4.3'
+  # TEMPORARY: lets this branch build once so the new key can be proven before
+  # the merge. Removed in the next commit; the workflow stays manual-only.
+  push:
+    branches:
+      - signing/release-key
 
 permissions:
   contents: read
@@ -30,8 +35,8 @@ jobs:
       JADWALY_KEY_PASSWORD: ${{ secrets.JADWALY_KEY_PASSWORD }}
       EXPECTED_CERT_SHA256: 'FF25CDCD611991B37C18062B55624E3C7821F1F5FCB938DF42BACA23D0698668'
       EXPOSED_CERT_SHA256: '0D78E6B4A046AC07D44F95281547974E7BF5E1FB0DCABFBD5FA2985A4692BCD2'
-      JADWALY_VERSION_CODE: ${{ inputs.version_code }}
-      JADWALY_VERSION_NAME: ${{ inputs.version_name }}
+      JADWALY_VERSION_CODE: ${{ inputs.version_code || '36' }}
+      JADWALY_VERSION_NAME: ${{ inputs.version_name || '4.3' }}
     steps:
       - uses: actions/checkout@v4
 
