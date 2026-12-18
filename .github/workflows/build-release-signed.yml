@@ -16,12 +16,6 @@ on:
         description: 'versionName'
         required: true
         default: '4.3'
-  # TEMPORARY: lets this branch build once so the new key can be proven before
-  # the merge. Removed in the next commit; the workflow stays manual-only.
-  push:
-    branches:
-      - signing/release-key
-
 permissions:
   contents: read
 
