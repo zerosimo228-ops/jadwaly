@@ -622,6 +622,11 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   var SB = 'https://yepvyqctkdgwovjsiely.supabase.co';
   var KEY = 'sb_publishable_pzpqGxg4IvftFdb4YvQwDw_8nwqftE4';
   var GRADE_KEY = 'jadwaly_library_grade';
+  /* صفوف مخفية عن العرض بس: الصف بيفضل في الجدول والملف بيفضل في الستوراج،
+     ومش بيتعرض للطالب. بنشيله بعد التحميل بدل أي حذف من الداتابيز. */
+  var HIDDEN_IDS = {
+    'af487875-feaf-4203-b315-c2dc261dd846': 1
+  };
   var TG_CHAT = 'jadwalyplus';
   /* the posting workflow writes data/telegram-posted.json; main first, the
      posting branch until it is merged */
@@ -953,11 +958,12 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       });
     }
     return next(0).then(function(rows){
+        rows = (rows || []).filter(function(r){ return !HIDDEN_IDS[r.id]; });
         /* the assessments uploader may write the kind in a few shapes; the page
            keeps one canonical value so the section never silently goes missing. */
         var alias = {assessments:'assessment', weekly_assessment:'assessment', 'weekly-assessment':'assessment',
                      weekly_assessments:'assessment', 'weekly-assessments':'assessment', evaluation:'assessment', evaluations:'assessment'};
-        (rows || []).forEach(function(r){
+        rows.forEach(function(r){
           var k = String(r.kind || '').trim().toLowerCase();
           if (alias[k]) r.kind = alias[k];
           /* the uploaders write assess_type/assess_no; the page reads one field
