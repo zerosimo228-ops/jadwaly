@@ -17,6 +17,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Closed on purpose (signing-key migration): this build signs the APK with the
+      # public debug keystore inside the v1.1 asset jadwaly-1.1-inputs-v2.zip, which is
+      # exposed, so anyone could ship an "update" that installs over the real app.
+      # APK builds now run from build-release-signed.yml with the new release key.
+      - name: "Closed: this build would sign with the exposed public key"
+        run: |
+          echo "::error::This workflow signs the APK with the exposed public debug keystore from jadwaly-1.1-inputs-v2.zip."
+          echo "::error::Use the workflow 'Build release-signed APK (new key, no publish)' with the JADWALY_* secrets instead."
+          exit 1
       - name: Checkout repository
         uses: actions/checkout@v4
 
