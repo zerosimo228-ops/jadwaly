@@ -6248,6 +6248,9 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     // a good moment for one plain invitation, not a second gate.
     window.addEventListener('jadwaly:profile-saved', function () {
       if (session()) return;
+      // someone who already chose «ادخل من غير حساب» is not asked again a
+      // minute later; the chip and the first-steps card keep the door visible.
+      try { if (ls().getItem('jadwaly_local_only') === '1') return; } catch (e) {}
       openSheet('auth');
       setMode('signup');
       status('بياناتك محفوظة على الجهاز. اعمل حساب عشان تلاقيها على أي جهاز تاني.', 'ok');
