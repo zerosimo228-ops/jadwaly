@@ -939,7 +939,7 @@ html.jw-welcome #zaghloolFloat, html.jw-welcome .jw3-top, html.jw-welcome .top-a
     <div class="panel">
       <div class="panel-head"><div><h2>خطة المواد والمذاكرة 🎯</h2><p>سجّل موادك وحدد مستواك فيها، والموقع يوزّع جلسات المذاكرة بأسماء المواد بدل جلسات عامة.</p></div></div>
       <div class="field"><label for="schoolTrack">نوع الدراسة</label><select id="schoolTrack"><option value="عام">ثانوية عامة</option><option value="أزهر">ثانوية أزهرية</option><option value="خاص">النظام الخاص</option></select></div>
-      <div class="notice">اختيارك لنوع الدراسة بيساعدك ترتّب المواد، لكن أنت اللي بتضيف المواد الفعلية حسب شعبتك وتخصصك؛ عشان المواد ممكن تختلف.</div>
+      <div class="notice">اختار نوع دراستك، وبعدها ضيف موادك.</div>
       <div class="form-grid">
         <div class="field"><label for="newSubject">اسم المادة</label><input id="newSubject" maxlength="45" placeholder="مثلاً: الكيمياء أو الفقه"></div>
         <div class="field"><label for="subjectLevel">مستواك في المادة</label><select id="subjectLevel"><option value="weak">محتاج تركيز أكتر</option><option value="medium" selected>متوسط</option><option value="strong">متمكن منها</option></select></div>
@@ -10171,7 +10171,26 @@ body.dark .jw-more-link{color:#c9bfff}
     btn.parentNode.insertBefore(link, btn);
   }
 
+  // «إزاي أستخدم التطبيق؟» is the question behind most of the complaints, so
+  // the help page gets a button in the top bar instead of living in the menu.
+  function helpButton() {
+    var bar = doc.querySelector('.top-actions');
+    if (!bar || doc.getElementById('jwHelpBtn')) return;
+    var b = doc.createElement('button');
+    b.type = 'button';
+    b.className = 'secondary jw-help-btn';
+    b.id = 'jwHelpBtn';
+    b.textContent = '؟ إزاي أستخدم';
+    b.addEventListener('click', function () {
+      if (typeof window.openTab === 'function') window.openTab('helpGuide');
+      else { var t = doc.querySelector('[data-tab="helpGuide"]'); if (t) t.click(); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    bar.insertBefore(b, bar.firstChild);
+  }
+
   function run() {
+    helpButton();
     tasksFirst();
     compactTaskForm();
     tidyStrip();
