@@ -4984,7 +4984,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
       <details class="jw-acct-legacy" id="jwLegacyBox">
         <summary>عندك حساب قديم؟ هات بياناته هنا</summary>
         <p class="jw-acct-note">اكتب إيميل وباسورد الحساب القديم مرة واحدة، وبياناته تنزل على الجهاز، وبعدها تتزامن مع حسابك الجديد.</p>
-        <div class="jw-field"><label for="jwLegacyEmail">البريد القديم</label><input id="jwLegacyEmail" type="email" dir="ltr" autocomplete="off"></div>
+        <div class="jw-field"><label for="jwLegacyEmail">البريد القديم</label><input id="jwLegacyEmail" type="email" dir="ltr" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
         <div class="jw-field"><label for="jwLegacyPassword">كلمة المرور القديمة</label><input id="jwLegacyPassword" type="password" dir="ltr" autocomplete="off"></div>
         <button class="jw-acct-secondary" id="jwLegacyImportBtn" type="button">استيراد البيانات</button>
       </details>
@@ -5043,7 +5043,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     <div class="jw-acct-view" data-view="forgot" hidden>
       <h4 class="jw-acct-h">استرجاع كلمة المرور</h4>
       <p class="jw-acct-note">اكتب إيميل حسابك، وهنبعتلك رابط تختار منه كلمة مرور جديدة. الرابط صالح لمدة ساعة.</p>
-      <div class="jw-field"><label for="jwForgotEmail">البريد الإلكتروني</label><input id="jwForgotEmail" type="email" dir="ltr" inputmode="email" autocomplete="email"></div>
+      <div class="jw-field"><label for="jwForgotEmail">البريد الإلكتروني</label><input id="jwForgotEmail" type="email" dir="ltr" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"></div>
       <button class="jw-acct-primary" id="jwForgotSend" type="button">ابعت رابط الاسترجاع</button>
       <button class="jw-acct-link" id="jwForgotBack" type="button">رجوع</button>
     </div>
@@ -5241,7 +5241,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
       over_email_send_rate_limit: 'بعتنالك رسائل كتير في وقت قصير. استنى شوية وجرّب تاني.',
       over_request_rate_limit: 'محاولات كتير في وقت قصير. استنى دقيقة وجرّب تاني.',
       signup_disabled: 'التسجيل مقفول دلوقتي.',
-      validation_failed: 'راجع البيانات اللي كتبتها.'
+      validation_failed: 'الإيميل ده مش مظبوط. شوف الحروف والرموز تاني.'
     };
     return map[code] || (payload.msg || payload.message || fallback);
   }
@@ -5249,6 +5249,28 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
   // A failed fetch is not the same thing as a dead connection. The browser
   // hides why it failed, so we keep what we do know: whether the device has a
   // connection at all, and which request failed.
+  // An Arabic keyboard or a copy-paste in an RTL page leaves invisible marks
+  // in the value: U+200E/200F, U+202A-202E, U+2066-2069, U+061C, and the
+  // zero-width ones. The student sees a correct email and the server rejects
+  // it, so every email we read goes through this first.
+  var EMAIL_JUNK = /[\u200B-\u200F\u202A-\u202E\u2066-\u2069\u061C\uFEFF\u00A0]/g;
+
+  function cleanEmail(value) {
+    var s = String(value == null ? '' : value);
+    s = s.replace(EMAIL_JUNK, '');
+    s = s.replace(/\s+/g, '');
+    return s.trim().toLowerCase();
+  }
+
+  // show the cleaned value back to the student so what they see is what we sent
+  function tidyEmailField(id) {
+    var el = $(id);
+    if (!el) return '';
+    var clean = cleanEmail(el.value);
+    if (el.value !== clean) el.value = clean;
+    return clean;
+  }
+
   function netError(where) {
     var e = new Error('network');
     e.net = true;
@@ -5711,8 +5733,8 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
 
   async function doSendCode(btn) {
     if (pending) return;
-    var email = (($('jwAuthEmail').value || '') + '').trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status('اكتب إيميل صحيح الأول.', 'error'); return; }
+    var email = tidyEmailField('jwAuthEmail');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status('الإيميل ده مش مظبوط. شوف الحروف والرموز تاني.', 'error'); return; }
     pending = true;
     busy(btn, true, 'بنبعت الكود…');
     status('');
@@ -5775,9 +5797,9 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
 
   async function doAuth() {
     if (pending) return;
-    var email = ($('jwPassEmail').value || '').trim();
+    var email = tidyEmailField('jwPassEmail');
     var pass = $('jwAuthPass').value || '';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status('اكتب إيميل صحيح.', 'error'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status('الإيميل ده مش مظبوط. شوف الحروف والرموز تاني.', 'error'); return; }
     if (pass.length < 8) { status('كلمة المرور 8 حروف على الأقل.', 'error'); return; }
     if (mode === 'signup') {
       var pass2 = $('jwAuthPass2').value || '';
@@ -5870,8 +5892,8 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
 
   async function doForgot() {
     if (pending) return;
-    var email = ($('jwForgotEmail').value || '').trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status('اكتب إيميل صحيح.', 'error'); return; }
+    var email = tidyEmailField('jwForgotEmail');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status('الإيميل ده مش مظبوط. شوف الحروف والرموز تاني.', 'error'); return; }
     pending = true;
     var btn = $('jwForgotSend');
     busy(btn, true, 'بنبعت…');
@@ -5996,7 +6018,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     var passOpen = $('jwPassOpen');
     if (passOpen) passOpen.addEventListener('click', function () {
       var e = $('jwPassEmail');
-      if (e && !e.value) e.value = ($('jwAuthEmail').value || '');
+      if (e && !e.value) e.value = tidyEmailField('jwAuthEmail');
       status('');
       showView('pass');
       setMode(mode);
@@ -6025,7 +6047,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     var forgotOpen = $('jwForgotOpen');
     if (forgotOpen) forgotOpen.addEventListener('click', function () {
       var s = session();
-      $('jwForgotEmail').value = s ? (s.email || '') : ($('jwPassEmail').value || '');
+      $('jwForgotEmail').value = s ? (s.email || '') : tidyEmailField('jwPassEmail');
       status('');
       showView('forgot');
     });
@@ -6061,7 +6083,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
 
     var legacyBtn = $('jwLegacyImportBtn');
     if (legacyBtn) legacyBtn.addEventListener('click', async function () {
-      var email = ($('jwLegacyEmail').value || '').trim();
+      var email = tidyEmailField('jwLegacyEmail');
       var pass = $('jwLegacyPassword').value || '';
       if (!email || !pass) { status('اكتب الإيميل والباسورد القديمين.', 'error'); return; }
       busy(legacyBtn, true, 'بجيب البيانات…');
