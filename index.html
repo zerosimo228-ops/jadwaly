@@ -1799,7 +1799,7 @@ timerRemaining=focusSeconds();updateTimerView();
 
 // Multiple exams while keeping the legacy single-date setting intact.
 if(!exams.length&&localStorage.getItem('jadwaly_exam_date')){exams.push({id:'legacy-exam',subject:'امتحان',name:'الموعد المحفوظ سابقًا',date:localStorage.getItem('jadwaly_exam_date'),notes:'موعد محفوظ من الإصدار السابق'});savePlus()}
-function renderExams(){let box=$('examList');if(!box)return;let sorted=[...exams].sort((a,b)=>a.date.localeCompare(b.date));box.innerHTML=sorted.length?sorted.map(x=>{let diff=Math.ceil((new Date(x.date+'T00:00:00')-new Date(new Date().toDateString()))/86400000);return `<div class="list-item"><div><b>${esc(x.subject)} · ${esc(x.name||'امتحان')}</b><small>${displayDate(x.date)} · ${diff>0?'متبقي '+diff+' يوم':diff===0?'موعده اليوم':'انتهى الموعد'}${x.notes?' · '+esc(x.notes):''}</small></div><div class="actions"><button class="mini" onclick="editExam('${esc(x.id)}')">تعديل</button><button class="mini" onclick="makeRevisionTasks('${esc(x.id)}')">خطة مراجعة</button><button class="mini delete" onclick="deleteExam('${esc(x.id)}')">حذف</button></div></div>`}).join(''):'<div class="empty">لم تضف امتحانات بعد.</div>'}
+function renderExams(){let box=$('examList');if(!box)return;let sorted=[...exams].sort((a,b)=>a.date.localeCompare(b.date));box.innerHTML=sorted.length?sorted.map(x=>{let diff=Math.ceil((new Date(x.date+'T00:00:00')-new Date(new Date().toDateString()))/86400000);return `<div class="list-item"><div><b>${esc(x.subject)} · ${esc(x.name||'امتحان')}</b><small>${displayDate(x.date)} · ${diff>0?'متبقي '+diff+' يوم':diff===0?'موعده اليوم':'انتهى الموعد'}${x.notes?' · '+esc(x.notes):''}</small></div><div class="actions"><button class="mini" onclick="editExam('${esc(x.id)}')">تعديل</button><button class="mini" onclick="makeRevisionTasks('${esc(x.id)}')">خطة مراجعة</button><button class="mini delete" onclick="deleteExam('${esc(x.id)}')">حذف</button></div></div>`}).join(''):'<div class="empty">لسه مفيش امتحانات مسجّلة. سجّل أول امتحان وحدد تاريخه.</div>'}
 $('examForm').onsubmit=e=>{e.preventDefault();let date=$('examWhen').value;if(!date)return;exams.push({id:safeId(),subject:$('examSubject').value.trim(),name:$('examName').value.trim(),date,notes:$('examNotes').value.trim()});savePlus();$('examForm').reset();renderExams();renderCalendar()};
 window.editExam=id=>{let x=exams.find(e=>e.id===id);if(!x)return;let subject=prompt('المادة:',x.subject);if(subject===null)return;let name=prompt('اسم الامتحان:',x.name||'');if(name===null)return;let date=prompt('التاريخ بصيغة YYYY-MM-DD:',x.date);if(date===null)return;if(!/^\d{4}-\d\d-\d\d$/.test(date)){alert('صيغة التاريخ غير صحيحة.');return}x.subject=subject.trim();x.name=name.trim();x.date=date;savePlus();renderExams();renderCalendar()};
 window.deleteExam=id=>{if(confirm('تحذف الامتحان؟')){exams=exams.filter(x=>x.id!==id);savePlus();renderExams();renderCalendar()}};
@@ -10013,6 +10013,131 @@ body.dark .jw-start-x{background:#252a48;color:#c3c8e8}
   document.addEventListener('click', function () { window.setTimeout(render, 250); }, true);
   window.addEventListener('jadwaly:profile-saved', function () { window.setTimeout(render, 150); });
   window.setInterval(render, 2000);
+})();
+</script>
+
+<style>
+.jw-empty-cta{display:inline-block;margin-top:10px;border:0;border-radius:12px;padding:10px 16px;background:linear-gradient(100deg,#5f4bd0,#8a6ce8);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 10px 20px -14px rgba(95,75,208,.9)}
+.jw-more-link{display:block;width:100%;margin:8px 0 2px;border:0;background:transparent;color:#5B68D8;font:inherit;font-size:12.5px;font-weight:800;padding:8px 0;cursor:pointer;text-align:right}
+.study-form.jw-compact .jw-opt{display:none!important}
+body.dark .jw-more-link{color:#c9bfff}
+</style>
+<script id="jw-simple">
+// Jadwaly Plus — one clear action on the empty screens.
+// A list with nothing in it used to say "nothing here" and stop. Now every
+// empty list carries the one button that fills it, the task form asks for the
+// task first and hides the optional fields, and the extra exam panel waits
+// until someone asks for it.
+(function () {
+  'use strict';
+  var doc = document;
+
+  function click(id) { var el = doc.getElementById(id); if (el) { el.click(); return true; } return false; }
+  function focusField(id) {
+    var el = doc.getElementById(id);
+    if (!el) return;
+    try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+    try { el.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  var LISTS = [
+    { id: 'allLessons', label: '＋ أضف أول درس', go: function () { click('addLessonList'); } },
+    { id: 'studyList', label: '＋ اكتب أول مهمة', go: function () { focusField('studyInput'); } },
+    { id: 'examList', label: '＋ سجّل أول امتحان', go: function () { focusField('examSubject'); } }
+  ];
+
+  function fillEmpty(list) {
+    var box = doc.getElementById(list.id);
+    if (!box) return;
+    var empty = box.querySelector('.empty');
+    var has = box.querySelector('.list-item');
+    if (has) {
+      var old = box.querySelector('[data-jw-cta]');
+      if (old) old.parentNode.removeChild(old);
+      return;
+    }
+    if (!empty || empty.querySelector('[data-jw-cta]')) return;
+    var b = doc.createElement('button');
+    b.type = 'button';
+    b.className = 'primary jw-empty-cta';
+    b.setAttribute('data-jw-cta', '1');
+    b.textContent = list.label;
+    b.addEventListener('click', list.go);
+    empty.appendChild(b);
+  }
+
+  function tidyLists() {
+    for (var i = 0; i < LISTS.length; i++) fillEmpty(LISTS[i]);
+  }
+
+  function compactTaskForm() {
+    var form = doc.getElementById('studyForm');
+    if (!form || form.getAttribute('data-jw-compact') === '1') return;
+    form.setAttribute('data-jw-compact', '1');
+    form.classList.add('jw-compact');
+    ['studySubject', 'studyDue', 'studyPriority'].forEach(function (id) {
+      var el = doc.getElementById(id);
+      if (el) el.classList.add('jw-opt');
+    });
+    var link = doc.createElement('button');
+    link.type = 'button';
+    link.className = 'jw-more-link';
+    link.id = 'jwStudyMore';
+    link.textContent = '＋ المادة والموعد والأهمية (اختياري)';
+    link.addEventListener('click', function () {
+      var open = form.classList.toggle('jw-compact') === false;
+      link.textContent = open ? '− إخفاء التفاصيل' : '＋ المادة والموعد والأهمية (اختياري)';
+    });
+    form.parentNode.insertBefore(link, form.nextSibling);
+  }
+
+  function tidyFilters() {
+    var row = doc.querySelector('.task-filters');
+    var box = doc.getElementById('studyList');
+    if (!row || !box) return;
+    row.hidden = !box.querySelector('.list-item');
+  }
+
+  function tuckCustomExam() {
+    var panel = doc.getElementById('customExamPanel');
+    var list = doc.getElementById('customExamList');
+    var tab = doc.getElementById('exams');
+    if (!panel || !list || !tab || doc.getElementById('jwCustomExamMore')) return;
+    if (list.querySelector('.list-item')) return;
+    var opener = doc.createElement('button');
+    opener.type = 'button';
+    opener.className = 'jw-more-link';
+    opener.id = 'jwCustomExamMore';
+    opener.textContent = '＋ عندك موعد امتحان مخصص؟ ضيفه من هنا';
+    opener.addEventListener('click', function () {
+      panel.hidden = false;
+      opener.hidden = true;
+      try { panel.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+    });
+    panel.parentNode.insertBefore(opener, panel);
+    panel.hidden = true;
+  }
+
+  function run() {
+    compactTaskForm();
+    tidyLists();
+    tidyFilters();
+    tuckCustomExam();
+  }
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', run);
+  else run();
+
+  var pending = null;
+  var mo = new MutationObserver(function () {
+    if (pending) return;
+    pending = window.setTimeout(function () { pending = null; run(); }, 200);
+  });
+  ['allLessons', 'studyList', 'examList', 'customExamList'].forEach(function (id) {
+    var el = doc.getElementById(id);
+    if (el) mo.observe(el, { childList: true, subtree: true });
+  });
+  window.setInterval(run, 3000);
 })();
 </script>
 </body>
