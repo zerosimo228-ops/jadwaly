@@ -10137,11 +10137,20 @@ body.dark .jw-more-link{color:#c9bfff}
 
   // a strip of zeros tells a new student nothing
   function tidyStrip() {
-    var strip = doc.querySelector('.jw-strip');
-    if (!strip) return;
     var lessons = 0;
     try { lessons = (JSON.parse(localStorage.getItem('jadwaly_lessons') || '[]') || []).length; } catch (e) {}
-    strip.hidden = !lessons;
+    var strip = doc.querySelector('.jw-strip');
+    if (strip) strip.hidden = !lessons;
+    // the same rule for the panels that are only about lessons a student has
+    // not added yet: an empty week grid and empty day lists are just noise
+    ['weekGrid', 'todayLessons', 'freeTimes', 'fullProgress'].forEach(function (id) {
+      var el = doc.getElementById(id);
+      if (!el) return;
+      var panel = el.closest('.panel');
+      if (panel) panel.hidden = !lessons;
+    });
+    var mid = doc.querySelector('.jw-mid');
+    if (mid) mid.hidden = !lessons;
   }
 
   // the subject form asked six questions at once; three of them can wait
