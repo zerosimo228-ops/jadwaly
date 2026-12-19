@@ -1539,7 +1539,7 @@ function render(){
  let gaps=[];let cursor=8*60;todayList.forEach(x=>{if(mins(x.start)>cursor)gaps.push([cursor,mins(x.start)]);cursor=Math.max(cursor,mins(x.end))});if(cursor<22*60)gaps.push([cursor,22*60]);
  $('freeTimes').innerHTML=gaps.length?gaps.map(([a,b])=>`<div class="list-item"><div><b>${fmt(`${String(Math.floor(a/60)).padStart(2,'0')}:${String(a%60).padStart(2,'0')}`)} – ${fmt(`${String(Math.floor(b/60)).padStart(2,'0')}:${String(b%60).padStart(2,'0')}`)}</b><small>وقت متاح</small></div></div>`).join(''):'<div class="empty">مفيش فترات فاضية واضحة</div>';
  let sorted=[...lessons].sort((a,b)=>a.day-b.day||a.start.localeCompare(b.start));
- $('allLessons').innerHTML=sorted.length?sorted.map(x=>`<div class="list-item"><div><b>${esc(x.subject)} <span class="jw-lesson-weekday">· ${DAYS[x.day]}</span></b><small>${fmt(x.start)} – ${fmt(x.end)}${x.teacher?' · '+esc(x.teacher):''}${x.location?' · '+esc(x.location):''}</small></div><div class="actions"><button class="mini" onclick="editLesson('${x.id}')">تعديل</button><button class="mini delete" onclick="deleteLesson('${x.id}')">حذف</button></div></div>`).join(''):'<div class="empty">لسه مفيش دروس مضافة. اضغط «إضافة درس» وابدأ.</div>';
+ $('allLessons').innerHTML=sorted.length?sorted.map(x=>`<div class="list-item"><div><b>${esc(x.subject)} <span class="jw-lesson-weekday">· ${DAYS[x.day]}</span></b><small>${fmt(x.start)} – ${fmt(x.end)}${x.teacher?' · '+esc(x.teacher):''}${x.location?' · '+esc(x.location):''}</small></div><div class="actions"><button class="mini" onclick="editLesson('${x.id}')">تعديل</button><button class="mini delete" onclick="deleteLesson('${x.id}')">حذف</button></div></div>`).join(''):'<div class="empty">لسه مفيش دروس. ابدأ بأول درس في جدولك.</div>';
  let conflicts=[];for(let i=0;i<lessons.length;i++)for(let j=i+1;j<lessons.length;j++)if(overlaps(lessons[i],lessons[j]))conflicts.push([lessons[i],lessons[j]]);
  $('conflictNotice').innerHTML=conflicts.length?`<div class="notice bad">⚠️ عندك ${conflicts.length} تعارض في المواعيد. راجع الدروس المتداخلة.</div>`:'<div class="notice good">✓ مواعيدك مفيهاش تعارض حاليًا.</div>';
  $('studyList').innerHTML=tasks.length?tasks.map(t=>`<div class="list-item"><label style="display:flex;align-items:center;gap:10px;flex:1"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')" style="width:18px;height:18px;accent-color:#7564dc"><span><b style="${t.done?'text-decoration:line-through;color:#999':''}">${esc(t.title)}</b><small>${esc(t.subject||'مهمة مذاكرة')}</small></span></label><button class="mini delete" onclick="deleteTask('${t.id}')">حذف</button></div>`).join(''):'<div class="empty">مفيش مهام لسه. اكتب أول مهمة مذاكرة ليك.</div>';
@@ -10040,10 +10040,10 @@ body.dark .jw-more-link{color:#c9bfff}
     try { el.focus({ preventScroll: true }); } catch (e) {}
   }
 
+  // Only the lessons screen needs the extra button: the task and exam forms
+  // are already on their screens, so a second button there is just noise.
   var LISTS = [
-    { id: 'allLessons', label: '＋ أضف أول درس', go: function () { click('addLessonList'); } },
-    { id: 'studyList', label: '＋ اكتب أول مهمة', go: function () { focusField('studyInput'); } },
-    { id: 'examList', label: '＋ سجّل أول امتحان', go: function () { focusField('examSubject'); } }
+    { id: 'allLessons', label: '＋ أضف أول درس', go: function () { click('addLessonList'); } }
   ];
 
   function fillEmpty(list) {
@@ -10068,6 +10068,9 @@ body.dark .jw-more-link{color:#c9bfff}
 
   function tidyLists() {
     for (var i = 0; i < LISTS.length; i++) fillEmpty(LISTS[i]);
+    var list = doc.getElementById('allLessons');
+    var addBtn = doc.getElementById('addLessonList');
+    if (list && addBtn) addBtn.hidden = !list.querySelector('.list-item');
   }
 
   function compactTaskForm() {
