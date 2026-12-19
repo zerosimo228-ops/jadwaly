@@ -873,6 +873,7 @@ html.jw-welcome #zaghloolFloat, html.jw-welcome .jw3-top, html.jw-welcome .top-a
 
   <div id="searchResults" class="search-results hidden"></div>
   <section id="home" class="tab active">
+<div class="jw-start" id="jwStart" hidden></div>
 <div class="jw-setup-prompt" id="jwSetupPrompt" hidden>
   <div class="jw-setup-ico" aria-hidden="true">✦</div>
   <div class="jw-setup-txt"><b>ظبّط جدولك على سنتك</b><small>اسمك ومرحلتك، دقيقة واحدة. مش لازم دلوقتي.</small></div>
@@ -9895,6 +9896,120 @@ body.dark #jwDayQModal .jw-dayq-done b{color:#eef0ff}
   }
   if (document.readyState === 'complete') schedule();
   else window.addEventListener('load', function(){ schedule(); }, {once: true});
+})();
+</script>
+
+<style>
+.jw-start{background:#fff;border:1px solid #E6E4F5;border-radius:18px;padding:14px 16px 16px;margin:0 0 14px;box-shadow:0 10px 26px -22px rgba(47,59,214,.55)}
+.jw-start[hidden]{display:none!important}
+.jw-start-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.jw-start-kicker{font-size:11px;font-weight:800;color:#5B68D8;background:#EFEDFE;border-radius:999px;padding:4px 9px}
+.jw-start-x{border:0;background:#F3F2FA;color:#7A80A0;width:26px;height:26px;border-radius:50%;font-size:12px;line-height:1;cursor:pointer}
+.jw-start-title{display:block;font-size:16px;font-weight:800;color:#12162B;margin-bottom:3px}
+.jw-start-note{display:block;font-size:12px;line-height:1.7;color:#6C7294}
+.jw-start-go{width:100%;border:0;border-radius:14px;padding:13px;margin-top:12px;background:linear-gradient(100deg,#5f4bd0,#8a6ce8);color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 10px 22px -14px rgba(95,75,208,.9)}
+body.dark .jw-start{background:#1b1f36;border-color:#31365a;box-shadow:none}
+body.dark .jw-start-title{color:#f0efff}
+body.dark .jw-start-note{color:#a9adcd}
+body.dark .jw-start-kicker{background:#2c2a52;color:#c9bfff}
+body.dark .jw-start-x{background:#252a48;color:#c3c8e8}
+#jwSetupPrompt{display:none!important}
+</style>
+<script id="jw-first-steps">
+// Jadwaly Plus — the first three steps, one screen at a time.
+// A student who opens the app for the first time used to land on a full
+// timetable screen with nothing on it and no idea what to press first. This
+// card shows exactly one next step (name/stage, first subject, first lesson),
+// then gets out of the way. It never blocks anything: the ✕ hides it for good.
+(function () {
+  'use strict';
+  var HIDE_KEY = 'jadwaly_start_hidden';
+  var box = document.getElementById('jwStart');
+  if (!box) return;
+
+  function read(key, fallback) {
+    try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+    catch (e) { return fallback; }
+  }
+  function hidden() {
+    try { return localStorage.getItem(HIDE_KEY) === '1'; } catch (e) { return false; }
+  }
+  function hasName() {
+    var p = read('jadwaly_profile', null);
+    return !!(p && String(p.name || '').trim());
+  }
+  function count(key) {
+    var v = read(key, []);
+    return Array.isArray(v) ? v.length : 0;
+  }
+
+  var STEPS = [
+    {
+      id: 'profile',
+      title: 'اسمك ومرحلتك',
+      note: 'عشان نظبّط الجدول على سنتك',
+      done: hasName,
+      go: function () { var b = document.getElementById('jwSetupOpen'); if (b) b.click(); }
+    },
+    {
+      id: 'subject',
+      title: 'أضف أول مادة',
+      note: 'اكتب اسم المادة اللي بتدرسها',
+      done: function () { return count('jadwaly_subjects') > 0; },
+      go: function () {
+        var tab = document.querySelector('[data-tab="subjects"]');
+        if (tab) tab.click();
+        window.setTimeout(function () {
+          var f = document.getElementById('newSubject');
+          if (f) { try { f.scrollIntoView({ block: 'center' }); f.focus(); } catch (e) {} }
+        }, 350);
+      }
+    },
+    {
+      id: 'lesson',
+      title: 'أضف أول درس',
+      note: 'اسم الحصة ويومها، وأول ما تحفظ هتلاقيها في جدولك',
+      done: function () { return count('jadwaly_lessons') > 0; },
+      go: function () {
+        var b = document.getElementById('addLessonList') || document.getElementById('addLessonWeek');
+        if (b) b.click();
+      }
+    }
+  ];
+
+  function render() {
+    if (hidden()) { box.hidden = true; return; }
+    var next = -1;
+    for (var i = 0; i < STEPS.length; i++) {
+      if (!STEPS[i].done()) { next = i; break; }
+    }
+    if (next < 0) { box.hidden = true; return; }
+    var st = STEPS[next];
+    box.hidden = false;
+    box.setAttribute('data-step', st.id);
+    box.innerHTML =
+      '<div class="jw-start-head">' +
+        '<span class="jw-start-kicker">خطوة ' + (next + 1) + ' من ٣</span>' +
+        '<button class="jw-start-x" type="button" id="jwStartHide" aria-label="مش دلوقتي">✕</button>' +
+      '</div>' +
+      '<div class="jw-start-body">' +
+        '<b class="jw-start-title">' + st.title + '</b>' +
+        '<small class="jw-start-note">' + st.note + '</small>' +
+      '</div>' +
+      '<button class="jw-start-go" type="button" id="jwStartGo">يلا نعملها</button>';
+    var go = document.getElementById('jwStartGo');
+    if (go) go.addEventListener('click', function () { st.go(); });
+    var hide = document.getElementById('jwStartHide');
+    if (hide) hide.addEventListener('click', function () {
+      try { localStorage.setItem(HIDE_KEY, '1'); } catch (e) {}
+      box.hidden = true;
+    });
+  }
+
+  render();
+  document.addEventListener('click', function () { window.setTimeout(render, 250); }, true);
+  window.addEventListener('jadwaly:profile-saved', function () { window.setTimeout(render, 150); });
+  window.setInterval(render, 2000);
 })();
 </script>
 </body>
