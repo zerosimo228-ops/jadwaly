@@ -4904,6 +4904,18 @@ function jwCtx(ds){
 .jw-acct-secondary{width:100%;border:0;border-radius:14px;padding:12px;margin-top:8px;background:#f1eefe;color:#5a45bd;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
 .jw-acct-link[hidden]{display:none!important}
 .jw-acct-link{display:block;width:100%;border:0;background:transparent;color:#6a5fb0;font:inherit;font-size:12px;font-weight:700;padding:10px;margin-top:6px;cursor:pointer;text-decoration:underline}
+.jw-acct-google{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border:1.5px solid #e2dff2;border-radius:14px;padding:12px;margin-top:9px;background:#fff;color:#252a42;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.jw-acct-google svg{width:17px;height:17px;flex:0 0 auto}
+.jw-acct-or{display:flex;align-items:center;gap:10px;margin:13px 0 1px;color:#9aa0bd;font-size:11px;font-weight:700}
+.jw-acct-or::before,.jw-acct-or::after{content:'';flex:1;height:1px;background:#eceaf6}
+.jw-code-input{width:100%;border:1.5px solid #e2dff2;border-radius:14px;padding:13px 8px;background:#faf9ff;text-align:center;font:inherit;font-size:27px;font-weight:800;letter-spacing:11px;direction:ltr;color:#252a42;text-indent:11px}
+.jw-code-input:focus{outline:2px solid #b9aef2;border-color:#b9aef2}
+.jw-code-hint{font-size:12px;line-height:1.85;color:#6c7294;margin:0 0 12px}
+.jw-code-mail{color:#5a45bd;font-weight:800;direction:ltr;unicode-bidi:embed;word-break:break-all}
+body.dark .jw-acct-google{background:#232848;border-color:#3a3f5b;color:#eef0ff}
+body.dark .jw-code-input{background:#151932;color:#eef0ff;border-color:#3a3f5b}
+body.dark .jw-code-hint{color:#a9adcd}
+body.dark .jw-acct-or::before,body.dark .jw-acct-or::after{background:#31365a}
 .jw-acct-link.danger{color:#b33f55}
 .jw-acct-note{margin:12px 0 0;font-size:10.5px;line-height:1.9;color:#8b8ea8}
 .jw-acct-h{margin:2px 0 8px;font-size:15px;font-weight:800}
@@ -4952,21 +4964,51 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
   <div class="jw-acct-head">
     <div class="jw-acct-avatar" id="jwAcctAvatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#5a45bd" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c.6-3.7 3.6-5.8 7.2-5.8s6.6 2.1 7.2 5.8"/></svg></div>
     <div class="jw-acct-headtext">
-      <h3 id="jwAcctTitle">حسابك في جدولي بلس</h3>
-      <p id="jwAcctSub">سجّل حسابك، وبياناتك تفضل معاك على أي جهاز.</p>
+      <h3 id="jwAcctTitle">ادخل جدولي بلس</h3>
+      <p id="jwAcctSub">إيميلك وكود ٦ أرقام، أو زرار جوجل. بياناتك تفضل معاك على أي جهاز.</p>
     </div>
     <button class="jw-acct-x" id="jwAcctClose" type="button" aria-label="إغلاق">✕</button>
   </div>
   <div class="jw-acct-body">
 
     <div class="jw-acct-view" data-view="auth">
+      <p class="jw-acct-note">مفيش باسورد تفتكره. اكتب إيميلك، ونبعتلك كود ٦ أرقام تكتبه هنا وخلاص.</p>
+      <div class="jw-field"><label for="jwAuthEmail">إيميلك</label>
+        <input id="jwAuthEmail" type="email" dir="ltr" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com"></div>
+      <button class="jw-acct-primary" id="jwSendCode" type="button">ابعتلي الكود على الإيميل</button>
+      <button class="jw-acct-google" id="jwGoogle" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.4 5.4 2.5 13.3l7.8 6.1C12.3 13.4 17.6 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.4-4.1 6.6-10.1 6.6-17.5Z"/><path fill="#FBBC05" d="M10.3 28.6a14.5 14.5 0 0 1 0-9.2l-7.8-6.1a24 24 0 0 0 0 21.4l7.8-6.1Z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.6-5.9l-7.6-5.9c-2 1.4-4.7 2.4-8 2.4-6.4 0-11.7-3.9-13.7-9.9l-7.8 6.1C6.4 42.6 14.6 48 24 48Z"/></svg>الدخول بجوجل</button>
+      <div class="jw-acct-or"><span>أو</span></div>
+      <button class="jw-acct-link" id="jwPassOpen" type="button">عندي كلمة مرور، ادخل بيها</button>
+      <div class="jw-offline" id="jwOfflineNote" hidden>مفيش نت دلوقتي. تقدر تكمل وتستخدم التطبيق، وبياناتك بتتحفظ على الجهاز، وتسجّل حسابك أول ما النت يرجع.</div>
+      <button class="jw-acct-secondary" id="jwOfflineGo" type="button">كمّل من غير حساب</button>
+      <details class="jw-acct-legacy" id="jwLegacyBox">
+        <summary>عندك حساب قديم؟ هات بياناته هنا</summary>
+        <p class="jw-acct-note">اكتب إيميل وباسورد الحساب القديم مرة واحدة، وبياناته تنزل على الجهاز، وبعدها تتزامن مع حسابك الجديد.</p>
+        <div class="jw-field"><label for="jwLegacyEmail">البريد القديم</label><input id="jwLegacyEmail" type="email" dir="ltr" autocomplete="off"></div>
+        <div class="jw-field"><label for="jwLegacyPassword">كلمة المرور القديمة</label><input id="jwLegacyPassword" type="password" dir="ltr" autocomplete="off"></div>
+        <button class="jw-acct-secondary" id="jwLegacyImportBtn" type="button">استيراد البيانات</button>
+      </details>
+    </div>
+
+    <div class="jw-acct-view" data-view="code" hidden>
+      <h4 class="jw-acct-h">اكتب الكود</h4>
+      <p class="jw-code-hint">بعتنالك كود ٦ أرقام على <span class="jw-code-mail" id="jwCodeMail">—</span>. افتح الإيميل واكتبه هنا.</p>
+      <input class="jw-code-input" id="jwCodeInput" type="text" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------" aria-label="كود الدخول">
+      <button class="jw-acct-primary" id="jwCodeVerify" type="button">دخول</button>
+      <button class="jw-acct-link" id="jwCodeResend" type="button">مبعتش؟ ابعت الكود تاني</button>
+      <button class="jw-acct-link" id="jwCodeBack" type="button">غيّر الإيميل</button>
+      <p class="jw-acct-note">مش لاقيه؟ بص في مجلد «السبام» أو «العروض». الكود صالح ساعة.</p>
+    </div>
+
+    <div class="jw-acct-view" data-view="pass" hidden>
+      <h4 class="jw-acct-h">الدخول بكلمة المرور</h4>
       <div class="jw-acct-switch" role="tablist" aria-label="دخول أو حساب جديد">
-        <button type="button" role="tab" id="jwModeLogin" data-mode="login" class="sel" aria-selected="true">تسجيل الدخول</button>
+        <button type="button" role="tab" id="jwModeLogin" data-mode="login" class="sel" aria-selected="true">دخول</button>
         <button type="button" role="tab" id="jwModeSignup" data-mode="signup" aria-selected="false">حساب جديد</button>
       </div>
       <form id="jwAuthForm" novalidate>
-        <div class="jw-field"><label for="jwAuthEmail">البريد الإلكتروني</label>
-          <input id="jwAuthEmail" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com"></div>
+        <div class="jw-field"><label for="jwPassEmail">البريد الإلكتروني</label>
+          <input id="jwPassEmail" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com"></div>
         <div class="jw-field"><label for="jwAuthPass">كلمة المرور</label>
           <div class="jw-pass">
             <input id="jwAuthPass" type="password" dir="ltr" autocomplete="current-password" placeholder="8 حروف على الأقل">
@@ -4977,16 +5019,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
         <button class="jw-acct-primary" id="jwAuthSubmit" type="submit">دخول</button>
       </form>
       <button class="jw-acct-link" id="jwForgotOpen" type="button">نسيت كلمة المرور؟</button>
-      <p class="jw-acct-note">الحساب بيخلي بياناتك تتزامن بين أجهزتك. التطبيق شغال من غير حساب كمان، وبياناتك بتفضل على الجهاز، وتقدر تسجّل حسابك في أي وقت من «حسابك في جدولي بلس» في الإعدادات.</p>
-      <div class="jw-offline" id="jwOfflineNote" hidden>مفيش اتصال بالنت دلوقتي. تقدر تكمل وتستخدم التطبيق، وبياناتك بتتحفظ على الجهاز، وتسجّل حسابك أول ما النت يرجع.</div>
-      <button class="jw-acct-secondary" id="jwOfflineGo" type="button">ادخل من غير حساب دلوقتي</button>
-      <details class="jw-acct-legacy" id="jwLegacyBox">
-        <summary>عندك حساب قديم؟ هات بياناته هنا</summary>
-        <p class="jw-acct-note">اكتب إيميل وباسورد الحساب القديم مرة واحدة، وبياناته تنزل على الجهاز، وبعدها تتزامن مع حسابك الجديد.</p>
-        <div class="jw-field"><label for="jwLegacyEmail">البريد القديم</label><input id="jwLegacyEmail" type="email" dir="ltr" autocomplete="off"></div>
-        <div class="jw-field"><label for="jwLegacyPassword">كلمة المرور القديمة</label><input id="jwLegacyPassword" type="password" dir="ltr" autocomplete="off"></div>
-        <button class="jw-acct-secondary" id="jwLegacyImportBtn" type="button">استيراد البيانات</button>
-      </details>
+      <button class="jw-acct-link" id="jwPassBack" type="button">رجوع للدخول بالكود</button>
     </div>
 
     <div class="jw-acct-view" data-view="account" hidden>
@@ -4995,9 +5028,9 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
         <div class="jw-acct-state" id="jwAcctState">متصل</div>
       </div>
       <button class="jw-acct-primary" id="jwSyncNow" type="button">مزامنة الآن</button>
-      <button class="jw-acct-secondary" id="jwPwToggle" type="button" aria-expanded="false">تغيير كلمة المرور</button>
+      <button class="jw-acct-secondary" id="jwPwToggle" type="button" aria-expanded="false">تحطّ أو تغيّر كلمة المرور</button>
       <form id="jwPwForm" hidden>
-        <div class="jw-field"><label for="jwPwCurrent">كلمة المرور الحالية</label><input id="jwPwCurrent" type="password" dir="ltr" autocomplete="current-password"></div>
+        <div class="jw-field"><label for="jwPwCurrent">كلمة المرور الحالية <span style="font-weight:400">(لو عندك واحدة)</span></label><input id="jwPwCurrent" type="password" dir="ltr" autocomplete="current-password" placeholder="سيبه فاضي لو بتدخل بالكود"></div>
         <div class="jw-field"><label for="jwPwNext">كلمة المرور الجديدة</label><input id="jwPwNext" type="password" dir="ltr" autocomplete="new-password" placeholder="8 حروف على الأقل"></div>
         <div class="jw-field"><label for="jwPwNext2">تأكيد الجديدة</label><input id="jwPwNext2" type="password" dir="ltr" autocomplete="new-password"></div>
         <button class="jw-acct-primary" id="jwPwSubmit" type="submit">حفظ كلمة المرور</button>
@@ -5397,7 +5430,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
   function render() {
     var s = session();
     var chip = $('jadwalyCloudOpen');
-    if (chip) chip.textContent = s ? '👤 ' + String(s.email || '').split('@')[0] : '👤 دخول';
+    if (chip) chip.textContent = s ? '👤 ' + String(s.email || '').split('@')[0] : '👤 دخول أو حساب';
 
     var name = $('jwAcctCardName');
     var state = $('jwAcctCardState');
@@ -5604,9 +5637,112 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
 
   /* -------------------------------------------------------------- actions --- */
 
+  /* ------------------------------------------- code by email (no password) --- */
+
+  // A student types an email, gets six digits, and is in. Nothing to remember,
+  // nothing to confirm from a link, and the same screen makes the account.
+  var otpEmail = '';
+  var otpTimer = null;
+  var OTP_WAIT = 45;
+
+  function startResendWait() {
+    var btn = $('jwCodeResend');
+    if (!btn) return;
+    var left = OTP_WAIT;
+    if (otpTimer) window.clearInterval(otpTimer);
+    btn.disabled = true;
+    btn.textContent = 'ابعت تاني بعد ' + left + ' ثانية';
+    otpTimer = window.setInterval(function () {
+      left--;
+      if (left <= 0) {
+        window.clearInterval(otpTimer);
+        otpTimer = null;
+        btn.disabled = false;
+        btn.textContent = 'مبعتش؟ ابعت الكود تاني';
+        return;
+      }
+      btn.textContent = 'ابعت تاني بعد ' + left + ' ثانية';
+    }, 1000);
+  }
+
+  function showCodeView(email) {
+    otpEmail = email;
+    var m = $('jwCodeMail');
+    if (m) m.textContent = email || '—';
+    var input = $('jwCodeInput');
+    if (input) input.value = '';
+    showView('code');
+    startResendWait();
+    if (input) window.setTimeout(function () { try { input.focus(); } catch (e) {} }, 80);
+  }
+
+  async function doSendCode(btn) {
+    if (pending) return;
+    var email = (($('jwAuthEmail').value || '') + '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status('اكتب إيميل صحيح الأول.', 'error'); return; }
+    pending = true;
+    busy(btn, true, 'بنبعت الكود…');
+    status('');
+    try {
+      await sb('/auth/v1/otp', { body: { email: email, create_user: true } });
+      showCodeView(email);
+      status('بعتنا الكود على إيميلك. لو مش لاقيه بص في «السبام».', 'ok');
+    } catch (e) {
+      status(msg(e), 'error');
+      if (e && e.message === 'network') offerOffline();
+    } finally {
+      pending = false;
+      busy(btn, false);
+    }
+  }
+
+  async function doVerifyCode() {
+    if (pending) return;
+    var input = $('jwCodeInput');
+    var token = (((input && input.value) || '') + '').replace(/\D/g, '');
+    if (token.length !== 6) { status('الكود ٦ أرقام. اكتبه كامل.', 'error'); return; }
+    if (!otpEmail) { showView('auth'); return; }
+    pending = true;
+    var btn = $('jwCodeVerify');
+    busy(btn, true, 'بندخل…');
+    status('');
+    try {
+      var data = await sb('/auth/v1/verify', { body: { type: 'email', email: otpEmail, token: token } });
+      if (!data || !data.access_token) throw new Error('الكود مش مظبوط. جرّب تاني.');
+      saveSession(data);
+      await afterSignIn();
+    } catch (e) {
+      status(msg(e), 'error');
+      if (e && e.message === 'network') offerOffline();
+    } finally {
+      pending = false;
+      busy(btn, false);
+    }
+  }
+
+  function doGoogle() {
+    status('بنجهز الدخول بجوجل…', 'ok');
+    var redirect = window.location.origin + window.location.pathname;
+    window.location.href = SB + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirect);
+  }
+
+  // One way in, whatever opened the door: the code, a password, or Google.
+  async function afterSignIn() {
+    lastSync = 0;
+    status('اتصلت. بجيب بياناتك…', 'ok');
+    render();
+    showView('account');
+    await syncNow({ importLegacyIfEmpty: true, reloadOnChange: true });
+    var wasGated = $('jwAcctSheet').classList.contains('gate');
+    setGate(false);
+    if (!wasGated) closeSheet();
+    // the profile flow waits for this on a new device
+    try { window.dispatchEvent(new Event('jadwaly:signed-in')); } catch (e) {}
+  }
+
   async function doAuth() {
     if (pending) return;
-    var email = ($('jwAuthEmail').value || '').trim();
+    var email = ($('jwPassEmail').value || '').trim();
     var pass = $('jwAuthPass').value || '';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status('اكتب إيميل صحيح.', 'error'); return; }
     if (pass.length < 8) { status('كلمة المرور 8 حروف على الأقل.', 'error'); return; }
@@ -5636,16 +5772,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
         if (!data.access_token) throw new Error('حصلت مشكلة في الدخول، جرّب تاني.');
         saveSession(data);
       }
-      lastSync = 0;
-      status('اتصلت. بجيب بياناتك…', 'ok');
-      render();
-      showView('account');
-      await syncNow({ importLegacyIfEmpty: true, reloadOnChange: true });
-      var wasGated = $('jwAcctSheet').classList.contains('gate');
-      setGate(false);
-      if (!wasGated) closeSheet();
-      // the profile flow waits for this on a new device
-      try { window.dispatchEvent(new Event('jadwaly:signed-in')); } catch (e) {}
+      await afterSignIn();
     } catch (e) {
       status(msg(e), 'error');
       if (e && e.message === 'network') offerOffline();
@@ -5660,7 +5787,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     var current = $('jwPwCurrent').value || '';
     var next = $('jwPwNext').value || '';
     var next2 = $('jwPwNext2').value || '';
-    if (!current) { status('اكتب كلمة المرور الحالية.', 'error'); return; }
+    var hadPassword = !!current;
     if (next.length < 8) { status('كلمة المرور الجديدة 8 حروف على الأقل.', 'error'); return; }
     if (next !== next2) { status('كلمتين المرور مش زي بعض.', 'error'); return; }
     pending = true;
@@ -5672,10 +5799,17 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
       // The update itself carries the current password too, so the dashboard's
       // "require current password" setting can be on without breaking this screen.
       var s = session();
-      var check = await sb('/auth/v1/token?grant_type=password', { body: { email: s.email, password: current } });
-      if (!check.access_token) throw new Error('كلمة المرور الحالية مش مظبوطة.');
-      saveSession(check);
-      await sb('/auth/v1/user', { method: 'PUT', token: check.access_token, body: { password: next, current_password: current } });
+      if (hadPassword) {
+        var check = await sb('/auth/v1/token?grant_type=password', { body: { email: s.email, password: current } });
+        if (!check.access_token) throw new Error('كلمة المرور الحالية مش مظبوطة.');
+        saveSession(check);
+        await sb('/auth/v1/user', { method: 'PUT', token: check.access_token, body: { password: next, current_password: current } });
+      } else {
+        // an account made with the email code has no password yet: the live
+        // session is proof enough to set the first one.
+        var tok = await freshToken();
+        await sb('/auth/v1/user', { method: 'PUT', token: tok, body: { password: next } });
+      }
       status('كلمة المرور اتغيرت. استخدمها في المرة الجاية.', 'ok');
       $('jwPwForm').hidden = true;
       $('jwPwToggle').setAttribute('aria-expanded', 'false');
@@ -5780,6 +5914,46 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     var form = $('jwAuthForm');
     if (form) form.addEventListener('submit', function (e) { e.preventDefault(); doAuth(); });
 
+    var sendCode = $('jwSendCode');
+    if (sendCode) sendCode.addEventListener('click', function () { doSendCode(sendCode); });
+    var emailField = $('jwAuthEmail');
+    if (emailField) emailField.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); doSendCode(sendCode); }
+    });
+    var codeBtn = $('jwCodeVerify');
+    if (codeBtn) codeBtn.addEventListener('click', doVerifyCode);
+    var codeInput = $('jwCodeInput');
+    if (codeInput) {
+      codeInput.addEventListener('input', function () {
+        var digits = (codeInput.value || '').replace(/\D/g, '').slice(0, 6);
+        if (digits !== codeInput.value) codeInput.value = digits;
+        if (digits.length === 6) doVerifyCode();
+      });
+      codeInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); doVerifyCode(); }
+      });
+    }
+    var resend = $('jwCodeResend');
+    if (resend) resend.addEventListener('click', function () {
+      if (resend.disabled) return;
+      var field = $('jwAuthEmail');
+      if (field && !field.value && otpEmail) field.value = otpEmail;
+      doSendCode(resend);
+    });
+    var codeBack = $('jwCodeBack');
+    if (codeBack) codeBack.addEventListener('click', function () { status(''); showView('auth'); });
+    var googleBtn = $('jwGoogle');
+    if (googleBtn) googleBtn.addEventListener('click', doGoogle);
+    var passOpen = $('jwPassOpen');
+    if (passOpen) passOpen.addEventListener('click', function () {
+      var e = $('jwPassEmail');
+      if (e && !e.value) e.value = ($('jwAuthEmail').value || '');
+      status('');
+      showView('pass');
+    });
+    var passBack = $('jwPassBack');
+    if (passBack) passBack.addEventListener('click', function () { status(''); showView('auth'); });
+
     var eye = $('jwAuthEye');
     if (eye) eye.addEventListener('click', function () {
       var f = $('jwAuthPass');
@@ -5792,12 +5966,12 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     var forgotOpen = $('jwForgotOpen');
     if (forgotOpen) forgotOpen.addEventListener('click', function () {
       var s = session();
-      $('jwForgotEmail').value = s ? (s.email || '') : ($('jwAuthEmail').value || '');
+      $('jwForgotEmail').value = s ? (s.email || '') : ($('jwPassEmail').value || '');
       status('');
       showView('forgot');
     });
     var forgotBack = $('jwForgotBack');
-    if (forgotBack) forgotBack.addEventListener('click', function () { showView(session() ? 'account' : 'auth'); });
+    if (forgotBack) forgotBack.addEventListener('click', function () { showView(session() ? 'account' : 'pass'); });
     var forgotSend = $('jwForgotSend');
     if (forgotSend) forgotSend.addEventListener('click', doForgot);
 
