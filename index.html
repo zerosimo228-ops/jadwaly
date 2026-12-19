@@ -5246,6 +5246,17 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     return map[code] || (payload.msg || payload.message || fallback);
   }
 
+  // A failed fetch is not the same thing as a dead connection. The browser
+  // hides why it failed, so we keep what we do know: whether the device has a
+  // connection at all, and which request failed.
+  function netError(where) {
+    var e = new Error('network');
+    e.net = true;
+    e.where = where || '';
+    e.offline = (typeof navigator !== 'undefined' && navigator.onLine === false);
+    return e;
+  }
+
   async function sb(path, opts) {
     opts = opts || {};
     var res;
@@ -5257,8 +5268,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
         cache: 'no-store'
       });
     } catch (e) {
-      var net = new Error('network');
-      throw net;
+      throw netError('auth');
     }
     var data = null;
     try { data = await res.json(); } catch (e) {}
@@ -5271,14 +5281,24 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     return data || {};
   }
 
+  var refreshNetFailed = false;
+
   async function refreshSession() {
     var s = session();
     if (!s || !s.refresh_token) return null;
     try {
       var data = await sb('/auth/v1/token?grant_type=refresh_token', { body: { refresh_token: s.refresh_token } });
+      refreshNetFailed = false;
       if (!data.access_token) { clearSession(); return null; }
       return saveSession(data);
     } catch (e) {
+      if (e.net) {
+        // keep the session: the token is probably fine, the request just did
+        // not arrive. The next sync tries again.
+        refreshNetFailed = true;
+        return null;
+      }
+      refreshNetFailed = false;
       if (e.code === 'invalid_grant' || e.status === 400 || e.status === 401) clearSession();
       return null;
     }
@@ -5299,7 +5319,12 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     opts = opts || {};
     if (!READY) throw new Error('unconfigured');
     var token = await freshToken();
-    if (!token) { var e401 = new Error('unauthorized'); e401.status = 401; throw e401; }
+    if (!token) {
+      // The session could not be refreshed because the refresh request never
+      // got through: that is a network problem, not a signed-out student.
+      if (refreshNetFailed) throw netError('refresh');
+      var e401 = new Error('unauthorized'); e401.status = 401; throw e401;
+    }
     var res;
     try {
       res = await fetch(API + path, {
@@ -5309,8 +5334,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
         cache: 'no-store'
       });
     } catch (e) {
-      var net = new Error('network');
-      throw net;
+      throw netError('auth');
     }
     var data = null;
     try { data = await res.json(); } catch (e) {}
@@ -5324,9 +5348,17 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
 
   function msg(e) {
     if (!e) return 'حصلت مشكلة، جرّب تاني.';
-    if (e.message === 'network') return 'مفيش اتصال بالنت دلوقتي. جرّب تاني لما النت يرجع.';
+    if (e.net || e.message === 'network') {
+      if (e.offline || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+        return 'مفيش نت على الجهاز دلوقتي. بياناتك بتتحفظ هنا، وأول ما النت يرجع هتتزامن لوحدها.';
+      }
+      return 'مش قادر أوصل للسيرفر. النت شغال بس الطلب ما وصلش. جرّب تحديث الصفحة، ولو كرر معاك قول لنا.';
+    }
     if (e.message === 'unconfigured') return 'خدمة المزامنة لسه مش متظبطة على السيرفر.';
     if (e.status === 401) return 'الجلسة انتهت. سجّل دخولك تاني.';
+    if (e.status === 429) return 'محاولات كتير في وقت قصير. استنى دقيقة وجرّب.';
+    if (e.status === 403) return 'السيرفر رفض الطلب. جرّب تحديث الصفحة، ولو كرر معاك قول لنا.';
+    if (e.status >= 500) return 'السيرفر فيه مشكلة دلوقتي. جرّب تاني بعد شوية.';
     return e.message || 'حصلت مشكلة، جرّب تاني.';
   }
 
@@ -5590,7 +5622,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
       render();
       if (hadEmptyServer || changed) maybeReload(opts.reloadOnChange !== false);
     } catch (e) {
-      if (e.status === 401) { clearSession(); render(); openSheet('auth'); }
+      if (e.status === 401 && !e.net) { clearSession(); render(); openSheet('auth'); }
       status(msg(e), 'error');
     }
   }
@@ -5885,9 +5917,15 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     // Last chance to get anything unsaved into the account: the device copy is
     // about to be removed, so never wipe while the cloud copy could be behind.
     var unsynced = false;
-    try { await push(false); } catch (e) { unsynced = true; }
+    var lastErr = null;
+    try { await push(false); } catch (e) { unsynced = true; lastErr = e; }
     if (unsynced) {
-      status('مفيش اتصال بالنت، وبياناتك لسه ماوصلتش لحسابك. استنى النت يرجع واعمل مزامنة، وبعدها اخرج.', 'error');
+      // say what actually failed: a dead connection and a rejected request are
+      // different problems with different next steps.
+      var why = (lastErr && (lastErr.net || lastErr.message === 'network'))
+        ? (navigator.onLine === false ? 'مفيش نت على الجهاز دلوقتي.' : 'مش قادر أوصل للسيرفر.')
+        : 'السيرفر مش راضي يحفظ دلوقتي.';
+      status(why + ' بياناتك لسه ماوصلتش لحسابك، والنسخة اللي على الجهاز هتتمسح لو خرجت. استنى شوية، دوس «مزامنة الآن»، وبعدها اخرج.', 'error');
       return;
     }
     if (s && s.access_token) {
