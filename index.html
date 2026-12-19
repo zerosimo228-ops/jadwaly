@@ -5719,7 +5719,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     try {
       await sb('/auth/v1/otp', { body: { email: email, create_user: true } });
       showCodeView(email);
-      status('بعتنا الكود على إيميلك. لو مش لاقيه بص في «السبام».', 'ok');
+      status('');
     } catch (e) {
       status(msg(e), 'error');
       if (e && e.message === 'network') offerOffline();
