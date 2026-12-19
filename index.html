@@ -10121,7 +10121,19 @@ body.dark .jw-more-link{color:#c9bfff}
     panel.hidden = true;
   }
 
+  // the tasks screen opened on the focus timer; the reason a student opens it
+  // is to write down what they have to do, so the task panel comes first.
+  function tasksFirst() {
+    var tab = doc.getElementById('study');
+    if (!tab || tab.getAttribute('data-jw-order') === '1') return;
+    var panels = tab.querySelectorAll('.panel');
+    if (panels.length < 2) return;
+    tab.setAttribute('data-jw-order', '1');
+    tab.insertBefore(panels[1], panels[0]);
+  }
+
   function run() {
+    tasksFirst();
     compactTaskForm();
     tidyLists();
     tidyFilters();
