@@ -10151,6 +10151,9 @@ body.dark .jw-more-link{color:#c9bfff}
     });
     var mid = doc.querySelector('.jw-mid');
     if (mid) mid.hidden = !lessons;
+    // the hero button opens today's lessons; with no lessons it leads nowhere
+    var heroCta = doc.querySelector('.jw-hero-cta');
+    if (heroCta) heroCta.hidden = !lessons;
   }
 
   // the subject form asked six questions at once; three of them can wait
