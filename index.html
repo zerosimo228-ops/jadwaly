@@ -5839,7 +5839,15 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     }
   }
 
+  // جوجل لسه مش متفعّل على المشروع. الزرار بيفضل ظاهر، بس يقول الحقيقة
+  // بدل ما يودّي الطالب لصفحة خطأ بالإنجليزي.
+  var GOOGLE_READY = false;
+
   function doGoogle() {
+    if (!GOOGLE_READY) {
+      status('الدخول بجوجل لسه مش متفعّل. ادخل بالإيميل دلوقتي، وهو هيشتغل قريب.', 'error');
+      return;
+    }
     status('بنجهز الدخول بجوجل…', 'ok');
     var redirect = window.location.origin + window.location.pathname;
     window.location.href = SB + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirect);
