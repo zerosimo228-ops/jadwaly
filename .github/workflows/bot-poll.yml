@@ -1,0 +1,33 @@
+name: بوت جدولي (تيليجرام) — polling
+
+# بديل مجاني بالكامل من غير أي حساب جديد: البوت بيشتغل من GitHub Actions
+# ويسحب الرسائل كل 5 دقايق. الرد ممكن يتأخر لحد 5-10 دقايق.
+# لو عايز رد فوري: استخدم Cloudflare Worker (شوف bot/README.md).
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jadwaly-bot-poll
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    if: github.repository == 'zerosimo228-ops/jadwaly'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: تشغيل البوت لمدة 4:40
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          POLL_SECONDS: '280'
+        run: node bot/poll.mjs
