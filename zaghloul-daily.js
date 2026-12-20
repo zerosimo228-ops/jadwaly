@@ -20,7 +20,7 @@
 
   var LIB = [{"id":"lt1","cat":"lessons_today","ar":"عندك دروس النهارده، خلّينا نخلّص أول واحدة ونبني على كده.","en":"You have lessons today. Let's finish the first one and build on that.","s":0,"d":4032},{"id":"lt2","cat":"lessons_today","ar":"دروس النهارده مستنياك، ابدأ بدري وهتلاقي اليوم سهل.","en":"Today's lessons are waiting. Start early and the day gets easier.","s":4032,"d":3840},{"id":"lt3","cat":"lessons_today","ar":"يوم فيه دروس معناه يوم فيه إنجاز، خد كتابك وابدأ.","en":"A day with lessons is a day of progress. Grab your book and start.","s":7872,"d":4920},{"id":"lt4","cat":"lessons_today","ar":"قبل ما تخرج، بصّ على مواعيد النهارده وخد معاك اللي محتاجه.","en":"Before you head out, check today's times and take what you need.","s":12792,"d":3480},{"id":"nl1","cat":"no_lessons","ar":"النهارده فاضي من الدروس، فرصة تراجع حاجة صغيرة.","en":"No lessons today. A good chance to revise something small.","s":16272,"d":3360},{"id":"nl2","cat":"no_lessons","ar":"مفيش دروس النهارده، خد نص ساعة مراجعة وبعدها ارتاح.","en":"No lessons today. Take half an hour to revise, then rest.","s":19632,"d":3960},{"id":"nl3","cat":"no_lessons","ar":"يوم فاضي؟ خلّيه يوم مراجعة خفيفة بدل ما يعدي كده.","en":"An empty day? Make it a light revision day instead of letting it pass.","s":23592,"d":3864},{"id":"nl4","cat":"no_lessons","ar":"مفيش حصص النهارده، جرّب تحل أسئلة في أضعف مادة عندك.","en":"No classes today. Try some questions in your weakest subject.","s":27456,"d":4152},{"id":"ev1","cat":"exam_very_soon","ar":"الامتحان على الأبواب، ركز في المراجعة وبلاش حاجات جديدة.","en":"The exam is very close. Focus on revision, skip new material.","s":31608,"d":4152},{"id":"ev2","cat":"exam_very_soon","ar":"فاضل كام يوم على الامتحان، نام كويس وراجع الأساسيات.","en":"A few days left before the exam. Sleep well and revise the basics.","s":35760,"d":3984},{"id":"es1","cat":"exam_soon","ar":"فاضل أيام على الامتحان، راجع حاجة صغيرة كل يوم.","en":"A few days until the exam. Revise something small every day.","s":39744,"d":3816},{"id":"es2","cat":"exam_soon","ar":"الامتحان قرّب، خلي مراجعتك على الأسئلة مش على القراءة بس.","en":"The exam is near. Revise through questions, not just reading.","s":43560,"d":4152},{"id":"es3","cat":"exam_soon","ar":"الوقت اللي فاضل قبل الامتحان يكفي، بس محتاج تبدأ النهارده.","en":"There is enough time before the exam, but you need to start today.","s":47712,"d":3744},{"id":"td1","cat":"tasks_due","ar":"عندك مهام مستنياك النهارده، خلّص واحدة منهم دلوقتي.","en":"You have tasks waiting today. Finish one right now.","s":51456,"d":3792},{"id":"td2","cat":"tasks_due","ar":"مهامك مش هتخلص لوحدها، ابدأ بأصغر واحدة.","en":"Your tasks won't finish themselves. Start with the smallest one.","s":55248,"d":3384},{"id":"td3","cat":"tasks_due","ar":"عندك حاجات ناقصة النهارده، اقفل واحدة وارتاح بعدها.","en":"You have unfinished things today. Close one, then rest.","s":58632,"d":3696},{"id":"ad1","cat":"all_done","ar":"خلّصت مهامك النهارده، برافو عليك، خد راحة تستاهلها.","en":"You finished today's tasks. Well done, take a well-earned rest.","s":62328,"d":4032},{"id":"ad2","cat":"all_done","ar":"كل حاجة خلصت النهارده، فخور بيك، بكرة نبدأ غير.","en":"Everything is done today. Proud of you. Tomorrow we start fresh.","s":66360,"d":4056},{"id":"ad3","cat":"all_done","ar":"إنجاز النهارده كامل، حافظ على الحماس ده.","en":"Today's work is complete. Keep that momentum.","s":70416,"d":2832},{"id":"em1","cat":"empty","ar":"لسه مفيش دروس ولا مهام، ضيف أول درس وهنظّم معاك.","en":"No lessons or tasks yet. Add your first lesson and we'll organize it together.","s":73248,"d":4200},{"id":"em2","cat":"empty","ar":"ابدأ بحاجة صغيرة: ضيف مواعيدك وأنا هفكرك.","en":"Start small: add your schedule and I'll remind you.","s":77448,"d":3720},{"id":"em3","cat":"empty","ar":"جدولك فاضي، خلّينا نملا بأول خطوة بسيطة.","en":"Your schedule is empty. Let's fill it with one simple step.","s":81168,"d":3624},{"id":"g1","cat":"generic","ar":"نص ساعة بتركيز أحسن من ساعتين وانت مش مركز.","en":"Half an hour focused beats two hours distracted.","s":84792,"d":3408},{"id":"g2","cat":"generic","ar":"ذاكر وبعدين اختبر نفسك، الاختبار بيثبت المعلومة.","en":"Study, then test yourself. Testing makes it stick.","s":88200,"d":4224},{"id":"g3","cat":"generic","ar":"خد راحة خمس دقايق كل ساعة، دماغك هتشتغل أحسن.","en":"Take a five-minute break every hour. Your brain works better.","s":92424,"d":3456},{"id":"g4","cat":"generic","ar":"اشرب مياه، وابعد عن الموبايل وانت بتذاكر.","en":"Drink water and keep the phone away while you study.","s":95880,"d":2880},{"id":"g5","cat":"generic","ar":"لو حاسس إنك مش قادر تبدأ، ابدأ بخمس دقايق بس.","en":"If starting feels hard, start with just five minutes.","s":98760,"d":3840},{"id":"g6","cat":"generic","ar":"راجع اللي ذاكرته امبارح قبل ما تبدأ الجديد.","en":"Review yesterday's work before starting something new.","s":102600,"d":2784}];
 
-    var CSS = ".zg-daily{position:relative;display:flex;gap:14px;align-items:flex-start;background:linear-gradient(135deg,#f4f1ff,#ffffff);border:1px solid #e2dcfb;border-radius:20px;padding:14px 16px;margin:14px 0 4px;box-shadow:0 6px 18px #241a4a0f;overflow:visible}\n.zg-daily *{box-sizing:border-box}\n.zg-daily-bear{flex:0 0 auto;width:64px;height:64px;border-radius:16px;background:#fff;border:1px solid #e6e1fb;display:grid;place-items:center;overflow:hidden}\n.zg-daily-bear img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:50% 85%}\n.zg-daily.is-speaking .zg-daily-bear img{animation:zgTalk .55s ease-in-out infinite}\n@keyframes zgTalk{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-2deg)}75%{transform:translateY(-2px) rotate(2deg)}}\n.zg-daily-body{flex:1 1 auto;min-width:0}\n.zg-daily-kicker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.2px;color:#6a53e8;background:#ece8ff;border-radius:999px;padding:2px 9px;margin-bottom:6px}\n.zg-daily-line{margin:0 0 8px;font-size:15px;line-height:1.85;font-weight:700;color:#1f2340;overflow-wrap:anywhere}\n.zg-daily-facts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}\n.zg-fact{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;line-height:1.6;color:#4b5170;background:#fff;border:1px solid #e7e4f7;border-radius:999px;padding:3px 9px;max-width:100%;overflow-wrap:anywhere}\n.zg-fact b{font-weight:400}\n.zg-daily-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}\n.zg-daily-hint{display:inline-block;font-size:11px;color:#8a7f5a;background:#fff8e6;border:1px solid #f0e2bd;border-radius:999px;padding:2px 9px;margin-top:2px}\nbody.dark .zg-daily-hint{background:#2a2415;border-color:#4a3f22;color:#d9c98f}\n.zg-daily .zg-play{font:inherit;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(135deg,#8a76ff,#5b47c8);border:0;border-radius:12px;padding:9px 15px;cursor:pointer;box-shadow:0 4px 12px #5b47c833}\n.zg-daily .zg-play:active{transform:translateY(1px)}\n.zg-daily .zg-mute{font:inherit;font-size:11.5px;color:#5a5f7d;background:#fff;border:1px solid #e3e0f3;border-radius:999px;padding:6px 11px;cursor:pointer}\n.zg-daily .zg-mute[aria-pressed=\"false\"]{color:#8a5b00;background:#fff6e2;border-color:#f2dfb2}\nbody.dark .zg-daily{background:linear-gradient(135deg,#1d2340,#171b33);border-color:#2c3260;box-shadow:none}\nbody.dark .zg-daily-bear{background:#12162c;border-color:#2c3260}\nbody.dark .zg-daily-kicker{background:#2a2a5c;color:#b9b0ff}\nbody.dark .zg-daily-line{color:#eef0ff}\nbody.dark .zg-fact{background:#151a33;border-color:#2b3059;color:#b9bedd}\nbody.dark .zg-daily .zg-mute{background:#1b2140;border-color:#333a63;color:#c3c8e6}\n@media(max-width:650px){.zg-daily{gap:10px;padding:12px;border-radius:16px}.zg-daily-bear{width:48px;height:48px;border-radius:13px}.zg-daily-line{font-size:13.5px;line-height:1.8}.zg-daily .zg-play{font-size:12.5px;padding:8px 13px}}\n@media(prefers-reduced-motion:reduce){.zg-daily.is-speaking .zg-daily-bear img{animation:none}}";
+    var CSS = ".zg-daily{position:relative;display:flex;gap:14px;align-items:flex-start;background:linear-gradient(135deg,#f4f1ff,#ffffff);border:1px solid #e2dcfb;border-radius:20px;padding:14px 16px;margin:14px 0 4px;box-shadow:0 6px 18px #241a4a0f;overflow:visible}\n.zg-daily *{box-sizing:border-box}\n.zg-daily-bear{flex:0 0 auto;width:64px;height:64px;border-radius:16px;background:#fff;border:1px solid #e6e1fb;display:grid;place-items:center;overflow:hidden}\n.zg-daily-bear img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:50% 85%}\n.zg-daily.is-speaking .zg-daily-bear img{animation:zgTalk .55s ease-in-out infinite}\n@keyframes zgTalk{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-2deg)}75%{transform:translateY(-2px) rotate(2deg)}}\n.zg-daily-body{flex:1 1 auto;min-width:0}\n.zg-daily-kicker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.2px;color:#6a53e8;background:#ece8ff;border-radius:999px;padding:2px 9px;margin-bottom:6px}\n.zg-daily-line{margin:0 0 8px;font-size:15px;line-height:1.85;font-weight:700;color:#1f2340;overflow-wrap:anywhere}\n.zg-daily-facts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}\n.zg-fact{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;line-height:1.6;color:#4b5170;background:#fff;border:1px solid #e7e4f7;border-radius:999px;padding:3px 9px;max-width:100%;overflow-wrap:anywhere}\n.zg-fact b{font-weight:400}\n.zg-daily-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}\n.zg-daily-hint{display:inline-block;font-size:11px;color:#8a7f5a;background:#fff8e6;border:1px solid #f0e2bd;border-radius:999px;padding:2px 9px;margin-top:2px}\nbody.dark .zg-daily-hint{background:#2a2415;border-color:#4a3f22;color:#d9c98f}\n.zg-daily .zg-play{font:inherit;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(135deg,#8a76ff,#5b47c8);border:0;border-radius:12px;padding:9px 15px;cursor:pointer;box-shadow:0 4px 12px #5b47c833}\n.zg-daily .zg-play:active{transform:translateY(1px)}\n.zg-daily .zg-mute{font:inherit;font-size:11.5px;color:#5a5f7d;background:#fff;border:1px solid #e3e0f3;border-radius:999px;padding:6px 11px;cursor:pointer}\n.zg-daily .zg-mute[aria-pressed=\"false\"]{color:#8a5b00;background:#fff6e2;border-color:#f2dfb2}\nbody.dark .zg-daily{background:linear-gradient(135deg,#1d2340,#171b33);border-color:#2c3260;box-shadow:none}\nbody.dark .zg-daily-bear{background:#12162c;border-color:#2c3260}\nbody.dark .zg-daily-kicker{background:#2a2a5c;color:#b9b0ff}\nbody.dark .zg-daily-line{color:#eef0ff}\nbody.dark .zg-fact{background:#151a33;border-color:#2b3059;color:#b9bedd}\nbody.dark .zg-daily .zg-mute{background:#1b2140;border-color:#333a63;color:#c3c8e6}\n@media(max-width:650px){.zg-daily{gap:10px;padding:12px;border-radius:16px}.zg-daily-bear{width:48px;height:48px;border-radius:13px}.zg-daily-line{font-size:13.5px;line-height:1.8}.zg-daily .zg-play{font-size:12.5px;padding:8px 13px}}\n@media(prefers-reduced-motion:reduce){.zg-daily.is-speaking .zg-daily-bear img{animation:none}}\n/* Islam: Zaghloul never disappears. Keep him visible on every page and size,\n   even when the layout has no empty spot (he can be dragged away). */\nhtml body #zaghloolFloat.jw-mascot-no-space{opacity:1!important;visibility:visible!important;pointer-events:auto!important}\nhtml body.auth-open #zaghloolFloat{opacity:1!important;pointer-events:auto!important;visibility:visible!important}\nhtml.jw-welcome body #zaghloolFloat{visibility:visible!important;pointer-events:auto!important}\n/* talking: a small bounce so it is obvious the voice comes from him */\n#zaghloolFloat.zg-talking{animation:zgTalkBounce .38s ease-in-out infinite}\n#zaghloolFloat.zg-talking img,#zaghloolFloat.zg-talking canvas{animation:zgTalkMouth .38s ease-in-out infinite!important}\n@keyframes zgTalkBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}\n@keyframes zgTalkMouth{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.04,.97) rotate(-1.2deg)}70%{transform:scale(.98,1.03) rotate(1deg)}}\n@media(prefers-reduced-motion:reduce){#zaghloolFloat.zg-talking{animation:none!important}#zaghloolFloat.zg-talking img,#zaghloolFloat.zg-talking canvas{animation:none!important}}";
 
 /* ---------------------------------------------------------------- helpers */
   function arr(k) { try { var v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
@@ -279,6 +279,83 @@
     }).then(function (ok) { paintSpeaking(false); return ok; });
   }
 
+  /* ------------------------------------------------------- the floating mascot */
+  /* Islam: the floating Zaghloul is the one that talks, and he must never hide. */
+  function mascotEl() { return document.getElementById('zaghloolFloat'); }
+
+  function mascotTalk(on, text) {
+    var b = mascotEl();
+    if (!b) return;
+    b.classList.toggle('zg-talking', !!on);
+    var sp = document.getElementById('jwZagSpeech');
+    if (!sp) return;
+    if (on && text) {
+      sp.textContent = text;
+      sp.hidden = false;
+      sp.setAttribute('data-zg-talking', '1');
+    } else if (sp.getAttribute('data-zg-talking') === '1') {
+      sp.hidden = true;
+      sp.removeAttribute('data-zg-talking');
+    }
+  }
+
+  /* Phrases for the extra moments. Clips are added to the same sprite; until a
+     clip exists the moment stays silent instead of playing the wrong words. */
+  var EVENTS = {
+    right: { ar: 'برافو! إجابة صح، كمّل كده.', en: 'Nice! Correct answer, keep going.' },
+    wrong: { ar: 'مش مشكلة، غلطة وبتتعلم منها. جرّب تاني.', en: 'No problem. Mistakes teach you. Try again.' },
+    celebrate: { ar: 'إنجاز جديد! برافو عليك.', en: 'New achievement! Well done.' },
+    level: { ar: 'مستوى جديد! كمّل بنفس الحماس.', en: 'New level! Keep that energy.' },
+    task_done: { ar: 'مهمة خلصت، خطوة أحسن.', en: 'Task done. One step further.' },
+    streak: { ar: 'يوم ورا يوم وانت ماشي صح.', en: 'Day after day, you are on track.' },
+    welcome: { ar: 'أهلًا بيك! يلا نبدأ.', en: 'Welcome back! Let us start.' }
+  };
+
+  function playEvent(id) {
+    var item = LIB.filter(function (s) { return s.id === id; })[0];
+    if (!item) return Promise.resolve(false);
+    if (!soundOn()) return Promise.resolve(false);
+    return playClip(item, false);
+  }
+
+  /* Hook the app's own mascot reactions so the same moments also speak. */
+  function hookMascot() {
+    var api = window.jadwalyMascot;
+    if (!api || api.__zgHooked) return;
+    api.__zgHooked = true;
+    var original = api.react;
+    api.react = function (kind) {
+      var r = original && original.apply(this, arguments);
+      if (kind === 'right') playEvent('right');
+      else if (kind === 'wrong') playEvent('wrong');
+      else if (kind === 'celebrate') playEvent('celebrate');
+      else if (kind === 'streak') playEvent('streak');
+      return r;
+    };
+    var origCelebrate = api.celebrate;
+    api.celebrate = function () {
+      playEvent('celebrate');
+      return origCelebrate && origCelebrate.apply(this, arguments);
+    };
+  }
+
+  function hookTasks() {
+    var toggle = window.toggleTask;
+    if (!toggle || toggle.__zgHooked) return;
+    var wrapped = function (id) {
+      var before = {};
+      try { arr('jadwaly_tasks').forEach(function (t) { before[t.id] = !!t.done; }); } catch (e) { }
+      var r = toggle.apply(this, arguments);
+      try {
+        var after = arr('jadwaly_tasks').filter(function (t) { return t.id === id; })[0];
+        if (after && after.done && !before[id]) playEvent('task_done');
+      } catch (e) { }
+      return r;
+    };
+    wrapped.__zgHooked = true;
+    window.toggleTask = wrapped;
+  }
+
   /* --------------------------------------------------------------- the card */
   var card = null, lineEl = null, factsEl = null, hintEl = null;
 
@@ -325,9 +402,10 @@
     return out.slice(0, 3);
   }
 
+  var currentLine = '';
   function paintSpeaking(on) {
-    if (!card) return;
-    card.classList.toggle('is-speaking', !!on);
+    if (card) card.classList.toggle('is-speaking', !!on);
+    mascotTalk(on, currentLine);
   }
 
   function paintMute() {
@@ -342,7 +420,8 @@
     var st = loadDay();
     var item = LIB.filter(function (s) { return s.id === st.id; })[0] || LIB[0];
     var data = readState();
-    if (lineEl) lineEl.textContent = lang() === 'en' ? item.en : item.ar;
+    currentLine = lang() === 'en' ? item.en : item.ar;
+    if (lineEl) lineEl.textContent = currentLine;
     if (factsEl) {
       factsEl.innerHTML = facts(data).map(function (f) {
         return '<span class="zg-fact"><b aria-hidden="true">' + f.icon + '</b>' + f.text + '</span>';
@@ -487,6 +566,9 @@
     if (!buildCard()) { setTimeout(boot, 600); return; }
     renderCard();
     settingsRow();
+    hookMascot(); hookTasks();
+    setTimeout(function () { hookMascot(); hookTasks(); }, 1500);
+    setTimeout(function () { hookMascot(); hookTasks(); }, 4000);
     setTimeout(settingsRow, 1200);
     setTimeout(settingsRow, 3000);
     tryAutoplay();
@@ -511,6 +593,7 @@
     state: function () { return { day: loadDay(), data: readState(), sound: soundOn(), playing: playing, spriteLoaded: !!buf, path: lastPath, ctxState: AC ? AC.state : null }; },
     lib: LIB,
     stop: stopVoice,
+    playEvent: playEvent,
     _choose: choose,
     _readState: readState,
     _chain: categoryChain,
