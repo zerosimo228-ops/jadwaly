@@ -423,7 +423,7 @@ export function createBot(kb, options = {}) {
     return notFound(index, { ...ctx, suggestions });
   }
 
-  return { answer, replyById, index, ai, threshold };
+  return { answer, replyById, index, ai, threshold, aiMinScore: options.aiMinScore || 2.6 };
 }
 
 /* ============= 7. مساعد اختياري بنموذج مجاني (اختياري تمامًا) ============= */
@@ -431,8 +431,11 @@ export function createBot(kb, options = {}) {
    تكون واطية. بياخد أفضل ٥ إدخالات من القاعدة كمرجع، وممنوع يخترع. */
 export async function answerWithAI(bot, aiCall, query, ctx = {}) {
   const base = bot.answer(query, ctx);
-  if (base.confident) return base;
   if (!aiCall) return base;
+  // النموذج بيتنادى في الحالتين: لما المحرّك مش واثق، أو لما الثقة في النص الأوسط
+  // (مطابقة ممكن تكون غلط) — وده اللي بيقلل الإجابات الغلط.
+  const gray = !base.confident || (base.score || 0) < (bot.aiMinScore || 2.6);
+  if (!gray) return base;
   const ranked = rank(bot.index, query).slice(0, 5);
   const context = ranked.map(r => `• ${r.entry.t}: ${r.entry.a}`).join('\n');
   try {
