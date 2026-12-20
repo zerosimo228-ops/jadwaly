@@ -199,13 +199,14 @@
     return new Promise(function (res) {
       var a = new Audio(SPRITE + '#t=' + (item.s / 1000).toFixed(2) + ',' + ((item.s + item.d) / 1000).toFixed(2));
       a.volume = 1;
-      var done = false;
-      function finish() { if (done) return; done = true; res(true); }
-      a.onended = finish;
-      a.onerror = function () { finish(); };
-      setTimeout(finish, item.d + 900);
+      var started = false, done = false;
+      function finish(ok) { if (done) return; done = true; res(ok); }
+      a.addEventListener('playing', function () { started = true; });
+      a.onended = function () { finish(started); };
+      a.onerror = function () { finish(started); };
+      setTimeout(function () { finish(started); }, item.d + 900);
       var p = a.play();
-      if (p && p.catch) p.catch(function () { finish(); });
+      if (p && p.catch) p.catch(function () { finish(false); });
     });
   }
 
@@ -216,15 +217,24 @@
         var u = new SpeechSynthesisUtterance(lang() === 'en' ? item.en : item.ar);
         u.lang = lang() === 'en' ? 'en-US' : 'ar-EG';
         u.rate = 0.95;
-        u.onend = function () { res(true); };
+        var started = false;
+        u.onstart = function () { started = true; };
+        u.onend = function () { res(started); };
         u.onerror = function () { res(false); };
-        setTimeout(function () { res(true); }, item.d + 2500);
+        setTimeout(function () { res(started); }, item.d + 2500);
         window.speechSynthesis.speak(u);
       } catch (e) { res(false); }
     });
   }
 
-  function playClip(item) {
+  function markSpoken() {
+    try {
+      var st = loadDay();
+      if (!st.spoke) { st.spoke = true; saveDay(st); }
+    } catch (e) { }
+  }
+
+  function playClip(item, auto) {
     if (!item) return Promise.resolve(false);
     stopVoice();
     paintSpeaking(true);
@@ -250,6 +260,7 @@
         g.gain.linearRampToValueAtTime(0.0001, t0 + dur);
         node = src;
         lastPath = 'webaudio';
+        if (auto) markSpoken();
         src.start(t0, start, dur);
         return new Promise(function (res) {
           var mine = ++gen;
@@ -370,12 +381,17 @@
   /* Once-a-day automatic line. Browsers block sound until the first interaction,
      so when the context is still suspended we wait for that first tap/click/key
      and speak once, then never again that day. */
+  var starting = false;
   function playOnce(item) {
     var st = loadDay();
-    if (st.spoke) return;
-    st.spoke = true;
-    saveDay(st);
-    playClip(item);
+    if (st.spoke || starting) return;
+    starting = true;
+    playClip(item, true).then(function (ok) {
+      starting = false;
+      if (!ok) return;                       /* nothing actually played: stay unspoken so the next gesture retries */
+      var now = loadDay();
+      if (now.day === st.day) { now.spoke = true; saveDay(now); }
+    });
   }
 
   var autoplayArmed = false;
@@ -391,12 +407,22 @@
     if (autoplayArmed) return;
     autoplayArmed = true;
     var once = function () {
+      var st2 = loadDay();
+      if (st2.spoke) { disarm(); return; }
+      playClip(item, true).then(function (ok) {
+        if (ok) {
+          var now = loadDay();
+          if (now.day === st2.day) { now.spoke = true; saveDay(now); }
+          disarm();
+        }
+      });
+    };
+    var disarm = function () {
       document.removeEventListener('pointerdown', once, true);
       document.removeEventListener('keydown', once, true);
       document.removeEventListener('touchstart', once, true);
       document.removeEventListener('wheel', once, true);
       document.removeEventListener('scroll', once, true);
-      playOnce(item);
     };
     document.addEventListener('pointerdown', once, true);
     document.addEventListener('keydown', once, true);
@@ -507,7 +533,7 @@
 
   window.jwZaghloulDaily = {
     refresh: renderCard,
-    play: function () { var st = loadDay(); var it = LIB.filter(function (s) { return s.id === st.id; })[0]; return playClip(it); },
+    play: function () { var st = loadDay(); var it = LIB.filter(function (s) { return s.id === st.id; })[0]; return playClip(it, true); },
     state: function () { return { day: loadDay(), data: readState(), sound: soundOn(), playing: playing, spriteLoaded: !!buf, path: lastPath, ctxState: AC ? AC.state : null }; },
     lib: LIB,
     stop: stopVoice,
