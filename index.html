@@ -5406,7 +5406,24 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     if (e.status === 429) return 'محاولات كتير في وقت قصير. استنى دقيقة وجرّب.';
     if (e.status === 403) return 'السيرفر رفض الطلب. جرّب تحديث الصفحة، ولو كرر معاك قول لنا.';
     if (e.status >= 500) return 'السيرفر فيه مشكلة دلوقتي. جرّب تاني بعد شوية.';
-    return e.message || 'حصلت مشكلة، جرّب تاني.';
+    return authArabic(e.message) || 'حصلت مشكلة، جرّب تاني.';
+  }
+
+  // رسائل سوبابيز بتيجي إنجليزي. الطالب مش لازم يشوفها كده.
+  function authArabic(raw) {
+    var t = String(raw || '');
+    var low = t.toLowerCase();
+    if (!t) return '';
+    if (low.indexOf('is invalid') >= 0 || low.indexOf('invalid email') >= 0 || low.indexOf('invalid format') >= 0) return 'الإيميل ده مش مظبوط. راجع الكتابة وجرّب تاني.';
+    if (low.indexOf('user not found') >= 0) return 'الإيميل ده مش مسجّل عندنا. اعمله حساب جديد من نفس الشاشة.';
+    if (low.indexOf('already registered') >= 0 || low.indexOf('already exists') >= 0) return 'الإيميل ده عليه حساب بالفعل. سجّل دخولك بيه.';
+    if (low.indexOf('rate limit') >= 0 || low.indexOf('too many') >= 0) return 'بعتنالك رسائل كتير في وقت قصير. استنى دقيقة وجرّب تاني.';
+    if (low.indexOf('expired') >= 0) return 'الكود خلص وقته. اطلب واحد جديد.';
+    if (low.indexOf('invalid token') >= 0 || low.indexOf('token has expired') >= 0 || low.indexOf('otp') >= 0) return 'الكود مش صح. راجع الأرقام وجرّب تاني.';
+    if (low.indexOf('signups not allowed') >= 0 || low.indexOf('signup is disabled') >= 0) return 'التسجيل مقفول دلوقتي. جرّب بعد شوية.';
+    if (low.indexOf('password') >= 0) return 'كلمة المرور مش صح. جرّب تاني أو ادخل بالإيميل.';
+    if (/^[\x00-\x7F]+$/.test(t)) return 'حصلت مشكلة، جرّب تاني.';
+    return t;
   }
 
   /* ------------------------------------------------------------------ ui --- */
