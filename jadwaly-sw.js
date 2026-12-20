@@ -1,16 +1,20 @@
-const CACHE_NAME = 'jadwaly-plus-1.3.4';
+const CACHE_NAME = 'jadwaly-plus-1.3.5';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  // بيانات بنك الأسئلة وأسئلة اليوم: من غيرها التطبيق بيفتح بس البنك فاضي
+  './data/bank.json',
+  './data/dayq.b64.txt'
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(APP_SHELL);
+    // addAll بيرفض الكل لو ملف واحد فشل: بنضيفهم واحد واحد
+    await Promise.all(APP_SHELL.map(u => cache.add(u).catch(() => {})));
     await self.skipWaiting();
   })());
 });
