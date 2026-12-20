@@ -517,7 +517,9 @@ code{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;
   var SCAN_BRANCH = 'feat/library-update';
   var SCAN_URLS = [
     'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/' + SCAN_BRANCH + '/data/library-candidates.json',
-    'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/main/data/library-candidates.json'
+    'https://cdn.jsdelivr.net/gh/zerosimo228-ops/jadwaly@' + SCAN_BRANCH + '/data/library-candidates.json',
+    'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/main/data/library-candidates.json',
+    'https://cdn.jsdelivr.net/gh/zerosimo228-ops/jadwaly@main/data/library-candidates.json'
   ];
   var IGN_KEY = 'jw_lib_scan_ignored';
   var KIND_AR = {book:'كتاب', assessment:'تقييم', guide:'نموذج استرشادي', exam:'امتحان سنة سابقة', summary:'ملخص'};
