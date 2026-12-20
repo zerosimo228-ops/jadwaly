@@ -142,6 +142,25 @@ function makeAICall(env) {
   return null;
 }
 
+/* ---------------------------- ربط الـwebhook تلقائيًا ---------------------------- */
+/* أول ما حد يفتح رابط الـworker، بنسجّل نفسنا عند تيليجرام.
+   كده إسلام مش محتاج يفتح أي رابط setWebhook بمفتاحه. */
+let registered = false;
+async function ensureWebhook(env, origin) {
+  if (registered || !env.TELEGRAM_BOT_TOKEN || env.AUTO_WEBHOOK === 'off') return;
+  registered = true;
+  try {
+    const base = (env.SELF_URL || origin || '').replace(/\/+$/, '');
+    if (!/^https:\/\//.test(base)) return;
+    await tg(env.TELEGRAM_BOT_TOKEN, 'setWebhook', {
+      url: base + '/',
+      allowed_updates: ['message', 'callback_query'],
+      drop_pending_updates: false,
+      ...(env.TELEGRAM_WEBHOOK_SECRET ? { secret_token: env.TELEGRAM_WEBHOOK_SECRET } : {}),
+    });
+  } catch (e) { /* لو فشل، البوت بيفضل شغال والربط يتعمل يدوي */ }
+}
+
 /* ---------------------------- المُعالج ---------------------------- */
 
 export async function handleUpdate(update, env) {
@@ -242,10 +261,28 @@ export async function handleUpdate(update, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (request.method === 'GET' && (url.pathname === '/' || url.pathname === '/health')) {
-      return new Response(JSON.stringify({ ok: true, bot: 'jadwaly-support', entries: KB.length }), {
-        headers: { 'content-type': 'application/json; charset=utf-8' },
-      });
+    if (request.method === 'GET') {
+      await ensureWebhook(env, url.origin);
+      const ok = Boolean(env.TELEGRAM_BOT_TOKEN);
+      if (url.pathname === '/health') {
+        return new Response(JSON.stringify({ ok, bot: 'jadwaly-support', entries: KB.length, webhook: ok ? 'registered' : 'missing token' }), {
+          headers: { 'content-type': 'application/json; charset=utf-8' },
+        });
+      }
+      const html = `<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مساعد جدولي بلس</title>
+<body style="font-family:Tahoma,Arial;background:#0e1124;color:#eef0ff;display:grid;place-items:center;height:100vh;margin:0">
+<div style="max-width:460px;padding:28px;background:#171b33;border-radius:20px;text-align:center">
+<div style="font-size:44px">${ok ? '✅' : '⚠️'}</div>
+<h2 style="margin:10px 0 6px">${ok ? 'البوت متوصل وشغال' : 'ناقص التوكن'}</h2>
+<p style="color:#a6abc9;font-size:14px;line-height:1.9;margin:0">
+${ok
+  ? `المساعد جاهز وبيجاوب على ${KB.length} موضوع عن التطبيق.<br>افتح تيليجرام وابعت رسالة للبوت: /start`
+  : 'ضيف المتغير السري <b>TELEGRAM_BOT_TOKEN</b> من Settings → Variables and Secrets، وبعدها اعمل Refresh للصفحة دي.'}
+</p>
+</div></body></html>`;
+      return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8' } });
     }
     if (request.method !== 'POST') return new Response('method not allowed', { status: 405 });
 
@@ -254,6 +291,7 @@ export default {
       const got = request.headers.get('x-telegram-bot-api-secret-token');
       if (got !== env.TELEGRAM_WEBHOOK_SECRET) return new Response('forbidden', { status: 403 });
     }
+    await ensureWebhook(env, url.origin);
     let update;
     try { update = await request.json(); } catch (e) { return new Response('bad json', { status: 400 }); }
     try {
