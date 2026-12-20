@@ -4,8 +4,8 @@
    - a page is cached only when it really is the app (successful, same origin, carries the app marker)
    - a slow network falls back to the cached copy instead of a blank screen
    - with nothing cached, the student gets a real Arabic page, never a white text screen */
-var CACHE = 'jadwaly-shell-4.2.2';
-var SHELL = ['./','./index.html','./download.html','./manifest.json','./manifest.webmanifest','./version.json','./zaghlool-character.png','./icons/icon-192.png','./icons/icon-512.png','./fonts/tajawal-400-arabic.woff2','./fonts/tajawal-700-arabic.woff2','./fonts/tajawal-800-arabic.woff2','./fonts/tajawal-400-latin.woff2','./fonts/tajawal-700-latin.woff2'];
+var CACHE = 'jadwaly-shell-4.3.0';
+var SHELL = ['./','./index.html','./download.html','./manifest.json','./manifest.webmanifest','./version.json','./privacy.html','./data/qbank.json','./zaghlool-character.png','./icons/icon-192.png','./icons/icon-512.png','./fonts/tajawal-400-arabic.woff2','./fonts/tajawal-700-arabic.woff2','./fonts/tajawal-800-arabic.woff2','./fonts/tajawal-400-latin.woff2','./fonts/tajawal-700-latin.woff2'];
 var APP_MARK = 'jw-app-version-code';
 var NET_WAIT = 10000;
 
