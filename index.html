@@ -1833,7 +1833,17 @@ function renderFullProgress(){let box=$('fullProgress');if(!box)return;let done=
 // Notifications: in-page checks only; no false promise of background delivery.
 function notificationAvailable(){return 'Notification' in window}
 function updateNotificationStatus(){let msg='';if(!notificationAvailable())msg='متصفحك لا يدعم إشعارات الويب؛ ستظهر التذكيرات داخل الموقع فقط.';else if(!window.isSecureContext)msg='إشعارات النظام تتطلب HTTPS أو localhost. الملف المباشر يعمل بخصائصه الأخرى، لكن الإشعارات تحتاج استضافة آمنة.';else if(Notification.permission==='denied')msg='تم رفض الإذن. غيّر صلاحية الموقع من إعدادات المتصفح.';else if(Notification.permission!=='granted')msg='لم يتم منح إذن الإشعارات بعد.';else if(swRegistration)msg='تم السماح بالإشعارات وتجهيز التنبيهات. التذكير بالمواعيد بيتفحص طول ما الصفحة مفتوحة.';else msg='تم السماح بالإشعارات. بيتجهّز التنبيه دلوقت؛ محتاج ملف jadwaly-sw.js جانب الصفحة عشان إشعارات الموبايل تشتغل.';$('notificationStatus').textContent=msg;$('notificationsEnabled').checked=!!reminderSettings.enabled;$('lessonReminderLead').value=String(reminderSettings.lessonLead);$('taskReminderLead').value=String(reminderSettings.taskLead)}
-async function initServiceWorker(){if(!window.isSecureContext||!('serviceWorker' in navigator))return null;try{const existing=await navigator.serviceWorker.getRegistrations();if(existing&&existing.length){swRegistration=existing[0];updateNotificationStatus();return swRegistration}swRegistration=await navigator.serviceWorker.register('./jadwaly-sw.js');await navigator.serviceWorker.ready;updateNotificationStatus();return swRegistration}catch(err){swRegistration=null;updateNotificationStatus();return null}}
+async function initServiceWorker(){if(!window.isSecureContext||!('serviceWorker' in navigator))return null;try{
+  const existing=await navigator.serviceWorker.getRegistrations();
+  let keep=null;
+  for(const r of existing){
+    const u=(r.active&&r.active.scriptURL)||(r.waiting&&r.waiting.scriptURL)||(r.installing&&r.installing.scriptURL)||'';
+    if(/\/sw\.js$/.test(u)){ try{ await r.unregister(); }catch(e){} }
+    else if(/jadwaly-sw\.js$/.test(u)){ keep=r; }
+  }
+  if(keep){swRegistration=keep;updateNotificationStatus();return keep}
+  swRegistration=await navigator.serviceWorker.register('./jadwaly-sw.js');
+  await navigator.serviceWorker.ready;updateNotificationStatus();return swRegistration}catch(err){swRegistration=null;updateNotificationStatus();return null}}
 function showInAppReminder(title,body){let toast=document.createElement('div');toast.className='reminder-toast';toast.innerHTML=`<b>${esc(title)}</b>${esc(body)}`;document.body.appendChild(toast);setTimeout(()=>toast.remove(),7000)}
 $('enableNotifications').onclick=async()=>{if(!notificationAvailable()){alert('المتصفح لا يدعم الإشعارات؛ ستظهر التذكيرات داخل الموقع فقط.');return}if(!window.isSecureContext){alert('افتح الموقع من عنوان HTTPS أو localhost لمنح إذن الإشعارات.');updateNotificationStatus();return}try{let p=await Notification.requestPermission();if(p==='granted')await initServiceWorker();updateNotificationStatus();if(p==='granted')alert('تم منح الإذن. سإشعارات الموبايل بتشتغل لما يكون ملف التنبيهات موجود جانب الصفحة.')}catch(e){alert('تعذر طلب إذن الإشعارات من المتصفح.')}};
 $('notificationsEnabled').onchange=e=>{reminderSettings.enabled=e.target.checked;savePlus();updateNotificationStatus()};$('lessonReminderLead').onchange=e=>{reminderSettings.lessonLead=Number(e.target.value);savePlus()};$('taskReminderLead').onchange=e=>{reminderSettings.taskLead=Number(e.target.value);savePlus()};
@@ -4006,8 +4016,20 @@ body[data-zg="celebrate"] .jw-hero-bear img{animation:zgPop 1s ease-out 2}
   if(window.Capacitor) return;
   if(!('serviceWorker' in navigator)) return;
   if(location.protocol!=='https:'&&location.protocol!=='http:') return;
-  window.addEventListener('load',function(){
-    navigator.serviceWorker.register('sw.js').catch(function(){});
+  // ملف تشغيل واحد بس. التسجيل القديم (sw.js) كان بيتكرر كل فتحة ويخلي
+  // الموبايل يفتح نسخة قديمة الأول، وبيبطّأ الفتح.
+  window.addEventListener('load',async function(){
+    try{
+      var regs=await navigator.serviceWorker.getRegistrations();
+      var keep=null;
+      for(var i=0;i<regs.length;i++){
+        var r=regs[i];
+        var u=(r.active&&r.active.scriptURL)||(r.waiting&&r.waiting.scriptURL)||(r.installing&&r.installing.scriptURL)||'';
+        if(/\/sw\.js$/.test(u)){ try{ await r.unregister(); }catch(e){} }
+        else if(/jadwaly-sw\.js$/.test(u)){ keep=r; }
+      }
+      if(!keep) await navigator.serviceWorker.register('jadwaly-sw.js');
+    }catch(e){}
   });
 })();
 </script>
@@ -8351,7 +8373,18 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     var noTextRoom=false;
     if(!peeked && !p.dock && !userPinned && !dragging && !wandering && Date.now()-lastScrollAt>180){
       var fit=fitToClearSpace(d.x,d.y);
-      if(fit){ d.x=fit.x; d.y=fit.y; } else { noTextRoom=true; }
+      if(fit){ d.x=fit.x; d.y=fit.y; } else {
+        // مفيش مكان فاضي في النص: نجرب ركنين تحت قبل ما نخفيه — الاختفاء
+        // المفاجئ أسوأ من إنه يقف جنب.
+        var ctr3=controlRects();
+        var yTop=Math.max(8,Math.min(vh()-z.h-8,navTop()-z.h-6));
+        var corners=[{x:4,y:yTop},{x:Math.max(4,ceEdge().r-z.w-4),y:yTop}];
+        var placed=null;
+        for(var ci=0;ci<corners.length&&!placed;ci++){
+          if(!hitsControl(corners[ci].x,corners[ci].y,z.w,z.h,ctr3)) placed=corners[ci];
+        }
+        if(placed){ d.x=placed.x; d.y=placed.y; } else { noTextRoom=true; }
+      }
       z=box();
     }
     b.classList.remove('jw-mascot-no-space');
