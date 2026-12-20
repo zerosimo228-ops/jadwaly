@@ -1,0 +1,48 @@
+name: فحص جديد المكتبة
+
+# بيشتغل لوحده كل يوم: بيفحص قنوات المدرسين (تيليجرام) وبيكتب الجديد في
+# data/library-candidates.json، ولوحة الإدارة «حدّث المكتبة» بتقرا الملف ده.
+# صفحات الوزارة (moe.gov.eg / studentbooks / ellibrary) بترفض طلبات السيرفرات
+# (403 من Azure Application Gateway)، فبتتفحص من متصفح وبنتايج آخر فحص بتفضل
+# في القايمة زي ما هي لحد ما تتعاد من متصفح.
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: library-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    if: github.repository == 'zerosimo228-ops/jadwaly'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: فحص المصادر وقنوات المدرسين
+        run: |
+          set -euo pipefail
+          python3 scripts/library_scan.py --teacher --window-days 14 --fetch --out data/library-candidates.json
+      - name: حفظ النتيجة لو اتغيرت
+        run: |
+          set -euo pipefail
+          git config user.name  "jadwaly-bot"
+          git config user.email "jadwaly-bot@users.noreply.github.com"
+          git add data/library-candidates.json
+          if git diff --cached --quiet; then echo "مفيش جديد"; exit 0; fi
+          git commit -m "فحص المكتبة: تحديث قايمة الجديد"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            echo "push attempt $i failed"; sleep 3
+          done
+          exit 1
