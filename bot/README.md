@@ -35,6 +35,7 @@
 | `kb.mjs` | قاعدة المعرفة: ٦٦ موضوع (كل قسم، كل ميزة، التثبيت، المشاكل الشائعة، الحساب، المكتبة، المذاكرة) |
 | `core.mjs` | محرّك المطابقة والتطبيع (مفيش مكتبات خارجية) |
 | `worker.mjs` | مُعالج تحديثات تيليجرام + مدخل Cloudflare Worker |
+| `worker-standalone.js` | نفس الكود في ملف واحد للصق في Cloudflare (مبني بـ`build-standalone.mjs`) |
 | `server.mjs` | سيرفر Node للـwebhook |
 | `poll.mjs` | تشغيل بالـlong polling (للاختبار أو GitHub Actions) |
 | `test/cases.mjs` | ١٠٣ أسئلة طلبة حقيقية (٥٣ أساسية + ٤ دفعات صياغات جديدة) |
@@ -57,26 +58,21 @@ node bot/test/telegram-dryrun.mjs
 
 ---
 
-## ٤. النشر — ٣ طرق، كلها بتكلفة صفر
+## ٤. النشر على Cloudflare (رد فوري، خطة مجانية، من غير بطاقة)
 
-### أ) Cloudflare Workers (الأفضل: رد فوري، مجاني، من غير بطاقة)
-1. حساب مجاني على cloudflare.com.
-2. Workers & Pages → Create → Worker → الصق `worker.mjs` مع `kb.mjs` و `core.mjs` (أو ارفعهم بـwrangler).
-3. أضف المتغير `TELEGRAM_BOT_TOKEN` (نفس التوكن اللي في إعدادات المستودع).
-4. اختياري: اربط Workers AI (مجاني ضمن الحد اليومي) → البوت يفهم أي صياغة.
-5. سجّل الـwebhook:
-   `https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://<worker-url>/`
-   ويفضّل `&secret_token=<كلمة سر>` مع متغير `TELEGRAM_WEBHOOK_SECRET`.
+ملف واحد جاهز: `bot/worker-standalone.js` (مبني من التلات ملفات، مفيش أي import).
 
-### ب) GitHub Actions (من غير أي حساب جديد)
-الـworkflow `bot-poll.yml` جاهز: بيشتغل كل ٥ دقايق ويسحب الرسائل.
-المميزات: صفر إعداد. العيوب: الرد يتأخر لحد ٥–١٠ دقايق، وGitHub بيوقف
-الجداول الزمنية لو المستودع قعد ٦٠ يوم من غير أي نشاط.
+1. **حساب:** https://dash.cloudflare.com/sign-up (إيميل + باسورد + تأكيد الإيميل). مفيش بيانات دفع.
+2. **Worker جديد:** https://dash.cloudflare.com/?to=/:account/workers-and-pages → Create → Worker → اسمّه `jadwaly-bot` → Deploy.
+3. **الكود:** Edit code → امسح اللي موجود → الصق `worker-standalone.js` كامل (زر Copy raw file من صفحة الملف على GitHub) → Deploy.
+4. **التوكن:** Settings → Variables and Secrets → Add → Secret → الاسم `TELEGRAM_BOT_TOKEN` → القيمة = توكن البوت من @BotFather (/mybots → API Token) → Save/Deploy.
+5. **الربط:** افتح `https://jadwaly-bot.<subdomain>.workers.dev` مرة واحدة → لازم تشوف صفحة «✅ البوت متوصل وشغال». الـworker بيسجّل الـwebhook عند تيليجرام لوحده.
+6. ابعت `/start` للبوت في تيليجرام.
 
-### ج) أي استضافة Node مجانية (Render / Railway / Deno Deploy)
-`node bot/server.mjs` + setWebhook. نفس الكود.
+اختياري بعدين: Settings → Bindings → Workers AI → لو اتربط، البوت بيستخدم نموذج مجاني في الأسئلة الغامضة (حد يومي مجاني، من غير بطاقة).
 
----
+بدائل تانية (لو Cloudflare مش متاح): `node bot/server.mjs` على أي استضافة Node مجانية + setWebhook،
+أو GitHub Actions (`bot-poll.yml`) — بس ده بيأخر الرد ٥–١٠ دقايق ومحتاج دمج على main.
 
 ## ٥. التكلفة
 
