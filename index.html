@@ -1760,7 +1760,7 @@ function renderTaskExtras(){
 }
 window.editTask=id=>{let t=tasks.find(x=>x.id===id);if(!t)return;$('studyForm').querySelector('button[type="submit"]').textContent='حفظ التعديل';$('studyInput').value=t.title;$('studySubject').value=t.subject||'';$('studyDue').value=t.dueDate||'';$('studyPriority').value=t.priority||'عادية';$('studyForm').dataset.editId=id;$('studyInput').focus()};
 window.deleteTask=id=>{if(confirm('متأكد إنك عايز تحذف المهمة؟')){tasks=tasks.filter(t=>t.id!==id);save();render()}};
-$('studyForm').onsubmit=e=>{e.preventDefault();let title=$('studyInput').value.trim();let _hint=document.getElementById('jwTaskHint');if(!title){if(!_hint){_hint=document.createElement('div');_hint.id='jwTaskHint';_hint.className='notice bad';$('studyForm').parentNode.insertBefore(_hint,$('studyForm').nextSibling)}_hint.textContent='اكتب اسم المهمة الأول.';try{$('studyInput').focus()}catch(e){}return}if(_hint)_hint.remove();let id=$('studyForm').dataset.editId;let item={title,subject:$('studySubject').value.trim(),dueDate:$('studyDue').value,priority:$('studyPriority').value};if(id)tasks=tasks.map(t=>t.id===id?{...t,...item}:t);else tasks.push({id:safeId(),...item,done:false});$('studyInput').value='';$('studySubject').value='';$('studyDue').value='';$('studyPriority').value='عادية';delete $('studyForm').dataset.editId;$('studyForm').querySelector('button[type="submit"]').textContent='إضافة';save();render()};
+$('studyForm').onsubmit=e=>{e.preventDefault();let title=$('studyInput').value.trim();if(!title){try{var _t=document.createElement('div');_t.className='reminder-toast';_t.innerHTML='<b></b><span></span>';_t.firstChild.textContent='اكتب اسم المهمة الأول';_t.lastChild.textContent='المهمة محتاجة اسم قبل ما تتضاف.';document.body.appendChild(_t);_t.onclick=function(){try{_t.remove()}catch(e){}};setTimeout(function(){try{_t.remove()}catch(e){}},7000)}catch(e){};try{$('studyInput').focus()}catch(e){}return}let id=$('studyForm').dataset.editId;let item={title,subject:$('studySubject').value.trim(),dueDate:$('studyDue').value,priority:$('studyPriority').value};if(id)tasks=tasks.map(t=>t.id===id?{...t,...item}:t);else tasks.push({id:safeId(),...item,done:false});$('studyInput').value='';$('studySubject').value='';$('studyDue').value='';$('studyPriority').value='عادية';delete $('studyForm').dataset.editId;$('studyForm').querySelector('button[type="submit"]').textContent='إضافة';save();render()};
 document.querySelectorAll('[data-task-filter]').forEach(b=>b.addEventListener('click',()=>{activeTaskFilter=b.dataset.taskFilter;renderTaskExtras()}));
 
 // Subjects and their independent colors.
@@ -4947,6 +4947,13 @@ body.dark .jw-acct-status[data-tone="ok"]{background:#17352a;color:#7ee0a8}
 body.dark .jw-acct-status[data-tone="error"]{background:#3a2028;color:#ff9db0}
 body.dark .jw-acct-secondary{background:#2c2a52;color:#c9bfff}
 @media(max-width:420px){.jw-acct-head{padding:16px 16px 12px}.jw-acct-body{padding:14px 16px 16px}}
+/* الموبايل: الشاشة تفضل فوق الكيبورد، والخانات بحجم يمنع التكبير التلقائي */
+@media(max-width:560px){
+  #jwAcctSheet{top:auto;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:100%;max-height:calc(100vh - 8px);max-height:calc(100dvh - 8px);border-radius:22px 22px 0 0;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .jw-field input{font-size:16px}
+  .jw-code-input{font-size:24px;letter-spacing:8px;text-indent:8px}
+  #jwAcctBackdrop{background:rgba(9,13,28,.55)}
+}
 .jw-adv:not([open]) .jw-adv-body{display:none!important}
 .jw-adv summary{cursor:pointer;font-size:12.5px;font-weight:700;color:#5A608A;padding:6px 0}
 .jw-adv[open] summary{margin-bottom:6px}
@@ -5091,7 +5098,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
   var EXCLUDE = [
     'jadwaly_turso_url', 'jadwaly_turso_token', 'jadwaly_sync_state',
     'jadwaly_reminder_sent', 'jadwaly_zaghlool_position_v3',
-    'jadwaly_prev_owner_backup', 'jadwaly_sync_owner',
+    'jadwaly_prev_owner_backup', 'jadwaly_sync_owner', 'jadwaly_srv_now',
     // the welcome card belongs to the device, not to a student's work: a
     // sign-out wipe or an account switch must never bring it back
     'jadwaly_welcome_seen',
@@ -5105,6 +5112,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     'jadwaly_plan_start_date', 'jadwaly_plan_period', 'jadwaly_print_date_plans'];
   // Keys that belong to the device, not to a student's account.
   var DEVICE_KEYS = [
+    'jadwaly_srv_now',
     'jadwaly_theme', 'jadwaly_flow_v1', 'jadwaly_onboard_v2', 'jadwaly_local_only',
     'jadwaly_zaghlool_hidden', 'jadwaly_reminder_sent', 'jadwaly_zaghlool_position_v3'
   ];
@@ -5115,6 +5123,11 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
   var pushing = false;
   var resetToken = '';
   var lastSync = 0;
+  // ساعة السيرفر: ساعة الموبايل ممكن تكون غلط، ولو اتكلنا عليها البيانات
+  // ممكن متوصلش لجهاز تاني أو تعديلات الطالب تتلغى.
+  var SRV_KEY = 'jadwaly_srv_now';
+  function serverNow() { var v = Number(readJSON(SRV_KEY, 0)); return v > 0 ? v : 0; }
+  function setServerNow(n) { n = Number(n) || 0; if (n > serverNow()) { try { writeJSON(SRV_KEY, n); } catch (e) {} } }
 
   function $(id) { return document.getElementById(id); }
   function ls() { return window.localStorage; }
@@ -5219,7 +5232,16 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     } catch (e) { serverHasData = false; }
     var everSynced = false;
     try { everSynced = Object.keys(readJSON(TS_KEY, {})).length > 0; } catch (e) { everSynced = false; }
-    if ((serverHasData || everSynced) && studyKeys().length) wipeLocal('account_not_empty');
+    if (serverHasData && studyKeys().length && !everSynced) {
+      // بيانات على الجهاز وبيانات على الحساب: مانمسحش شغل الطالب من غير ما نسأله
+      var keepDevice = false;
+      try {
+        keepDevice = window.confirm('في بيانات على الجهاز ده، وفيه بيانات كمان على حسابك.\n\nموافق = ارفع بيانات الجهاز دي على حسابك (هتستبدل اللي على الحساب).\nإلغاء = سيب بيانات حسابك زي ما هي، وبيانات الجهاز هتتشال.');
+      } catch (e) { keepDevice = false; }
+      if (keepDevice) { setOwner(s.user_id); return 'device'; }
+    } else if ((serverHasData || everSynced) && studyKeys().length) {
+      wipeLocal('account_not_empty');
+    }
     setOwner(s.user_id);
   }
 
@@ -5577,9 +5599,10 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
   // counts rows read, so re-reading the whole account on every boot is exactly
   // the cost to avoid.
   async function pull() {
-    var since = newestTs();
+    var since = serverNow() || newestTs();
     var data = await api('/data' + (since > 0 ? '?since=' + since : ''), { method: 'GET' });
     lastSync = data.now || Date.now();
+    setServerNow(data.now);
     return applyServer(data);
   }
 
@@ -5591,7 +5614,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     try {
       var records = collect();
       var fps = readJSON(FP_KEY, {});
-      var now = Date.now();
+      var now = serverNow() || Date.now();
       var out = {};
       var keys = Object.keys(records);
       for (var i = 0; i < keys.length; i++) {
@@ -5607,6 +5630,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
       }
       writeJSON(FP_KEY, saved);
       lastSync = data.now || Date.now();
+      setServerNow(data.now);
       applyServer(data);
       render();
       return true;
@@ -5615,8 +5639,26 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     }
   }
 
+  function busyOnScreen() {
+    // الطالب في نص حاجة؟ مانعملش ريفريش فجأة
+    try {
+      var vis = function (el) {
+        if (!el) return false;
+        var st = window.getComputedStyle(el);
+        return st.display !== 'none' && st.visibility !== 'hidden' && el.offsetParent !== null;
+      };
+      if (vis(document.getElementById('jwAcctSheet'))) return true;
+      var modals = document.querySelectorAll('.modal-backdrop');
+      for (var i = 0; i < modals.length; i++) { if (vis(modals[i])) return true; }
+      var ae = document.activeElement;
+      if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return true;
+    } catch (e) {}
+    return false;
+  }
+
   function maybeReload(changed) {
     if (!changed) return;
+    if (busyOnScreen()) return;
     try {
       var last = Number(window.sessionStorage.getItem('jadwaly_sync_reload_ts') || 0);
       if (Date.now() - last < 10000) return;
@@ -5629,7 +5671,9 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     opts = opts || {};
     if (!session()) return;
     try {
-      await bindAccount(session());
+      var bound = await bindAccount(session());
+      // الطالب اختار بيانات الجهاز: تترفع قبل السحب عشان السحب مايمسحهاش
+      if (bound === 'device') { try { await push(true); } catch (e) {} }
       var changed = await pull();
       var hadEmptyServer = false;
       if (opts.importLegacyIfEmpty) {
@@ -6274,6 +6318,15 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
         syncNow({ quiet: true, importLegacyIfEmpty: true, reloadOnChange: false });
       });
     }
+
+    // الكيبورد على الموبايل بيغطي الخانة: نقرّبها لما الطالب يدوس عليها
+    document.addEventListener('focusin', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest || !t.closest('#jwAcctSheet')) return;
+      window.setTimeout(function () {
+        try { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { try { t.scrollIntoView(); } catch (e2) {} }
+      }, 280);
+    });
 
     window.jadwalyCloudScheduleSave = schedulePush;
 
