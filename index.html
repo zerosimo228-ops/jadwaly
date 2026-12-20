@@ -1836,7 +1836,7 @@ async function initServiceWorker(){if(!window.isSecureContext||!('serviceWorker'
 function showInAppReminder(title,body){let toast=document.createElement('div');toast.className='reminder-toast';toast.innerHTML=`<b>${esc(title)}</b>${esc(body)}`;document.body.appendChild(toast);setTimeout(()=>toast.remove(),7000)}
 $('enableNotifications').onclick=async()=>{if(!notificationAvailable()){alert('المتصفح لا يدعم الإشعارات؛ ستظهر التذكيرات داخل الموقع فقط.');return}if(!window.isSecureContext){alert('افتح الموقع من عنوان HTTPS أو localhost لمنح إذن الإشعارات.');updateNotificationStatus();return}try{let p=await Notification.requestPermission();if(p==='granted')await initServiceWorker();updateNotificationStatus();if(p==='granted')alert('تم منح الإذن. سإشعارات الموبايل بتشتغل لما يكون ملف التنبيهات موجود جانب الصفحة.')}catch(e){alert('تعذر طلب إذن الإشعارات من المتصفح.')}};
 $('notificationsEnabled').onchange=e=>{reminderSettings.enabled=e.target.checked;savePlus();updateNotificationStatus()};$('lessonReminderLead').onchange=e=>{reminderSettings.lessonLead=Number(e.target.value);savePlus()};$('taskReminderLead').onchange=e=>{reminderSettings.taskLead=Number(e.target.value);savePlus()};
-function sendNotice(title,body,key){if(reminderSent.has(key))return;reminderSent.add(key);sessionStorage.setItem('jadwaly_reminder_sent',JSON.stringify([...reminderSent]));if(!notificationAvailable()||Notification.permission!=='granted'){showInAppReminder(title,body);return}const options={body,tag:key};(async()=>{try{if(!swRegistration&&window.isSecureContext&&('serviceWorker' in navigator))swRegistration=await navigator.serviceWorker.getRegistration();if(swRegistration&&swRegistration.showNotification){await swRegistration.showNotification(title,options)}else{new Notification(title,options)}}catch(err){showInAppReminder(title,body)}})()}
+function sendNotice(title,body,key){if(reminderSent.has(key))return;reminderSent.add(key);sessionStorage.setItem('jadwaly_reminder_sent',JSON.stringify([...reminderSent]));if(!notificationAvailable()||Notification.permission!=='granted'){showInAppReminder(title,body);return}const options={body,tag:key,dir:'rtl',lang:'ar',icon:'icons/icon-192.png',badge:'icons/icon-192.png',silent:false,vibrate:[200,100,200],renotify:true};(async()=>{try{if(!swRegistration&&window.isSecureContext&&('serviceWorker' in navigator))swRegistration=await navigator.serviceWorker.getRegistration();if(swRegistration&&swRegistration.showNotification){await swRegistration.showNotification(title,options)}else{new Notification(title,options)}}catch(err){showInAppReminder(title,body)}})()}
 function checkReminders(){if(!reminderSettings.enabled||!notificationAvailable()||Notification.permission!=='granted')return;let now=new Date(),todayIndex=(now.getDay()+1)%7,nowM=now.getHours()*60+now.getMinutes();lessons.filter(x=>x.day===todayIndex).forEach(x=>{let diff=mins(x.start)-nowM;if(diff>=0&&diff<=Number(reminderSettings.lessonLead)){let key=`lesson-${isoDate(now)}-${x.id}`;sendNotice('موعد درس قريب',`${x.subject} يبدأ بعد ${diff} دقيقة`,key)}});tasks.filter(x=>x.dueDate).forEach(x=>{let target=new Date(x.dueDate+'T09:00:00'),diff=Math.round((target-now)/60000);if(!x.done&&diff>=0&&diff<=Number(reminderSettings.taskLead)){let key=`task-${x.id}-${x.dueDate}`;sendNotice('تذكير بمهمة مذاكرة',`${x.title} · ${x.subject||''}`,key)}})}
 updateNotificationStatus();initServiceWorker();setInterval(checkReminders,30000);
 
@@ -3509,7 +3509,18 @@ $z('reloadAppBtn')?.addEventListener('click',()=>location.reload());
     return out;
   }
   function hhmm(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
-  async function ensureChannel(){try{await LN.createChannel({id:'jadwaly-sessions',name:'تذكيرات جلسات المذاكرة',description:'تنبيه قبل كل جلسة مذاكرة',importance:4,visibility:1,lights:true,vibration:true})}catch(e){}}
+  /* قناة الإشعارات: أندرويد ما بيسمحش بتغيير صوت أو أهمية قناة بعد ما تتولد،
+     والقناة القديمة (jadwaly-sessions) اتولدت من غير صوت ففضلت ساكتة للأبد.
+     الحل: قناة جديدة بصوت + هزة، وكل التذكيرات بتروح عليها. */
+  var JW_CHANNEL='jadwaly-reminders-v2', JW_SOUND='jadwaly_notify';
+  window.JW_NOTIFY_CHANNEL=JW_CHANNEL; window.JW_NOTIFY_SOUND=JW_SOUND;
+  window.jwEnsureNotifyChannel=async function(plugin){
+    var P=plugin||LN; if(!P||!P.createChannel) return false;
+    try{await P.createChannel({id:JW_CHANNEL,name:'تنبيهات جدولي بلس',description:'تذكير قبل الدرس والامتحان والمهمة، بصوت وهزة',importance:4,visibility:1,lights:true,vibration:true,sound:JW_SOUND})}catch(e){return false}
+    try{if(P.deleteChannel) await P.deleteChannel({id:'jadwaly-sessions'})}catch(e){}
+    return true;
+  };
+  async function ensureChannel(){await window.jwEnsureNotifyChannel(LN)}
   window.jadwalyNativeSync=async function(force){
     if(!LN)return {ok:false,reason:'web'};
     try{
@@ -3517,12 +3528,12 @@ $z('reloadAppBtn')?.addEventListener('click',()=>location.reload());
       if(perm.display!=='granted'&&force){perm=await LN.requestPermissions();}
       if(perm.display!=='granted'){if(force)setStatus('الإشعارات مش مسموح بيها. افتح إعدادات التطبيق واسمح لإشعارات جدولي بلس.','warn');return {ok:false,reason:'denied'}}
       await ensureChannel();
-      var pending=await LN.getPending();
-      var list=(pending&&pending.notifications)||[];
-      if(list.length){await LN.cancel({notifications:list.map(function(n){return {id:n.id}})})}
+      var mine=[];try{mine=JSON.parse(localStorage.getItem('jadwaly_session_notification_ids')||'[]')||[]}catch(e){}
+      if(mine.length){try{await LN.cancel({notifications:mine.map(function(id){return {id:id}})})}catch(e){}}
       var entries=planEntries();
-      var notes=entries.slice(0,60).map(function(e,i){return {id:i+1,title:'قربت جلسة '+e.title.replace('مذاكرة ',''),body:'جلسة الساعة '+hhmm(e.startM)+' · جدولي بلس',schedule:{at:e.at},channelId:'jadwaly-sessions',smallIcon:'ic_stat_icon_config_sample',autoCancel:true}});
+      var notes=entries.slice(0,60).map(function(e,i){return {id:i+1,title:'قربت جلسة '+e.title.replace('مذاكرة ',''),body:'جلسة الساعة '+hhmm(e.startM)+' · جدولي بلس',schedule:{at:e.at},channelId:JW_CHANNEL,sound:JW_SOUND,autoCancel:true}});
       if(notes.length){await LN.schedule({notifications:notes})}
+      try{localStorage.setItem('jadwaly_session_notification_ids',JSON.stringify(notes.map(function(n){return n.id})))}catch(e){}
       var exact='';
       try{var ex=await LN.checkExactNotificationSetting&&LN.checkExactNotificationSetting();if(ex&&ex.exact_alarm&&ex.exact_alarm!=='granted')exact=' لو التوقيت مش دقيق، اسمح بـ«التنبيهات والمنبهات» من إعدادات التطبيق.'}catch(e){}
       setStatus('الإشعارات مفعّلة على الجهاز: '+notes.length+' تذكير قبل جلساتك في الأيام الجاية.'+exact,'good');
@@ -3540,7 +3551,7 @@ $z('reloadAppBtn')?.addEventListener('click',()=>location.reload());
       var perm=await LN.requestPermissions();
       if(perm.display!=='granted'){setStatus('محتاج تسمح بالإشعارات الأول.','warn');return}
       await ensureChannel();
-      await LN.schedule({notifications:[{id:999,title:'جدولي بلس',body:'كده الإشعارات شغالة على جهازك ✅',schedule:{at:new Date(Date.now()+5000)},channelId:'jadwaly-sessions'}]});
+      await LN.schedule({notifications:[{id:999,title:'جدولي بلس',body:'كده الإشعارات شغالة على جهازك ✅',schedule:{at:new Date(Date.now()+5000)},channelId:JW_CHANNEL,sound:JW_SOUND}]});
       setStatus('هنبعت لك إشعار تجريبي بعد 5 ثواني. اطلع من التطبيق أو اقفل الشاشة وشوفه.','good');
     }catch(err){setStatus('مش قادر أجدول إشعار تجريبي: '+((err&&err.message)||err),'warn')}
   })}
@@ -7012,7 +7023,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
   function fire(r){
     var title=r.title||'جدولي بلس', body=r.body||'';
     if(swReg&&swReg.showNotification){
-      try{swReg.showNotification(title,{body:body,tag:r.key,dir:'rtl',lang:'ar',icon:'icons/icon-192.png',badge:'icons/icon-192.png',vibrate:[90,50,90]});return}catch(e){}
+      try{swReg.showNotification(title,{body:body,tag:r.key,dir:'rtl',lang:'ar',icon:'icons/icon-192.png',badge:'icons/icon-192.png',silent:false,vibrate:[200,100,200],renotify:true});return}catch(e){}
     }
     try{new Notification(title,{body:body,dir:'rtl',lang:'ar'});return}catch(e){}
     toast(title,body);
@@ -7040,13 +7051,13 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     try{
       var perm=await LN.checkPermissions();
       if(!perm||perm.display!=='granted') return;
-      try{await LN.createChannel({id:'jadwaly-sessions',name:'تذكيرات جدولي بلس',description:'درس أو امتحان أو مهمة قبل معادهم',importance:4,visibility:1,lights:true,vibration:true})}catch(e){}
+      try{await (window.jwEnsureNotifyChannel?window.jwEnsureNotifyChannel(LN):Promise.resolve(false))}catch(e){}
       var old=readJSON(NKEY,[]);
       if(Array.isArray(old)&&old.length){try{await LN.cancel({notifications:old.map(function(id){return {id:id}})})}catch(e){}}
       var ids=[];
       var notes=upcoming(14,true).filter(function(r){return r.at.getTime()>Date.now()+60000}).slice(0,60).map(function(r,i){
         var id=7000+i; ids.push(id);
-        return {id:id,title:r.title,body:r.body,schedule:{at:r.at},channelId:'jadwaly-sessions',autoCancel:true};
+        return {id:id,title:r.title,body:r.body,schedule:{at:r.at},channelId:(window.JW_NOTIFY_CHANNEL||'jadwaly-reminders-v2'),sound:(window.JW_NOTIFY_SOUND||'jadwaly_notify'),autoCancel:true};
       });
       if(notes.length) await LN.schedule({notifications:notes});
       lsSet(NKEY,JSON.stringify(ids));
