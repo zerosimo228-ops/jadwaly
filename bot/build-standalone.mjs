@@ -1,10 +1,15 @@
 /* يبني ملف واحد (worker-standalone.js) من غير أي import — عشان يتحط في
    Cloudflare Dashboard بلصق واحد من غير أي أدوات أو CLI. */
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
 
-const core = fs.readFileSync('core.mjs', 'utf8');
-const kb = fs.readFileSync('kb.mjs', 'utf8');
-let worker = fs.readFileSync('worker.mjs', 'utf8');
+const here = dirname(fileURLToPath(import.meta.url));
+const read = f => fs.readFileSync(join(here, f), 'utf8');
+
+const core = read('core.mjs');
+const kb = read('kb.mjs');
+let worker = read('worker.mjs');
 
 const stripImports = s => s.replace(/^import[^\n]*\n/gm, '');
 const stripHeader = s => s.replace(/^\/\*![\s\S]*?\*\/\n/, '');
@@ -25,5 +30,5 @@ const out = banner
   + '\n/* ===================== معالج تيليجرام ===================== */\n'
   + stripImports(stripHeader(worker));
 
-fs.writeFileSync('worker-standalone.js', out);
+fs.writeFileSync(join(here, 'worker-standalone.js'), out);
 console.log('worker-standalone.js', (out.length / 1024).toFixed(1) + ' KB');
