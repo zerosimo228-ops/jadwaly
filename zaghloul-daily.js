@@ -1,0 +1,498 @@
+/* ============================================================================
+   zaghloul-daily.js — «زغلول النهارده»
+   A single daily line from Zaghloul on the home page, tied to the student's real
+   data (today's lessons, nearest exam, pending tasks), with a pre-recorded voice
+   clip. One line per day, one automatic voice clip per day, no sentence repeats
+   within a week. Everything is local: no network call, no live generation.
+
+   Voice: ./zaghloul-voice.mp3 is one CBR sprite holding every recorded sentence;
+   LIB[].s / LIB[].d are the byte-accurate offset and duration (ms) of each clip.
+   Playback: WebAudio slice -> <audio> media fragment -> speechSynthesis -> silent.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var SPRITE = 'zaghloul-voice.mp3';
+  var LANG_KEY = 'jadwaly_lang';
+  var SOUND_KEY = 'jadwaly_zaghlool_voice';      // 'on' (default) | 'off'
+  var DAY_KEY = 'jadwaly_zaghlool_daily_v1';
+  var NO_REPEAT_DAYS = 7;
+
+  var LIB = [{"id":"lt1","cat":"lessons_today","ar":"عندك دروس النهارده، خلّينا نخلّص أول واحدة ونبني على كده.","en":"You have lessons today. Let's finish the first one and build on that.","s":0,"d":7440},{"id":"lt2","cat":"lessons_today","ar":"دروس النهارده مستنياك، ابدأ بدري وهتلاقي اليوم سهل.","en":"Today's lessons are waiting. Start early and the day gets easier.","s":7440,"d":6264},{"id":"lt3","cat":"lessons_today","ar":"يوم فيه دروس معناه يوم فيه إنجاز، خد كتابك وابدأ.","en":"A day with lessons is a day of progress. Grab your book and start.","s":13704,"d":6360},{"id":"lt4","cat":"lessons_today","ar":"قبل ما تخرج، بصّ على مواعيد النهارده وخد معاك اللي محتاجه.","en":"Before you head out, check today's times and take what you need.","s":20064,"d":7368},{"id":"nl1","cat":"no_lessons","ar":"النهارده فاضي من الدروس، فرصة تراجع حاجة صغيرة.","en":"No lessons today. A good chance to revise something small.","s":27432,"d":5904},{"id":"nl2","cat":"no_lessons","ar":"مفيش دروس النهارده، خد نص ساعة مراجعة وبعدها ارتاح.","en":"No lessons today. Take half an hour to revise, then rest.","s":33336,"d":6768},{"id":"nl3","cat":"no_lessons","ar":"يوم فاضي؟ خلّيه يوم مراجعة خفيفة بدل ما يعدي كده.","en":"An empty day? Make it a light revision day instead of letting it pass.","s":40104,"d":5976},{"id":"nl4","cat":"no_lessons","ar":"مفيش حصص النهارده، جرّب تحل أسئلة في أضعف مادة عندك.","en":"No classes today. Try some questions in your weakest subject.","s":46080,"d":6984},{"id":"ev1","cat":"exam_very_soon","ar":"الامتحان على الأبواب، ركز في المراجعة وبلاش حاجات جديدة.","en":"The exam is very close. Focus on revision, skip new material.","s":53064,"d":6936},{"id":"ev2","cat":"exam_very_soon","ar":"فاضل كام يوم على الامتحان، نام كويس وراجع الأساسيات.","en":"A few days left before the exam. Sleep well and revise the basics.","s":60000,"d":6336},{"id":"es1","cat":"exam_soon","ar":"فاضل أيام على الامتحان، راجع حاجة صغيرة كل يوم.","en":"A few days until the exam. Revise something small every day.","s":66336,"d":6384},{"id":"es2","cat":"exam_soon","ar":"الامتحان قرّب، خلي مراجعتك على الأسئلة مش على القراءة بس.","en":"The exam is near. Revise through questions, not just reading.","s":72720,"d":6696},{"id":"es3","cat":"exam_soon","ar":"الوقت اللي فاضل قبل الامتحان يكفي، بس محتاج تبدأ النهارده.","en":"There is enough time before the exam, but you need to start today.","s":79416,"d":6984},{"id":"td1","cat":"tasks_due","ar":"عندك مهام مستنياك النهارده، خلّص واحدة منهم دلوقتي.","en":"You have tasks waiting today. Finish one right now.","s":86400,"d":6480},{"id":"td2","cat":"tasks_due","ar":"مهامك مش هتخلص لوحدها، ابدأ بأصغر واحدة.","en":"Your tasks won't finish themselves. Start with the smallest one.","s":92880,"d":5328},{"id":"td3","cat":"tasks_due","ar":"عندك حاجات ناقصة النهارده، اقفل واحدة وارتاح بعدها.","en":"You have unfinished things today. Close one, then rest.","s":98208,"d":6216},{"id":"ad1","cat":"all_done","ar":"خلّصت مهامك النهارده، برافو عليك، خد راحة تستاهلها.","en":"You finished today's tasks. Well done, take a well-earned rest.","s":104424,"d":7032},{"id":"ad2","cat":"all_done","ar":"كل حاجة خلصت النهارده، فخور بيك، بكرة نبدأ غير.","en":"Everything is done today. Proud of you. Tomorrow we start fresh.","s":111456,"d":6624},{"id":"ad3","cat":"all_done","ar":"إنجاز النهارده كامل، حافظ على الحماس ده.","en":"Today's work is complete. Keep that momentum.","s":118080,"d":5256},{"id":"em1","cat":"empty","ar":"لسه مفيش دروس ولا مهام، ضيف أول درس وهنظّم معاك.","en":"No lessons or tasks yet. Add your first lesson and we'll organize it together.","s":123336,"d":6624},{"id":"em2","cat":"empty","ar":"ابدأ بحاجة صغيرة: ضيف مواعيدك وأنا هفكرك.","en":"Start small: add your schedule and I'll remind you.","s":129960,"d":5352},{"id":"em3","cat":"empty","ar":"جدولك فاضي، خلّينا نملا بأول خطوة بسيطة.","en":"Your schedule is empty. Let's fill it with one simple step.","s":135312,"d":5592},{"id":"g1","cat":"generic","ar":"نص ساعة بتركيز أحسن من ساعتين وانت مش مركز.","en":"Half an hour focused beats two hours distracted.","s":140904,"d":5256},{"id":"g2","cat":"generic","ar":"ذاكر وبعدين اختبر نفسك، الاختبار بيثبت المعلومة.","en":"Study, then test yourself. Testing makes it stick.","s":146160,"d":5760},{"id":"g3","cat":"generic","ar":"خد راحة خمس دقايق كل ساعة، دماغك هتشتغل أحسن.","en":"Take a five-minute break every hour. Your brain works better.","s":151920,"d":6192},{"id":"g4","cat":"generic","ar":"اشرب مياه، وابعد عن الموبايل وانت بتذاكر.","en":"Drink water and keep the phone away while you study.","s":158112,"d":4752},{"id":"g5","cat":"generic","ar":"لو حاسس إنك مش قادر تبدأ، ابدأ بخمس دقايق بس.","en":"If starting feels hard, start with just five minutes.","s":162864,"d":5832},{"id":"g6","cat":"generic","ar":"راجع اللي ذاكرته امبارح قبل ما تبدأ الجديد.","en":"Review yesterday's work before starting something new.","s":168696,"d":5064}];
+
+    var CSS = ".zg-daily{position:relative;display:flex;gap:14px;align-items:flex-start;background:linear-gradient(135deg,#f4f1ff,#ffffff);border:1px solid #e2dcfb;border-radius:20px;padding:14px 16px;margin:14px 0 4px;box-shadow:0 6px 18px #241a4a0f;overflow:visible}\n.zg-daily *{box-sizing:border-box}\n.zg-daily-bear{flex:0 0 auto;width:64px;height:64px;border-radius:16px;background:#fff;border:1px solid #e6e1fb;display:grid;place-items:center;overflow:hidden}\n.zg-daily-bear img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:50% 85%}\n.zg-daily.is-speaking .zg-daily-bear img{animation:zgTalk .55s ease-in-out infinite}\n@keyframes zgTalk{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-2deg)}75%{transform:translateY(-2px) rotate(2deg)}}\n.zg-daily-body{flex:1 1 auto;min-width:0}\n.zg-daily-kicker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.2px;color:#6a53e8;background:#ece8ff;border-radius:999px;padding:2px 9px;margin-bottom:6px}\n.zg-daily-line{margin:0 0 8px;font-size:15px;line-height:1.85;font-weight:700;color:#1f2340;overflow-wrap:anywhere}\n.zg-daily-facts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}\n.zg-fact{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;line-height:1.6;color:#4b5170;background:#fff;border:1px solid #e7e4f7;border-radius:999px;padding:3px 9px;max-width:100%;overflow-wrap:anywhere}\n.zg-fact b{font-weight:400}\n.zg-daily-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}\n.zg-daily .zg-play{font:inherit;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(135deg,#8a76ff,#5b47c8);border:0;border-radius:12px;padding:9px 15px;cursor:pointer;box-shadow:0 4px 12px #5b47c833}\n.zg-daily .zg-play:active{transform:translateY(1px)}\n.zg-daily .zg-mute{font:inherit;font-size:11.5px;color:#5a5f7d;background:#fff;border:1px solid #e3e0f3;border-radius:999px;padding:6px 11px;cursor:pointer}\n.zg-daily .zg-mute[aria-pressed=\"false\"]{color:#8a5b00;background:#fff6e2;border-color:#f2dfb2}\nbody.dark .zg-daily{background:linear-gradient(135deg,#1d2340,#171b33);border-color:#2c3260;box-shadow:none}\nbody.dark .zg-daily-bear{background:#12162c;border-color:#2c3260}\nbody.dark .zg-daily-kicker{background:#2a2a5c;color:#b9b0ff}\nbody.dark .zg-daily-line{color:#eef0ff}\nbody.dark .zg-fact{background:#151a33;border-color:#2b3059;color:#b9bedd}\nbody.dark .zg-daily .zg-mute{background:#1b2140;border-color:#333a63;color:#c3c8e6}\n@media(max-width:650px){.zg-daily{gap:10px;padding:12px;border-radius:16px}.zg-daily-bear{width:48px;height:48px;border-radius:13px}.zg-daily-line{font-size:13.5px;line-height:1.8}.zg-daily .zg-play{font-size:12.5px;padding:8px 13px}}\n@media(prefers-reduced-motion:reduce){.zg-daily.is-speaking .zg-daily-bear img{animation:none}}";
+
+/* ---------------------------------------------------------------- helpers */
+  function arr(k) { try { var v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function lang() { return ls(LANG_KEY) === 'en' ? 'en' : 'ar'; }
+  function T(ar, en) { return lang() === 'en' ? en : ar; }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function isoDay(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function todayKey() { return isoDay(new Date()); }
+  function dayIndex() { return (new Date().getDay() + 1) % 7; }   /* app week starts Saturday */
+  function parseDay(s) {
+    if (!s || typeof s !== 'string') return null;
+    var m = s.match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return null;
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
+  function clock(t) {
+    var p = String(t || '').split(':'), h = Number(p[0]), mi = Number(p[1] || 0);
+    if (isNaN(h)) return '';
+    var am = h >= 12 ? (lang() === 'en' ? 'PM' : 'م') : (lang() === 'en' ? 'AM' : 'ص');
+    var hh = h % 12 || 12;
+    return hh + ':' + pad(mi) + ' ' + am;
+  }
+
+  /* ------------------------------------------------------------- the data */
+  function readState() {
+    var now = new Date();
+    var today = isoDay(now);
+    var wd = dayIndex();
+
+    var lessons = arr('jadwaly_lessons');
+    var todayLessons = lessons.filter(function (l) { return Number(l.day) === wd; })
+      .sort(function (a, b) { return String(a.start).localeCompare(String(b.start)); });
+
+    var exams = [];
+    arr('jadwaly_exams').forEach(function (x) {
+      if (!x) return;
+      var d = parseDay(x.date);
+      if (d) exams.push({ subject: x.subject || x.name || '', date: d, iso: isoDay(d) });
+    });
+    var single = parseDay(ls('jadwaly_exam_date'));
+    if (single) exams.push({ subject: '', date: single, iso: isoDay(single) });
+    var todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    exams = exams.filter(function (e) { return daysBetween(todayMid, e.date) >= 0; })
+      .sort(function (a, b) { return a.date - b.date; });
+    var nextExam = exams[0] || null;
+    var examIn = nextExam ? daysBetween(todayMid, nextExam.date) : null;
+
+    var tasks = arr('jadwaly_tasks').filter(function (t) { return t && typeof t === 'object'; });
+    var pending = tasks.filter(function (t) { return !t.done; });
+    var dueNow = pending.filter(function (t) { var d = t.due || t.dueDate; return d && String(d).slice(0, 10) <= today; });
+
+    return {
+      today: today,
+      lessons: lessons,
+      todayLessons: todayLessons,
+      nextExam: nextExam,
+      examIn: examIn,
+      tasks: tasks,
+      pending: pending,
+      dueNow: dueNow,
+      allDone: tasks.length > 0 && pending.length === 0
+    };
+  }
+
+  /* Which kinds of line fit today, most relevant first. */
+  function categoryChain(st) {
+    var chain = [];
+    if (!st.lessons.length && !st.tasks.length && st.examIn === null) chain.push('empty');
+    if (st.examIn !== null && st.examIn <= 3) chain.push('exam_very_soon', 'exam_soon');
+    else if (st.examIn !== null && st.examIn <= 7) chain.push('exam_soon');
+    if (st.dueNow.length) chain.push('tasks_due');
+    if (st.allDone) chain.push('all_done');
+    if (st.todayLessons.length) chain.push('lessons_today');
+    if (st.lessons.length && !st.todayLessons.length) chain.push('no_lessons');
+    chain.push('generic');
+    return chain;
+  }
+
+  function recentIds(hist, day) {
+    var seen = {};
+    (hist || []).forEach(function (h) {
+      if (!h || !h.id || !h.d) return;
+      var d = parseDay(h.d);
+      if (!d) return;
+      var age = daysBetween(d, new Date(day + 'T00:00:00'));
+      if (age >= 0 && age < NO_REPEAT_DAYS) seen[h.id] = true;
+    });
+    return seen;
+  }
+
+  function seedIndex(seed, n) {
+    var h = 2166136261;
+    for (var i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return h % n;
+  }
+
+  function choose(st, hist, day) {
+    var used = recentIds(hist, day);
+    var chain = categoryChain(st);
+    var i, pool, free;
+    for (i = 0; i < chain.length; i++) {
+      pool = LIB.filter(function (s) { return s.cat === chain[i] && !used[s.id]; });
+      if (pool.length) return pool[seedIndex(day + '|' + chain[i], pool.length)];
+    }
+    free = LIB.filter(function (s) { return !used[s.id]; });
+    if (free.length) return free[seedIndex(day, free.length)];
+    /* everything was used this week: take the least recently used one */
+    var age = {};
+    (hist || []).forEach(function (h) { if (h && h.id) age[h.id] = h.d; });
+    var sorted = LIB.slice().sort(function (a, b) { return String(age[a.id] || '').localeCompare(String(age[b.id] || '')); });
+    return sorted[0];
+  }
+
+  function loadDay() {
+    var day = todayKey();
+    var st = null;
+    try { st = JSON.parse(ls(DAY_KEY) || 'null'); } catch (e) { st = null; }
+    if (!st || typeof st !== 'object') st = {};
+    var hist = Array.isArray(st.hist) ? st.hist : [];
+    if (st.day !== day || !st.id || !LIB.some(function (s) { return s.id === st.id; })) {
+      var data = readState();
+      var pick = choose(data, hist, day);
+      hist = hist.filter(function (h) { return h && h.d && daysBetween(parseDay(h.d) || new Date(0), new Date(day + 'T00:00:00')) < 21; });
+      hist.push({ d: day, id: pick.id });
+      st = { day: day, id: pick.id, spoke: false, hist: hist };
+      ls(DAY_KEY, JSON.stringify(st));
+    }
+    return st;
+  }
+
+  function saveDay(st) { ls(DAY_KEY, JSON.stringify(st)); }
+
+  function soundOn() { return ls(SOUND_KEY) !== 'off'; }
+
+  /* ------------------------------------------------------------- the audio */
+  var AC = null, buf = null, loading = null, node = null, playing = false, lastPath = '', gen = 0;
+
+  function ctx() {
+    if (AC) return AC;
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    try { AC = new C(); } catch (e) { AC = null; }
+    return AC;
+  }
+
+  function loadSprite() {
+    if (buf) return Promise.resolve(buf);
+    if (loading) return loading;
+    var c = ctx();
+    if (!c) return Promise.reject(new Error('no-audio-context'));
+    loading = fetch(SPRITE, { cache: 'force-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
+      .then(function (b) {
+        return new Promise(function (res, rej) {
+          var p = c.decodeAudioData(b, res, rej);
+          if (p && p.then) p.then(res, rej);
+        });
+      })
+      .then(function (b) { buf = b; return b; })
+      .catch(function (e) { loading = null; throw e; });
+    return loading;
+  }
+
+  function stopVoice() {
+    gen++;
+    playing = false;
+    if (node) { try { node.stop(); } catch (e) { } node = null; }
+    if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) { } }
+    playing = false;
+  }
+
+  function playWithAudioElement(item) {
+    return new Promise(function (res) {
+      var a = new Audio(SPRITE + '#t=' + (item.s / 1000).toFixed(2) + ',' + ((item.s + item.d) / 1000).toFixed(2));
+      a.volume = 1;
+      var done = false;
+      function finish() { if (done) return; done = true; res(true); }
+      a.onended = finish;
+      a.onerror = function () { finish(); };
+      setTimeout(finish, item.d + 900);
+      var p = a.play();
+      if (p && p.catch) p.catch(function () { finish(); });
+    });
+  }
+
+  function playWithSpeech(item) {
+    return new Promise(function (res) {
+      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return res(false);
+      try {
+        var u = new SpeechSynthesisUtterance(lang() === 'en' ? item.en : item.ar);
+        u.lang = lang() === 'en' ? 'en-US' : 'ar-EG';
+        u.rate = 0.95;
+        u.onend = function () { res(true); };
+        u.onerror = function () { res(false); };
+        setTimeout(function () { res(true); }, item.d + 2500);
+        window.speechSynthesis.speak(u);
+      } catch (e) { res(false); }
+    });
+  }
+
+  function playClip(item) {
+    if (!item) return Promise.resolve(false);
+    stopVoice();
+    paintSpeaking(true);
+    var c = ctx();
+    function fallback() {
+      return playWithAudioElement(item).then(function (ok) { return ok || playWithSpeech(item); });
+    }
+    if (!c) { lastPath = 'element/speech (no context)'; return fallback().then(function (ok) { paintSpeaking(false); return ok; }); }
+    var ready = c.state === 'running' ? Promise.resolve(true) : c.resume().then(function () { return true; }).catch(function () { return false; });
+    return ready.then(function (running) {
+      if (!running || c.state !== 'running') { lastPath = 'element/speech (suspended)'; return fallback(); }
+      return loadSprite().then(function (b) {
+        var start = item.s / 1000;
+        var dur = Math.min(item.d / 1000, Math.max(0.2, b.duration - start - 0.02));
+        var src = c.createBufferSource();
+        var g = c.createGain();
+        src.buffer = b;
+        src.connect(g); g.connect(c.destination);
+        var t0 = c.currentTime + 0.04;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(1, t0 + 0.03);
+        g.gain.setValueAtTime(1, t0 + Math.max(0.06, dur - 0.12));
+        g.gain.linearRampToValueAtTime(0.0001, t0 + dur);
+        node = src;
+        lastPath = 'webaudio';
+        src.start(t0, start, dur);
+        return new Promise(function (res) {
+          var mine = ++gen;
+          var finished = false;
+          function finish() {
+            if (finished) return;
+            finished = true;
+            if (mine === gen) { playing = false; node = null; paintSpeaking(false); }
+            res(true);
+          }
+          src.onended = finish;
+          setTimeout(finish, item.d + 800);
+          playing = true;
+        });
+      }).catch(function () { lastPath = 'element/speech (decode failed)'; return fallback(); });
+    }).then(function (ok) { paintSpeaking(false); return ok; });
+  }
+
+  /* --------------------------------------------------------------- the card */
+  var card = null, lineEl = null, factsEl = null, playBtn = null, muteBtn = null;
+
+  function facts(st) {
+    var out = [];
+    var en = lang() === 'en';
+    if (st.todayLessons.length) {
+      var first = st.todayLessons[0];
+      var now = new Date();
+      var nowMin = now.getHours() * 60 + now.getMinutes();
+      var next = null;
+      for (var i = 0; i < st.todayLessons.length; i++) {
+        var p = String(st.todayLessons[i].start).split(':');
+        var m = Number(p[0]) * 60 + Number(p[1] || 0);
+        if (m >= nowMin) { next = st.todayLessons[i]; break; }
+      }
+      var lead = next || first;
+      var n = st.todayLessons.length;
+      var arCount = n === 1 ? 'درس واحد النهارده' : (n === 2 ? 'درسين النهارده' : (n <= 10 ? n + ' دروس النهارده' : n + ' درس النهارده'));
+      out.push({
+        icon: '📚',
+        text: en
+          ? (n + (n === 1 ? ' lesson today' : ' lessons today') + ' · ' + (next ? 'next ' : 'first ') + clock(lead.start))
+          : (arCount + ' · ' + (next ? 'الجاي ' : 'أول واحد ') + clock(lead.start))
+      });
+    } else {
+      out.push({ icon: '📚', text: en ? 'No lessons today' : 'مفيش دروس النهارده' });
+    }
+    if (st.nextExam && st.examIn !== null) {
+      var who = st.nextExam.subject ? (st.nextExam.subject + ' · ') : '';
+      var when = st.examIn === 0
+        ? (en ? 'today' : 'النهارده')
+        : (en ? ('in ' + st.examIn + (st.examIn === 1 ? ' day' : ' days')) : ('بعد ' + st.examIn + (st.examIn === 1 ? ' يوم' : ' أيام')));
+      out.push({ icon: '📝', text: (en ? 'Nearest exam: ' : 'أقرب امتحان: ') + who + when });
+    }
+    if (st.tasks.length) {
+      out.push({
+        icon: st.pending.length ? '✅' : '🎉',
+        text: st.pending.length
+          ? (en ? (st.pending.length + (st.pending.length === 1 ? ' task left' : ' tasks left')) : (st.pending.length + ' مهام ناقصة'))
+          : (en ? 'All tasks done' : 'كل مهامك خلصت')
+      });
+    }
+    return out.slice(0, 3);
+  }
+
+  function paintSpeaking(on) {
+    if (!card) return;
+    card.classList.toggle('is-speaking', !!on);
+    if (playBtn) playBtn.textContent = on ? T('🔊 زغلول بيتكلم…', '🔊 Zaghloul is talking…') : T('🔊 اسمع زغلول', '🔊 Hear Zaghloul');
+  }
+
+  function paintMute() {
+    if (!muteBtn) return;
+    var on = soundOn();
+    muteBtn.textContent = on ? T('🔈 الصوت مفعّل', '🔈 Sound on') : T('🔇 الصوت مقفول', '🔇 Sound off');
+    muteBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function renderCard() {
+    if (!card) return;
+    var st = loadDay();
+    var item = LIB.filter(function (s) { return s.id === st.id; })[0] || LIB[0];
+    var data = readState();
+    if (lineEl) lineEl.textContent = lang() === 'en' ? item.en : item.ar;
+    if (factsEl) {
+      factsEl.innerHTML = facts(data).map(function (f) {
+        return '<span class="zg-fact"><b aria-hidden="true">' + f.icon + '</b>' + f.text + '</span>';
+      }).join('');
+    }
+    paintMute();
+    paintSpeaking(playing);
+  }
+
+  function buildCard() {
+    if (document.getElementById('zgDaily')) { card = document.getElementById('zgDaily'); return true; }
+    var home = document.getElementById('home');
+    if (!home) return false;
+    var hero = home.querySelector('.jw-hero');
+    var el = document.createElement('section');
+    el.id = 'zgDaily';
+    el.className = 'zg-daily';
+    el.setAttribute('aria-label', T('زغلول النهارده', 'Zaghloul today'));
+    el.innerHTML =
+      '<div class="zg-daily-bear" aria-hidden="true"><img src="zaghlool-character.png" alt="" loading="lazy" decoding="async"></div>' +
+      '<div class="zg-daily-body">' +
+      '<span class="zg-daily-kicker">' + T('زغلول النهارده', 'Zaghloul today') + '</span>' +
+      '<p class="zg-daily-line" id="zgDailyLine" aria-live="polite">…</p>' +
+      '<div class="zg-daily-facts" id="zgDailyFacts"></div>' +
+      '<div class="zg-daily-actions">' +
+      '<button type="button" class="primary zg-play" id="zgDailyPlay">' + T('🔊 اسمع زغلول', '🔊 Hear Zaghloul') + '</button>' +
+      '<button type="button" class="mini zg-mute" id="zgDailyMute" aria-pressed="true">' + T('🔈 الصوت مفعّل', '🔈 Sound on') + '</button>' +
+      '</div></div>';
+    if (hero && hero.parentNode === home) home.insertBefore(el, hero.nextSibling);
+    else home.insertBefore(el, home.firstChild);
+    card = el;
+    lineEl = el.querySelector('#zgDailyLine');
+    factsEl = el.querySelector('#zgDailyFacts');
+    playBtn = el.querySelector('#zgDailyPlay');
+    muteBtn = el.querySelector('#zgDailyMute');
+
+    playBtn.addEventListener('click', function () {
+      var st = loadDay();
+      var item = LIB.filter(function (s) { return s.id === st.id; })[0];
+      if (!item) return;
+      st.spoke = true; saveDay(st);
+      playClip(item);
+    });
+    muteBtn.addEventListener('click', function () {
+      var next = soundOn() ? 'off' : 'on';
+      ls(SOUND_KEY, next);
+      if (next === 'off') { stopVoice(); paintSpeaking(false); }
+      paintMute();
+    });
+    return true;
+  }
+
+  /* Once-a-day automatic line. Browsers block sound until the first interaction,
+     so when the context is still suspended we wait for that first tap/click/key
+     and speak once, then never again that day. */
+  function playOnce(item) {
+    var st = loadDay();
+    if (st.spoke) return;
+    st.spoke = true;
+    saveDay(st);
+    playClip(item);
+  }
+
+  var autoplayArmed = false;
+  function tryAutoplay() {
+    var st = loadDay();
+    if (st.spoke || !soundOn() || document.hidden) return;
+    try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) { }
+    try { if (navigator.connection && navigator.connection.saveData) return; } catch (e) { }
+    var item = LIB.filter(function (s) { return s.id === st.id; })[0];
+    if (!item) return;
+    var c = ctx();
+    if (c && c.state === 'running') { playOnce(item); return; }
+    if (autoplayArmed) return;
+    autoplayArmed = true;
+    var once = function () {
+      document.removeEventListener('pointerdown', once, true);
+      document.removeEventListener('keydown', once, true);
+      document.removeEventListener('touchstart', once, true);
+      playOnce(item);
+    };
+    document.addEventListener('pointerdown', once, true);
+    document.addEventListener('keydown', once, true);
+    document.addEventListener('touchstart', once, true);
+  }
+
+  /* Settings: a sound switch inside the existing «زغلول رفيق المذاكرة» panel. */
+  function settingsRow() {
+    if (document.getElementById('zgDailySoundRow')) return;
+    var anchor = document.getElementById('zaghloolVisible');
+    var panel = anchor && anchor.closest('.panel');
+    if (!panel) return;
+    var row = document.createElement('div');
+    row.className = 'settings-option';
+    row.id = 'zgDailySoundRow';
+    row.innerHTML = '<div><b>' + T('صوت زغلول', 'Zaghloul voice') + '</b><small>' +
+      T('جملة صوتية واحدة في اليوم لما تفتح التطبيق. لو قفلتها، الصوت مبيشتغلش لوحده.', 'One spoken line a day when you open the app. Turn it off and nothing plays on its own.') +
+      '</small></div><label class="notify-toggle"><input type="checkbox" id="zgDailySoundToggle"><span>' + T('مفعّل', 'On') + '</span></label>';
+    panel.appendChild(row);
+    var cb = row.querySelector('#zgDailySoundToggle');
+    cb.checked = soundOn();
+    cb.addEventListener('change', function () {
+      ls(SOUND_KEY, cb.checked ? 'on' : 'off');
+      if (!cb.checked) { stopVoice(); paintSpeaking(false); }
+      paintMute();
+    });
+  }
+
+  /* Pre-cache the sprite when idle so tomorrow works offline too. */
+  function warm() {
+    if (!soundOn()) return;
+    try {
+      if (navigator.connection && navigator.connection.saveData) return;
+    } catch (e) { }
+    var go = function () { try { fetch(SPRITE, { cache: 'force-cache' }).catch(function () { }); } catch (e) { } };
+    if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 4000 });
+    else setTimeout(go, 2500);
+  }
+
+  function style() {
+    if (document.getElementById('zgDailyStyle')) return;
+    var s = document.createElement('style'); s.id = 'zgDailyStyle'; s.textContent = CSS;
+    document.head.appendChild(s);
+  }
+
+  function boot() {
+    style();
+    if (!buildCard()) { setTimeout(boot, 600); return; }
+    renderCard();
+    settingsRow();
+    setTimeout(settingsRow, 1200);
+    setTimeout(settingsRow, 3000);
+    tryAutoplay();
+    setTimeout(function () { if (ctx()) { loadSprite().catch(function () { }); } }, 1500);
+    warm();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { renderCard(); } });
+    window.addEventListener('storage', function (e) {
+      if (!e || !e.key) return;
+      if (e.key.indexOf('jadwaly_') === 0) renderCard();
+    });
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.mobile-nav button, .sidebar button')) setTimeout(renderCard, 250);
+    });
+    setInterval(renderCard, 60000);
+    var settings = document.getElementById('settings');
+    if (settings) settings.addEventListener('click', function () { setTimeout(settingsRow, 120); });
+  }
+
+  window.jwZaghloulDaily = {
+    refresh: renderCard,
+    play: function () { var st = loadDay(); var it = LIB.filter(function (s) { return s.id === st.id; })[0]; return playClip(it); },
+    state: function () { return { day: loadDay(), data: readState(), sound: soundOn(), playing: playing, spriteLoaded: !!buf, path: lastPath, ctxState: AC ? AC.state : null }; },
+    lib: LIB,
+    stop: stopVoice,
+    _choose: choose,
+    _readState: readState,
+    _chain: categoryChain,
+    _recent: recentIds
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
