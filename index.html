@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="jw-boot">
 <head>
 <meta charset="utf-8">
 <meta name="jw-app-version-code" content="__JW_VERSION_CODE__">
@@ -1626,6 +1626,22 @@ body.dark .jw-start-x{background:#252a48;color:#c3c8e8}
 .jw-subj-opt.jw-off{display:none!important}
 body.dark .jw-more-link{color:#c9bfff}
 </style>
+<style id="jw-boot-veil">
+/* ستارة بسيطة لحد ما التطبيق يجهز: تمنع إن الطالب يشوف الشكل القديم
+   لحظة قبل الجديد. لو الجافاسكريبت اتأخر، بتتشال لوحدها بعد ٤ ثواني. */
+html.jw-boot body{visibility:hidden!important}
+html.jw-boot::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#f6f5ff,#ffffff);z-index:2147483000}
+html.jw-boot::after{content:"جدولي بلس";position:fixed;left:0;right:0;top:44%;text-align:center;font-family:Tahoma,Arial,sans-serif;font-size:22px;font-weight:800;color:#5a45bd;z-index:2147483001}
+</style>
+<script id="jw-boot-veil-js">
+(function(){
+  var d=document.documentElement;
+  function off(){ try{ d.classList.remove('jw-boot') }catch(e){} }
+  window.setTimeout(off,4000);
+  if(document.readyState==='complete'){ window.setTimeout(off,260); }
+  else window.addEventListener('load',function(){ window.setTimeout(off,260); });
+})();
+</script>
 </head>
 <body>
 <div class="app">
