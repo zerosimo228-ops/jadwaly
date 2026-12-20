@@ -381,6 +381,13 @@
   /* Once-a-day automatic line. Browsers block sound until the first interaction,
      so when the context is still suspended we wait for that first tap/click/key
      and speak once, then never again that day. */
+  function userAlreadyInteracted() {
+    try {
+      if (navigator.userActivation && typeof navigator.userActivation.hasBeenActive === 'boolean') return navigator.userActivation.hasBeenActive;
+    } catch (e) { }
+    return false;
+  }
+
   var starting = false;
   function playOnce(item) {
     var st = loadDay();
@@ -403,7 +410,7 @@
     var item = LIB.filter(function (s) { return s.id === st.id; })[0];
     if (!item) return;
     var c = ctx();
-    if (c && c.state === 'running') { playOnce(item); return; }
+    if ((c && c.state === 'running') || userAlreadyInteracted()) { playOnce(item); return; }
     if (autoplayArmed) return;
     autoplayArmed = true;
     var once = function () {
@@ -423,12 +430,17 @@
       document.removeEventListener('touchstart', once, true);
       document.removeEventListener('wheel', once, true);
       document.removeEventListener('scroll', once, true);
+      document.removeEventListener('click', once, true);
     };
     document.addEventListener('pointerdown', once, true);
     document.addEventListener('keydown', once, true);
     document.addEventListener('touchstart', once, true);
     document.addEventListener('wheel', once, true);
     document.addEventListener('scroll', once, true);
+    document.addEventListener('click', once, true);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && !loadDay().spoke && userAlreadyInteracted()) playOnce(item);
+    });
   }
 
   /* Settings: a sound switch inside the existing «زغلول رفيق المذاكرة» panel. */
