@@ -864,6 +864,47 @@ html.jw-welcome #zaghloolFloat, html.jw-welcome .jw3-top, html.jw-welcome .top-a
   <div class="side-note"><b>خطوة كل يوم ✨</b>نظّم دروسك، واستغل أوقات الفراغ، وخلي مذاكرتك أسهل.</div>
 </aside>
 <main>
+  <style id="jw-netbar-css">
+  .jw-netbar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:9px 14px;border-radius:12px;background:#fff4dd;color:#7a4d06;border:1px solid #f0d9a8;font:600 12.5px/1.75 Tajawal,system-ui,sans-serif;text-align:center}
+  .jw-netbar[hidden]{display:none!important}
+  .jw-netbar[data-kind="blocked"]{background:#ffe9ec;color:#8c1f2f;border-color:#f3c3c9}
+  .jw-netbar button{font:inherit;font-weight:700;background:transparent;border:1px solid currentColor;color:inherit;border-radius:999px;padding:3px 12px;cursor:pointer}
+  .jw-netbar button[disabled]{opacity:.5}
+  body.dark .jw-netbar{background:#3a2e17;color:#f0cf94;border-color:#5a4520}
+  body.dark .jw-netbar[data-kind="blocked"]{background:#3a1f25;color:#ffb3c0;border-color:#5c2a33}
+  </style>
+  <div id="jwNetBar" class="jw-netbar" hidden role="status" aria-live="polite">
+    <span id="jwNetBarText"></span>
+    <button type="button" id="jwNetBarRetry">جرّب تاني</button>
+  </div>
+  <script id="jw-netbar-js">
+  (function(){
+    var bar=document.getElementById('jwNetBar');
+    if(!bar) return;
+    var txt=document.getElementById('jwNetBarText');
+    var btn=document.getElementById('jwNetBarRetry');
+    var shown='';
+    var MSG={
+      offline:'أنت أوفلاين دلوقتي. التطبيق شغال وبياناتك بتتحفظ على الجهاز، وهتتزامن أول ما النت يرجع.',
+      blocked:'الشبكة موجودة بس الموقع مش واصل. ممكن الشبكة بتحجب الموقع — جرّب نت تاني.'
+    };
+    function show(kind){ if(shown===kind) return; shown=kind; bar.hidden=false; bar.setAttribute('data-kind',kind); txt.textContent=MSG[kind]||MSG.offline; }
+    function hide(){ if(!shown) return; shown=''; bar.hidden=true; }
+    function probe(){
+      if(navigator.onLine===false){ show('offline'); return; }
+      var ctl=null,tid=0;
+      try{ if(typeof AbortController==='function'){ ctl=new AbortController(); tid=setTimeout(function(){try{ctl.abort()}catch(e){}},9000); } }catch(e){}
+      fetch('./icons/icon-192.png?jwprobe='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined})
+        .then(function(r){ if(tid)clearTimeout(tid); if(r&&r.ok){hide()} else {show('blocked')} })
+        .catch(function(){ if(tid)clearTimeout(tid); show(navigator.onLine===false?'offline':'blocked') });
+    }
+    btn.addEventListener('click',function(){ btn.disabled=true; setTimeout(function(){btn.disabled=false},1500); if(navigator.onLine===false){show('offline')} else {probe()} });
+    window.addEventListener('online',function(){ probe(); });
+    window.addEventListener('offline',function(){ show('offline'); });
+    setTimeout(function(){ if(navigator.onLine===false){show('offline')} else {probe()} },2000);
+    window.jadwalyNetProbe=probe;
+  })();
+  </script>
   <header class="topbar">
     <div><div class="eyebrow">مساحتك لتنظيم يومك</div><h1 id="pageTitle">أهلاً بيك 👋</h1><div class="date" id="todayDate"></div></div>
     <div class="top-actions"><input id="globalSearch" class="global-search" type="search" maxlength="80" placeholder="بحث عن مادة أو درس أو مهمة..." aria-label="بحث"><button class="secondary" id="topThemeToggle" type="button" aria-label="تبديل الوضع"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="vertical-align:-2px;margin-inline-end:4px"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>الوضع الليلي</button><button class="secondary" id="desktopAskJadwaly" type="button">🤖 اسأل جدولي</button><button class="secondary support-trigger" id="supportOpen" type="button" hidden>دعم المطوّر</button></div>
@@ -1831,8 +1872,8 @@ function renderFullProgress(){let box=$('fullProgress');if(!box)return;let done=
 
 // Notifications: in-page checks only; no false promise of background delivery.
 function notificationAvailable(){return 'Notification' in window}
-function updateNotificationStatus(){let msg='';if(!notificationAvailable())msg='متصفحك لا يدعم إشعارات الويب؛ ستظهر التذكيرات داخل الموقع فقط.';else if(!window.isSecureContext)msg='إشعارات النظام تتطلب HTTPS أو localhost. الملف المباشر يعمل بخصائصه الأخرى، لكن الإشعارات تحتاج استضافة آمنة.';else if(Notification.permission==='denied')msg='تم رفض الإذن. غيّر صلاحية الموقع من إعدادات المتصفح.';else if(Notification.permission!=='granted')msg='لم يتم منح إذن الإشعارات بعد.';else if(swRegistration)msg='تم السماح بالإشعارات وتجهيز التنبيهات. التذكير بالمواعيد بيتفحص طول ما الصفحة مفتوحة.';else msg='تم السماح بالإشعارات. بيتجهّز التنبيه دلوقت؛ محتاج ملف jadwaly-sw.js جانب الصفحة عشان إشعارات الموبايل تشتغل.';$('notificationStatus').textContent=msg;$('notificationsEnabled').checked=!!reminderSettings.enabled;$('lessonReminderLead').value=String(reminderSettings.lessonLead);$('taskReminderLead').value=String(reminderSettings.taskLead)}
-async function initServiceWorker(){if(!window.isSecureContext||!('serviceWorker' in navigator))return null;try{const existing=await navigator.serviceWorker.getRegistrations();if(existing&&existing.length){swRegistration=existing[0];updateNotificationStatus();return swRegistration}swRegistration=await navigator.serviceWorker.register('./jadwaly-sw.js');await navigator.serviceWorker.ready;updateNotificationStatus();return swRegistration}catch(err){swRegistration=null;updateNotificationStatus();return null}}
+function updateNotificationStatus(){let msg='';if(!notificationAvailable())msg='متصفحك لا يدعم إشعارات الويب؛ ستظهر التذكيرات داخل الموقع فقط.';else if(!window.isSecureContext)msg='إشعارات النظام تتطلب HTTPS أو localhost. الملف المباشر يعمل بخصائصه الأخرى، لكن الإشعارات تحتاج استضافة آمنة.';else if(Notification.permission==='denied')msg='تم رفض الإذن. غيّر صلاحية الموقع من إعدادات المتصفح.';else if(Notification.permission!=='granted')msg='لم يتم منح إذن الإشعارات بعد.';else if(swRegistration)msg='تم السماح بالإشعارات وتجهيز التنبيهات. التذكير بالمواعيد بيتفحص طول ما الصفحة مفتوحة.';else msg='تم السماح بالإشعارات. بيتجهّز التنبيه دلوقت؛ محتاج تفعّل الإشعارات من إعدادات الموقع عشان إشعارات الموبايل تشتغل.';$('notificationStatus').textContent=msg;$('notificationsEnabled').checked=!!reminderSettings.enabled;$('lessonReminderLead').value=String(reminderSettings.lessonLead);$('taskReminderLead').value=String(reminderSettings.taskLead)}
+async function initServiceWorker(){if(!window.isSecureContext||!('serviceWorker' in navigator))return null;try{const existing=await navigator.serviceWorker.getRegistrations();if(existing&&existing.length){swRegistration=existing[0];updateNotificationStatus();return swRegistration}swRegistration=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;updateNotificationStatus();return swRegistration}catch(err){swRegistration=null;updateNotificationStatus();return null}}
 function showInAppReminder(title,body){let toast=document.createElement('div');toast.className='reminder-toast';toast.innerHTML=`<b>${esc(title)}</b>${esc(body)}`;document.body.appendChild(toast);setTimeout(()=>toast.remove(),7000)}
 $('enableNotifications').onclick=async()=>{if(!notificationAvailable()){alert('المتصفح لا يدعم الإشعارات؛ ستظهر التذكيرات داخل الموقع فقط.');return}if(!window.isSecureContext){alert('افتح الموقع من عنوان HTTPS أو localhost لمنح إذن الإشعارات.');updateNotificationStatus();return}try{let p=await Notification.requestPermission();if(p==='granted')await initServiceWorker();updateNotificationStatus();if(p==='granted')alert('تم منح الإذن. سإشعارات الموبايل بتشتغل لما يكون ملف التنبيهات موجود جانب الصفحة.')}catch(e){alert('تعذر طلب إذن الإشعارات من المتصفح.')}};
 $('notificationsEnabled').onchange=e=>{reminderSettings.enabled=e.target.checked;savePlus();updateNotificationStatus()};$('lessonReminderLead').onchange=e=>{reminderSettings.lessonLead=Number(e.target.value);savePlus()};$('taskReminderLead').onchange=e=>{reminderSettings.taskLead=Number(e.target.value);savePlus()};
@@ -5215,16 +5256,21 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
   async function sb(path, opts) {
     opts = opts || {};
     var res;
+    var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var tid = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 10000) : 0;
     try {
       res = await fetch(SB + path, {
         method: opts.method || 'POST',
         headers: sbHeaders(opts.token),
         body: opts.body ? JSON.stringify(opts.body) : undefined,
-        cache: 'no-store'
+        cache: 'no-store',
+        signal: ctl ? ctl.signal : undefined
       });
     } catch (e) {
-      var net = new Error('network');
+      var net = new Error(e && e.name === 'AbortError' ? 'timeout' : 'network');
       throw net;
+    } finally {
+      if (tid) clearTimeout(tid);
     }
     var data = null;
     try { data = await res.json(); } catch (e) {}
@@ -5267,16 +5313,21 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     var token = await freshToken();
     if (!token) { var e401 = new Error('unauthorized'); e401.status = 401; throw e401; }
     var res;
+    var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var tid = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 10000) : 0;
     try {
       res = await fetch(API + path, {
         method: opts.method || 'GET',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
         body: opts.body ? JSON.stringify(opts.body) : undefined,
-        cache: 'no-store'
+        cache: 'no-store',
+        signal: ctl ? ctl.signal : undefined
       });
     } catch (e) {
-      var net = new Error('network');
+      var net = new Error(e && e.name === 'AbortError' ? 'timeout' : 'network');
       throw net;
+    } finally {
+      if (tid) clearTimeout(tid);
     }
     var data = null;
     try { data = await res.json(); } catch (e) {}
@@ -5291,6 +5342,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
   function msg(e) {
     if (!e) return 'حصلت مشكلة، جرّب تاني.';
     if (e.message === 'network') return 'مفيش اتصال بالنت دلوقتي. جرّب تاني لما النت يرجع.';
+    if (e.message === 'timeout') return 'النت بطيء أو مقطوع. جرّب تاني بعد شوية.';
     if (e.message === 'unconfigured') return 'خدمة المزامنة لسه مش متظبطة على السيرفر.';
     if (e.status === 401) return 'الجلسة انتهت. سجّل دخولك تاني.';
     return e.message || 'حصلت مشكلة، جرّب تاني.';
