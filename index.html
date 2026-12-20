@@ -7491,6 +7491,15 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     var btn = $("jwDeleteAccount");
     busy(btn, true, "بيمسح…");
     try {
+      try {
+        var wipeKeys = Object.keys(collect());
+        if (wipeKeys.length) {
+          var blank = {};
+          for (var wi = 0; wi < wipeKeys.length; wi++) blank[wipeKeys[wi]] = { d: "", ts: Date.now() };
+          await api("/data", { method: "POST", body: { records: blank } });
+        }
+      } catch (e) {
+      }
       var token = await freshToken();
       if (!token) throw new Error("unauthorized");
       var res = await fetch(SB + "/rest/v1/rpc/delete_my_account", {
