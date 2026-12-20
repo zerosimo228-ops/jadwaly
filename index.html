@@ -1626,6 +1626,10 @@ body.dark .jw-start-x{background:#252a48;color:#c3c8e8}
 .jw-subj-opt.jw-off{display:none!important}
 body.dark .jw-more-link{color:#c9bfff}
 </style>
+<style id="jw-mascot-soft">
+/* لما مفيش مكان فاضي: زغلول يفضل ظاهر بشفافية أخف بدل ما يختفي */
+#zaghloolFloat.jw-mascot-soft{opacity:.5!important;visibility:visible!important;pointer-events:none!important}
+</style>
 <style id="jw-boot-veil">
 /* ستارة بسيطة لحد ما التطبيق يجهز: تمنع إن الطالب يشوف الشكل القديم
    لحظة قبل الجديد. لو الجافاسكريبت اتأخر، بتتشال لوحدها بعد ٤ ثواني. */
@@ -8648,11 +8652,14 @@ function jwCtx(ds){
         for(var ci=0;ci<corners.length&&!placed;ci++){
           if(!hitsControl(corners[ci].x,corners[ci].y,z.w,z.h,ctr3)) placed=corners[ci];
         }
-        if(placed){ d.x=placed.x; d.y=placed.y; } else { noTextRoom=true; }
+        // مفيش ركن فاضي كمان؟ يقف في الركن بشفافية أخف بدل ما يختفي خالص.
+        if(!placed){ placed=corners[0]; noTextRoom=true; }
+        d.x=placed.x; d.y=placed.y;
       }
       z=box();
     }
     b.classList.remove('jw-mascot-no-space');
+    b.classList.remove('jw-mascot-soft');
     b.style.setProperty('transform','','important');
     b.style.setProperty('z-index','95','important');
     if(peeked){
@@ -8666,7 +8673,7 @@ function jwCtx(ds){
       b.dataset.mode='visible';
     }
     put(d.x,d.y,true);
-    if(noTextRoom) b.classList.add('jw-mascot-no-space');
+    if(noTextRoom){ b.classList.add('jw-mascot-soft'); }
     lastDraw={x:d.x,y:d.y};
     scheduleVerify();
     placeSpeech();
