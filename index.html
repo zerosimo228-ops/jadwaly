@@ -910,7 +910,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   var shown = "";
   var MSG = {
     offline: "أنت أوفلاين دلوقتي. التطبيق شغال وبياناتك بتتحفظ على الجهاز، وهتتزامن أول ما النت يرجع.",
-    blocked: "الشبكة موجودة بس الموقع مش واصل. ممكن الشبكة بتحجب الموقع — جرّب نت تاني."
+    blocked: "مفيش اتصال بسيرفر الموقع من الشبكة دي. جرّب «جرّب تاني»، أو استخدم نت تاني."
   };
   function show(kind) {
     if (shown === kind) return;
@@ -929,6 +929,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       show("offline");
       return;
     }
+    var tries = 0;
+    (function attempt() {
+      tries++;
     var ctl = null, tid = 0;
     try {
       if (typeof AbortController === "function") {
@@ -944,15 +947,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     }
     fetch("./icons/icon-192.png?jwprobe=" + Date.now(), { cache: "no-store", signal: ctl ? ctl.signal : void 0 }).then(function(r) {
       if (tid) clearTimeout(tid);
-      if (r && r.ok) {
-        hide();
-      } else {
-        show("blocked");
-      }
+      hide();
     }).catch(function() {
       if (tid) clearTimeout(tid);
-      show(navigator.onLine === false ? "offline" : "blocked");
+      if (navigator.onLine === false) {
+        show("offline");
+        return;
+      }
+      if (tries < 3) {
+        setTimeout(attempt, 1500);
+        return;
+      }
+      show("blocked");
     });
+    })();
   }
   btn.addEventListener("click", function() {
     btn.disabled = true;
@@ -6929,7 +6937,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     var refreshed = await refreshSession();
     return refreshed ? refreshed.access_token : "";
   }
-  async function api(path, opts) {
+  async function apiOnce(path, opts) {
     opts = opts || {};
     if (!READY) throw new Error("unconfigured");
     var token = await freshToken();
@@ -6945,7 +6953,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
         ctl.abort();
       } catch (e) {
       }
-    }, 1e4) : 0;
+    }, 2e4) : 0;
     try {
       res = await fetch(API + path, {
         method: opts.method || "GET",
@@ -6972,9 +6980,20 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
     }
     return data || {};
   }
+  async function api(path, opts) {
+    try {
+      return await apiOnce(path, opts);
+    } catch (e) {
+      if (e && (e.message === "network" || e.message === "timeout")) {
+        await new Promise(function(r) { setTimeout(r, 1500); });
+        return await apiOnce(path, opts);
+      }
+      throw e;
+    }
+  }
   function msg(e) {
     if (!e) return "حصلت مشكلة، جرّب تاني.";
-    if (e.message === "network") return "مفيش اتصال بالنت دلوقتي. جرّب تاني لما النت يرجع.";
+    if (e.message === "network") return "مش قادر أوصل لسيرفر المزامنة من الشبكة دي. بياناتك محفوظة على جهازك — جرّب «مزامنة الآن» تاني، أو نت تاني.";
     if (e.message === "timeout") return "النت بطيء أو مقطوع. جرّب تاني بعد شوية.";
     if (e.message === "unconfigured") return "خدمة المزامنة لسه مش متظبطة على السيرفر.";
     if (e.status === 401) return "الجلسة انتهت. سجّل دخولك تاني.";
