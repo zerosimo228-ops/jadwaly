@@ -19,7 +19,6 @@ jobs:
           echo "before: $(grep -c 'releases/download/v4.2/jadwaly-plus.apk' index.html || true)"
           sed -i 's#releases/download/v4\.2/jadwaly-plus\.apk#releases/download/v4.3/jadwaly-plus-4.3-build37.apk#g' index.html
           echo "after: $(grep -c 'releases/download/v4.2/jadwaly-plus.apk' index.html || true)"
-          grep -o 'releases/download/v4\.3/jadwaly-plus-4.3-build37\.apk' index.html | head -3
       - name: Commit
         run: |
           set -e
@@ -44,5 +43,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          gh release upload v4.3 dist/*.zip --clobber
-          gh release view v4.3 --json assets --jq '.assets[] | "\(.name) \(.size)"'
+          gh release upload v4.3 dist/*.zip --clobber -R zerosimo228-ops/jadwaly
+          gh release view v4.3 --json assets --jq '.assets[] | "\(.name) \(.size)"' -R zerosimo228-ops/jadwaly
