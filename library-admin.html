@@ -133,6 +133,9 @@ code{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;
   var SB = 'https://yepvyqctkdgwovjsiely.supabase.co';
   var KEY = 'sb_publishable_pzpqGxg4IvftFdb4YvQwDw_8nwqftE4';
   var SESS = 'jw_library_admin_session';
+  /* الإيميلات المسموح لها بفتح اللوحة. أي إيميل تاني يتطرد قبل ما البانل يبان.
+     لو احتجت تضيف حساب تاني، زوّده في السطر ده (إيميل صغير الحروف). */
+  var ALLOWED = ['novaxz.dev@gmail.com', 'library@jadwaly.app'];
   var GRADES = [['prep1','الأول الإعدادي'],['prep2','الثاني الإعدادي'],['prep3','الثالث الإعدادي'],['sec1','الأول الثانوي'],['sec2','الثاني الثانوي'],['sec3','الثالث الثانوي']];
   var KIND = {guide:'نموذج استرشادي',exam:'امتحان سنة سابقة',book:'كتاب',summary:'ملخص'};
   var session = null;
@@ -147,6 +150,9 @@ code{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;
   function clearSession(){ session = null; try{ localStorage.removeItem(SESS); }catch(e){} }
   function loadSession(){ try{ var s = JSON.parse(localStorage.getItem(SESS) || 'null'); if (s && s.access_token && s.expires_at > Date.now()/1000) return s; }catch(e){} return null; }
   function authHeaders(){ return { apikey: KEY, Authorization: 'Bearer ' + session.access_token }; }
+  function allowedEmail(e){ e = String(e||'').trim().toLowerCase(); return ALLOWED.indexOf(e) !== -1; }
+  function denyMsg(){ msg('loginMsg', 'الإيميل ده مش مسموح له بفتح لوحة المكتبة. سجّل دخول بحساب المسؤول.', false); }
+  function denyAccount(){ clearSession(); showLogin(); denyMsg(); }
 
   /* ---------- auth ---------- */
   function signIn(email, password){
@@ -179,6 +185,7 @@ code{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;
 
   /* ---------- ui ---------- */
   function showApp(){
+    if (!session || !allowedEmail(session.email)) { denyAccount(); return; }
     $('loginPanel').classList.add('hidden');
     $('appPanel').classList.remove('hidden');
     $('whoami').textContent = session.email || 'مسؤول';
@@ -194,6 +201,7 @@ code{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;
     hideMsg('loginMsg');
     var b = this.querySelector('button'); b.disabled = true; b.textContent = 'بيدخل...';
     signIn($('email').value.trim(), $('pass').value).then(function(s){
+      if (!allowedEmail(s.email)) { clearSession(); denyMsg(); return; }
       saveSession(s); showApp();
     }).catch(function(err){
       msg('loginMsg', 'الدخول فشل: ' + err.message, false);
@@ -470,7 +478,8 @@ code{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;
   /* ---------- boot ---------- */
   try{ if (localStorage.getItem('jadwaly_theme') === 'dark') document.body.classList.add('dark'); }catch(e){}
   var s = loadSession();
-  if (s){ session = s; showApp(); } else { showLogin(); }
+  if (s && allowedEmail(s.email)){ session = s; showApp(); }
+  else { if (s) { clearSession(); showLogin(); denyMsg(); } else { showLogin(); } }
 })();
 </script>
 </body>
