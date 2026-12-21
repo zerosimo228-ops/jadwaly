@@ -1043,6 +1043,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     return fetchJson(LINK_STATUS_SRC).then(function(j){
       LINK_STATUS.dead = (j && j.dead) || {};
       LINK_STATUS.blocked = (j && j.blocked) || {};
+      LINK_STATUS.unreachable = (j && j.unreachable_hosts) || [];
     }).catch(function(){});
   }
   function linkState(r){
@@ -1050,7 +1051,15 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     var u = String(r.external_url || '').trim();
     if (!u) return '';
     if (LINK_STATUS.dead[u]) return 'dead';
-    if (LINK_STATUS.blocked[u]) return 'blocked';
+    if (LINK_STATUS.blocked[u]){
+      /* لو الهوست كله مقفول على شبكة الفحص (زي moe.gov.eg اللي بترجع 403
+         لأي حد برّه مصر) منقدرش نقول للطالب إن الملف مش متاح — بيتهيألنا
+         إنه بيفتح عنده عادي. السطر بيظهر بس للروابط اللي اتقفلت لوحدها. */
+      var host = '';
+      try{ host = new URL(u).hostname || ''; }catch(e){ host = ''; }
+      if (LINK_STATUS.unreachable.indexOf(host) >= 0) return '';
+      return 'blocked';
+    }
     return '';
   }
   function linkCheckedOn(r){
