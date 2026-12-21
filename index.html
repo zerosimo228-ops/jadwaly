@@ -1681,10 +1681,10 @@ body.welcome-open{overflow:hidden}
 <style id="jw-431-touch-and-calendar">
 /* 4.3.1 - phone touch targets + readable month calendar on narrow screens.
    Layout, colours and order are untouched: only heights/padding grow and the
-   calendar switches to one row per day below 360px. */
+   calendar switches to one row per day up to 480px. */
 .cal-wd{display:none}
 @media (max-width:900px){
-  :is(button,.secondary,.primary,.mini,.period-choice,.jw-dl-pc-btn,select,
+  :is(button:not(.calendar-day),.secondary,.primary,.mini,.period-choice,.jw-dl-pc-btn,select,
       button.secondary,button.primary,
       .panel-head button,.panel-head .secondary,
       .settings-option .secondary,.settings-option button,
@@ -1701,7 +1701,7 @@ body.welcome-open{overflow:hidden}
   .subject-days .day-chip input[type=checkbox][type=checkbox]{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important}
   input[type=color]{min-width:44px!important;min-height:44px!important}
 }
-@media (max-width:360px){
+@media (max-width:480px){
   .calendar-grid{grid-template-columns:minmax(0,1fr)!important;gap:7px!important}
   .calendar-day.head{display:none!important}
   .calendar-day{display:flex!important;align-items:center;gap:9px;min-height:48px!important;padding:8px 10px!important;border-radius:10px!important;text-align:right!important}
