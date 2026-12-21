@@ -1,8 +1,8 @@
 name: Deploy static site to Pages
 
 # Only the files listed in scripts/site-manifest.txt are published. The build
-# step assembles them into _site, adds .nojekyll, and fails if any page or
-# asset that is published points at a file that is not published.
+# step assembles them into _site and fails if any page or asset that is
+# published points at a file that is not published.
 
 on:
   push:
