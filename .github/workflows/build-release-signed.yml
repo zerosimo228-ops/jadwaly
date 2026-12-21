@@ -1,3 +1,4 @@
+# 4.3 final build (build 37, new release key, no publish).
 name: Build 4.3 APK (signed, no release)
 
 # Manual or on the preview branch. No release, no tag, no site change:
@@ -83,7 +84,7 @@ jobs:
           missing=$(ls www/*.mp3 2>/dev/null | wc -l)
           echo "mp3 files in www before top-up: $missing"
           curl -s "https://api.github.com/repos/zerosimo228-ops/jadwaly-preview/contents/" \
-            | python3 -c "import sys,json;[print(x['name']) for x in json.load(sys.stdin) if x['name'].endswith('.mp3')]" > /tmp/mp3list.txt || true
+            | python3 -c "import sys,json;[print(x['name']) for x in json.load(sys.stdin) if x['name'].endswith('.mp3') and ' (' not in x['name']]" > /tmp/mp3list.txt || true
           while read -r f; do
             [ -z "$f" ] && continue
             [ -f "www/$f" ] && continue
