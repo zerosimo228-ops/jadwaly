@@ -2247,8 +2247,11 @@ body.welcome-open{overflow:hidden}
     clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.remove();},8000);
   }
   window.jwStorageError=function(){
-    banner('مساحة التخزين على الجهاز امتلأت','آخر تغيير مش محفوظ على الجهاز. نزّل نسخة احتياطية من «حماية بياناتك» بعد ما تفضّي مساحة، وبعدها التغيير هيبدأ يتحفظ تاني.');
-    toast('⚠️ مساحة التخزين امتلأت — آخر تغيير مش محفوظ على الجهاز.');
+    // A full disk is the usual cause, but a browser that refuses storage (private
+    // mode) throws the same error, so the wording covers both instead of sending
+    // the student off to delete photos for a setting.
+    banner('مش بنقدر نحفظ على الجهاز','آخر تغيير مش محفوظ على الجهاز. ممكن المساحة تكون امتلأت، أو المتصفح مانع التخزين. نزّل نسخة احتياطية من «حماية بياناتك»، وبعد ما تفضّي مساحة أو تفتح المتصفح عادي هيبدأ يحفظ تاني.');
+    toast('⚠️ آخر تغيير مش محفوظ على الجهاز.');
   };
 
   var LABELS={jadwaly_lessons:'الدروس',jadwaly_tasks:'المهام',jadwaly_subjects:'المواد',jadwaly_exams:'الامتحانات',jadwaly_grades:'الدرجات',jadwaly_notes:'الملاحظات',jadwaly_focus_sessions:'جلسات التركيز',jadwaly_reminders:'التذكيرات',jadwaly_plans:'خطط المذاكرة',jadwaly_plan_settings:'إعدادات منظّم اليوم',jadwaly_print_date_plans:'جداول التواريخ',jadwaly_cards:'بطاقات المراجعة',jadwaly_profile:'بياناتك الشخصية',jadwaly_xp_v1:'نقاطك',jadwaly_ladder_days:'سلسلة الأسئلة',jadwaly_exam_appointments:'مواعيد الامتحانات'};
