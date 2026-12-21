@@ -1,5 +1,9 @@
 name: Deploy static site to Pages
 
+# Only the files listed in scripts/site-manifest.txt are published. The build
+# step assembles them into _site and fails if any page or asset that is
+# published points at a file that is not published.
+
 on:
   push:
     branches: [main]
@@ -23,12 +27,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Build the public site from the allowlist
+        run: python3 scripts/build-site.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: '.'
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

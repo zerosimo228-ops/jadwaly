@@ -1,0 +1,58 @@
+# Everything the public site is allowed to publish, one entry per line.
+# Files not listed here are never uploaded to GitHub Pages, even if they
+# live in the repository. A directory entry (ending in "/") is copied whole;
+# "*" works at the root only. Lines starting with "#" are comments.
+#
+# Adding a file to the site means adding it here as well.
+
+# --- pages -------------------------------------------------------------
+index.html
+download.html
+library.html
+privacy.html
+dev.html
+library-admin.html
+robots.txt
+
+# --- app shell ---------------------------------------------------------
+manifest.json
+manifest.webmanifest
+version.json
+sw.js
+i18n.js
+jw-runtime.js
+zg3d.js
+zaghloul-daily.js
+zaghlool.png
+zaghlool-character.png
+og-cover.png
+
+# --- directories the pages load from -----------------------------------
+icons/
+fonts/
+shots/
+ask/
+
+# --- data the pages fetch ----------------------------------------------
+data/qbank.json
+data/bank.json
+data/dayq.b64.txt
+data/azhar-2027.json
+data/azhar-exams.json
+data/baccalaureate-2027.json
+data/exams-aam.json
+data/teacher-channels.json
+data/telegram-posted.json
+
+# --- Zaghloul's voice lines --------------------------------------------
+# (zaghloul-voice.mp3 and zg-lines.mp3 are not referenced by any page)
+zg-en-*.mp3
+zg-e-*.mp3
+zg-lad*.mp3
+zg-lem*.mp3
+zg-les*.mp3
+zg-lev*.mp3
+zg-lg*.mp3
+zg-llt*.mp3
+zg-lnl*.mp3
+zg-ltd*.mp3

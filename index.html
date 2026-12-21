@@ -2061,6 +2061,11 @@ body.welcome-open{overflow:hidden}
     </div>
   </section>
   <section id="download" class="tab">
+  <div class="jw-update" id="jwUpdateBox" aria-live="polite">
+    <div class="jw-update-head"><b id="jwUpdateTitle">التحديثات</b><span id="jwUpdateChip" class="jw-update-chip"></span></div>
+    <p id="jwUpdateNote"></p>
+    <a id="jwUpdateBtn" class="jw-update-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>تحميل التحديث</a>
+  </div>
   <div class="jw-dl-card">
     <div class="jw-dl-top">
       <img class="jw-dl-icon" src="icons/icon-192.png" alt="أيقونة جدولي بلس" width="74" height="74" loading="lazy" decoding="async">
@@ -2079,11 +2084,6 @@ body.welcome-open{overflow:hidden}
       <span><b>تحميل التطبيق</b><small>ملف APK · آخر إصدار</small></span>
     </a>
     <div class="jw-dl-pc" id="downloadStandaloneRow"><div class="jw-dl-pc-head"><b>عايزها على الكمبيوتر؟</b><span class="jw-dl-pc-chip">ويندوز 10 و 11 · ZIP · 150 ميجا</span></div><p>نسخة الويندوز موجودة في صفحة التحميل المستقلة. افتح الصفحة من الكمبيوتر، وهتلاقي زر تحميل النسخة وخطوات التثبيت.</p><a class="jw-dl-pc-btn" href="download.html" target="_blank" rel="noopener noreferrer">افتح صفحة التحميل للكمبيوتر ↗</a></div>
-  </div>
-  <div class="jw-update" id="jwUpdateBox" aria-live="polite">
-    <div class="jw-update-head"><b id="jwUpdateTitle">التحديثات</b><span id="jwUpdateChip" class="jw-update-chip"></span></div>
-    <p id="jwUpdateNote"></p>
-    <a id="jwUpdateBtn" class="jw-update-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>تحميل التحديث</a>
   </div>
   <div class="jw-dl-feats">
     <div class="jw-dl-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h9.5a3.5 3.5 0 0 0 .4-6.98A5 5 0 0 0 7.3 10.2 4.15 4.15 0 0 0 7 18.5z"/></svg></i><b>مزامنة</b><small>بياناتك مع حسابك</small></div>
@@ -10785,6 +10785,13 @@ function jwCtx(ds){
   function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
   function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   function known(){var k=read(KEY);return (k&&typeof k.code==='number')?k:null}
+  /* أقل بناء لازم يمسح التطبيق القديم قبل التحديث (مفتاح توقيع جديد).
+     بييجي من version.json: يا إما رقم، يا إما {code, version}. */
+  function uninstallRule(k){
+    var u=k&&k.uninstallBelow;
+    if(u&&typeof u==='object'){var c=Number(u.code||0);return c>0?{code:c,label:String(u.version||'')}:null;}
+    var n=Number(u||0);return n>0?{code:n,label:''}:null;
+  }
   function dismissedFor(code){var d=read(DISMISS);return !!(d&&d.code===code&&Date.now()-(d.at||0)<24*60*60*1000)}
   /* زرار التحميل في الرئيسية لازم يفتح نفس ملف الـAPK اللي في version.json،
      مش releases/latest (اللي بيرجع 404 لما ينزل إصدار ويندوز بعده). */
@@ -10797,7 +10804,7 @@ function jwCtx(ds){
   function render(){
     syncDownloadCta();
     if(!box)return;
-    var run=runningCode(), k=known();
+    var run=runningCode(), k=known(), rule=uninstallRule(k);
     btn.hidden=true; btn.removeAttribute('href'); chip.textContent='';
     if(!k){
       title.textContent='التحديثات';
@@ -10806,13 +10813,33 @@ function jwCtx(ds){
     }
     chip.textContent='v'+k.version;
     if(!run){
-      title.textContent='التحديثات';
-      note.textContent='آخر إصدار معروف: '+k.version+'. افتح التطبيق عشان نتأكد إنك على آخر إصدار.';
+      /* زائر على الموقع مش جوه التطبيق: مش عارفين نسخته، فبنقول له ملاحظات
+         الإصدار + سطر شرطي واضح إنه للي نسخته أقدم من النسخة اللي غيّرت المفتاح بس. */
+      title.textContent='قبل ما تنزّل';
+      var vnote=(k.notes?k.notes+' ':'')+'آخر إصدار: '+k.version+'.';
+      if(rule){
+        var rl=rule.label||('بناء '+rule.code);
+        /* لو ملاحظات الإصدار نفسها شايلة خطوات النقل (زي ٤.٣) منكررهاش؛
+           بنطمن بس اللي نسخته 4.3 أو أحدث إنه مش محتاج يشيل حاجة. */
+        if(!k.notesCoverMigration){
+          vnote+= (platform()==='desktop')
+            ? (' لو نسختك أقدم من '+rl+' بس: اعمل نسخة احتياطية من «حماية بياناتك» ← شيل النسخة القديمة ← نزّل الجديدة.')
+            : (' لو نسختك أقدم من '+rl+' بس: سجّل حساب في التطبيق القديم الأول (الإعدادات ← «حسابك في جدولي بلس») عشان بياناتك تطلع للسحابة ← شيل التطبيق ← نزّل الجديد ← سجّل دخول بنفس الحساب.');
+        }
+        vnote+=' (لو نسختك '+rl+' أو أحدث، التحديث بيتثبت عادي من غير ما تشيل حاجة.)';
+      }
+      note.textContent=vnote;
       return;
     }
     if(k.code>run){
-      title.textContent='التحديث لآخر إصدار';
-      note.textContent=(k.notes?k.notes+' · ':'')+'الإصدار الجديد '+k.version+'.';
+      if(rule&&run<rule.code){
+        /* نسخته أقدم من النسخة اللي غيّرت مفتاح التوقيع: التحديث مش هيتثبت فوقها */
+        title.textContent='لازم تشيل التطبيق القديم الأول';
+        note.textContent='الإصدار '+k.version+' بمفتاح توقيع جديد، فمش هيتثبت فوق نسختك. '+migrationSteps();
+      } else {
+        title.textContent='التحديث لآخر إصدار';
+        note.textContent=(k.notes?k.notes+' · ':'')+'الإصدار الجديد '+k.version+'.';
+      }
       var desk=(/Electron/i.test(navigator.userAgent)||/jadwaly-desktop/i.test(navigator.userAgent))&&k.desktop;
       if(desk){btn.href=k.desktop;btn.hidden=false;btn.textContent='تحميل نسخة الكمبيوتر';}
       else if(k.apk){btn.href=k.apk;btn.hidden=false;btn.textContent='تحميل التحديث';}
@@ -10865,7 +10892,8 @@ function jwCtx(ds){
     var seen=read(SEEN); if(seen&&seen.code===k.code&&Date.now()-(seen.at||0)<SEEN_MS)return;
     if(!notice){notice=buildNotice();document.body.appendChild(notice);}
     var small=notice.querySelector('small');
-    if(small)small.textContent='الإصدار '+k.version+' جاهز · اضغط تشوف التفاصيل';
+    var rule2=uninstallRule(k);
+    if(small)small.textContent=(rule2&&run<rule2.code)?('الإصدار '+k.version+' — لازم تشيل القديم الأول'):('الإصدار '+k.version+' جاهز · اضغط تشوف التفاصيل');
     armNotice();
   }
   /* نسخة الاستضافة المطلقة الأول: في التطبيق الملف المحلي مش موجود (localhost / file://) */
@@ -10879,6 +10907,21 @@ function jwCtx(ds){
   /* جوه التطبيق (WebView / Electron) مفيش ملف محلي أصلاً: المسار النسبي بيرجع 404،
      فبنسأل السيرفر على العنوان المطلق بس. */
   function inApp(){ return !!(window.Capacitor || /Electron/i.test(navigator.userAgent) || /jadwaly-desktop/i.test(navigator.userAgent)); }
+  /* فين المستخدم دلوقتي: أندرويد / ويندوز / متصفح. النسخة الاحتياطية في «حماية بياناتك»
+     مش مضمونة على أندرويد في النسخ القديمة، فالنص بيفرق حسب المنصة. */
+  function platform(){
+    var ua=navigator.userAgent||'';
+    if(/Electron/i.test(ua)||/jadwaly-desktop/i.test(ua))return 'desktop';
+    if(window.Capacitor||/Android/i.test(ua)||/wv\)|; wv/.test(ua))return 'android';
+    return 'web';
+  }
+  /* خطوات الانتقال لنسخة بمفتاح توقيع جديد */
+  function migrationSteps(){
+    if(platform()==='desktop'){
+      return 'اعمل نسخة احتياطية من «حماية بياناتك» ← شيل النسخة القديمة ← نزّل النسخة الجديدة.';
+    }
+    return 'الأول سجّل حساب في التطبيق القديم من «الإعدادات» ← «حسابك في جدولي بلس» عشان دروسك ومهامك تطلع للسحابة، وبعدها شيل التطبيق، نزّل التطبيق الجديد، وسجّل دخول بنفس الحساب وهتلاقي كل حاجة. (زرار «حماية بياناتك» في النسخ القديمة مش مضمون على أندرويد، فمتّكلش عليه.)';
+  }
   function check(force){
     var k=known();
     if(!force&&k&&Date.now()-(k.at||0)<CHECK_MS){render();maybeNotice();return;}
@@ -10886,7 +10929,7 @@ function jwCtx(ds){
     if(!inApp()) req=req.catch(function(){return getJson('version.json');});
     req.then(function(j){
       if(!j||typeof j.versionCode!=='number')throw new Error('bad json');
-      write(KEY,{code:j.versionCode,version:String(j.version||''),apk:String(j.apk||''),desktop:String(j.desktop||''),notes:String(j.notes||''),at:Date.now()});
+      write(KEY,{code:j.versionCode,version:String(j.version||''),apk:String(j.apk||''),desktop:String(j.desktop||''),notes:String(j.notes||''),uninstallBelow:j.uninstallBelow||0,notesCoverMigration:!!j.notesCoverMigration,at:Date.now()});
       render();maybeNotice();
     }).catch(function(){render();});
   }
