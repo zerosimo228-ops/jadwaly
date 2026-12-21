@@ -251,13 +251,16 @@ export function rank(index, query) {
   const intents = detectIntents(nq);
   const intentTags = new Set(intents.map(i => i.tag).filter(Boolean));
 
+  const totalIdf = qt.reduce((a, q) => a + index.idf(q), 0) || 1;
   const scored = index.entries.map(e => {
     let score = 0;
+    let matchedIdf = 0;
     for (const q of qt) {
       const ql = index.idf(q);
       const quality = matchQuality(q, e);
-      if (quality > 0) score += ql * quality;
+      if (quality > 0) { score += ql * quality; if (quality >= 0.6) matchedIdf += ql; }
     }
+    const coverage = matchedIdf / totalIdf;
     // مكافأة العبارة الكاملة: «ازاي انزل التطبيق» فيها «انزل التطبيق»
     for (const p of e.phrases) {
       if (nq.includes(p) || nqAl.includes(p)) score += 2.6 * (p.split(' ').length);
@@ -283,7 +286,7 @@ export function rank(index, query) {
     if (nt && (nq === nt || nq.includes(nt))) score += 3.4;
     // نية السؤال بترجّح الإدخال اللي من نفس النوع
     if (intentTags.size && (e.tag || []).some(t => intentTags.has(t))) score += 1.15;
-    return { entry: e, score: score / e.mag };
+    return { entry: e, score: score / e.mag, coverage };
   });
 
   return scored.filter(s => s.score > 0.35).sort((a, b) => b.score - a.score);
@@ -292,6 +295,7 @@ export function rank(index, query) {
 /* ======================= 6. تجميع الرد ======================= */
 
 export const THRESHOLD = 1.35;
+export const MIN_COVERAGE = 0.3;
 
 function chipsFor(index, entry, limit = 3) {
   const out = [];
@@ -324,6 +328,7 @@ const GENERIC_CHIPS = [
 export function createBot(kb, options = {}) {
   const index = buildIndex(kb);
   const threshold = options.threshold || THRESHOLD;
+  const minCoverage = options.minCoverage != null ? options.minCoverage : MIN_COVERAGE;
   const ai = options.ai || null;
 
   function replyById(id, ctx = {}) {
@@ -399,7 +404,9 @@ export function createBot(kb, options = {}) {
     }
 
     const ranked = rank(index, query);
-    if (ranked.length && ranked[0].score >= threshold) {
+    const top = ranked[0];
+    const sure = top && top.score >= threshold && (top.coverage >= minCoverage || top.score >= 5);
+    if (sure) {
       const best = ranked[0];
       const second = ranked[1];
       // لو في تعادل قريب بين إدخالين، بنعرض التاني كاقتراح بدل ما نخمّن
@@ -715,7 +722,7 @@ export const KB = [
 },
 {
   id: 'mascot', t: 'زغلول', cat: 'المميزات', tag: ['feature'],
-  k: ['زغلول', 'الدب', 'الشخصيه', 'الماسكوت', 'mascot', 'دبدوب', 'الحيوان'],
+  k: ['زغلول', 'الدب', 'الشخصيه', 'الماسكوت', 'mascot', 'دبدوب', 'الحيوان', 'اخفي زغلول', 'اخفاء زغلول', 'يختفي', 'اخفيه', 'اشيله'],
   a: 'زغلول هو رفيق المذاكرة في التطبيق: بيتفاعل مع إجاباتك (يفرح لو صح ويزعل لو غلط)، وبيتكلم معاك في فقاعة. تقدر تسحبه وتحرّكه، ولو سحبته لطرف الشاشة يختبي ويطل برأسه بس، ولو قفلته خالص من «الإعدادات» بيختفي، وفيه زر يرجّعه لمكانه.',
   n: ['settings-tab', 'daily-questions'], tag: ['feature'], tab: 'settings',
 },
@@ -865,7 +872,7 @@ export const KB = [
 },
 {
   id: 'report-bug', t: 'أبلّغ عن مشكلة أو اقتراح', cat: 'التواصل', tag: ['contact'],
-  k: ['ابلغ عن مشكله', 'فيها باج', 'بقول للمطور', 'اقتراح للتحسين', 'عايز اضيف ميزه', 'bug report', 'شكوي'],
+  k: ['ابلغ عن مشكله', 'فيها باج', 'بقول للمطور', 'اقتراح للتحسين', 'عايز اضيف ميزه', 'bug report', 'شكوي', 'ابلغ', 'ابلاغ', 'عايز ابلغ', 'ابلغ عن مشكله في التطبيق', 'ابلغ عن خطا'],
   a: 'أحسن طريقة: «شرح استخدام الموقع» → «التحدث مع المطوّر»، واكتب: نوع الموبايل، نسخة التطبيق (من الإعدادات)، وإيه اللي حصل بالتفصيل. الرسالة بتتجهّز على واتساب وانت بتضغط إرسال. كده المشكلة تتصلّح أسرع.',
   n: ['support-dev', 'about-version'], tag: ['contact'], tab: 'helpGuide',
 },
@@ -902,6 +909,13 @@ export const KB = [
   k: ['احل مساله', 'مساله', 'حل مسائل', 'واجب', 'الواجب', 'اشرحلي درس', 'اشرح لي', 'فيزياء', 'كيمياء', 'رياضيات', 'احياء', 'انجليزي', 'عربي', 'دراسات', 'مش فاهم الدرس', 'حل تمارين', 'ترجمه', 'شرح درس', 'سؤال دراسي'],
   a: 'أنا مساعد تطبيق جدولي بلس، فمش بحل مسائل ولا بشرح مناهج — عشان كده مش هخمّن إجابة دراسية غلط.\nاللي أقدر أساعدك فيه: أرتّب لك مذاكرة المادة دي في «المنظّم اليومي»، أسجّل مهامها وامتحانها، أو أوصّلك لملخصاتها وكتبها في «المكتبة».',
   n: ['study-plan', 'library-summaries', 'cards'], tag: ['study'],
+},
+{
+  id: 'clarify-problem', t: 'مشكلتك إيه بالظبط؟', cat: 'المشاكل', tag: ['problem'],
+  k: ['فيه مشكلة', 'عندي مشكلة', 'في مشكلة', 'حاجة غريبة', 'مش مظبوطة', 'مش مظبوط', 'حاجة غلط', 'مش عارف اوصف', 'مشكلة في التطبيق', 'في حاجة غلط'],
+  q: ['في حاجة غريبة بتحصل في التطبيق', 'التطبيق فيه مشكلة ومش عارف اوصفها', 'حاجة مش مظبوطة في البرنامج'],
+  a: 'مش متأكد إيه المشكلة بالظبط، ومش هخمّن.\nقوللي أقرب حاجة للي بيحصل:',
+  n: ['problem-open', 'problem-slow', 'library-needs-net', 'notifications'], tag: ['problem'],
 },
 ];
 

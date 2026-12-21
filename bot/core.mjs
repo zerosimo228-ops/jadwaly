@@ -259,13 +259,16 @@ export function rank(index, query) {
   const intents = detectIntents(nq);
   const intentTags = new Set(intents.map(i => i.tag).filter(Boolean));
 
+  const totalIdf = qt.reduce((a, q) => a + index.idf(q), 0) || 1;
   const scored = index.entries.map(e => {
     let score = 0;
+    let matchedIdf = 0;
     for (const q of qt) {
       const ql = index.idf(q);
       const quality = matchQuality(q, e);
-      if (quality > 0) score += ql * quality;
+      if (quality > 0) { score += ql * quality; if (quality >= 0.6) matchedIdf += ql; }
     }
+    const coverage = matchedIdf / totalIdf;
     // مكافأة العبارة الكاملة: «ازاي انزل التطبيق» فيها «انزل التطبيق»
     for (const p of e.phrases) {
       if (nq.includes(p) || nqAl.includes(p)) score += 2.6 * (p.split(' ').length);
@@ -291,7 +294,7 @@ export function rank(index, query) {
     if (nt && (nq === nt || nq.includes(nt))) score += 3.4;
     // نية السؤال بترجّح الإدخال اللي من نفس النوع
     if (intentTags.size && (e.tag || []).some(t => intentTags.has(t))) score += 1.15;
-    return { entry: e, score: score / e.mag };
+    return { entry: e, score: score / e.mag, coverage };
   });
 
   return scored.filter(s => s.score > 0.35).sort((a, b) => b.score - a.score);
@@ -300,6 +303,7 @@ export function rank(index, query) {
 /* ======================= 6. تجميع الرد ======================= */
 
 export const THRESHOLD = 1.35;
+export const MIN_COVERAGE = 0.3;
 
 function chipsFor(index, entry, limit = 3) {
   const out = [];
@@ -332,6 +336,7 @@ const GENERIC_CHIPS = [
 export function createBot(kb, options = {}) {
   const index = buildIndex(kb);
   const threshold = options.threshold || THRESHOLD;
+  const minCoverage = options.minCoverage != null ? options.minCoverage : MIN_COVERAGE;
   const ai = options.ai || null;
 
   function replyById(id, ctx = {}) {
@@ -407,7 +412,9 @@ export function createBot(kb, options = {}) {
     }
 
     const ranked = rank(index, query);
-    if (ranked.length && ranked[0].score >= threshold) {
+    const top = ranked[0];
+    const sure = top && top.score >= threshold && (top.coverage >= minCoverage || top.score >= 5);
+    if (sure) {
       const best = ranked[0];
       const second = ranked[1];
       // لو في تعادل قريب بين إدخالين، بنعرض التاني كاقتراح بدل ما نخمّن
