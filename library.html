@@ -114,6 +114,11 @@ body.dark .b-assessment{background:#331A28;color:#F0A8C6}
 /* states */
 .state{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r-md);padding:34px 18px;text-align:center;color:var(--muted);font-size:13px}
 .state b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+.load-error{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--brand-soft);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.7}
+.load-error b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.load-error .le-txt{flex:1;min-width:170px}
+.load-error .le-btn{background:var(--brand);color:#fff;border:0;border-radius:var(--r-sm);padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.load-error .le-btn:hover{filter:brightness(.97)}
 .skel{height:118px;border-radius:var(--r-md);background:linear-gradient(90deg,var(--surface-2),var(--surface),var(--surface-2));background-size:200% 100%;animation:sh 1.2s linear infinite;border:1px solid var(--line)}
 @keyframes sh{0%{background-position:0 0}100%{background-position:-200% 0}}
 .foot{margin-top:22px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.9}
@@ -398,6 +403,12 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       <span aria-hidden="true">📶</span>
       <span><b>المكتبة محتاجة نت</b> عشان تفتح.</span>
     </p>
+
+    <!-- لو تحميل البيانات فشل، الرسالة لازم تبان هنا في شاشة الاختيار نفسها -->
+    <div class="load-error hidden" id="loadError" role="alert">
+      <span class="le-txt"><b>مش قادرين نحمّل المكتبة دلوقتي</b>اتأكد إن النت شغال، وبعدها جرّب تاني.</span>
+      <button type="button" class="le-btn" id="retryLoad">جرّب تاني</button>
+    </div>
 
     <div class="pick-head">
       <h2>اختار نوع الملف</h2>
@@ -700,7 +711,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   };
   var KIND_LABEL = {guide:'نموذج استرشادي', exam:'امتحان سنة سابقة', book:'كتاب', summary:'ملخص', assessment:'تقييم'};
 
-  var state = { rows: [], loaded: false, kind: '', grade: '', subject: '', term: '', q: '', system: 'aam', sys2: '', scopeOpen: false, bookScopeOpen: false, shaba: '', bshaba: '', track: '', stage: '', madhhab: '', tGrade: '', tSubject: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', pv: { page:1, pages:0, row:null }, part: '', partNo: 0, chapterNo: 0, cycle: '', lessonNo: 0, stepCfg: null, partMode: '', termYear: false };
+  var state = { rows: [], loaded: false, loadFailed: false, loading: false, kind: '', grade: '', subject: '', term: '', q: '', system: 'aam', sys2: '', scopeOpen: false, bookScopeOpen: false, shaba: '', bshaba: '', track: '', stage: '', madhhab: '', tGrade: '', tSubject: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', pv: { page:1, pages:0, row:null }, part: '', partNo: 0, chapterNo: 0, cycle: '', lessonNo: 0, stepCfg: null, partMode: '', termYear: false };
   var tstate = { data: null, teacher: '', channels: null };
   var summaryMode = false;
 
@@ -723,6 +734,18 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   function normAr(s){
     return String(s == null ? '' : s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase();
   }
+  /* مفتاح المادة: نفس المادة بأشكال كتابة مختلفة («الأحياء»/«احياء»/«أحياء»، «الاقتصاد»/«إقتصاد»،
+     «التاريخ»/«تاريخ») لازم تطلع مفتاح واحد، وإلا الطالب يشوف المادة متقسمة على ٢-٣ أزرار.
+     ده طباعة للعرض بس — أسماء الصفوف في الداتابيز زي ما هي. */
+  function subjKey(s){
+    var k = normAr(s).replace(/[^\w\u0600-\u06FF]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!k) return '';
+    return k.split(' ').map(function(w){
+      return (w.length > 3 && w.indexOf('ال') === 0) ? w.slice(2) : w;
+    }).join(' ');
+  }
+  /* صفوف مكتوب في عمود المادة بتاعها «إجابة» بدل اسم المادة — دي نماذج إجابة، مش مادة */
+  function junkSubject(s){ return normAr(s) === 'اجابه'; }
   function shabaOf(subject){
     var s = normAr(subject), out = [];
     Object.keys(SHABA_WORDS).forEach(function(k){
@@ -1094,15 +1117,32 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     state.termYear = false;
   }
   function subjectPool(){
-    return gradePool().filter(function(r){ return !state.subject || String(r.subject || '') === state.subject; });
+    if (!state.subject) return gradePool();
+    var want = subjKey(state.subject);
+    return gradePool().filter(function(r){ return subjKey(r.subject) === want; });
   }
 
   function subjects(){
-    var seen = {}, list = [];
+    var groups = {}, order = [];
     gradePool().forEach(function(r){
       var s = String(r.subject || '').trim();
-      if (!s || seen[s]) return;
-      seen[s] = 1; list.push(s);
+      if (!s || junkSubject(s)) return;
+      var k = subjKey(s);
+      if (!k) return;
+      var g = groups[k];
+      if (!g){ g = groups[k] = { variants: {} }; order.push(k); }
+      g.variants[s] = (g.variants[s] || 0) + 1;
+    });
+    /* الاسم المعروض: الأشهر بين أشكال الكتابة، وبنفضّل الشكل اللي فيه «ال»
+       («التاريخ» أحسن من «تاريخ») عشان يبان زي باقي الصفحة. */
+    var list = order.map(function(k){
+      var v = groups[k].variants, best = '', bestN = -1, bestAl = false;
+      Object.keys(v).forEach(function(s){
+        var n = v[s], hasAl = /^ال/.test(s);
+        if (hasAl && !bestAl){ best = s; bestN = n; bestAl = true; return; }
+        if (hasAl === bestAl && n > bestN){ best = s; bestN = n; }
+      });
+      return best;
     });
     list.sort(function(a,b){ return a.localeCompare(b, 'ar'); });
     return list;
@@ -1292,8 +1332,12 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       }).join('') + '</div>');
     });
     $('yearBox').className = 'year-wrap';
-    $('yearBox').innerHTML = html.length ? html.join('')
-      : '<div class="state"><b>مفيش ملفات هنا لسه</b>اختار نوع تاني، أو جرّب بعد شوية.</div>';
+    var empty = state.loadFailed
+      ? '<div class="state"><b>مش قادرين نحمّل المكتبة دلوقتي</b>اتأكد إن النت شغال، وارجع للأنواع وجرّب «جرّب تاني».</div>'
+      : (!state.loaded
+        ? '<div class="state"><b>بنحمّل المكتبة… لحظة</b>السنين هتظهر أول ما البيانات توصل.</div>'
+        : '<div class="state"><b>مفيش ملفات هنا لسه</b>اختار نوع تاني، أو جرّب بعد شوية.</div>');
+    $('yearBox').innerHTML = html.length ? html.join('') : empty;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -1507,17 +1551,19 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     gradePool().forEach(function(r){
       if (r.missing) return;
       var s = String(r.subject || '').trim();
-      if (s) counts[s] = (counts[s] || 0) + 1;
+      var ck = s ? subjKey(s) : '';
+      if (ck) counts[ck] = (counts[ck] || 0) + 1;
     });
     var missingSubjects = {};
-    gradePool().forEach(function(r){ if (r.missing && r.subject) missingSubjects[String(r.subject).trim()] = 1; });
+    gradePool().forEach(function(r){ if (r.missing && r.subject) missingSubjects[subjKey(r.subject)] = 1; });
     box.className = 'subjects';
     box.innerHTML = list.map(function(s){
-      var nS = summaryMode ? allRows().filter(function(r){ return r.kind === 'summary' && String(r.subject || '').trim() === s; }).length : (counts[s] || 0);
+      var sk = subjKey(s);
+      var nS = summaryMode ? allRows().filter(function(r){ return r.kind === 'summary' && subjKey(r.subject) === sk; }).length : (counts[sk] || 0);
       var soon = (summaryMode && !nS) ? '<span class="s-soon">لسه مفيش ملخصات للمادة دي</span>' : '';
       return '<button class="subject-btn' + (soon ? ' has-soon' : '') + '" type="button" data-subject="' + esc(s) + '">'
         + '<span class="s-n">' + esc(s) + soon + '</span>'
-        + '<span class="s-c">' + (nS ? arFiles(nS) : (missingSubjects[s] ? 'مفيش ملف منشور' : 'لسه فاضي')) + '</span>'
+        + '<span class="s-c">' + (nS ? arFiles(nS) : (missingSubjects[sk] ? 'مفيش ملف منشور' : 'لسه فاضي')) + '</span>'
         + '</button>';
     }).join('') + (list.length > 1
       ? '<button class="subject-btn all" type="button" data-subject=""><span class="s-n">كل المواد</span><span class="s-c">' + arFiles(gradePool().length) + '</span></button>'
@@ -1585,14 +1631,15 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   var DOC = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7L18 8v12.5H6.5Z"/><path d="M13 3.5V8h5"/><path d="M9.5 12.5h5M9.5 16h3.5"/></svg>';
 
   function matches(r){
-    if (state.subject && String(r.subject || '') !== state.subject) return false;
+    if (state.subject && subjKey(r.subject) !== subjKey(state.subject)) return false;
     /* بند «المنهج كامل» معناه ملفات السنة كلها بس، مش كل ملفات المادة */
     if (state.termYear){ if (String(r.term || '') !== '') return false; }
     else if (state.term && String(r.term || '') !== state.term) return false;
     if (state.q){
-      var q = state.q.toLowerCase();
-      var hay = (displayName(r) + ' ' + r.title + ' ' + r.subject + ' ' + (r.exam_year || '')).toLowerCase();
-      if (hay.indexOf(q) === -1) return false;
+      /* البحث بـnormAr عشان «احياء» تلاقي «الأحياء» و«الاحياء» */
+      var q = normAr(state.q);
+      var hay = normAr(displayName(r) + ' ' + r.title + ' ' + r.subject + ' ' + (r.exam_year || ''));
+      if (!q || hay.indexOf(q) === -1) return false;
     }
     return true;
   }
@@ -2124,7 +2171,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       });
       var list = bookSubjects().filter(function(s){ return counts[normAr(s)] > 0; });
       if (!list.length && !state.loaded){
-        box.innerHTML = '<div class="empty-books">بنحمّل الكتب… لحظة.</div>';
+        box.innerHTML = state.loadFailed
+          ? '<div class="empty-books">مش قادرين نحمّل الكتب دلوقتي. اتأكد إن النت شغال وجرّب تحدّث الصفحة.</div>'
+          : '<div class="empty-books">بنحمّل الكتب… لحظة.</div>';
         return;
       }
       if (!list.length){
@@ -2429,6 +2478,8 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       if (t.classList.contains('is-soon')){ soonToast('مفيش ملخصات منشورة لسه — هنضيفها أول ما تنزل.'); return; }
       var k = t.getAttribute('data-kind');
       if (!k) return;
+      /* البيانات لسه ما وصلتش وفشل التحميل: بنوريه الرسالة بدل ما نوديه قسم فاضي */
+      if (state.loadFailed){ showLoadError(true); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
       if (k === 'teacher'){ state.kind = 'teacher'; showTeachers(); return; }
       state.kind = k;
       summaryMode = (k === 'summary');
@@ -2480,28 +2531,57 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     ]).then(function(j){ window.AZ = j; }).catch(function(){ window.AZ = null; });
   }
 
+  function showLoadError(on){
+    var el = $('loadError');
+    if (el) el.classList.toggle('hidden', !on);
+  }
+  /* بعد ما البيانات توصل، بنعيد رسم الشاشة اللي الطالب واقف عليها فعلًا،
+     مش بننقله لشاشة تانية. ده اللي كان بيوديه من «اختار السنة» لشاشة مواد فاضية. */
+  function repaintCurrentView(){
+    if (!$('listView').classList.contains('hidden')){ render(); return; }
+    if (!$('subjectView').classList.contains('hidden')){ showSubjects(); return; }
+    if (!$('termView').classList.contains('hidden')){ showTerms(); return; }
+    if (!$('teacherView').classList.contains('hidden')){ showTeachers(); return; }
+    if (!$('yearView').classList.contains('hidden')){ showYears(true); return; }
+    paintCounts();
+  }
+  /* التحميل في دالة لوحده عشان «جرّب تاني» يشغّله من غير ما الصفحة تتعمل reload */
+  function bootLoad(){
+    if (state.loading) return;
+    state.loading = true;
+    state.loadFailed = false;
+    showLoadError(false);
+    Promise.all([load(), loadTg(), loadCatalogue(), loadAzhar(), loadAzharExams(), loadAamExams()]).then(function(res){
+      state.rows = Array.isArray(res[0]) ? res[0] : [];
+      state.tg = res[1] || {};
+      dbKeyMemo = null;
+      catMemo = null;
+      state.loaded = true;
+      state.loading = false;
+      paintCounts();
+      if ($('booksSheet').classList.contains('open')){ paintBookFilters(); paintBookScope(); paintBooks(); }
+      repaintCurrentView();
+      loadTeachers().then(function(d){
+        var el = $('teacherCount');
+        if (el) el.textContent = arNum(allChannelList().length) + ' قناة';
+      }).catch(function(){});
+    }).catch(function(){
+      state.loading = false;
+      state.loadFailed = true;
+      showLoadError(true);
+      $('list').className = '';
+      $('list').innerHTML = '<div class="state"><b>مش قادرين نحمّل المكتبة دلوقتي</b>اتأكد إن النت شغال وجرّب تحدّث الصفحة.</div>';
+      if ($('booksSheet').classList.contains('open')) paintBooks();
+      /* الرسالة مكانها في شاشة الاختيار، فنرجّع الطالب لها لو كان في شاشة تانية */
+      if ($('chooseView').classList.contains('hidden')) showChoose();
+    });
+  }
+
   showChoose();
   $('list').className = 'grid';
   $('list').innerHTML = Array(4).join('<div class="skel"></div>');
-
-  Promise.all([load(), loadTg(), loadCatalogue(), loadAzhar(), loadAzharExams(), loadAamExams()]).then(function(res){
-    state.rows = Array.isArray(res[0]) ? res[0] : [];
-    state.tg = res[1] || {};
-    dbKeyMemo = null;
-    catMemo = null;
-    state.loaded = true;
-    paintCounts();
-    if ($('booksSheet').classList.contains('open')){ paintBookFilters(); paintBookScope(); paintBooks(); }
-    if (state.kind === 'teacher') showTeachers();
-    else if (state.kind) showSubjects();
-    loadTeachers().then(function(d){
-      var el = $('teacherCount');
-      if (el) el.textContent = arNum(allChannelList().length) + ' قناة';
-    }).catch(function(){});
-  }).catch(function(){
-    $('list').className = '';
-    $('list').innerHTML = '<div class="state"><b>مش قادرين نحمّل المكتبة دلوقتي</b>اتأكد إن النت شغال وجرّب تحدّث الصفحة.</div>';
-  });
+  $('retryLoad').addEventListener('click', function(){ bootLoad(); });
+  bootLoad();
 })();
 
 </script>
