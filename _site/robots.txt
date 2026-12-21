@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /library-admin.html
+Disallow: /dev.html

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171b3b">
+<meta name="description" content="تحميل تطبيق جدولي بلس للأندرويد — نظّم دروسك ومهامك ومذاكرتك من الموبايل.">
+<title>تحميل جدولي بلس | أندرويد وويندوز</title>
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<style>
+:root{
+  --navy:#171b3b;--navy2:#252a55;--purple:#7564dc;--purple2:#eeeaff;--bg:#f5f6fc;--card:#fff;
+  --text:#202342;--muted:#777b98;--line:#ececf5;--green:#168b68;--shadow:0 12px 34px #20204b0d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+a{color:inherit}
+.page{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#9a8cff,#6353c9);display:grid;place-items:center;color:#fff;font-size:20px}
+.brand strong{display:block;font-size:17px;color:var(--navy)}
+.brand small{display:block;font-size:11px;color:var(--muted)}
+.back{font-size:12px;font-weight:700;color:#5e50c1;text-decoration:none;background:var(--purple2);padding:9px 13px;border-radius:11px;white-space:nowrap}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:26px 22px;color:#fff;background:linear-gradient(135deg,#171b3b,#3b2a72 58%,#6a45c9);box-shadow:0 22px 50px #171b3b2e}
+.hero:before{content:"";position:absolute;inset:auto -40px -70px auto;width:220px;height:220px;border-radius:50%;background:#ffffff14}
+.hero-ico{width:60px;height:60px;border-radius:20px;display:grid;place-items:center;font-size:28px;background:#ffffff1f;border:1px solid #ffffff2e;margin-bottom:14px}
+.hero h1{margin:0 0 8px;font-size:26px;letter-spacing:.2px}
+.hero p{margin:0;font-size:13px;color:#ddd6fb;max-width:46ch}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding:16px 20px;border-radius:16px;background:#fff;color:#3f2f8f!important;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 12px 26px #0003}
+.cta:hover{transform:translateY(-1px)}
+.hero-note{margin:11px 0 0;font-size:11px;color:#c8c0f0;display:flex;align-items:center;gap:6px}
+.card{margin-top:16px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 4px;font-size:16px;color:var(--navy)}
+.card>p.sub{margin:0 0 14px;font-size:12px;color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.feature{padding:14px;border:1px solid var(--line);border-radius:15px;background:#fbfaff}
+.feature span{font-size:20px;display:block;margin-bottom:7px}
+.feature b{display:block;font-size:13px;color:var(--navy)}
+.feature small{display:block;font-size:11px;color:var(--muted);margin-top:3px;line-height:1.7}
+ol.steps{margin:0;padding-right:20px;font-size:13px;color:var(--text)}
+ol.steps li{margin-bottom:9px;padding-right:4px}
+ol.steps li b{color:var(--navy)}
+.alt{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:20px;background:var(--purple2);color:#5e50c1;font-size:11px;font-weight:700;text-decoration:none}
+.foot{margin-top:26px;text-align:center;font-size:11px;color:var(--muted);line-height:2}
+.foot a{color:#5e50c1;font-weight:700;text-decoration:none}
+@media(max-width:560px){
+  .features{grid-template-columns:1fr}
+  .hero{padding:22px 18px;border-radius:20px}
+  .hero h1{font-size:22px}
+  .page{padding:16px 13px 44px}
+  .cta{font-size:15px;padding:15px}
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#0f1226;--card:#191d33;--text:#eef0ff;--muted:#9ea2c4;--line:#2b3050;--purple2:#282a4d;--navy:#eef0ff}
+  .feature{background:#1d2239}
+  .brand strong{color:#eef0ff}
+  .back{color:#c3bcff}
+  .chip{color:#c3bcff}
+  .foot a{color:#c3bcff}
+}
+
+.pc-cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:6px;padding:15px 18px;border:0;border-radius:15px;background:linear-gradient(135deg,#6353c9,#8a6bf0);color:#fff;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 12px 26px #6353c92e;transition:transform .16s ease,box-shadow .16s ease}
+.pc-cta:hover{transform:translateY(-1px);box-shadow:0 16px 30px #6353c93d}
+.pc-cta:disabled{background:#cfd0e2;color:#5d5f7d;box-shadow:none;cursor:default;transform:none}
+.pc-line{margin:12px 0 0;font-size:12px;color:var(--muted);display:flex;align-items:flex-start;gap:7px}
+.pc-state{margin:12px 0 0;font-size:12px;font-weight:700;color:#3f2f8f;background:var(--purple2);border-radius:11px;padding:10px 12px}
+.pc-steps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.pc-steps h3{margin:0 0 7px;font-size:13px;color:var(--navy)}
+.pc-steps ol{margin:0;padding-right:18px;font-size:12px;color:var(--text)}
+.pc-steps li{margin-bottom:7px}
+
+.pc-dl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#5b4bd6,#8a6bf0);color:#fff!important;text-decoration:none;font-weight:800;font-size:15.5px;box-shadow:0 14px 30px #5b4bd62e;transition:transform .16s ease,box-shadow .16s ease}
+.pc-dl:hover{transform:translateY(-1px);box-shadow:0 18px 34px #5b4bd63d}
+.pc-dl small{font-size:11.5px;font-weight:700;opacity:.9;background:#ffffff26;padding:5px 9px;border-radius:9px;white-space:nowrap}
+.pc-warn{margin:10px 0 0;font-size:11.5px;line-height:1.9;color:#8a5a12;background:#fff6e5;border:1px solid #f3dfb8;border-radius:11px;padding:10px 12px}
+.pc-or{display:flex;align-items:center;gap:10px;margin:16px 0 10px;font-size:11.5px;color:var(--muted)}
+.pc-or:before,.pc-or:after{content:"";height:1px;flex:1;background:var(--line)}
+.pc-cta-alt{background:#fff;color:#3f2f8f!important;border:1.5px solid #d9d2f7;box-shadow:none}
+.pc-cta-alt:hover{box-shadow:0 10px 22px #5b4bd61f}
+@media(prefers-color-scheme:dark){
+  .pc-warn{background:#2a2213;border-color:#4a3a18;color:#e8c987}
+  .pc-cta-alt{background:#20244a;color:#d8d2ff!important;border-color:#3a3f68}
+}
+.pc-badge{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:7px 11px;border-radius:20px;background:#eef7f2;color:#168b68;font-size:11px;font-weight:700}
+@media(max-width:560px){.pc-steps{grid-template-columns:1fr}}
+@media(prefers-color-scheme:dark){
+  .pc-cta{background:linear-gradient(135deg,#7a67e8,#9a7bf5)}
+  .pc-cta:disabled{background:#2a2f4d;color:#9ea2c4}
+  .pc-state{color:#d8d2ff}
+  .pc-badge{background:#16291f;color:#8fe0bd}
+}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحميل جدولي بلس | أندرويد وويندوز">
+<meta property="og:description" content="حمّل تطبيق جدولي بلس للأندرويد: تنظيم الدروس والمهام وجدول المذاكرة، مع جدول أسبوعي قابل للطباعة وحفظ PDF.">
+<meta property="og:image" content="https://zerosimo228-ops.github.io/jadwaly/shots/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #ebebf5}
+.shots figcaption{font-size:10.5px;color:#70758f;text-align:center;margin-top:5px}
+img{max-width:100%;height:auto}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4A3BD0">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+<main class="page">
+  <div class="top">
+    <div class="brand"><div class="brand-mark">✦</div><div><strong>جدولي بلس</strong><small>نظّم وقتك وحقق هدفك</small></div></div>
+    <a class="back" href="index.html">← رجوع للتطبيق</a>
+  </div>
+
+  <section class="hero">
+    <div class="hero-ico">⬇️</div>
+    <h1>حمّل جدولي بلس على الأندرويد</h1>
+    <p>نفس دروسك ومهامك وامتحاناتك، من غير ما تفتح المتصفح كل مرة. سجّل الدخول بنفس حسابك وهتلاقي بياناتك زي ما هي.</p>
+    <a class="cta" id="apkBtn" href="https://github.com/zerosimo228-ops/jadwaly/releases/download/v4.3/jadwaly-plus-4.3-build37.apk" target="_blank" rel="noopener noreferrer">تحميل ملف التطبيق (APK)</a>
+    <p class="hero-note">الإصدار <span data-ver>4.3</span> · حجم الملف حوالي 6.8 ميجابايت</p>
+    <p class="hero-note">📱 أندرويد 5.1 (لولي بوب) وأحدث · موبايل أو تابلت</p>
+  </section>
+
+  <section class="card" id="v43Notice">
+    <h2>مهم قبل ما تحدّث</h2>
+    <p class="sub">الإصدار 4.3 نازل بمفتاح توقيع جديد، فالتحديث مش هيتثبت فوق التطبيق القديم. الخطوات دي على الموبايل (أندرويد):</p>
+    <ol>
+      <li>سجّل حساب في التطبيق القديم: الإعدادات ← «حسابك في جدولي بلس» — كده دروسك ومهامك وامتحاناتك تطلع للسحابة.</li>
+      <li>شيل التطبيق القديم من الموبايل.</li>
+      <li>نزّل التطبيق الجديد من الزرار اللي فوق، ثبّته، وسجّل دخول بنفس الحساب وهتلاقي كل حاجة زي ما هي.</li>
+    </ol>
+    <p class="sub">مهم: زرار «حماية بياناتك» (النسخة الاحتياطية) مش مضمون على أندرويد في النسخ القديمة — متّكلش عليه، الحساب هو الطريق الآمن.</p>
+    <p class="sub">لو بتحدّث على ويندوز: النسخة الاحتياطية شغالة — من «الأدوات والنسخ الاحتياطي» ← «حماية بياناتك» نزّل الملف، شيل النسخة القديمة، نزّل الجديدة، وبعدها استرجع الملف.</p>
+  </section>
+
+  <section class="card" id="pcInstall">
+    <h2>للكمبيوتر (ويندوز 10 و 11)</h2>
+    <p class="sub">ثبّت جدولي بلس كتطبيق على الكمبيوتر من المتصفح، من غير أي ملف تنزيل.</p>
+    <a class="pc-dl" id="pcZip" href="https://github.com/zerosimo228-ops/jadwaly/releases/download/v4.3/Jadwaly-Plus-Desktop-4.3.0-win-x64.zip" rel="noopener noreferrer">
+      <span>تحميل نسخة الويندوز (ZIP)</span><small>150 ميجا · الإصدار <span data-ver>4.3</span></small>
+    </a>
+    <p class="pc-warn">أول مرة بس: ويندوز هيقول «Windows protected your PC» — اضغط More info ثم Run anyway. النسخة مش موقّعة رقميًا، عشان كده التحذير بيظهر مرة واحدة.</p>
+    <div class="pc-or">أو ثبّتها من المتصفح من غير تنزيل</div>
+    <button class="pc-cta pc-cta-alt" id="pcInstallBtn" type="button">ثبّت التطبيق من المتصفح</button>
+    <p class="pc-line">بيشتغل على ويندوز 10 و 11 مع Chrome أو Edge. ويندوز 7 و 8 مش مدعومين لأن المتصفحات الحديثة وقفت دعمهم.</p>
+    <p class="pc-line">يفتح في نافذة خاصة بيه، وبيشتغل بدون إنترنت بعد أول فتح.</p>
+    <p class="pc-state" id="pcState" hidden></p>
+    <div class="pc-steps" id="pcSteps">
+      <div>
+        <h3>على Chrome</h3>
+        <ol>
+          <li>افتح جدولي بلس في Chrome على الكمبيوتر.</li>
+          <li>من قائمة ⋮ فوق يمين اختار «تثبيت جدولي بلس»، أو اضغط أيقونة التثبيت ⊕ اللي في شريط العنوان.</li>
+          <li>اضغط «تثبيت».</li>
+          <li>هتلاقي أيقونة جدولي على سطح المكتب وفي قائمة ابدأ.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>على Edge</h3>
+        <ol>
+          <li>افتح جدولي بلس في Edge.</li>
+          <li>من قائمة ⋯ اختار «التطبيقات» ثم «تثبيت هذا الموقع كتطبيق».</li>
+          <li>اضغط «تثبيت».</li>
+          <li>افتحه من قائمة ابدأ أو من سطح المكتب.</li>
+        </ol>
+      </div>
+    </div>
+    <span class="pc-badge">✦ نفس حسابك ونفس بياناتك على الكمبيوتر</span>
+  </section>
+
+  <section class="card">
+    <h2>إيه اللي هتلاقيه في التطبيق</h2>
+    <p class="sub">نفس مميزات الموقع، بس على شاشة الموبايل.</p>
+    <div class="features">
+      <div class="feature"><span>📚</span><b>دروسك ومهامك</b><small>جدول الحصص ومهام المذاكرة في مكان واحد.</small></div>
+      <div class="feature"><span>☁️</span><b>مزامنة الحساب</b><small>سجّل الدخول وتلاقي بياناتك على أي جهاز.</small></div>
+      <div class="feature"><span>📶</span><b>يفتح أوفلاين</b><small>بعد أول فتح، التطبيق يشتغل من غير إنترنت.</small></div>
+      <div class="feature"><span>📚</span><b>المكتبة</b><small>ملخصات وامتحانات وكتب الوزارة مرتبة بالصف والمادة.</small></div>
+    </div>
+  </section>
+
+  <section class="card">
+  <h2>شكل التطبيق من الداخل</h2>
+  <p class="sub">ثلاث شاشات من التطبيق نفسه: الرئيسية، الجدول الأسبوعي، والمواد.</p>
+  <div class="shots">
+    <figure><img src="shots/home.png" alt="الشاشة الرئيسية"><figcaption>الرئيسية</figcaption></figure>
+    <figure><img src="shots/planner.png" alt="الجدول الأسبوعي"><figcaption>الجدول</figcaption></figure>
+    <figure><img src="shots/subjects.png" alt="المواد"><figcaption>المواد</figcaption></figure>
+  </div>
+</section>
+<section class="card">
+    <h2>طريقة التثبيت</h2>
+    <p class="sub">خطوات بسيطة على أي موبايل أو تابلت أندرويد 5.1 وأحدث.</p>
+    <ol class="steps">
+      <li><b>اضغط زر التحميل</b> وانتظر لما الملف يكتمل.</li>
+      <li><b>افتح الملف</b> من شريط التنزيلات أو من إشعار التحميل.</li>
+      <li><b>لو ظهر تحذير</b>، اختار «السماح» أو «تثبيت» وكمّل.</li>
+      <li><b>افتح جدولي بلس</b> وسجّل الدخول بنفس حسابك عشان تظهر بياناتك.</li>
+    </ol>
+    <div class="alt">
+      <a class="chip" href="index.html">🌐 استخدم الموقع من المتصفح</a>
+      <span class="chip">📱 أندرويد</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>مش لازم تنزّل حاجة</h2>
+    <p class="sub">الموقع نفسه بيشتغل كتطبيق من المتصفح.</p>
+    <p style="margin:0;font-size:13px;color:var(--text)">من قائمة المتصفح اختار «إضافة إلى الشاشة الرئيسية»، وهتلاقي أيقونة جدولي مع تطبيقاتك. نفس الدروس والمهام والمزامنة، ومن غير تثبيت أي ملف.</p>
+  </section>
+
+  <p class="foot">جدولي بلس — نسخة الأندرويد التجريبية<br><a href="index.html">فتح جدولي بلس</a> · <a href="privacy.html">سياسة الخصوصية</a></p>
+</main>
+<script id="jw-pc-install">
+(function(){
+  var btn=document.getElementById('pcInstallBtn');
+  var state=document.getElementById('pcState');
+  var steps=document.getElementById('pcSteps');
+  var deferred=null;
+  function say(msg){ if(state){ state.textContent=msg||''; state.hidden=!msg; } }
+  function installed(){
+    if(btn){ btn.textContent='التطبيق مثبت على الجهاز ده'; btn.disabled=true; }
+    if(steps) steps.hidden=true;
+  }
+  var standalone=false;
+  try{ standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true; }catch(e){}
+  if(standalone){ installed(); say('التطبيق مثبت بالفعل وانت شغّاله منه دلوقتي.'); }
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred=e;
+    if(btn){ btn.disabled=false; }
+    say('متصفحك جاهز — اضغط الزر وسيظهر صندوق التثبيت.');
+  });
+  window.addEventListener('appinstalled', function(){
+    deferred=null; installed();
+    say('تم التثبيت. افتح جدولي بلس من قائمة ابدأ أو من سطح المكتب.');
+  });
+  if(btn) btn.addEventListener('click', function(){
+    if(deferred && typeof deferred.prompt==='function'){
+      var ev=deferred; deferred=null;
+      try{ ev.prompt(); }catch(e){}
+      if(ev.userChoice && ev.userChoice.then){
+        ev.userChoice.then(function(choice){
+          if(choice && choice.outcome==='accepted'){ say('تم التثبيت.'); }
+          else { say('التثبيت اتلغى — تقدر تجرّب الخطوات اللي تحت.'); if(steps) steps.hidden=false; }
+        });
+      }
+      return;
+    }
+    say('المتصفح مش بيعرض التثبيت دلوقتي — اتبع خطوات Chrome أو Edge اللي تحت.');
+    if(steps){ steps.hidden=false; try{ steps.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} }
+  });
+  if('serviceWorker' in navigator){
+    try{ navigator.serviceWorker.register('./sw.js').catch(function(){}); }catch(e){}
+  }
+})();
+</script>
+<script id="jw-version-sync">
+/* رقم النسخة وروابط التحميل كلها من version.json، مش مكتوبة بالإيد هنا. */
+(function(){
+  var VJSON='https://zerosimo228-ops.github.io/jadwaly/version.json';
+  function paint(j){
+    if(!j) return;
+    var v=j.version?String(j.version):'';
+    if(v)[].forEach.call(document.querySelectorAll('[data-ver]'),function(el){el.textContent=v;});
+    var apk=document.getElementById('apkBtn'); if(apk&&j.apk) apk.setAttribute('href',String(j.apk));
+    var pc=document.getElementById('pcZip'); if(pc&&j.desktop) pc.setAttribute('href',String(j.desktop));
+  }
+  fetch(VJSON+'?ts='+Date.now(),{cache:'no-store'})
+    .then(function(r){ return r.ok?r.json():Promise.reject(); })
+    .then(paint).catch(function(){});
+})();
+</script>
+<script src="./i18n.js"></script>
+</body>
+</html>

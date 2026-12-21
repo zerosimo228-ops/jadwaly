@@ -1,0 +1,3332 @@
+{
+ "chat": "@jadwalyplus",
+ "posted": {
+  "bundle://bac/sec1/core/0528fb0490": {
+   "at": "2026-12-16T14:50:08Z",
+   "grade": "sec1",
+   "message_id": 421,
+   "posted_as": "document",
+   "subject": "البرمجة والذكاء الاصطناعي باللغة الإنجليزية",
+   "track": ""
+  },
+  "bundle://bac/sec1/core/221c079992": {
+   "at": "2026-12-16T14:51:26Z",
+   "grade": "sec1",
+   "message_id": 426,
+   "posted_as": "document",
+   "subject": "الرياضيات باللغة الإنجليزية",
+   "track": ""
+  },
+  "bundle://bac/sec1/core/2d08bd685b": {
+   "at": "2026-12-16T14:53:12Z",
+   "grade": "sec1",
+   "message_id": 432,
+   "posted_as": "document",
+   "subject": "اللغة الإسبانية لغة ثانية",
+   "track": ""
+  },
+  "bundle://bac/sec1/core/2e480fdd88": {
+   "at": "2026-12-16T14:50:42Z",
+   "grade": "sec1",
+   "message_id": 423,
+   "posted_as": "document",
+   "subject": "التاريخ",
+   "track": ""
+  },
+  "bundle://bac/sec1/core/3c45c63b3e": {
+   "at": "2026-12-16T14:51:10Z",
+   "grade": "sec1",
+   "message_id": 425,
+   "posted_as": "document",
+   "subject": "التربية الدينية المسيحية",
+   "track": ""
+  },
+  "bundle://bac/sec1/core/45b19a8889": {
+   "at": "2026-12-16T14:53:47Z",
+   "grade": "sec1",
+   "message_id": 434,
+   "posted_as": "document",
+   "subject": "اللغة الإيطالية لغة ثانية",
+   "track": ""
+  },
+  "bundle://bac/sec1/core/49ef88c31d": {
+   "at": "2026-12-16T14:53:30Z",
+   "grade": "sec1",
+   "message_id": 433,
+   "posted_as": "document",
+   "subject": "اللغة الإنجليزية لغة أولى",
+   "track": ""
+  },
+  "bundle://bac/sec1/core/6c05a3ac46": {
+   "at": "2026-12-16T14:51:46Z",
+   "grade": "sec1",
+   "message_id": 427,
+   "posted_as": "document",
+   "subject": "الرياضيات باللغة العربية",
+   "track": ""
+  },
+  "bundle://bac/sec1/core/740a12efd6": {
+   "at": "2026-12-16T14:54:32Z",
+   "grade": "sec1",
+   "message_id": 438,
+   "posted_as": "document",
+   "subject": "اللغة الفرنسية لغة ثانية",
+   "track": ""
+  },
+  "bundle://bac/sec1/core/9aaee603fe": {
+   "at": "2026-12-16T14:50:25Z",
+   "grade": "sec1",
+   "message_id": 422,
+   "posted_as": "document",
+   "subject": "البرمجة والذكاء الاصطناعي باللغة العربية",
+   "track": ""
+  },
+  "bundle://bac/sec1/core/a70f17beb5": {
+   "at": "2026-12-16T14:54:24Z",
+   "grade": "sec1",
+   "message_id": 437,
+   "posted_as": "document",
+   "subject": "اللغة الفرنسية لغة أولى",
+   "track": ""
+  },
+  "bundle://bac/sec1/core/ac58c89bc5": {
+   "at": "2026-12-16T14:54:00Z",
+   "grade": "sec1",
+   "message_id": 435,
+   "posted_as": "document",
+   "subject": "اللغة الصينية لغة ثانية",
+   "track": ""
+  },
+  "bundle://bac/sec1/core/b3ac2b1f3a": {
+   "at": "2026-12-16T14:51:01Z",
+   "grade": "sec1",
+   "message_id": 424,
+   "posted_as": "document",
+   "subject": "التربية الدينية الإسلامية",
+   "track": ""
+  },
+  "bundle://bac/sec1/core/b51f1ba400": {
+   "at": "2026-12-16T14:52:19Z",
+   "grade": "sec1",
+   "message_id": 429,
+   "posted_as": "document",
+   "subject": "العلوم المتكاملة باللغة العربية",
+   "track": ""
+  },
+  "bundle://bac/sec1/core/b6eecffeeb": {
+   "at": "2026-12-16T14:52:38Z",
+   "grade": "sec1",
+   "message_id": 430,
+   "posted_as": "document",
+   "subject": "الفلسفة والمنطق",
+   "track": ""
+  },
+  "bundle://bac/sec1/core/ba1d822c11": {
+   "at": "2026-12-16T14:52:56Z",
+   "grade": "sec1",
+   "message_id": 431,
+   "posted_as": "document",
+   "subject": "اللغة الألمانية لغة ثانية",
+   "track": ""
+  },
+  "bundle://bac/sec1/core/c81e77a77a": {
+   "at": "2026-12-16T14:52:02Z",
+   "grade": "sec1",
+   "message_id": 428,
+   "posted_as": "document",
+   "subject": "العلوم المتكاملة باللغة الإنجليزية",
+   "track": ""
+  },
+  "bundle://bac/sec1/core/ec373bded1": {
+   "at": "2026-12-16T14:54:15Z",
+   "grade": "sec1",
+   "message_id": 436,
+   "posted_as": "document",
+   "subject": "اللغة العربية",
+   "track": ""
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Arabic_Prep1_T1.pdf": {
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 245,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "اللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Christian_Education_Prep1_T1.pdf": {
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 234,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "التربية الدينية المسيحية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Educational_media_Pep1_Tr1.pdf": {
+   "file_name": "Educational_media_Pep1_Tr1.pdf",
+   "file_size": 2033792,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 232,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "الإعلام التربوي"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/English_Prep1_T1.pdf": {
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 243,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "اللغة الإنجليزية-لغة أجنبية أولى"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/English_sec_lang_prep1_t1.pdf": {
+   "file_name": "English_sec_lang_prep1_t1.pdf",
+   "file_size": 11930633,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 244,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الإنجليزية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/ICT_ARABIC_Prp1_TR1.pdf": {
+   "file_name": "ICT_ARABIC_Prp1_TR1.pdf",
+   "file_size": 6573784,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 242,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "الكمبيوتر وتكنولوجيا المعلومات والاتصالات باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Industry_Skills_prep1_t1.pdf": {
+   "file_name": "Industry_Skills_prep1_t1.pdf",
+   "file_size": 9969664,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 252,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "مهارات الصناعة وريادة الأعمال"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Islamic_Education_Prep1_T1.pdf": {
+   "file_name": "Islamic_Education_Prep1_T1.pdf",
+   "file_size": 25115045,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 233,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "التربية الدينية الإسلامية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Japanese_language_Prep1_T1/EJSWorkbook.pdf": {
+   "file_name": "EJSWorkbook.pdf",
+   "file_size": 4622527,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 250,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة اليابانية-لغة أجنبية ثانية - كراسة التدريبات"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Japanese_language_Prep1_T1/EJS_G7_audio.rar": {
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 247,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "اللغة اليابانية-لغة أجنبية ثانية - صوتيات"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Japanese_language_Prep1_T1/G7_Can_d0_Video.rar": {
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 248,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "اللغة اليابانية-لغة أجنبية ثانية - فيديو"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Japanese_language_Prep1_T1/Hiragana_Katakana_Card.xlsx": {
+   "file_name": "Hiragana_Katakana_Card.xlsx",
+   "file_size": 26955,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 246,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة اليابانية-لغة أجنبية ثانية - بطاقة هيراجانا/كاتاكانا"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Japanese_language_Prep1_T1/TEXTBOOK.pdf": {
+   "file_name": "TEXTBOOK.pdf",
+   "file_size": 8880063,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 249,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة اليابانية-لغة أجنبية ثانية - كتاب الطالب"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Librarie_research_skills_prep1_Tr1.pdf": {
+   "file_name": "Librarie_research_skills_prep1_Tr1.pdf",
+   "file_size": 5538244,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 251,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "المكتبات ومهارات البحث"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Math_EN_Prp1_T1.pdf": {
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 237,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "الرياضيات باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Math_Prep1_T1.pdf": {
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 238,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "الرياضيات باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_EN_Prp1_TR1..pdf": {
+   "file_name": "Science_EN_Prp1_TR1..pdf",
+   "file_size": 28121647,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 239,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "العلوم باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_FR_Prp1_TR1.pdf": {
+   "file_name": "Science_FR_Prp1_TR1.pdf",
+   "file_size": 32326322,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 241,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "العلوم باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_Prep1_T1.pdf": {
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 240,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "العلوم باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Social_Studies_Prep1_T1.pdf": {
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 236,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "الدراسات الاجتماعية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Thetar_prep1_Tr1.pdf": {
+   "file_name": "Thetar_prep1_Tr1.pdf",
+   "file_size": 3423704,
+   "grade": "الصف الأول الإعدادي",
+   "message_id": 235,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "التربية المسرحية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Agriculture_2_Preparatory_TR1.pdf": {
+   "file_name": "Agriculture_2_Preparatory_TR1.pdf",
+   "file_size": 16165547,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 253,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:04:57Z",
+   "title": "مهارات الزراعة وريادة الأعمال"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Arabic_language_prep2_t1.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 183,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:54:27Z",
+   "reason": "size",
+   "title": "اللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Cristian_religion_prep2_t1.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 170,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:53:34Z",
+   "reason": "size",
+   "title": "التربية الدينية المسيحية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/English_language_prep2_t1.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 180,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:54:16Z",
+   "reason": "size",
+   "title": "اللغة الإنجليزية-لغة أجنبية أولى"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/English_sec_lang_prep2_t1.pdf": {
+   "file_name": "English_sec_lang_prep2_t1.pdf",
+   "file_size": 20172799,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 181,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:54:20Z",
+   "title": "اللغة الإنجليزية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/ICT_ARABIC_Prp2_TR1.pdf": {
+   "file_name": "ICT_ARABIC_Prp2_TR1.pdf",
+   "file_size": 5674168,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 179,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:54:15Z",
+   "title": "الكمبيوتر وتكنولوجيا المعلومات والاتصالات باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/ICT_EN_Prp2_Tr1.pdf": {
+   "file_name": "ICT_EN_Prp2_Tr1.pdf",
+   "file_size": 17698085,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 178,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:54:12Z",
+   "title": "الكمبيوتر وتكنولوجيا المعلومات والاتصالات باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Industry_Prep2_T1.pdf": {
+   "file_name": "Industry_Prep2_T1.pdf",
+   "file_size": 12141429,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 185,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:54:38Z",
+   "title": "مهارات الصناعة وريادة الأعمال"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Islamic_religion_prep2_t1.pdf": {
+   "file_name": "Islamic_religion_prep2_t1.pdf",
+   "file_size": 11954289,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 169,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:53:34Z",
+   "title": "التربية الدينية الإسلامية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Italiano_prep2_t1.pdf": {
+   "file_name": "Italiano_prep2_t1.pdf",
+   "file_size": 25025412,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 182,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:54:26Z",
+   "title": "اللغة الإيطالية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Libraries_2prep_tr1.pdf": {
+   "file_name": "Libraries_2prep_tr1.pdf",
+   "file_size": 6040538,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 184,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:54:31Z",
+   "title": "المكتبات ومهارات البحث"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Math_Ar_prep2_t1.pdf": {
+   "file_name": "Math_Ar_prep2_t1.pdf",
+   "file_size": 23230464,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 173,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:53:55Z",
+   "title": "الرياضيات باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Math_EN_Prp2_T1.pdf": {
+   "file_name": "Math_EN_Prp2_T1.pdf",
+   "file_size": 33533385,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 172,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:53:50Z",
+   "title": "الرياضيات باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Math_FR_Prp2_T1.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 174,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:53:56Z",
+   "reason": "size",
+   "title": "الرياضيات باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_Ar_prep2_t1.pdf": {
+   "file_name": "Science_Ar_prep2_t1.pdf",
+   "file_size": 23187655,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 176,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:54:02Z",
+   "title": "العلوم باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_EN_Pep2_T1.pdf": {
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 175,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:53:56Z",
+   "reason": "size",
+   "title": "العلوم باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_FR_Pep2_T1.pdf": {
+   "file_name": "Science_FR_Pep2_T1.pdf",
+   "file_size": 22728541,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 177,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:54:07Z",
+   "title": "العلوم باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Social_studies_prep2_t1.pdf": {
+   "file_name": "Social_studies_prep2_t1.pdf",
+   "file_size": 32326824,
+   "grade": "الصف الثاني الإعدادي",
+   "message_id": 171,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:53:42Z",
+   "title": "الدراسات الاجتماعية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Arabic_language_prep3_t1.pdf": {
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 257,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:05:59Z",
+   "reason": "size",
+   "title": "اللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Cristian_Prp3_Tr1.pdf": {
+   "file_name": "Cristian_Prp3_Tr1.pdf",
+   "file_size": 10051406,
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 198,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:55:00Z",
+   "title": "التربية الدينية المسيحية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Edu_media_prep3_t1.pdf": {
+   "file_name": "Edu_media_prep3_t1.pdf",
+   "file_size": 3792073,
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 196,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:55:00Z",
+   "title": "الإعلام التربوى"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/English_language_prep3_t1.pdf": {
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 255,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:05:55Z",
+   "reason": "size",
+   "title": "اللغة الإنجليزية-لغة أجنبية أولى"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/English_sec_lang_prep3_t1.pdf": {
+   "file_name": "English_sec_lang_prep3_t1.pdf",
+   "file_size": 21256667,
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 256,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:05:59Z",
+   "title": "اللغة الإنجليزية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/ICT_ARABIC_Prp3_TR1.pdf": {
+   "file_name": "ICT_ARABIC_Prp3_TR1.pdf",
+   "file_size": 2189439,
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 254,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:05:55Z",
+   "title": "الكمبيوتر وتكنولوجيا المعلومات والاتصالات باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/ICT_EN_Prp3_TR1.pdf": {
+   "file_name": "ICT_EN_Prp3_TR1.pdf",
+   "file_size": 12182119,
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 207,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:55:00Z",
+   "title": "الكمبيوتر وتكنولوجيا المعلومات والاتصالات باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Islamic_religion_prep3_t1.pdf": {
+   "file_name": "Islamic_religion_prep3_t1.pdf",
+   "file_size": 27903725,
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 197,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:55:00Z",
+   "title": "التربية الدينية الإسلامية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Math_Ar_prep3_t1.pdf": {
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 202,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:55:00Z",
+   "reason": "size",
+   "title": "الرياضيات باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Math_EN_prep3_t1.pdf": {
+   "file_name": "Math_EN_prep3_t1.pdf",
+   "file_size": 46228036,
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 201,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:55:00Z",
+   "title": "الرياضيات باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Math_fr_prep3_t1.pdf": {
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 203,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:55:00Z",
+   "reason": "size",
+   "title": "الرياضيات باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_AR_Prp3_Tr1.pdf": {
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 205,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:55:00Z",
+   "reason": "size",
+   "title": "العلوم باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_EN_Prp3_TR1.pdf": {
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 204,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:55:00Z",
+   "reason": "size",
+   "title": "العلوم باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_FR_Prp3_TR1.pdf": {
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 206,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:55:00Z",
+   "reason": "size",
+   "title": "العلوم باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Social_studies_prep3_t1.pdf": {
+   "file_name": "Social_studies_prep3_t1.pdf",
+   "file_size": 28827806,
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 200,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:55:00Z",
+   "title": "الدراسات الاجتماعية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Theatre_Edu_prep3_t1.pdf": {
+   "file_name": "Theatre_Edu_prep3_t1.pdf",
+   "file_size": 1581675,
+   "grade": "الصف الثالث الإعدادي",
+   "message_id": 199,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:55:00Z",
+   "title": "التربية المسرحية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary1/Term1/StudentBook/Islamic_religion_prim1_t1.pdf": {
+   "file_name": "Islamic_religion_prim1_t1.pdf",
+   "file_size": 27801448,
+   "grade": "الصف الأول الابتدائي",
+   "message_id": 4,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:33:21Z",
+   "title": "التربية الدينية الإسلامية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Arabic_language_STORY_Sec1_Tr1.pdf": {
+   "file_name": "Arabic_language_STORY_Sec1_Tr1.pdf",
+   "file_size": 7384740,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 227,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة العربية-القصة"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Christian_1sec_t1.pdf": {
+   "file_name": "Christian_1sec_t1.pdf",
+   "file_size": 31496871,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 213,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "التربية الدينية المسيحية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Deutschl_anguage_Sec1_Tr1.pdf": {
+   "file_name": "Deutschl_anguage_Sec1_Tr1.pdf",
+   "file_size": 11722857,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 221,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الألمانية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/English_1sec_t1.pdf": {
+   "file_name": "English_1sec_t1.pdf",
+   "file_size": 5285372,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 223,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الإنجليزية-لغة أجنبية أولى"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/English_second_language_secondary1.pdf": {
+   "file_name": "English_second_language_secondary1.pdf",
+   "file_size": 3802941,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 224,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الإنجليزية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Espanol_language_Sec1_Tr1.pdf": {
+   "file_name": "Espanol_language_Sec1_Tr1.pdf",
+   "file_size": 6140568,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 222,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الإسبانية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/History_Sec1_Tr1.pdf": {
+   "file_name": "History_Sec1_Tr1.pdf",
+   "file_size": 36082035,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 211,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "التاريخ"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/ICT_AR__Sec1_Tr1.pdf": {
+   "file_name": "ICT_AR__Sec1_Tr1.pdf",
+   "file_size": 6912450,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 210,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "البرمجة والذكاء الاصطناعي باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/ICT_EN__Sec1_Tr1.pdf": {
+   "file_name": "ICT_EN__Sec1_Tr1.pdf",
+   "file_size": 6935322,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 209,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "البرمجة والذكاء الاصطناعي باللغة الانجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Italiano_language_Sec1_Tr1.pdf": {
+   "file_name": "Italiano_language_Sec1_Tr1.pdf",
+   "file_size": 28109223,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 225,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الإيطالية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Mathematics_AR_Tr1_Secondary.pdf": {
+   "file_name": "Mathematics_AR_Tr1_Secondary.pdf",
+   "file_size": 24945369,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 215,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "الرياضيات باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Mathematics_EN_Tr1_Secondary.pdf": {
+   "file_name": "Mathematics_EN_Tr1_Secondary.pdf",
+   "file_size": 28466268,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 214,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "الرياضيات باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Mathematics_FR_Tr1_Secondary.pdf": {
+   "file_name": "Mathematics_FR_Tr1_Secondary.pdf",
+   "file_size": 31954975,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 216,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "الرياضيات باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Philosophy_and_Logic_Tr1_1sec.pdf": {
+   "file_name": "Philosophy_and_Logic_Tr1_1sec.pdf",
+   "file_size": 4699033,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 220,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "الفلسفة والمنطق"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Premiere_langue_francaise_STORY_Sec1_Tr1.pdf": {
+   "file_name": "Premiere_langue_francaise_STORY_Sec1_Tr1.pdf",
+   "file_size": 9814315,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 229,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الفرنسية-لغة أجنبية أولى-القصة"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Premiere_langue_francaise_Sec1_Tr1.pdf.pdf": {
+   "file_name": "Premiere_langue_francaise_Sec1_Tr1.pdf.pdf",
+   "file_size": 14268618,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 228,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الفرنسية-لغة أجنبية أولى"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Premiere_langue_francaise_WB_Sec1_Tr1.pdf": {
+   "file_name": "Premiere_langue_francaise_WB_Sec1_Tr1.pdf",
+   "file_size": 3100453,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 230,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الفرنسية-لغة أجنبية أولى-كراسة التدريبات"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Une_deuxieme_langue_francaise_Sec1_Tr1.pdf": {
+   "file_name": "Une_deuxieme_langue_francaise_Sec1_Tr1.pdf",
+   "file_size": 23820614,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 231,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة الفرنسية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/arabic_1sec_t1.pdf": {
+   "file_name": "arabic_1sec_t1.pdf",
+   "file_size": 10222635,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 226,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "اللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/deen_islamy_1sec_t1_t2.pdf": {
+   "grade": "الصف الأول الثانوي",
+   "message_id": 212,
+   "mode": "link",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "reason": "size",
+   "title": "التربية الدينية الإسلامية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf": {
+   "file_name": "integratedscience_ARABIC_1_Secondary_TR1.pdf",
+   "file_size": 20196474,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 218,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "العلوم المتكاملة باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_EN_1_Secondary_TR1.pdf": {
+   "file_name": "integratedscience_EN_1_Secondary_TR1.pdf",
+   "file_size": 28968289,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 217,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "العلوم المتكاملة باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_FR_1_Secondary_TR1.pdf": {
+   "file_name": "integratedscience_FR_1_Secondary_TR1.pdf",
+   "file_size": 21484956,
+   "grade": "الصف الأول الثانوي",
+   "message_id": 219,
+   "mode": "document",
+   "posted_at": "2026-12-16T12:09:55Z",
+   "title": "العلوم المتكاملة باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/naho_general_TR1_1sec.pdf": {
+   "file_name": "naho_general_TR1_1sec.pdf",
+   "file_size": 24022779,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 134,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:51:00Z",
+   "title": "اللغة العربية-القواعد الأساسية للنحو والصرف"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Application_Mathematics_AR_Sec2_Tr1.pdf": {
+   "file_name": "Application_Mathematics_AR_Sec2_Tr1.pdf",
+   "file_size": 16252724,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 141,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:51:32Z",
+   "title": "تطبيقات الرياضيات باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Application_Mathematics_EN_Sec2_Tr1.pdf": {
+   "file_name": "Application_Mathematics_EN_Sec2_Tr1.pdf",
+   "file_size": 20423922,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 140,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:51:27Z",
+   "title": "تطبيقات الرياضيات باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Application_des_Mathematiques_FR_Sec2_Tr1.pdf": {
+   "file_name": "Application_des_Mathematiques_FR_Sec2_Tr1.pdf",
+   "file_size": 21258797,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 142,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:51:38Z",
+   "title": "تطبيقات الرياضيات باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Arabic_language_Sec2_Tr1.pdf": {
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 132,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:50:48Z",
+   "reason": "size",
+   "title": "اللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Arabic_language_Story_Sec2_Tr1.pdf": {
+   "file_name": "Arabic_language_Story_Sec2_Tr1.pdf",
+   "file_size": 7613189,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 133,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:50:52Z",
+   "title": "اللغة العربية-القصة"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Chemistry_Arabic_2_Secondary_TR1.pdf": {
+   "file_name": "Chemistry_Arabic_2_Secondary_TR1.pdf",
+   "file_size": 13411798,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 126,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:50:28Z",
+   "title": "الكيمياء باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Christian_religion_Sec2_Tr1.pdf": {
+   "file_name": "Christian_religion_Sec2_Tr1.pdf",
+   "file_size": 17417486,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 116,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:49:47Z",
+   "title": "التربية الدينية المسيحية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Citizenship_and_Human_Rights_Sec2_Tr1.pdf": {
+   "file_name": "Citizenship_and_Human_Rights_Sec2_Tr1.pdf",
+   "file_size": 19315370,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 139,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:51:22Z",
+   "title": "المواطنة وحقوق الإنسان"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Deutsch_language_Sec2_Tr1.pdf": {
+   "file_name": "Deutsch_language_Sec2_Tr1.pdf",
+   "file_size": 13625951,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 208,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:58:49Z",
+   "title": "اللغة الألمانية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/English_language_2sec_t1.pdf": {
+   "file_name": "English_language_2sec_t1.pdf",
+   "file_size": 9041546,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 129,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:50:39Z",
+   "title": "اللغة الإنجليزية-لغة أجنبية أولى"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/English_second_language_secondary2.pdf": {
+   "file_name": "English_second_language_secondary2.pdf",
+   "file_size": 1056367,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 130,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:50:41Z",
+   "title": "اللغة الإنجليزية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Espanol_language_Sec2_Tr1.pdf": {
+   "file_name": "Espanol_language_Sec2_Tr1.pdf",
+   "file_size": 8447387,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 128,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:50:35Z",
+   "title": "اللغة الإسبانية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/General_Mathematics_ARABIC_Sec2_Tr1.pdf": {
+   "file_name": "General_Mathematics_ARABIC_Sec2_Tr1.pdf",
+   "file_size": 20565567,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 121,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:50:17Z",
+   "title": "الرياضيات العامة باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/General_Mathematics_ENGLISH_Sec2_Tr1.pdf": {
+   "file_name": "General_Mathematics_ENGLISH_Sec2_Tr1.pdf",
+   "file_size": 24485349,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 120,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:50:12Z",
+   "title": "الرياضيات العامة باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Geography_Sec2_Tr1.pdf": {
+   "file_name": "Geography_Sec2_Tr1.pdf",
+   "file_size": 40293251,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 145,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:51:55Z",
+   "title": "جغرافيا التنمية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/History_Sec2_Tr1.pdf": {
+   "file_name": "History_Sec2_Tr1.pdf",
+   "file_size": 31708113,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 114,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:49:38Z",
+   "title": "التاريخ"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/ICT_AR_SEC2_Tr1.pdf": {
+   "file_name": "ICT_AR_SEC2_Tr1.pdf",
+   "file_size": 16630245,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 144,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:51:47Z",
+   "title": "تكنولوجيا المعلومات والاتصالات باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/ICT_En_SEC2_Tr1.pdf": {
+   "file_name": "ICT_En_SEC2_Tr1.pdf",
+   "file_size": 12428549,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 143,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:51:42Z",
+   "title": "تكنولوجيا المعلومات والاتصالات باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Islamic_religion_Sec2_Tr1.pdf": {
+   "file_name": "Islamic_religion_Sec2_Tr1.pdf",
+   "file_size": 6966915,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 115,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:49:41Z",
+   "title": "التربية الدينية الإسلامية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Italiano_language_Sec2_Tr1.pdf": {
+   "file_name": "Italiano_language_Sec2_Tr1.pdf",
+   "file_size": 31669764,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 131,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:50:48Z",
+   "title": "اللغة الإيطالية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Physics_Arabic_2_Secondary_TR1.pdf": {
+   "file_name": "Physics_Arabic_2_Secondary_TR1.pdf",
+   "file_size": 18559702,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 123,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:50:23Z",
+   "title": "الفيزياء باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Physics_EN_Secondary2_TR1.pdf": {
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 122,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:50:18Z",
+   "reason": "size",
+   "title": "الفيزياء باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Physics_F_Secondary2_TR1.pdf": {
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 124,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:50:23Z",
+   "reason": "size",
+   "title": "الفيزياء باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Premiere_langue_francaise_SB_Sec2_Tr1-125.pdf": {
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 135,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:51:01Z",
+   "reason": "size",
+   "title": "اللغة الفرنسية-لغة أجنبية أولى"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Premiere_langue_francaise_STORY_Sec2_Tr1.pdf": {
+   "file_name": "Premiere_langue_francaise_STORY_Sec2_Tr1.pdf",
+   "file_size": 7618145,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 136,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:51:05Z",
+   "title": "اللغة الفرنسية-لغة أجنبية أولى-القصة"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Premiere_langue_francaise_WB_Sec2_Tr1.pdf": {
+   "file_name": "Premiere_langue_francaise_WB_Sec2_Tr1.pdf",
+   "file_size": 27700119,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 137,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:51:11Z",
+   "title": "اللغة الفرنسية-لغة أجنبية أولى-كراسة التدريبات"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Psychologyand_sociology_Sec2_Tr1.pdf": {
+   "file_name": "Psychologyand_sociology_Sec2_Tr1.pdf",
+   "file_size": 7476274,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 146,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:51:59Z",
+   "title": "علم النفس والاجتماع"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Une_deuxieme_langue_francaise_Sec2_Tr1.pdf": {
+   "file_name": "Une_deuxieme_langue_francaise_Sec2_Tr1.pdf",
+   "file_size": 29456230,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 138,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:51:17Z",
+   "title": "اللغة الفرنسية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/chemistry_English_Sec2_TR1.pdf": {
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 125,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:50:24Z",
+   "reason": "size",
+   "title": "الكيمياء باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/chemistry_FR_Sec2_TR1.pdf": {
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 127,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:50:28Z",
+   "reason": "size",
+   "title": "الكيمياء باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/pure_Mathematics_ARABIC_Sec2_Tr1.pdf": {
+   "file_name": "pure_Mathematics_ARABIC_Sec2_Tr1.pdf",
+   "file_size": 26739618,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 118,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:49:58Z",
+   "title": "الرياضيات البحتة باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/pure_Mathematics_ENGLISH_Sec2_Tr1.pdf": {
+   "file_name": "pure_Mathematics_ENGLISH_Sec2_Tr1.pdf",
+   "file_size": 33253949,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 117,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:49:53Z",
+   "title": "الرياضيات البحتة باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/pure_Mathematics_FR_Sec2_Tr1.pdf": {
+   "file_name": "pure_Mathematics_FR_Sec2_Tr1.pdf",
+   "file_size": 31324436,
+   "grade": "الصف الثاني الثانوي",
+   "message_id": 119,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:50:04Z",
+   "title": "الرياضيات البحتة باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Arabic_language_NAHO_Sec3.pdf": {
+   "file_name": "Arabic_language_NAHO_Sec3.pdf",
+   "file_size": 23006127,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 35,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:43:39Z",
+   "title": "اللغة العربية-القواعد الأساسية للنحو والصرف"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Arabic_language_Sec3.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 33,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:43:28Z",
+   "reason": "size",
+   "title": "اللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Arabic_language_Story_Sec3.pdf": {
+   "file_name": "Arabic_language_Story_Sec3.pdf",
+   "file_size": 17219989,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 34,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:43:34Z",
+   "title": "اللغة العربية-القصة"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_ARABIC_Sec3.pdf": {
+   "file_name": "Biology_ARABIC_Sec3.pdf",
+   "file_size": 39636728,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 6,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:41:12Z",
+   "title": "الأحياء باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_English_Sec3.pdf": {
+   "file_name": "Biology_English_Sec3.pdf",
+   "file_size": 21006507,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 5,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:41:04Z",
+   "title": "الأحياء باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_FR_Sec3.pdf": {
+   "file_name": "Biology_FR_Sec3.pdf",
+   "file_size": 19585414,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 7,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:41:18Z",
+   "title": "الأحياء باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_Arabic_Sec3.pdf": {
+   "file_name": "Chemistry_Arabic_Sec3.pdf",
+   "file_size": 19264592,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 26,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:43:04Z",
+   "title": "الكيمياء باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_English_Sec3.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 25,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:42:58Z",
+   "reason": "size",
+   "title": "الكيمياء باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_FR_Sec3.pdf": {
+   "file_name": "Chemistry_FR_Sec3.pdf",
+   "file_size": 20306713,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 27,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:43:10Z",
+   "title": "الكيمياء باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Christian_religion_Sec3.pdf": {
+   "file_name": "Christian_religion_Sec3.pdf",
+   "file_size": 35862074,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 13,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:41:53Z",
+   "title": "التربية الدينية المسيحية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Deutsch_language_Sec3.pdf": {
+   "file_name": "Deutsch_language_Sec3.pdf",
+   "file_size": 13978287,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 28,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:43:15Z",
+   "title": "اللغة الألمانية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_Second_Language_SEC3_Tr1.pdf": {
+   "file_name": "English_Second_Language_SEC3_Tr1.pdf",
+   "file_size": 1742083,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 31,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:43:27Z",
+   "title": "اللغة الإنجليزية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_language_Sec3_tr1.pdf": {
+   "file_name": "English_language_Sec3_tr1.pdf",
+   "file_size": 11134719,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 30,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:43:24Z",
+   "title": "اللغة الإنجليزية-لغة أجنبية أولى"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Espanol_language_Sec3.pdf": {
+   "file_name": "Espanol_language_Sec3.pdf",
+   "file_size": 11128247,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 29,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:43:20Z",
+   "title": "اللغة الإسبانية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Geography_Sec3.pdf": {
+   "file_name": "Geography_Sec3.pdf",
+   "file_size": 28537626,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 15,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:42:05Z",
+   "title": "الجغرافيا السياسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/History_Sec3.pdf": {
+   "file_name": "History_Sec3.pdf",
+   "file_size": 36100713,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 11,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:41:40Z",
+   "title": "التاريخ"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/ICT_AR_Sec3.pdf": {
+   "file_name": "ICT_AR_Sec3.pdf",
+   "file_size": 6246662,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 41,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:44:07Z",
+   "title": "تكنولوجيا المعلومات والاتصالات باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/ICT_EN_Sec3.pdf": {
+   "file_name": "ICT_EN_Sec3.pdf",
+   "file_size": 6764329,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 40,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:44:03Z",
+   "title": "تكنولوجيا المعلومات والاتصالات باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Islamic_religion_Sec3.pdf": {
+   "file_name": "Islamic_religion_Sec3.pdf",
+   "file_size": 10432462,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 12,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:41:45Z",
+   "title": "التربية الدينية الإسلامية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Italiano_language_Sec3.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 32,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:43:27Z",
+   "reason": "size",
+   "title": "اللغة الإيطالية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/National_Education_Sec3_tr1.pdf": {
+   "file_name": "National_Education_Sec3_tr1.pdf",
+   "file_size": 30806652,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 14,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:41:59Z",
+   "title": "التربية الوطنية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_Arabic_Sec3.pdf": {
+   "file_name": "Physics_Arabic_Sec3.pdf",
+   "file_size": 46929027,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 23,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:42:51Z",
+   "title": "الفيزياء باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_English_Sec3.pdf": {
+   "file_name": "Physics_English_Sec3.pdf",
+   "file_size": 43056202,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 22,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:42:42Z",
+   "title": "الفيزياء باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_French_Sec3.pdf": {
+   "file_name": "Physics_French_Sec3.pdf",
+   "file_size": 24802283,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 24,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:42:57Z",
+   "title": "الفيزياء باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_SB_Sec3.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 36,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:43:40Z",
+   "reason": "size",
+   "title": "اللغة الفرنسية-لغة أجنبية أولى"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_Story_Sec3.pdf": {
+   "file_name": "Premiere_langue_francaise_Story_Sec3.pdf",
+   "file_size": 14449710,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 37,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:43:45Z",
+   "title": "اللغة الفرنسية-لغة أجنبية أولى-القصة"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_WB_Sec3.pdf": {
+   "file_name": "Premiere_langue_francaise_WB_Sec3.pdf",
+   "file_size": 36321070,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 38,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:43:54Z",
+   "title": "اللغة الفرنسية-لغة أجنبية أولى-كراسة التدريبات"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Psychology_Sociology_Sec3.pdf": {
+   "file_name": "Psychology_Sociology_Sec3.pdf",
+   "file_size": 2029321,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 42,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:44:10Z",
+   "title": "علم النفس والاجتماع"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Statistics_Arabic_Sec3.pdf": {
+   "file_name": "Statistics_Arabic_Sec3.pdf",
+   "file_size": 7106663,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 9,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:41:27Z",
+   "title": "الإحصاء باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Statistics_English_Sec3.pdf": {
+   "file_name": "Statistics_English_Sec3.pdf",
+   "file_size": 14673286,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 8,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:41:23Z",
+   "title": "الإحصاء باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Statistics_Fr_Sec3.pdf": {
+   "file_name": "Statistics_Fr_Sec3.pdf",
+   "file_size": 14064848,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 10,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:41:32Z",
+   "title": "الإحصاء باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Une_deuxieme_langue_francaise_Sec3.pdf": {
+   "file_name": "Une_deuxieme_langue_francaise_Sec3.pdf",
+   "file_size": 22108943,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 39,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:43:59Z",
+   "title": "اللغة الفرنسية-لغة أجنبية ثانية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/applied_Mathematics_ARABIC_Sec3.pdf": {
+   "file_name": "applied_Mathematics_ARABIC_Sec3.pdf",
+   "file_size": 36082960,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 20,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:42:28Z",
+   "title": "الرياضيات التطبيقية باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/applied_Mathematics_ENGLISH_Sec3.pdf": {
+   "file_name": "applied_Mathematics_ENGLISH_Sec3.pdf",
+   "file_size": 7626860,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 19,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:42:19Z",
+   "title": "الرياضيات التطبيقية باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/applied_Mathematics_FRENCH_Sec3.pdf": {
+   "file_name": "applied_Mathematics_FRENCH_Sec3.pdf",
+   "file_size": 7486296,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 21,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:42:32Z",
+   "title": "الرياضيات التطبيقية باللغة الفرنسية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/pure_Mathematics_ARABIC_Sec3.pdf": {
+   "file_name": "pure_Mathematics_ARABIC_Sec3.pdf",
+   "file_size": 39677687,
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 17,
+   "mode": "document",
+   "posted_at": "2026-12-16T11:42:15Z",
+   "title": "الرياضيات البحتة باللغة العربية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/pure_Mathematics_ENGLISH_Sec3.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 16,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:42:05Z",
+   "reason": "size",
+   "title": "الرياضيات البحتة باللغة الإنجليزية"
+  },
+  "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/pure_Mathematics_FRENCH_Sec3.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 18,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:42:15Z",
+   "reason": "size",
+   "title": "الرياضيات البحتة باللغة الفرنسية"
+  },
+  "https://moe.gov.eg/media/02dlme33/psychology_sociology2017.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 75,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:45Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — علم النفس والاجتماع 2017"
+  },
+  "https://moe.gov.eg/media/04lp52dw/geographic1_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 92,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:48:03Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الجغرافيا 2018"
+  },
+  "https://moe.gov.eg/media/04zp4ygt/deutsch_-sec_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 105,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:49:10Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — اللغة الألمانية (لغة ثانية) 2018"
+  },
+  "https://moe.gov.eg/media/2iongwci/physics_e_16-17.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 62,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:26Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الفيزياء بالإنجليزية 2017"
+  },
+  "https://moe.gov.eg/media/2wkm0q0e/earth_sciences_e_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 96,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:48:13Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الجيولوجيا وعلوم البيئة بالإنجليزية 2018"
+  },
+  "https://moe.gov.eg/media/3riafpjm/arabic_3sec_16-17.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 72,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:37Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — اللغة العربية 2017"
+  },
+  "https://moe.gov.eg/media/3vrmv2qo/french1_ans_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 109,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:49:13Z",
+   "reason": "download_failed",
+   "title": "إجابة — اللغة الفرنسية (لغة أولى) 2018"
+  },
+  "https://moe.gov.eg/media/3vshltbp/deutsch2_3sec.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 70,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:35Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — اللغة الألمانية (لغة ثانية) 2017"
+  },
+  "https://moe.gov.eg/media/401dkbix/arabic_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 107,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:49:12Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — اللغة العربية 2018"
+  },
+  "https://moe.gov.eg/media/40hbb22b/biology16-17answer.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 44,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:44:12Z",
+   "reason": "download_failed",
+   "title": "إجابة — الأحياء 2017"
+  },
+  "https://moe.gov.eg/media/4dvd2wed/chemistry_f_16-17answer.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 68,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:32Z",
+   "reason": "download_failed",
+   "title": "إجابة — الكيمياء بالفرنسية 2017"
+  },
+  "https://moe.gov.eg/media/4ohav314/french2_ans_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 111,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:49:15Z",
+   "reason": "download_failed",
+   "title": "إجابة — اللغة الفرنسية (لغة ثانية) 2018"
+  },
+  "https://moe.gov.eg/media/52hnybcq/chemistry_e_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 103,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:48:36Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الكيمياء بالإنجليزية 2018"
+  },
+  "https://moe.gov.eg/media/5lddvvkr/dynamics_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 97,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:48:18Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الديناميكا 2018"
+  },
+  "https://moe.gov.eg/media/biklrqsq/french1_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 108,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:49:13Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — اللغة الفرنسية (لغة أولى) 2018"
+  },
+  "https://moe.gov.eg/media/bwsng0oe/biology_e_16-17answer.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 46,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:44:14Z",
+   "reason": "download_failed",
+   "title": "إجابة — الأحياء بالإنجليزية 2017"
+  },
+  "https://moe.gov.eg/media/bwwlffi5/philosophy2_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 100,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:48:27Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الفلسفة والمنطق 2018"
+  },
+  "https://moe.gov.eg/media/c13hxkij/geographic2_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 93,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:48:04Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الجغرافيا 2018"
+  },
+  "https://moe.gov.eg/media/c5pbg2fo/psychology_sociology_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 113,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:49:17Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — علم النفس والاجتماع 2018"
+  },
+  "https://moe.gov.eg/media/cwmo2ciy/physics_16-17.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 59,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:11Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الفيزياء 2017"
+  },
+  "https://moe.gov.eg/media/d1zjoyiu/italian_sec_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 106,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:49:11Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — اللغة الإيطالية (لغة ثانية) 2018"
+  },
+  "https://moe.gov.eg/media/dzhjqyue/tafadol_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 89,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:48:00Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — التفاضل والتكامل 2018"
+  },
+  "https://moe.gov.eg/media/e5hngfow/deutsch16-17.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 69,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:34Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — اللغة الألمانية (لغة أولى) 2017"
+  },
+  "https://moe.gov.eg/media/edujm4wi/psychology_sociology1_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 112,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:49:16Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — علم النفس والاجتماع 2018"
+  },
+  "https://moe.gov.eg/media/ez4ftpsl/geology_2018.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 95,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:48:12Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الجيولوجيا وعلوم البيئة 2018"
+  },
+  "https://moe.gov.eg/media/eznefu3t/chemistry2018.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 102,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:48:32Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الكيمياء 2018"
+  },
+  "https://moe.gov.eg/media/fq5hidsk/philosophy1_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 99,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:48:23Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الفلسفة والمنطق 2018"
+  },
+  "https://moe.gov.eg/media/fvpm0n05/national_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 88,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:59Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — التربية الوطنية 2018"
+  },
+  "https://moe.gov.eg/media/gxujx0rm/physics_16-17answer.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 60,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:12Z",
+   "reason": "download_failed",
+   "title": "إجابة — الفيزياء 2017"
+  },
+  "https://moe.gov.eg/media/hgvemohc/physics2018.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 101,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:48:28Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الفيزياء 2018"
+  },
+  "https://moe.gov.eg/media/hm4npapm/geography_3sec.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 55,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:07Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الجغرافيا 2017"
+  },
+  "https://moe.gov.eg/media/idnbidic/tafadol_e_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 90,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:48:01Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — التفاضل والتكامل بالإنجليزية 2018"
+  },
+  "https://moe.gov.eg/media/jg0f1tky/economics_3se.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 49,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:44:18Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الاقتصاد 2017"
+  },
+  "https://moe.gov.eg/media/jisb11py/algebra_engineering1_16-17.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 52,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:44:23Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الجبر والهندسة الفراغية 2017"
+  },
+  "https://moe.gov.eg/media/jjgbp2j3/french2_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 110,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:49:14Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — اللغة الفرنسية (لغة ثانية) 2018"
+  },
+  "https://moe.gov.eg/media/jkanj5ba/physics2017.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 61,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:13Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الفيزياء 2017"
+  },
+  "https://moe.gov.eg/media/jnmndbpo/philosophy_logic17-18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 76,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:46Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الفلسفة والمنطق 2017/2018"
+  },
+  "https://moe.gov.eg/media/kfchc1qv/biology16-17.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 43,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:44:11Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الأحياء 2017"
+  },
+  "https://moe.gov.eg/media/l2sfps05/earth_sciences_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 94,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:48:08Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الجيولوجيا وعلوم البيئة 2018"
+  },
+  "https://moe.gov.eg/media/llilldv5/islamic_3sec16-17.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 51,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:44:22Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — التربية الدينية الإسلامية 2017"
+  },
+  "https://moe.gov.eg/media/lsed3qcb/philosophy16-17.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 58,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:10Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الفلسفة والمنطق 2017"
+  },
+  "https://moe.gov.eg/media/lublzukx/economics_sec_16-17.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 48,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:44:17Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الاقتصاد 2017"
+  },
+  "https://moe.gov.eg/media/mjqprsbf/counting_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 82,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:53Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الإحصاء 2018"
+  },
+  "https://moe.gov.eg/media/mwsjwpwk/biology_e_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 81,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:52Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الأحياء بالإنجليزية 2018"
+  },
+  "https://moe.gov.eg/media/nh3lqfpu/chemistry_16-17answer.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 65,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:29Z",
+   "reason": "download_failed",
+   "title": "إجابة — الكيمياء 2017"
+  },
+  "https://moe.gov.eg/media/nhanw3sf/deutsch_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 104,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:48:37Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — اللغة الألمانية (لغة أولى) 2018"
+  },
+  "https://moe.gov.eg/media/ntccq4is/frensh2_3sec_17-18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 77,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:47Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — اللغة الفرنسية (لغة ثانية) 2017/2018"
+  },
+  "https://moe.gov.eg/media/nxwknyeq/algebra_solid-geometry_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 91,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:48:02Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الجبر والهندسة الفراغية 2018"
+  },
+  "https://moe.gov.eg/media/nz3ne53p/history2.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 86,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:57Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — التاريخ 2018"
+  },
+  "https://moe.gov.eg/media/obpfnyqo/chemistry2017.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 66,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:30Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الكيمياء 2017"
+  },
+  "https://moe.gov.eg/media/okrps4l1/chemistry_16-17.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 64,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:28Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الكيمياء 2017"
+  },
+  "https://moe.gov.eg/media/p25l4uaq/geology_16-17.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 56,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:08Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الجيولوجيا وعلوم البيئة 2017"
+  },
+  "https://moe.gov.eg/media/perd0xl5/history1.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 85,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:56Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — التاريخ 2018"
+  },
+  "https://moe.gov.eg/media/pw5nbgrq/history_3sec2017.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 50,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:44:21Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — التاريخ 2017"
+  },
+  "https://moe.gov.eg/media/qzwhgw23/christian_religion17-18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 87,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:58Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — التربية الدينية المسيحية 2018"
+  },
+  "https://moe.gov.eg/media/ri5gfzc1/statics_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 83,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:54Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الاستاتيكا 2018"
+  },
+  "https://moe.gov.eg/media/ridov3oj/psychology_sociology17-18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 78,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:48Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — علم النفس والاجتماع 2017/2018"
+  },
+  "https://moe.gov.eg/media/rjabgznv/english_3sec2016-2017.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 71,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:36Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — اللغة الإنجليزية 2017"
+  },
+  "https://moe.gov.eg/media/tv2jv5zu/biology_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 79,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:50Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الأحياء 2018"
+  },
+  "https://moe.gov.eg/media/v5bl33om/statics_e_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 84,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:55Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الاستاتيكا بالإنجليزية 2018"
+  },
+  "https://moe.gov.eg/media/vd1dws1t/french_3sec.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 74,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:44Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — اللغة الفرنسية 2017"
+  },
+  "https://moe.gov.eg/media/vdlgjpmf/physics_e_16-17answer.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 63,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:27Z",
+   "reason": "download_failed",
+   "title": "إجابة — الفيزياء بالإنجليزية 2017"
+  },
+  "https://moe.gov.eg/media/vi4ol0d4/biology_e_16-17.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 45,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:44:13Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الأحياء بالإنجليزية 2017"
+  },
+  "https://moe.gov.eg/media/vqgdmh54/dynamics_e_18.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 98,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:48:22Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الديناميكا بالإنجليزية 2018"
+  },
+  "https://moe.gov.eg/media/wkmj5zyz/chemistry_f_16-17.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 67,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:31Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الكيمياء بالفرنسية 2017"
+  },
+  "https://moe.gov.eg/media/x45f4xov/statistics_3sec_2017.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 47,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:44:16Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الإحصاء 2017"
+  },
+  "https://moe.gov.eg/media/xchbgfkg/arabic_3sec2016-2017.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 73,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:43Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — اللغة العربية 2017"
+  },
+  "https://moe.gov.eg/media/yqnj244b/geology-environmentl2017.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 57,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:09Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الجيولوجيا وعلوم البيئة 2017"
+  },
+  "https://moe.gov.eg/media/zjselo0r/geography_3sec_16-17n.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 54,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:44:26Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الجغرافيا 2017"
+  },
+  "https://moe.gov.eg/media/zmyh3azr/biology2018.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 80,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:47:51Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الأحياء 2018"
+  },
+  "https://moe.gov.eg/media/zpqhdoal/algebra_engineering_e_16-17.pdf": {
+   "grade": "الصف الثالث الثانوي",
+   "message_id": 53,
+   "mode": "link",
+   "posted_at": "2026-12-16T11:44:25Z",
+   "reason": "download_failed",
+   "title": "ورقة امتحان — الجبر والهندسة الفراغية بالإنجليزية 2017"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/043.pdf": {
+   "file_name": "043.pdf",
+   "file_size": 1253494,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 439,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:08:18Z",
+   "title": "أزهر — القرآن الكريم — مواد شرعية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/044.pdf": {
+   "file_name": "044.pdf",
+   "file_size": 1324645,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 440,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:08:20Z",
+   "title": "أزهر — القرآن الكريم — مواد شرعية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/045.pdf": {
+   "file_name": "045.pdf",
+   "file_size": 1365274,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 441,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:08:22Z",
+   "title": "أزهر — القرآن الكريم — مواد شرعية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/046.pdf": {
+   "file_name": "046.pdf",
+   "file_size": 1323515,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 442,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:08:24Z",
+   "title": "أزهر — القرآن الكريم — مواد شرعية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/047.pdf": {
+   "file_name": "047.pdf",
+   "file_size": 1362286,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 443,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:08:27Z",
+   "title": "أزهر — القرآن الكريم — مواد شرعية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/048.pdf": {
+   "file_name": "048.pdf",
+   "file_size": 1247678,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 444,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:08:31Z",
+   "title": "أزهر — الثقافة الإسلامية — مواد شرعية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/049.pdf": {
+   "file_name": "049.pdf",
+   "file_size": 1225255,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 445,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:08:33Z",
+   "title": "أزهر — الثقافة الإسلامية — مواد شرعية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/050.pdf": {
+   "file_name": "050.pdf",
+   "file_size": 1212676,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 446,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:08:40Z",
+   "title": "أزهر — الثقافة الإسلامية — مواد شرعية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/051.pdf": {
+   "file_name": "051.pdf",
+   "file_size": 1233832,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 447,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:08:42Z",
+   "title": "أزهر — الثقافة الإسلامية — مواد شرعية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/052.pdf": {
+   "file_name": "052.pdf",
+   "file_size": 1203073,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 448,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:08:44Z",
+   "title": "أزهر — الثقافة الإسلامية — مواد شرعية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/053.pdf": {
+   "file_name": "053.pdf",
+   "file_size": 1281341,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 449,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:08:46Z",
+   "title": "أزهر — التفسير — مواد شرعية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/054.pdf": {
+   "file_name": "054.pdf",
+   "file_size": 1293657,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 450,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:08:53Z",
+   "title": "أزهر — التفسير — مواد شرعية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/055.pdf": {
+   "file_name": "055.pdf",
+   "file_size": 1321689,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 451,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:08:55Z",
+   "title": "أزهر — التفسير — مواد شرعية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/056.pdf": {
+   "file_name": "056.pdf",
+   "file_size": 1318712,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 452,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:08:59Z",
+   "title": "أزهر — التفسير — مواد شرعية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/057.pdf": {
+   "file_name": "057.pdf",
+   "file_size": 1344165,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 453,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:01Z",
+   "title": "أزهر — التفسير — مواد شرعية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/058.pdf": {
+   "file_name": "058.pdf",
+   "file_size": 1179687,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 454,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:03Z",
+   "title": "أزهر — التوحيد والمنطق — مواد شرعية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/059.pdf": {
+   "file_name": "059.pdf",
+   "file_size": 1178789,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 455,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:05Z",
+   "title": "أزهر — التوحيد والمنطق — مواد شرعية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/060.pdf": {
+   "file_name": "060.pdf",
+   "file_size": 1167715,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 456,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:07Z",
+   "title": "أزهر — التوحيد والمنطق — مواد شرعية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/061.pdf": {
+   "file_name": "061.pdf",
+   "file_size": 1217787,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 457,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:10Z",
+   "title": "أزهر — التوحيد والمنطق — مواد شرعية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/062.pdf": {
+   "file_name": "062.pdf",
+   "file_size": 1205497,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 458,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:16Z",
+   "title": "أزهر — التوحيد والمنطق — مواد شرعية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/063.pdf": {
+   "file_name": "063.pdf",
+   "file_size": 1296098,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 459,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:18Z",
+   "title": "أزهر — الحديث — مواد شرعية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/064.pdf": {
+   "file_name": "064.pdf",
+   "file_size": 1292901,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 460,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:20Z",
+   "title": "أزهر — الحديث — مواد شرعية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/065.pdf": {
+   "file_name": "065.pdf",
+   "file_size": 1331284,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 461,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:23Z",
+   "title": "أزهر — الحديث — مواد شرعية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/066.pdf": {
+   "file_name": "066.pdf",
+   "file_size": 1272574,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 462,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:27Z",
+   "title": "أزهر — الحديث — مواد شرعية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/067.pdf": {
+   "file_name": "067.pdf",
+   "file_size": 1312493,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 463,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:29Z",
+   "title": "أزهر — الحديث — مواد شرعية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/068.pdf": {
+   "file_name": "068.pdf",
+   "file_size": 1339885,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 464,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:33Z",
+   "title": "أزهر — الفقه الشافعي — مواد شرعية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/069.pdf": {
+   "file_name": "069.pdf",
+   "file_size": 1322880,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 465,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:36Z",
+   "title": "أزهر — الفقه الشافعي — مواد شرعية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/070.pdf": {
+   "file_name": "070.pdf",
+   "file_size": 1149629,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 466,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:37Z",
+   "title": "أزهر — الفقه الشافعي — مواد شرعية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/071.pdf": {
+   "file_name": "071.pdf",
+   "file_size": 1268586,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 467,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:40Z",
+   "title": "أزهر — الفقه الشافعي — مواد شرعية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/072.pdf": {
+   "file_name": "072.pdf",
+   "file_size": 1260470,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 468,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:42Z",
+   "title": "أزهر — الفقه الشافعي — مواد شرعية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/073.pdf": {
+   "file_name": "073.pdf",
+   "file_size": 1056025,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 469,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:44Z",
+   "title": "أزهر — الفقه الحنفي — مواد شرعية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/074.pdf": {
+   "file_name": "074.pdf",
+   "file_size": 1077470,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 470,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:46Z",
+   "title": "أزهر — الفقه الحنفي — مواد شرعية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/075.pdf": {
+   "file_name": "075.pdf",
+   "file_size": 1180891,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 471,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:48Z",
+   "title": "أزهر — الفقه الحنفي — مواد شرعية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/076.pdf": {
+   "file_name": "076.pdf",
+   "file_size": 1190211,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 472,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:50Z",
+   "title": "أزهر — الفقه الحنفي — مواد شرعية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/077.pdf": {
+   "file_name": "077.pdf",
+   "file_size": 1155923,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 473,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:55Z",
+   "title": "أزهر — الفقه الحنفي — مواد شرعية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/078.pdf": {
+   "file_name": "078.pdf",
+   "file_size": 1194029,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 474,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:57Z",
+   "title": "أزهر — الفقه الحنبلي — مواد شرعية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/079.pdf": {
+   "file_name": "079.pdf",
+   "file_size": 1231152,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 475,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:09:59Z",
+   "title": "أزهر — الفقه الحنبلي — مواد شرعية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/080.pdf": {
+   "file_name": "080.pdf",
+   "file_size": 1196694,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 476,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:10:01Z",
+   "title": "أزهر — الفقه المالكي — مواد شرعية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/081.pdf": {
+   "file_name": "081.pdf",
+   "file_size": 1175101,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 477,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:10:03Z",
+   "title": "أزهر — الفقه المالكي — مواد شرعية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/082.pdf": {
+   "file_name": "082.pdf",
+   "file_size": 1179134,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 478,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:10:11Z",
+   "title": "أزهر — الفقه المالكي — مواد شرعية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/083.pdf": {
+   "file_name": "083.pdf",
+   "file_size": 1170507,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 479,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:10:15Z",
+   "title": "أزهر — الفقه المالكي — مواد شرعية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/084.pdf": {
+   "file_name": "084.pdf",
+   "file_size": 1173008,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 480,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:10:18Z",
+   "title": "أزهر — الفقه المالكي — مواد شرعية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/085.pdf": {
+   "file_name": "085.pdf",
+   "file_size": 517073,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 481,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:10:20Z",
+   "title": "أزهر — نحو — مواد عربية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/086.pdf": {
+   "file_name": "086.pdf",
+   "file_size": 503730,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 482,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:10:24Z",
+   "title": "أزهر — نحو — مواد عربية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/087.pdf": {
+   "file_name": "087.pdf",
+   "file_size": 491756,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 483,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:10:26Z",
+   "title": "أزهر — نحو — مواد عربية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/088.pdf": {
+   "file_name": "088.pdf",
+   "file_size": 494069,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 484,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:10:28Z",
+   "title": "أزهر — نحو — مواد عربية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/089.pdf": {
+   "file_name": "089.pdf",
+   "file_size": 494417,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 485,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:10:30Z",
+   "title": "أزهر — نحو — مواد عربية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/090.pdf": {
+   "file_name": "090.pdf",
+   "file_size": 430739,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 486,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:10:32Z",
+   "title": "أزهر — أدب — مواد عربية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/091.pdf": {
+   "file_name": "091.pdf",
+   "file_size": 437671,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 487,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:10:34Z",
+   "title": "أزهر — أدب — مواد عربية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/092.pdf": {
+   "file_name": "092.pdf",
+   "file_size": 432738,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 488,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:10:46Z",
+   "title": "أزهر — أدب — مواد عربية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/093.pdf": {
+   "file_name": "093.pdf",
+   "file_size": 433905,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 489,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:06Z",
+   "title": "أزهر — أدب — مواد عربية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/094.pdf": {
+   "file_name": "094.pdf",
+   "file_size": 434941,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 490,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:07Z",
+   "title": "أزهر — أدب — مواد عربية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/095.pdf": {
+   "file_name": "095.pdf",
+   "file_size": 498882,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 491,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:09Z",
+   "title": "أزهر — بلاغة — مواد عربية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/096.pdf": {
+   "file_name": "096.pdf",
+   "file_size": 443631,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 492,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:10Z",
+   "title": "أزهر — بلاغة — مواد عربية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/097.pdf": {
+   "file_name": "097.pdf",
+   "file_size": 438288,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 493,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:13Z",
+   "title": "أزهر — بلاغة — مواد عربية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/098.pdf": {
+   "file_name": "098.pdf",
+   "file_size": 634611,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 494,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:15Z",
+   "title": "أزهر — بلاغة — مواد عربية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/099.pdf": {
+   "file_name": "099.pdf",
+   "file_size": 568709,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 495,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:16Z",
+   "title": "أزهر — بلاغة — مواد عربية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/100.pdf": {
+   "file_name": "100.pdf",
+   "file_size": 454676,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 496,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:17Z",
+   "title": "أزهر — صرف — مواد عربية — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/101.pdf": {
+   "file_name": "101.pdf",
+   "file_size": 504121,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 497,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:19Z",
+   "title": "أزهر — صرف — مواد عربية — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/102.pdf": {
+   "file_name": "102.pdf",
+   "file_size": 483149,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 498,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:24Z",
+   "title": "أزهر — صرف — مواد عربية — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/103.pdf": {
+   "file_name": "103.pdf",
+   "file_size": 497487,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 499,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:26Z",
+   "title": "أزهر — صرف — مواد عربية — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/104.pdf": {
+   "file_name": "104.pdf",
+   "file_size": 455226,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 500,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:27Z",
+   "title": "أزهر — صرف — مواد عربية — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/105.pdf": {
+   "file_name": "105.pdf",
+   "file_size": 679519,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 501,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:28Z",
+   "title": "أزهر — اللغة الانجليزية — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/106.pdf": {
+   "file_name": "106.pdf",
+   "file_size": 600706,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 502,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:29Z",
+   "title": "أزهر — اللغة الانجليزية — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/107.pdf": {
+   "file_name": "107.pdf",
+   "file_size": 654861,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 503,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:31Z",
+   "title": "أزهر — اللغة الانجليزية — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/108.pdf": {
+   "file_name": "108.pdf",
+   "file_size": 676754,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 504,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:32Z",
+   "title": "أزهر — اللغة الانجليزية — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/109.pdf": {
+   "file_name": "109.pdf",
+   "file_size": 629747,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 505,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:33Z",
+   "title": "أزهر — اللغة الانجليزية — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/110.pdf": {
+   "file_name": "110.pdf",
+   "file_size": 420856,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 506,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:35Z",
+   "title": "أزهر — تاريخ — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/111.pdf": {
+   "file_name": "111.pdf",
+   "file_size": 418557,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 507,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:36Z",
+   "title": "أزهر — تاريخ — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/112.pdf": {
+   "file_name": "112.pdf",
+   "file_size": 419259,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 508,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:37Z",
+   "title": "أزهر — تاريخ — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/113.pdf": {
+   "file_name": "113.pdf",
+   "file_size": 419711,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 509,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:38Z",
+   "title": "أزهر — تاريخ — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/114.pdf": {
+   "file_name": "114.pdf",
+   "file_size": 419744,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 510,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:39Z",
+   "title": "أزهر — تاريخ — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/115.pdf": {
+   "file_name": "115.pdf",
+   "file_size": 420651,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 511,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:41Z",
+   "title": "أزهر — فلسفة ومنطق — نموذج 1"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/116.pdf": {
+   "file_name": "116.pdf",
+   "file_size": 420399,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 512,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:42Z",
+   "title": "أزهر — فلسفة ومنطق — نموذج 2"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/117.pdf": {
+   "file_name": "117.pdf",
+   "file_size": 421069,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 513,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:43Z",
+   "title": "أزهر — فلسفة ومنطق — نموذج 3"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/118.pdf": {
+   "file_name": "118.pdf",
+   "file_size": 421734,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 514,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:44Z",
+   "title": "أزهر — فلسفة ومنطق — نموذج 4"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/119.pdf": {
+   "file_name": "119.pdf",
+   "file_size": 422513,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 515,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:46Z",
+   "title": "أزهر — فلسفة ومنطق — نموذج 5"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/120.pdf": {
+   "file_name": "120.pdf",
+   "file_size": 995656,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 516,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:47Z",
+   "title": "أزهر — الجبر — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/121.pdf": {
+   "file_name": "121.pdf",
+   "file_size": 1294958,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 517,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:48Z",
+   "title": "أزهر — الجبر — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/122.pdf": {
+   "file_name": "122.pdf",
+   "file_size": 1099941,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 518,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:50Z",
+   "title": "أزهر — الجبر — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/123.pdf": {
+   "file_name": "123.pdf",
+   "file_size": 966313,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 519,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:51Z",
+   "title": "أزهر — الجبر — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/124.pdf": {
+   "file_name": "124.pdf",
+   "file_size": 1634451,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 520,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:53Z",
+   "title": "أزهر — الجبر — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/125.pdf": {
+   "file_name": "125.pdf",
+   "file_size": 1443345,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 521,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:13:54Z",
+   "title": "أزهر — الهندسة — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/126.pdf": {
+   "file_name": "126.pdf",
+   "file_size": 1491393,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 522,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:14:01Z",
+   "title": "أزهر — الهندسة — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/127.pdf": {
+   "file_name": "127.pdf",
+   "file_size": 1286848,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 523,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:14:03Z",
+   "title": "أزهر — الهندسة — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/128.pdf": {
+   "file_name": "128.pdf",
+   "file_size": 1304209,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 524,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:14:04Z",
+   "title": "أزهر — الهندسة — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/129.pdf": {
+   "file_name": "129.pdf",
+   "file_size": 1169100,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 525,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:14:06Z",
+   "title": "أزهر — الهندسة — الرياضيات — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/130.pdf": {
+   "file_name": "130.pdf",
+   "file_size": 1927314,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 526,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:14:07Z",
+   "title": "أزهر — العلوم المتكاملة — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/131.pdf": {
+   "file_name": "131.pdf",
+   "file_size": 1527458,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 527,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:14:16Z",
+   "title": "أزهر — العلوم المتكاملة — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/132.pdf": {
+   "file_name": "132.pdf",
+   "file_size": 1710183,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 528,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:14:18Z",
+   "title": "أزهر — العلوم المتكاملة — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/133.pdf": {
+   "file_name": "133.pdf",
+   "file_size": 1961862,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 529,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:14:19Z",
+   "title": "أزهر — العلوم المتكاملة — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/134.pdf": {
+   "file_name": "134.pdf",
+   "file_size": 1965080,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 530,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:14:21Z",
+   "title": "أزهر — العلوم المتكاملة — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/135.pdf": {
+   "file_name": "135.pdf",
+   "file_size": 944862,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 531,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:14:23Z",
+   "title": "أزهر — البرمجة والذكاء الاصطناعي — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/136.pdf": {
+   "file_name": "136.pdf",
+   "file_size": 920019,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 532,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:14:25Z",
+   "title": "أزهر — البرمجة والذكاء الاصطناعي — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/137.pdf": {
+   "file_name": "137.pdf",
+   "file_size": 918636,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 533,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:14:26Z",
+   "title": "أزهر — البرمجة والذكاء الاصطناعي — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/138.pdf": {
+   "file_name": "138.pdf",
+   "file_size": 943325,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 534,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:14:28Z",
+   "title": "أزهر — البرمجة والذكاء الاصطناعي — نموذج أزهري"
+  },
+  "https://yepvyqctkdgwovjsiely.supabase.co/storage/v1/object/public/library/azhar/models-sec1-bac/139.pdf": {
+   "file_name": "139.pdf",
+   "file_size": 969249,
+   "grade": "الأول الثانوي الأزهري",
+   "message_id": 535,
+   "mode": "document",
+   "posted_at": "2026-12-16T15:14:29Z",
+   "title": "أزهر — البرمجة والذكاء الاصطناعي — نموذج أزهري"
+  },
+  "file://bac/sec2/core/f5cd387dbe": {
+   "at": "2026-12-16T15:23:54Z",
+   "grade": "sec2",
+   "track": "",
+   "subject": "التاريخ المصري",
+   "message_id": 536,
+   "posted_as": "link"
+  },
+  "file://bac/sec2/core/50f222ca7e": {
+   "at": "2026-12-16T15:23:57Z",
+   "grade": "sec2",
+   "track": "",
+   "subject": "التاريخ المصري",
+   "message_id": 537,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/core/b987ad91df": {
+   "at": "2026-12-16T15:24:04Z",
+   "grade": "sec2",
+   "track": "",
+   "subject": "اللغة العربية",
+   "message_id": 538,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/core/d0f7b8ec2a": {
+   "at": "2026-12-16T15:24:10Z",
+   "grade": "sec2",
+   "track": "",
+   "subject": "اللغة العربية",
+   "message_id": 539,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/core/91db606777": {
+   "at": "2026-12-16T15:24:14Z",
+   "grade": "sec2",
+   "track": "",
+   "subject": "اللغة العربية",
+   "message_id": 540,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/core/e4d80892a2": {
+   "at": "2026-12-16T15:24:18Z",
+   "grade": "sec2",
+   "track": "",
+   "subject": "اللغة العربية",
+   "message_id": 541,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/arts/0b33d14db0": {
+   "at": "2026-12-16T15:24:21Z",
+   "grade": "sec2",
+   "track": "arts",
+   "subject": "علم النفس",
+   "message_id": 542,
+   "posted_as": "link"
+  },
+  "file://bac/sec2/arts/0c8749089b": {
+   "at": "2026-12-16T15:24:28Z",
+   "grade": "sec2",
+   "track": "arts",
+   "subject": "علم النفس",
+   "message_id": 543,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/arts/2a0dd8a8fc": {
+   "at": "2026-12-16T15:24:30Z",
+   "grade": "sec2",
+   "track": "arts",
+   "subject": "علم النفس",
+   "message_id": 544,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/d38a0651d6": {
+   "at": "2026-12-16T15:24:34Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "إدارة الأعمال",
+   "message_id": 545,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/46d0241cf6": {
+   "at": "2026-12-16T15:24:37Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "إدارة الأعمال",
+   "message_id": 546,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/2d69dcf976": {
+   "at": "2026-12-16T15:24:39Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "إدارة الأعمال",
+   "message_id": 547,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/65214075b7": {
+   "at": "2026-12-16T15:24:42Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "إدارة الأعمال",
+   "message_id": 548,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/1ffde757cb": {
+   "at": "2026-12-16T15:24:45Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "إدارة الأعمال",
+   "message_id": 549,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/0eb89328d3": {
+   "at": "2026-12-16T15:24:46Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "إدارة الأعمال",
+   "message_id": 550,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/2c53d1d7cd": {
+   "at": "2026-12-16T15:24:52Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "إدارة الأعمال",
+   "message_id": 551,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/94f0b5cf05": {
+   "at": "2026-12-16T15:24:56Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "المحاسبة",
+   "message_id": 552,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/44fe1a9f1f": {
+   "at": "2026-12-16T15:25:00Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "المحاسبة",
+   "message_id": 553,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/8cbc99dabb": {
+   "at": "2026-12-16T15:25:07Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "المحاسبة",
+   "message_id": 554,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/957fd6c2c8": {
+   "at": "2026-12-16T15:25:11Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "المحاسبة",
+   "message_id": 555,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/25ae048388": {
+   "at": "2026-12-16T15:25:14Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "المحاسبة",
+   "message_id": 556,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/b0fadd8db1": {
+   "at": "2026-12-16T15:25:18Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "المحاسبة",
+   "message_id": 557,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/biz/bac81d20dd": {
+   "at": "2026-12-16T15:25:21Z",
+   "grade": "sec2",
+   "track": "biz",
+   "subject": "المحاسبة",
+   "message_id": 558,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/1d222ab099": {
+   "at": "2026-12-16T15:25:26Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "البرمجة والذكاء الاصطناعي",
+   "message_id": 559,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/1e26973553": {
+   "at": "2026-12-16T15:25:30Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "البرمجة والذكاء الاصطناعي",
+   "message_id": 560,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/23aea0d11a": {
+   "at": "2026-12-16T15:25:35Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "البرمجة والذكاء الاصطناعي",
+   "message_id": 561,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/edf2c7cc8a": {
+   "at": "2026-12-16T15:25:38Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "البرمجة والذكاء الاصطناعي",
+   "message_id": 562,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/af2968b022": {
+   "at": "2026-12-16T15:29:03Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "البرمجة والذكاء الاصطناعي",
+   "message_id": 563,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/7dc48fe799": {
+   "at": "2026-12-16T15:29:08Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "البرمجة والذكاء الاصطناعي",
+   "message_id": 564,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/538ff66fcb": {
+   "at": "2026-12-16T15:29:15Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "الكيمياء",
+   "message_id": 565,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/a9690fe309": {
+   "at": "2026-12-16T15:29:21Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "الكيمياء",
+   "message_id": 566,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/c583927d76": {
+   "at": "2026-12-16T15:29:27Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "الكيمياء",
+   "message_id": 567,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/bf89f8f558": {
+   "at": "2026-12-16T15:29:33Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "الكيمياء",
+   "message_id": 568,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/b4ec97e5aa": {
+   "at": "2026-12-16T15:29:40Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "الكيمياء",
+   "message_id": 569,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/d81327acc3": {
+   "at": "2026-12-16T15:29:44Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "الكيمياء",
+   "message_id": 570,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/8aa4aaaf71": {
+   "at": "2026-12-16T15:29:49Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "الكيمياء",
+   "message_id": 571,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/eng/33e7519f24": {
+   "at": "2026-12-16T15:29:54Z",
+   "grade": "sec2",
+   "track": "eng",
+   "subject": "الكيمياء",
+   "message_id": 572,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/e6769b6f2d": {
+   "at": "2026-12-16T15:29:59Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الرياضيات",
+   "message_id": 573,
+   "posted_as": "link"
+  },
+  "file://bac/sec2/med/fd7008c04e": {
+   "at": "2026-12-16T15:30:05Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الرياضيات",
+   "message_id": 574,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/6bab765d43": {
+   "at": "2026-12-16T15:30:12Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الرياضيات",
+   "message_id": 575,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/99f920ed9c": {
+   "at": "2026-12-16T15:30:19Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الرياضيات",
+   "message_id": 576,
+   "posted_as": "link"
+  },
+  "file://bac/sec2/med/37af67aee3": {
+   "at": "2026-12-16T15:30:24Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الرياضيات",
+   "message_id": 577,
+   "posted_as": "link"
+  },
+  "file://bac/sec2/med/bc60a9f0b9": {
+   "at": "2026-12-16T15:30:29Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الرياضيات",
+   "message_id": 578,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/2fabfc6e2a": {
+   "at": "2026-12-16T15:30:34Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الرياضيات",
+   "message_id": 579,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/e9b66a7970": {
+   "at": "2026-12-16T15:30:39Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الفيزياء",
+   "message_id": 580,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/66ba488746": {
+   "at": "2026-12-16T15:30:46Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الفيزياء",
+   "message_id": 581,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/2f71919fa7": {
+   "at": "2026-12-16T15:30:54Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الفيزياء",
+   "message_id": 582,
+   "posted_as": "link"
+  },
+  "file://bac/sec2/med/58c1855c30": {
+   "at": "2026-12-16T15:31:00Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الفيزياء",
+   "message_id": 583,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/81ebe5d4c2": {
+   "at": "2026-12-16T15:31:06Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الفيزياء",
+   "message_id": 584,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/4b3457d297": {
+   "at": "2026-12-16T15:31:10Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الفيزياء",
+   "message_id": 585,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/med/15386dbe4a": {
+   "at": "2026-12-16T15:31:15Z",
+   "grade": "sec2",
+   "track": "med",
+   "subject": "الفيزياء",
+   "message_id": 586,
+   "posted_as": "document"
+  },
+  "file://bac/sec2/core/4c3e2ff025": {
+   "at": "2026-12-16T15:38:42Z",
+   "grade": "sec2",
+   "track": "",
+   "subject": "التاريخ المصري",
+   "message_id": 587,
+   "posted_as": "document"
+  }
+ },
+ "updated_at": "2026-12-16T15:14:29Z"
+}
