@@ -5374,7 +5374,7 @@ function jwCtx(ds){
     <div class="jw-acct-view" data-view="code" hidden>
       <h4 class="jw-acct-h">افتح الإيميل</h4>
       <p class="jw-code-hint">بعتنالك إيميل على <span class="jw-code-mail" id="jwCodeMail">—</span>. جواه زرار أزرق مكتوب عليه <b>Sign in</b> — دوس عليه من نفس المتصفح وهتكون جوّه.</p>
-      <p class="jw-acct-note">مهم: افتح الرابط من نفس المتصفح اللي فتحت منه التطبيق، وإلا الحساب هيتفتح في مكان تاني.</p>
+      <p class="jw-acct-note" id="jwCodeNote">مهم: افتح الرابط من نفس المتصفح اللي فتحت منه التطبيق، وإلا الحساب هيتفتح في مكان تاني.</p>
       <p class="jw-acct-note">لو الإيميل جواه كود ٦ أرقام كمان، اكتبه تحت.</p>
       <input class="jw-code-input" id="jwCodeInput" type="text" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------" aria-label="كود الدخول">
       <button class="jw-acct-secondary" id="jwCodeVerify" type="button">دخول بالكود</button>
@@ -5444,6 +5444,14 @@ function jwCtx(ds){
     <div class="jw-acct-status" id="jwAcctStatus" role="status" aria-live="polite" hidden></div>
   </div>
 </section>
+
+<!-- The app started the sign-in in Chrome, so the session landed here, in the
+     browser, and not in the app. One tap carries it across. -->
+<div id="jwAppReturn" dir="rtl" style="display:none;position:fixed;left:12px;right:12px;bottom:14px;z-index:2147483000;background:#171B33;color:#EDEEF9;border:1px solid #2A2F52;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);align-items:center;gap:10px;font-family:inherit">
+  <div style="flex:1;min-width:0;font-size:14px;line-height:1.55">دخلت من تطبيق جدولي بلس؟ ارجع للتطبيق عشان حسابك يتفتح جوّه.</div>
+  <a id="jwAppReturnBtn" href="#" style="flex:0 0 auto;background:#5a45bd;color:#fff;text-decoration:none;padding:10px 14px;border-radius:12px;font-weight:700;font-size:14px">رجوع للتطبيق</a>
+  <button type="button" id="jwAppReturnX" aria-label="إغلاق" style="flex:0 0 auto;background:transparent;border:0;color:#A6ABC9;font-size:18px;cursor:pointer;padding:4px 6px">✕</button>
+</div>
 
 <script id="jw-account">
 /* Jadwaly Plus — accounts + cross-device sync.
@@ -6186,6 +6194,13 @@ function jwCtx(ds){
     if (m) m.textContent = email || '—';
     var input = $('jwCodeInput');
     if (input) input.value = '';
+    // in the app the link opens in Chrome: say how it comes back
+    var note = $('jwCodeNote');
+    if (note) {
+      note.textContent = isNativeApp()
+        ? 'افتح الرابط، ولو فتح في المتصفح دوس «رجوع للتطبيق» في آخر الصفحة عشان تدخل جوّه التطبيق. أو اكتب الكود تحت.'
+        : 'مهم: افتح الرابط من نفس المتصفح اللي فتحت منه التطبيق، وإلا الحساب هيتفتح في مكان تاني.';
+    }
     showView('code');
     startResendWait();
     if (input) window.setTimeout(function () { try { input.focus(); } catch (e) {} }, 80);
@@ -6199,7 +6214,12 @@ function jwCtx(ds){
     busy(btn, true, 'بنبعت الكود…');
     status('');
     try {
-      await sb('/auth/v1/otp', { body: { email: email, create_user: true } });
+      var otpBody = { email: email, create_user: true };
+      // In the app the mail link has to come back to a page that can hand the
+      // session to the app: the WebView keeps its own storage, separate from
+      // Chrome's, so a link that opens in Chrome signs nobody in here.
+      if (isNativeApp()) otpBody.options = { email_redirect_to: SITE_HOME };
+      await sb('/auth/v1/otp', { body: otpBody });
       showCodeView(email);
       status('');
     } catch (e) {
@@ -6245,8 +6265,20 @@ function jwCtx(ds){
       return;
     }
     status('بنجهز الدخول بجوجل…', 'ok');
-    var redirect = window.location.origin + window.location.pathname;
-    window.location.href = SB + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirect);
+    // In the Android build the page runs from https://localhost inside a
+    // WebView. Capacitor hands any other address to Chrome, and Google refuses
+    // to sign anyone in inside a WebView, so the answer can never come back to
+    // the page that asked. The app signs in in Chrome and comes back through
+    // its own link (see the deep-link block below).
+    var native = isNativeApp();
+    var redirect = native ? SITE_HOME : window.location.origin + window.location.pathname;
+    var url = SB + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirect);
+    if (!native) { window.location.href = url; return; }
+    if (openInBrowser(url)) {
+      status('كمّل دخولك في المتصفح اللي فتح. لما تخلص دوس «رجوع للتطبيق» وهتلاقي حسابك مفتوح هنا.', 'ok');
+    } else {
+      status('مش قادر أفتح المتصفح. ادخل بالإيميل دلوقتي، أو جرّب تاني.', 'error');
+    }
   }
 
   // One way in, whatever opened the door: the code, a password, or Google.
@@ -6587,36 +6619,165 @@ function jwCtx(ds){
 
   /* ------------------------------------------------------------ deep link --- */
 
+  // The Android build is a Capacitor WebView. Everything that leaves its own
+  // address is opened by Chrome, so a sign-in started here finishes in Chrome
+  // and has to be handed back: the app listens on this link, and any page that
+  // arrives holding a session offers one tap on it.
+  var APP_CALLBACK = 'com.jadwaly.plus://auth-callback';
+  var SITE_HOME = 'https://zerosimo228-ops.github.io/jadwaly/';
+  var incomingAuthHash = '';
+
+  function capPlugin(name) {
+    try {
+      var c = window.Capacitor;
+      if (!c || !c.Plugins) return null;
+      return c.Plugins[name] || null;
+    } catch (e) { return null; }
+  }
+
+  function isNativeApp() {
+    try {
+      var c = window.Capacitor;
+      if (!c) return false;
+      if (typeof c.isNativePlatform === 'function') return !!c.isNativePlatform();
+      return !!(c.platform && c.platform !== 'web');
+    } catch (e) { return false; }
+  }
+
+  // Chrome Custom Tab when the app carries the browser plugin, the plain
+  // browser when it does not. Returns false when neither would open.
+  function openInBrowser(url) {
+    var B = capPlugin('Browser');
+    if (B && B.open) {
+      try {
+        var p = B.open({ url: url });
+        if (p && p.catch) p.catch(function () {});
+        return true;
+      } catch (e) {}
+    }
+    try {
+      var w = window.open(url, '_blank');
+      return !!w || true;
+    } catch (e) { return false; }
+  }
+
+  function closeBrowser() {
+    var B = capPlugin('Browser');
+    if (B && B.close) { try { var p = B.close(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  }
+
+  function parseAuthParams(str) {
+    var out = {};
+    String(str || '').replace(/^[#?]/, '').split('&').forEach(function (pair) {
+      if (!pair) return;
+      var i = pair.indexOf('=');
+      if (i < 0) return;
+      var k = pair.slice(0, i);
+      var v = pair.slice(i + 1);
+      try { out[decodeURIComponent(k)] = decodeURIComponent(v); } catch (e) { out[k] = v; }
+    });
+    return out;
+  }
+
+  // One place that turns a token payload from any door into this app's session.
+  function adoptSession(params) {
+    saveSession({
+      access_token: params.access_token,
+      refresh_token: params.refresh_token,
+      expires_in: Number(params.expires_in || 3600),
+      user_id: params.user_id || ''
+    });
+    var s = session();
+    if (s && !s.email) {
+      // these links carry no address; ask Supabase who this is
+      sb('/auth/v1/user', { method: 'GET', token: params.access_token })
+        .then(function (user) {
+          if (!user || !user.email) return;
+          var cur = session();
+          if (!cur) return;
+          cur.email = user.email;
+          cur.user_id = user.id || cur.user_id;
+          writeJSON(SESS_KEY, cur);
+          render();
+        })
+        .catch(function () {});
+    }
+  }
+
+  // A link the app itself received: com.jadwaly.plus://auth-callback#...
+  // Returns '' when the link carries nothing for us, otherwise the view to open.
+  function takeAuthLink(rawUrl) {
+    var u = String(rawUrl || '');
+    if (u.indexOf('access_token=') < 0 && u.indexOf('error=') < 0) return '';
+    var at = u.indexOf('#');
+    var q = u.indexOf('?');
+    var tail = at >= 0 ? u.slice(at) : (q >= 0 ? u.slice(q) : '');
+    if (!tail) return '';
+    var params = parseAuthParams(tail);
+    if (params.error) {
+      var denied = params.error === 'access_denied' || params.error_code === 'access_denied';
+      status(denied
+        ? 'قفلت صفحة جوجل قبل ما تخلص الدخول. جرّب تاني وقت ما تحب.'
+        : 'الدخول بجوجل مكملش. جرّب تاني، أو ادخل بالإيميل.', 'error');
+      openSheet(session() ? 'account' : 'auth');
+      return 'error';
+    }
+    if (!params.access_token || !params.refresh_token) return '';
+    adoptSession(params);
+    render();
+    if (session()) afterSignIn();
+    return params.type === 'recovery' ? 'reset' : 'account';
+  }
+
+  function initNativeAuth() {
+    if (!isNativeApp()) return;
+    var CapApp = capPlugin('App');
+    if (!CapApp) return;
+    try {
+      var handle = CapApp.addListener('appUrlOpen', function (ev) {
+        var view = takeAuthLink(ev && ev.url);
+        if (!view) return;
+        closeBrowser();
+        if (view === 'reset') {
+          openSheet('reset');
+          showView('reset');
+          status('اختار كلمة مرور جديدة لحسابك.', 'ok');
+        }
+      });
+      if (handle && handle.catch) handle.catch(function () {});
+    } catch (e) {}
+    // the app was closed when the link arrived
+    try {
+      var launch = CapApp.getLaunchUrl();
+      if (launch && launch.then) {
+        launch.then(function (r) {
+          if (!r || !r.url) return;
+          var view = takeAuthLink(r.url);
+          if (view === 'reset') { openSheet('reset'); showView('reset'); }
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  // Chrome will not follow a server redirect into an app, but a tap on a link
+  // will. This is the page a sign-in lands on when the app started it.
+  function offerAppReturn(hash) {
+    var box = $('jwAppReturn');
+    if (!box || !hash) return;
+    var btn = $('jwAppReturnBtn');
+    if (btn) btn.setAttribute('href', APP_CALLBACK + hash);
+    var x = $('jwAppReturnX');
+    if (x) x.addEventListener('click', function () { box.style.display = 'none'; });
+    box.style.display = 'flex';
+  }
+
   function readHashSession() {
     var hash = String(window.location.hash || '').replace(/^#/, '');
     if (!hash) return '';
-    var params = {};
-    hash.split('&').forEach(function (pair) {
-      var i = pair.indexOf('=');
-      if (i < 0) return;
-      params[decodeURIComponent(pair.slice(0, i))] = decodeURIComponent(pair.slice(i + 1));
-    });
+    var params = parseAuthParams(hash);
     if (params.access_token && params.refresh_token) {
-      saveSession({
-        access_token: params.access_token,
-        refresh_token: params.refresh_token,
-        expires_in: Number(params.expires_in || 3600),
-        user_id: params.user_id || ''
-      });
-      if (!session().email) {
-        // the recovery link carries no email; ask Supabase who this is
-        sb('/auth/v1/user', { method: 'GET', token: params.access_token })
-          .then(function (user) {
-            if (user && user.email) {
-              var s = session();
-              s.email = user.email;
-              s.user_id = user.id || s.user_id;
-              writeJSON(SESS_KEY, s);
-              render();
-            }
-          })
-          .catch(function () {});
-      }
+      incomingAuthHash = '#' + hash;
+      adoptSession(params);
       var type = params.type || '';
       try {
         history.replaceState(null, '', window.location.pathname + window.location.search);
@@ -6697,6 +6858,10 @@ function jwCtx(ds){
 
     var deepView = readHashSession();
     render();
+    // the app's own door: a sign-in that came back from Chrome
+    initNativeAuth();
+    // this page was opened by Chrome after the app started the sign-in
+    if (!isNativeApp() && (deepView === 'account' || deepView === 'reset')) offerAppReturn(incomingAuthHash);
 
     // The app opens on the timetable. An account is optional: it lives behind
     // the 👤 button and Settings → «حسابك في جدولي بلس», never in front of a
