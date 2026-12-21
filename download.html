@@ -251,7 +251,7 @@ img{max-width:100%;height:auto}
     if(steps){ steps.hidden=false; try{ steps.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} }
   });
   if('serviceWorker' in navigator){
-    try{ navigator.serviceWorker.register('./jadwaly-sw.js').catch(function(){}); }catch(e){}
+    try{ navigator.serviceWorker.register('./sw.js').catch(function(){}); }catch(e){}
   }
 })();
 </script>
