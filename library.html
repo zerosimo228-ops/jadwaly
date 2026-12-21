@@ -358,6 +358,19 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   .net-note b{font-weight:800;color:#3E4C6B}
   body.dark .net-note{background:#161E30;border-color:#26314B;color:#9FADC9}
   body.dark .net-note b{color:#C6D2EA}
+  /* شريط حالة تحميل المكتبة: «محتاجة نت» أو «جزء مش محمّل» + زرار «جرّب تاني» */
+  .lib-status{margin:10px 0 0}
+  .lib-status .net-note{margin:0 0 10px}
+  .lib-parts{display:flex;flex-direction:column;gap:2px;font-size:12.5px;line-height:1.7;color:#6B7893;background:#F5F7FC;border:1px solid #E7EBF5;border-radius:12px;padding:6px 12px;margin:0 0 16px}
+  .lib-part{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:7px 0;border-top:1px dashed #E2E7F3}
+  .lib-part:first-child{border-top:0}
+  .lib-part b{font-weight:800;color:#3E4C6B}
+  .lib-retry{border:1px solid #C9D4EC;background:#fff;color:#1B3A8B;font:inherit;font-weight:800;font-size:12.5px;padding:7px 14px;border-radius:10px;cursor:pointer;min-height:34px;flex:none}
+  .lib-retry:disabled{opacity:.6;cursor:default}
+  body.dark .lib-parts{background:#161E30;border-color:#26314B;color:#9FADC9}
+  body.dark .lib-part{border-color:#26314B}
+  body.dark .lib-part b{color:#C6D2EA}
+  body.dark .lib-retry{background:#1A2338;border-color:#31406A;color:#C6D2EA}
   body.dark .badge.b-soon{background:#3A2E12;color:#F2C879;border-color:#5A4720}
   /* اختيار السنة/النظام: chips أفقية مضغوطة بدل القايمة الرأسية */
   .year-wrap{display:block}
@@ -390,14 +403,10 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     <a class="site-link" href="./index.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6.5 9.5V20h11V9.5"/></svg>الموقع</a>
   </header>
 
+  <div id="libStatus" class="lib-status" hidden></div>
 
   <!-- 1) the type chooser -->
   <section id="chooseView">
-
-    <p class="net-note" id="netNote">
-      <span aria-hidden="true">📶</span>
-      <span><b>المكتبة محتاجة نت</b> عشان تفتح.</span>
-    </p>
 
     <div class="pick-head">
       <h2>اختار نوع الملف</h2>
@@ -979,17 +988,20 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       });
   }
   function loadTg(){
-    var i = 0;
+    var i = 0, tried = 0, bad = 0;
     function next(){
-      if (i >= TG_RECORD.length) return Promise.resolve({});
+      if (i >= TG_RECORD.length){
+        /* كل روابط المرفوعات فشلت = الجزء ده ناقص فعلًا، مش «مفيش حاجة مرفوعة» */
+        if (tried && bad === tried) return Promise.reject(new Error('tg unavailable'));
+        return Promise.resolve({});
+      }
       var u = TG_RECORD[i++] + '?t=' + Date.now();
-      return fetch(u, { cache: 'no-store' }).then(function(r){
-        if (!r.ok) throw new Error('x');
-        return r.json();
-      }).then(function(j){
-        if (j && j.posted && Object.keys(j.posted).length) return j.posted;
-        return next();
-      }).catch(function(){ return next(); });
+      tried++;
+      return fetch(u, { cache: 'no-store' })
+        .then(function(r){ if (!r.ok) throw new Error('x'); return r.json(); })
+        .then(function(j){ return (j && j.posted && Object.keys(j.posted).length) ? j.posted : null; },
+              function(){ bad++; return null; })
+        .then(function(got){ return got || next(); });
     }
     return next();
   }
@@ -1002,7 +1014,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
 
   /* ---------------- chooser ---------------- */
   function paintCounts(){
-    if (!state.loaded) return;
+    if (!state.loaded && !window.BC && !window.AAM && !window.AZ && !window.AZX) return;
     var counts = {summary:0, assessment:0, exam:0, guide:0, book:0};
     /* الكارت والليستة لازم يعدّوا نفس الحاجة: كل صف الصفحة بتعرضه
        (صفوف المكتبة + صفوف الكتالوج، بعد شيل المكرر). */
@@ -1650,9 +1662,11 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     $('fCountRow').classList.toggle('hidden', !rows.length);
     if (!rows.length){
       list.className = '';
-      list.innerHTML = state.kind === 'summary'
-        ? '<div class="list-note">الملخصات لسه بتتجهز — هتنزل في تحديث قريب</div>'
-        : '<div class="state"><b>مفيش ملفات هنا لسه</b>جرّب تغيّر الصف أو المادة، أو ارجع واختار نوع تاني.</div>';
+      list.innerHTML = !state.loaded
+        ? '<div class="state"><b>المكتبة لسه مش محمّلة</b>استنى التحميل يخلص، أو جرّب تحمّلها تاني من فوق.</div>'
+        : (state.kind === 'summary'
+            ? '<div class="list-note">الملخصات لسه بتتجهز — هتنزل في تحديث قريب</div>'
+            : '<div class="state"><b>مفيش ملفات هنا لسه</b>جرّب تغيّر الصف أو المادة، أو ارجع واختار نوع تاني.</div>');
       return;
     }
     var names = {}, out = [];
@@ -2450,49 +2464,160 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     return fetchJson([
       './data/baccalaureate-2027.json',
       'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/feat/library/data/baccalaureate-2027.json'
-    ]).then(function(j){ window.BC = j; }).catch(function(){ window.BC = null; });
+    ]).then(function(j){ window.BC = j; }).catch(function(err){ window.BC = null; throw err; });
   }
   function loadAzharExams(){
     return fetchJson([
       './data/azhar-exams.json',
       'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/feat/library/data/azhar-exams.json'
-    ]).then(function(j){ window.AZX = j; }).catch(function(){ window.AZX = null; });
+    ]).then(function(j){ window.AZX = j; }).catch(function(err){ window.AZX = null; throw err; });
   }
   function loadAamExams(){
     return fetchJson([
       './data/exams-aam.json',
       'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/feat/library/data/exams-aam.json'
-    ]).then(function(j){ window.AAM = j; }).catch(function(){ window.AAM = null; });
+    ]).then(function(j){ window.AAM = j; }).catch(function(err){ window.AAM = null; throw err; });
   }
   function loadAzhar(){
     return fetchJson([
       './data/azhar-2027.json',
       'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/feat/library/data/azhar-2027.json'
-    ]).then(function(j){ window.AZ = j; }).catch(function(){ window.AZ = null; });
+    ]).then(function(j){ window.AZ = j; }).catch(function(err){ window.AZ = null; throw err; });
   }
+
+  /* ---------------- تحميل المكتبة: كل مصدر لوحده ---------------- */
+  /* المكتبة بتقرا من ستة مصادر. قبل كده كان Promise.all على الستة، والـcatch
+     العام كان بيحوّل أي فشل في أي واحد منهم لشاشة «مفيش نت» ويمسح الليستة كلها
+     مع إن باقي المصادر بتكون وصلت. دلوقتي كل مصدر بيتحمّل ويتمحّن لوحده: اللي
+     يوصل بيتعرض، واللي يفشل بيتخطى، وبس القسم الفاشل بياخد زرار «جرّب تاني». */
+  var LIB_PARTS = [
+    { key: 'rows', label: 'ملفات المكتبة', fn: load },
+    { key: 'tg',   label: 'روابط الملفات المرفوعة', fn: loadTg },
+    { key: 'bc',   label: 'كتالوج البكالوريا', fn: loadCatalogue },
+    { key: 'az',   label: 'كتالوج الأزهر', fn: loadAzhar },
+    { key: 'azx',  label: 'امتحانات الأزهر', fn: loadAzharExams },
+    { key: 'aam',  label: 'امتحانات العام', fn: loadAamExams }
+  ];
+  var libPartState = {};   /* key -> {ok:true} أو {ok:false} */
+
+  function libSleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  /* إعادة محاولة تلقائية مرتين بانتظار قصير قبل ما نعتبر المصدر فشل */
+  function libFetchWithRetry(fn){
+    var tries = 0;
+    function once(){
+      tries++;
+      return Promise.resolve().then(fn).catch(function(err){
+        if (tries >= 3) throw err;
+        return libSleep(tries === 1 ? 600 : 1200).then(once);
+      });
+    }
+    return once();
+  }
+  function libFetchPart(part){
+    return libFetchWithRetry(part.fn).then(function(v){
+      libPartState[part.key] = { ok: true };
+      return v;
+    }, function(){
+      libPartState[part.key] = { ok: false };
+      return null;
+    });
+  }
+
+  /* اللي وصل بيتطبق على الصفحة، واللي فشل مبيلمسش حاجة */
+  function libApplyPart(key, value){
+    if (key === 'rows'){
+      state.rows = Array.isArray(value) ? value : [];
+      state.loaded = true;
+    } else if (key === 'tg'){
+      state.tg = value || {};
+    }
+    dbKeyMemo = null;
+    catMemo = null;
+  }
+
+  function libRepaint(){
+    paintCounts();
+    if ($('booksSheet').classList.contains('open')){ paintBookFilters(); paintBookScope(); paintBooks(); }
+    if (!$('chooseView').classList.contains('hidden')){
+      if (state.kind === 'teacher') showTeachers();
+      else if (state.kind) showSubjects();
+      return;
+    }
+    if (!$('listView').classList.contains('hidden') && state.kind) render();
+  }
+
+  /* «محتاج نت» بس لما معظم المصادر فشلت فعلًا. لو الطلبات نجحت وفيه جزء ناقص،
+     رسالة تانية بتقول كده، وكل قسم ناقص بياخد «جرّب تاني» بتاعه لوحده. */
+  function paintLibStatus(){
+    var box = $('libStatus');
+    if (!box) return;
+    var failed = [], okCount = 0, known = 0, i, st;
+    for (i = 0; i < LIB_PARTS.length; i++){
+      st = libPartState[LIB_PARTS[i].key];
+      if (!st) continue;
+      known++;
+      if (st.ok) okCount++; else failed.push(LIB_PARTS[i]);
+    }
+    /* لسه بنحمّل: مبنقولش أي رسالة لحد ما كل المصادر ترد (أو تفشل) */
+    if (known < LIB_PARTS.length || !failed.length){ box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    if (!okCount || failed.length >= 4){
+      box.innerHTML = '<p class="net-note"><span aria-hidden="true">📶</span>'
+        + '<span><b>المكتبة محتاجة نت</b> عشان تفتح. اتأكد إن النت شغال وجرّب تاني.</span></p>'
+        + '<button class="lib-retry" type="button" data-lib-retry="all">جرّب تاني</button>';
+      return;
+    }
+    box.innerHTML = '<p class="net-note"><span aria-hidden="true">⚠️</span>'
+      + '<span><b>جزء من المكتبة مش محمّل</b> باقي المكتبة شغال عادي — جرّب تحمّل الجزء الناقص لوحده.</span></p>'
+      + '<div class="lib-parts">' + failed.map(function(p){
+          return '<div class="lib-part"><span>«' + esc(p.label) + '» مش محمّل</span>'
+            + '<button class="lib-retry" type="button" data-lib-retry="' + esc(p.key) + '">جرّب تاني</button></div>';
+        }).join('') + '</div>';
+  }
+
+  function libRetry(which){
+    var box = $('libStatus');
+    if (box) [].forEach.call(box.querySelectorAll('.lib-retry'), function(b){ b.disabled = true; });
+    var targets = LIB_PARTS.filter(function(p){
+      if (which === 'all') return !libPartState[p.key] || !libPartState[p.key].ok;
+      return p.key === which;
+    });
+    return Promise.all(targets.map(function(p){
+      return libFetchPart(p).then(function(v){ if (libPartState[p.key].ok) libApplyPart(p.key, v); });
+    })).then(function(){
+      paintLibStatus();
+      libRepaint();
+    });
+  }
+
+  function libBoot(){
+    libPartState = {};
+    paintLibStatus();
+    return Promise.all(LIB_PARTS.map(libFetchPart)).then(function(res){
+      LIB_PARTS.forEach(function(p, i){ if (libPartState[p.key].ok) libApplyPart(p.key, res[i]); });
+      paintLibStatus();
+      libRepaint();
+      loadTeachers().then(function(){
+        var el = $('teacherCount');
+        if (el) el.textContent = arNum(allChannelList().length) + ' قناة';
+      }).catch(function(){});
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    var b = t && t.closest ? t.closest('[data-lib-retry]') : null;
+    if (!b) return;
+    e.preventDefault();
+    libRetry(b.getAttribute('data-lib-retry'));
+  });
 
   showChoose();
   $('list').className = 'grid';
   $('list').innerHTML = Array(4).join('<div class="skel"></div>');
 
-  Promise.all([load(), loadTg(), loadCatalogue(), loadAzhar(), loadAzharExams(), loadAamExams()]).then(function(res){
-    state.rows = Array.isArray(res[0]) ? res[0] : [];
-    state.tg = res[1] || {};
-    dbKeyMemo = null;
-    catMemo = null;
-    state.loaded = true;
-    paintCounts();
-    if ($('booksSheet').classList.contains('open')){ paintBookFilters(); paintBookScope(); paintBooks(); }
-    if (state.kind === 'teacher') showTeachers();
-    else if (state.kind) showSubjects();
-    loadTeachers().then(function(d){
-      var el = $('teacherCount');
-      if (el) el.textContent = arNum(allChannelList().length) + ' قناة';
-    }).catch(function(){});
-  }).catch(function(){
-    $('list').className = '';
-    $('list').innerHTML = '<div class="state"><b>مش قادرين نحمّل المكتبة دلوقتي</b>اتأكد إن النت شغال وجرّب تحدّث الصفحة.</div>';
-  });
+  libBoot();
 })();
 
 </script>
