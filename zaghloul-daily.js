@@ -807,9 +807,9 @@
     }
     /* the switch lives at the top of every page, not beside the mascot */
     if (soundBtn) {
-      soundBtn.style.top = '58px';
-      soundBtn.style.right = '8px';
-      soundBtn.style.left = 'auto';
+      soundBtn.style.top = '6px';
+      soundBtn.style.left = '6px';
+      soundBtn.style.right = 'auto';
     }
   }
 
@@ -871,6 +871,7 @@
       ls(SOUND_KEY, on ? 'on' : 'off');
       if (!on) { stopVoice(); paintSpeaking(false); if (voiceBox) voiceHide(); }
       paintSoundBtn();
+      ensureVisible();                     /* muting the sound must never hide him */
       var cb = document.getElementById('zgDailySoundToggle');
       if (cb) cb.checked = on;
       if (on) { try { playEvent('welcome'); } catch (err) { } }
@@ -1297,6 +1298,7 @@
       ls(SOUND_KEY, cb.checked ? 'on' : 'off');
       if (!cb.checked) { stopVoice(); paintSpeaking(false); }
       paintMute();
+      ensureVisible();
     });
   }
 
@@ -1318,7 +1320,17 @@
   /* Islam: Zaghloul must stay put while the page scrolls. The app re-writes his
      inset on scroll, so pin the place he was in when the scroll started and put
      it back on every scroll event. The drag position is what gets pinned. */
-  var pinTop = null, pinLeft = null, pinTimer = 0, pinning = false;
+  var pinTop = null, pinLeft = null, pinTimer = 0, pinning = false, downOnHim = false;
+  function hookDown() {
+    try {
+      document.addEventListener('pointerdown', function (e) {
+        var b = mascotEl();
+        if (b && (e.target === b || (b.contains && b.contains(e.target)))) downOnHim = true;
+      }, true);
+      document.addEventListener('pointerup', function () { downOnHim = false; setTimeout(captureAnchor, 400); }, true);
+      document.addEventListener('pointercancel', function () { downOnHim = false; }, true);
+    } catch (e) { }
+  }
   /* the place he stands in is captured once — at boot, after a drag, or on a
      resize — and a scroll never changes it, whatever the app writes */
   function captureAnchor() {
@@ -1336,45 +1348,27 @@
     if (!b) return;
     if (pinTop == null) captureAnchor();
     if (pinTop == null) return;
-    if (b.classList.contains('dragging')) return;
+    if (b.classList.contains('dragging') || downOnHim) return;
     pinning = true;
     b.style.setProperty('inset', pinTop + 'px auto auto ' + pinLeft + 'px', 'important');
     /* no glide while the page moves: he is either where he stands or nowhere */
     b.style.setProperty('transition', 'none', 'important');
     clearTimeout(pinTimer);
     pinTimer = setTimeout(function () { pinning = false; try { b.style.removeProperty('transition'); } catch (e) { } }, 600);
+    /* the app writes his place on scroll too; answer it a couple of times */
+    setTimeout(function () { if (pinning && !b.classList.contains('dragging')) b.style.setProperty('inset', pinTop + 'px auto auto ' + pinLeft + 'px', 'important'); }, 120);
+    setTimeout(function () { if (pinning && !b.classList.contains('dragging')) b.style.setProperty('inset', pinTop + 'px auto auto ' + pinLeft + 'px', 'important'); }, 380);
   }
   /* The app re-writes his inset on scroll and sometimes a beat later, so watch
      the style attribute too: while a scroll is running, any change that moves
      him goes straight back to the place he was in when the scroll started. */
-  function watchStyle() {
-    var b = mascotEl();
-    if (!b || b.__zgWatch) return;
-    b.__zgWatch = true;
-    try {
-      if (!window.MutationObserver) return;
-      var mo = new MutationObserver(function () {
-        if (pinTop == null) return;
-        if (b.classList.contains('dragging')) return;   /* he is in the student's hand */
-        var r = b.getBoundingClientRect();
-        if (Math.abs(Math.round(r.top) - pinTop) > 2 || Math.abs(Math.round(r.left) - pinLeft) > 2) {
-          b.style.setProperty('inset', pinTop + 'px auto auto ' + pinLeft + 'px', 'important');
-        }
-      });
-      mo.observe(b, { attributes: true, attributeFilter: ['style', 'class'] });
-    } catch (e) { }
-  }
-
   function hookScroll() {
     try {
       window.addEventListener('scroll', function () { pinMascot(); if (soundBtn) voicePlace(); }, { passive: true });
-      watchStyle();
       setTimeout(captureAnchor, 1500);
       setTimeout(captureAnchor, 4000);
-      document.addEventListener('pointerup', function () { setTimeout(captureAnchor, 400); }, true);
+      hookDown();
       /* no capture on resize: a mobile scroll fires resize when the URL bar hides */
-      setTimeout(watchStyle, 1500);
-      setTimeout(watchStyle, 4000);
       document.addEventListener('scroll', pinMascot, { passive: true, capture: true });
       window.addEventListener('touchmove', function () { if (!pinning) pinMascot(); }, { passive: true });
     } catch (e) { }
