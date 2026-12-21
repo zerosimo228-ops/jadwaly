@@ -9930,7 +9930,7 @@ function jwCtx(ds){
   }
   function naturalSize(){
     if(natSize) return natSize;
-    var w=(vw()<=650)?88:108;          /* نفس مقاس التصميم على الموبايل والديسكتوب */
+    var w=(vw()<=340)?72:((vw()<=650)?88:108);          /* نفس مقاس التصميم على الموبايل والديسكتوب */
     natSize=[w,Math.round(w*1.5)];
     return natSize;
   }
@@ -10026,7 +10026,7 @@ function jwCtx(ds){
     var z=box(); obstaclesFresh();
     var obs=obstacles, ctr=controlRects(), avoid=avoidRects(), cards=cardRects();
     var maxX=Math.max(4,ceEdge().r-z.w-4), maxY=Math.max(8,navTop()-z.h-6);
-    var step=Math.max(10,Math.round(z.w/9)), best=null, bestCost=Infinity, xx, yy, cost, d, edge;
+    var step=Math.max(2,Math.round(z.w/40)), best=null, bestCost=Infinity, xx, yy, cost, d, edge;
     for(yy=8; yy<=maxY; yy+=step){
       for(xx=4; xx<=maxX; xx+=step){
         /* نص أو زرار تحته: ممنوع. صورة/هيرو: نتجنبها. كارت: نفضّله فاضي. وبعدين يفضّل الجنب. */
@@ -10300,7 +10300,7 @@ function jwCtx(ds){
 
   draw(); setTimeout(draw,400); setTimeout(draw,1200);
   /* الكارت/البانر بيظهروا بعد أول رسم: نعيد الحساب كذا مرة عشان مايقفش على زرار */
-  [2000,3500,5200,8000].forEach(function(t){ setTimeout(function(){ try{ if(!dragging&&!popping) draw(); }catch(e){} }, t); });
+  [2000,3500,5200,8000,11000,14000,18000,24000].forEach(function(t){ setTimeout(function(){ try{ if(!dragging&&!popping) draw(); }catch(e){} try{ window.__zgRefit&&window.__zgRefit(); }catch(e){} }, t); });
   /* سكربت قديم في الصفحة بيحاول يرجّعه لمكانه؛ بنأكد مكاننا كام مرة وبعدها بطلنا */
   [120,420,900,1600,2600].forEach(function(t){setTimeout(assert,t)});
 
@@ -10419,6 +10419,18 @@ function jwCtx(ds){
   setTimeout(function(){try{draw()}catch(e){}},900);setTimeout(function(){try{draw()}catch(e){}},2200);
   document.getElementById('zaghloolResetPos')?.addEventListener('click',function(){window.jadwalyMascot.reset()});
   window.jadwalyZaghlool={show:function(){setVisible(true,true)},hide:function(){setVisible(false,true)},isVisible:function(){return !b.classList.contains('mascot-hidden')},toggle:function(){setVisible(!this.isVisible(),true);return this.isVisible()},reset:function(){window.jadwalyMascot.reset()}};
+  /* إعادة حساب صريحة: تتحرك لو مكانه واقف على نص أو زرار */
+  window.__zgRefit=function(){
+    try{
+      if(dragging) return false;
+      if((b.dataset.mode||'').indexOf('dock')===0) return false;
+      var c=cur(), f=fitToClearSpace(c.x,c.y);
+      if(!f) return false;
+      if(Math.abs(f.x-c.x)<1 && Math.abs(f.y-c.y)<1) return false;
+      save(f.x,f.y,null,edgeArm); put(f.x,f.y,true); lastDraw={x:f.x,y:f.y};
+      return true;
+    }catch(e){ return false; }
+  };
   window.jadwalyMascot={dock:function(side,x,y){save(x==null?cur().x:x,y==null?cur().y:y,side);draw();},save:save,pos:function(){return cur()},draw:draw,wander:wander,reveal:reveal,react:react,celebrate:function(){react('celebrate')},reducedMotion:function(){return RM},
     reset:function(){try{localStorage.removeItem(POS)}catch(e){}saved=null;draw()}};
 })();
