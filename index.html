@@ -1711,6 +1711,16 @@ body.welcome-open{overflow:hidden}
   .calendar-events{flex:1 1 auto;display:flex;flex-wrap:wrap;gap:4px;margin-top:0!important;justify-content:flex-start}
   .calendar-events span{font-size:11px!important;line-height:1.35;padding:4px 7px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;max-width:100%}
 }
+
+/* ---- 4.3.2 accessibility pass: no 10px text on the home screen, 44px touch targets ---- */
+.jw3-brand small{font-size:11.5px}
+.jw-dayq-chip{font-size:11.5px!important}
+.nav button{min-height:44px!important;padding-block:9px!important}
+.nav button .ico{font-size:15px}
+@media(max-width:650px){
+  .mobile-nav button{font-size:11px!important;line-height:1.3}
+  .jw3-brand small{font-size:11.5px!important}
+}
 </style>
 </head>
 <body>
@@ -9991,6 +10001,39 @@ function jwCtx(ds){
       verifyPass=false;
     },900);
   }
+  /* الكروت بتترسم بعد التحميل (كارت زغلول، أسئلة اليوم، الخطة)، فمكانه الافتراضي
+     بيتقاس على شاشة لسه فاضية ويبقى واقف على نص اتكتب بعده. بنعيد التثبيت بعد أي
+     تغيير في الصفحة، وبعد كام لقطة وقت التحميل — إلا لو هو اللي مسحوبه. */
+  (function refitOnChange(){
+    var t=0, last=0;
+    function bump(){
+      if(dragging||userPinned||document.hidden) return;
+      clearTimeout(t);
+      t=setTimeout(function(){
+        if(dragging||userPinned||document.hidden) return;
+        if(Date.now()-last<300) return;
+        last=Date.now(); obstaclesAt=0;
+        try{ draw(); }catch(e){}
+      },420);
+    }
+    try{ new MutationObserver(bump).observe(document.body,{childList:true,subtree:true,characterData:true}); }catch(e){}
+    [1200,2500,4500,7000].forEach(function(ms){ setTimeout(bump,ms); });
+    /* بعد ما السكرول يهدى: لو لقى نفسه واقف على نص، ينزاح لأقرب مكان فاضي.
+       وهو بيتحرك مش بيفضل ثابت وسط السكرول (ده طلب اسلام) — بس عند السكون ممنوع يغطي كلام. */
+    var zsT=0;
+    window.addEventListener('scroll',function(){
+      if(dragging||userPinned) return;
+      clearTimeout(zsT);
+      zsT=setTimeout(function(){
+        if(dragging||userPinned) return;
+        obstaclesAt=0;
+        var z=box(), c=cur();
+        if(!spotClear(c.x,c.y,z.w,z.h)){ try{ draw(); }catch(e){} }
+      },520);
+    },{passive:true});
+    window.addEventListener('load',bump);
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden) bump(); });
+  })();
   /* بندوّر على أنضف نقطة على الشاشة كلها بنفس حجمه: صفر تغطية لو موجود،
      وإلا أقل نقطة تغطّي نص أو زرار. مفيش تصغير ومفيش اختفاء. */
   function overlapArea(x,y,w,h,list){
