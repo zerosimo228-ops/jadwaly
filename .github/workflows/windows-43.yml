@@ -1,0 +1,132 @@
+# 4.3 final Windows build (build 37). Voice clips are topped up from the preview site; the zip is an artifact only, never pushed to a branch.
+name: Build 4.3 Windows desktop (no release)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/v43-preview, work/v43-signin]
+    paths: ['.github/workflows/windows-43.yml']
+
+permissions:
+  contents: write
+
+env:
+  JADWALY_VERSION_CODE: '37'
+  JADWALY_VERSION_NAME: '4.3'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Top up Zaghloul's voice clips from the preview site
+        run: |
+          set -e
+          B=https://zerosimo228-ops.github.io/jadwaly-preview
+          curl -fsSL "https://api.github.com/repos/zerosimo228-ops/jadwaly-preview/contents/?ref=main" \
+            | python3 -c "import sys,json;d=json.load(sys.stdin);[print(x['name']) for x in d if x['name'].endswith('.mp3') and ' (' not in x['name']]" > /tmp/mp3.txt
+          while read -r m; do [ -z "$m" ] && continue; [ -f "$m" ] && continue; curl -fsSL -o "$m" "$B/$m"; done < /tmp/mp3.txt
+          echo "voice clips in the repo: $(ls -1 *.mp3 | wc -l)"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Assemble the Electron app from the site
+        run: |
+          set -e
+          mkdir -p desktop/app
+          for f in *.html *.js *.json *.webmanifest *.png *.mp3 *.txt; do
+            [ -f "$f" ] || continue
+            case "$f" in
+              index-prev-*.html|index-scratch.html|dev.html|qbank-preview.html|library-admin.html) continue ;;
+              package.json|version.json|jadwaly-data.txt|7-version.json|4-tiny-probe.txt|size-probe-2.txt) continue ;;
+            esac
+            cp "$f" desktop/app/
+          done
+          for d in fonts icons data ask; do
+            if [ -d "$d" ]; then mkdir -p "desktop/app/$d" && cp -a "$d/." "desktop/app/$d/"; fi
+          done
+          rm -f desktop/app/sw.js
+          python3 - <<'PY'
+          import json, os
+          vc = os.environ['JADWALY_VERSION_CODE']
+          vn = os.environ['JADWALY_VERSION_NAME']
+          p = 'desktop/app/index.html'
+          s = open(p, encoding='utf-8').read()
+          s = s.replace('__JW_VERSION_CODE__', vc)
+          open(p, 'w', encoding='utf-8').write(s)
+          if '__JW_VERSION_CODE__' in s:
+              print('::warning::placeholder still present in packaged index.html')
+          vj = {"version": vn, "versionCode": int(vc)}
+          json.dump(vj, open('desktop/app/version.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+          pkg = {
+              "name": "jadwaly-plus-desktop",
+              "version": vn + ".0",
+              "description": "Jadwaly Plus for Windows",
+              "main": "main.js",
+              "author": "zerosimo228-ops",
+              "license": "MIT",
+              "build": {
+                  "appId": "com.jadwaly.plus.desktop",
+                  "productName": "Jadwaly Plus",
+                  "artifactName": "Jadwaly-Plus-Desktop-" + vn + ".0-win-x64.zip",
+                  "directories": {"output": "dist"},
+                  "files": ["main.js", "app/**/*"],
+                  "win": {"target": [{"target": "zip", "arch": ["x64"]}], "icon": "app/icons/icon-512.png"}
+              }
+          }
+          json.dump(pkg, open('desktop/package.json', 'w', encoding='utf-8'), indent=2)
+          print('app files:', len(os.listdir('desktop/app')))
+          PY
+      - name: Write the Electron main process
+        run: |
+          set -e
+          cat > desktop/main.js <<'JS'
+          const { app, BrowserWindow, shell, Menu } = require('electron');
+          const path = require('path');
+          function createWindow() {
+            const win = new BrowserWindow({
+              width: 1280, height: 860, minWidth: 940, minHeight: 620,
+              backgroundColor: '#f5f6fc', title: 'Jadwaly Plus', autoHideMenuBar: true,
+              icon: path.join(__dirname, 'app', 'icons', 'icon-512.png'),
+              webPreferences: { contextIsolation: true, nodeIntegration: false, spellcheck: false }
+            });
+            win.loadFile(path.join(__dirname, 'app', 'index.html'));
+            win.webContents.setWindowOpenHandler(({ url }) => {
+              if (/^https?:/i.test(url)) shell.openExternal(url);
+              return { action: 'deny' };
+            });
+            win.webContents.on('will-navigate', (e, url) => {
+              if (!url.startsWith('file://')) { e.preventDefault(); shell.openExternal(url); }
+            });
+          }
+          app.whenReady().then(() => {
+            Menu.setApplicationMenu(null);
+            createWindow();
+            app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
+          });
+          app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
+          JS
+          node --check desktop/main.js
+      - name: Build the Windows zip
+        working-directory: desktop
+        run: |
+          set -e
+          npm i -D electron@45.7.0 electron-builder
+          npx electron-builder --win zip --x64
+          ls -l dist
+      - name: Checksums
+        run: |
+          set -e
+          cd desktop/dist
+          sha256sum *.zip > /tmp/zip-sha256.txt
+          cat /tmp/zip-sha256.txt
+          cp /tmp/zip-sha256.txt "$GITHUB_WORKSPACE/zip-sha256.txt"
+      - name: Upload the zip as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jadwaly-plus-4.3-windows
+          path: |
+            desktop/dist/*.zip
+            zip-sha256.txt
+          retention-days: 30
