@@ -2386,6 +2386,39 @@ function showPdfPages(pages){
  }));
 })();
 </script>
+<script id="jw-ask-loader">
+/* اسأل جدولي · المعرفة الجديدة (٦٦ موضوع عن التطبيق)
+   بتتحمّل أول ما الشات يفتح بس — الصفحة نفسها مالهاش أي حمل زيادة. */
+(function () {
+  var ready = null, failed = false;
+  function load() {
+    if (ready) return ready;
+    ready = new Promise(function (ok, no) {
+      var s = document.createElement('script');
+      s.src = 'ask/engine.js';
+      s.async = true;
+      s.onload = function () {
+        fetch('ask/kb.json')
+          .then(function (r) { if (!r.ok) throw new Error('kb ' + r.status); return r.json(); })
+          .then(function (kb) {
+            if (!window.JadwalyAsk || !kb || !kb.length) throw new Error('bad kb');
+            window.__askBot = window.JadwalyAsk.create(kb);
+            ok(window.__askBot);
+          })
+          .catch(function (e) { failed = true; no(e); });
+      };
+      s.onerror = function () { failed = true; no(new Error('engine')); };
+      document.head.appendChild(s);
+    });
+    return ready;
+  }
+  window.__ask = {
+    load: load,
+    ready: function () { return window.__askBot || null; },
+    prefetch: function () { if (!ready && !failed) load().catch(function () {}); }
+  };
+})();
+</script>
 <script id="jw-bot2">
 /*!
  * جدولي بلس · «اسأل جدولي» 2.0
@@ -3112,6 +3145,14 @@ function showPdfPages(pages){
     if (RE.greet.test(n)) return B.social('hi');
     if (RE.thanks.test(n)) return B.social('thanks');
     if (RE.who.test(n)) return B.social('who');
+
+    /* ===== المعرفة الجديدة: أي سؤال عن التطبيق نفسه (مش عن بيانات الطالب) ===== */
+    const appBot = (window.__ask && window.__ask.ready()) || null;
+    const personal = /(عندي|بتاعي|بتاعتي|درجاتي|مهامي|امتحاناتي|دروسي|ملاحظاتي|فاضل|باقي عليا|النهارده|دلوقتي|يومي|وقتي)/.test(n);
+    if (appBot && !personal) {
+      const a = appBot.answer(q);
+      if (a && a.confident) return { text: a.text, chips: a.chips, __intent: 'kb', __ask: a };
+    }
     if (RE.behind.test(n)) return B.behind(st);
     if (RE.weakest.test(n)) return B.weakest(st);
     if (RE.grades.test(n)) return B.grades(st, subj);
@@ -3137,6 +3178,12 @@ function showPdfPages(pages){
     }
 
     if (RE.outside.test(n)) return B.outside();
+
+    /* المحرّك الجديد أدق وأحدث من القاعدة القديمة — لو محمّل بنستخدمه */
+    if (appBot) {
+      const a = appBot.answer(q);
+      return { text: a.text, chips: a.chips, __intent: a.confident ? 'kb' : 'unknown', __ask: a };
+    }
 
     let best = null;
     KB.forEach(k => { const s = scoreKB(n, k); if (!best || s > best.s) best = { k, s }; });
@@ -3215,12 +3262,12 @@ body.dark .jw2-chip[data-act^="done"],.dark .jw2-chip[data-act^="done"]{backgrou
 
     const head = box.querySelector('.jh-head');
     if (head) {
-      head.innerHTML = '<div class="jw2-who"><span class="jw2-avatar" aria-hidden="true">ج</span><div><b>مساعد جدولي</b><small>بيقرا بياناتك من جهازك · من غير إنترنت</small></div></div><button id="jadwalyHelpClose" type="button" aria-label="إغلاق المساعد">✕</button>';
+      head.innerHTML = '<div class="jw2-who"><span class="jw2-avatar" aria-hidden="true">ج</span><div><b>مساعد جدولي</b><small>أي سؤال عن التطبيق أو عن يومك</small></div></div><button id="jadwalyHelpClose" type="button" aria-label="إغلاق المساعد">✕</button>';
     }
     if (input) input.setAttribute('placeholder', 'اسألني عن يومك أو امتحاناتك...');
 
     const close = document.getElementById('jadwalyHelpClose');
-    const openPanel = () => { box.classList.add('show'); if (input) setTimeout(() => input.focus(), 60); };
+    const openPanel = () => { box.classList.add('show'); if (input) setTimeout(() => input.focus(), 60); try { window.__ask && window.__ask.prefetch(); } catch (e) {} };
     const closePanel = () => box.classList.remove('show');
   
     const scroll = () => { messages.scrollTop = messages.scrollHeight; };
@@ -3277,7 +3324,7 @@ body.dark .jw2-chip[data-act^="done"],.dark .jw2-chip[data-act^="done"]{backgrou
     };
 
     const resolve = q => new Promise(done => {
-      setTimeout(() => {
+      const askNow = () => setTimeout(() => {
         const a = respond(q);
         if (a.__intent === 'unknown' && typeof window.JadwalyBotLLM === 'function') {
           let settled = false;
@@ -3293,6 +3340,14 @@ body.dark .jw2-chip[data-act^="done"],.dark .jw2-chip[data-act^="done"]{backgrou
             .catch(() => { clearTimeout(timer); finish(a); });
         } else done(a);
       }, 280);
+      if (window.__ask && !window.__ask.ready()) {
+        let settled = false;
+        const go = () => { if (settled) return; settled = true; clearTimeout(timer); askNow(); };
+        const timer = setTimeout(go, 2500);
+        window.__ask.load().then(go).catch(go);
+        return;
+      }
+      askNow();
     });
 
     const ask = q => {
