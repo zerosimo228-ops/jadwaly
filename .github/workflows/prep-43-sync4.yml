@@ -1,0 +1,36 @@
+name: Sync 4.3 site files into the branch
+on:
+  push:
+    branches: [work/v43-signin]
+    paths: ['.github/workflows/prep-43-sync4.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: work/v43-signin
+      - name: Take the deployed site files
+        run: |
+          set -e
+          B=https://zerosimo228-ops.github.io/jadwaly-preview
+          mkdir -p data ask
+          for f in index.html zaghloul-daily.js sw.js privacy.html robots.txt data/bank.json data/dayq.b64.txt ask/engine.js ask/kb.json; do
+            curl -fsSL -o "$f" "$B/$f"
+            printf '%9s  %s\n' "$(wc -c < "$f")" "$f"
+          done
+          curl -fsSL "https://api.github.com/repos/zerosimo228-ops/jadwaly-preview/contents/?ref=main" \
+            | python3 -c "import sys,json;d=json.load(sys.stdin);[print(x['name']) for x in d if x['name'].endswith('.mp3') and ' (' not in x['name']]" > /tmp/mp3.txt
+          while read -r m; do [ -z "$m" ] && continue; curl -fsSL -o "$m" "$B/$m"; done < /tmp/mp3.txt
+          echo "voice clips: $(ls -1 *.mp3 | wc -l)"
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name jadwaly-build
+          git config user.email build@jadwaly.local
+          git add -A
+          git status --short | head -20
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -q -m "4.3: sync the deployed site (index, sw, bank, ask, 72 voice clips)"; git push origin HEAD:work/v43-signin; fi
