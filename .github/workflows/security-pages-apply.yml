@@ -1,0 +1,74 @@
+# One-shot helper for the work/security-pages branch: applies the homepage
+# notice change and removes the old duplicate files, then deletes itself in
+# the same commit. It runs only on a push to work/security-pages that touches
+# this file, and never touches main.
+name: security-pages-apply
+
+on:
+  push:
+    branches: [work/security-pages]
+    paths:
+      - '.github/workflows/security-pages-apply.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: work/security-pages
+          fetch-depth: 0
+
+      - name: Move the update notice above the download button
+        run: |
+          set -e
+          python3 - <<'PY'
+          import base64, io, json, sys
+          pairs = json.loads(base64.b64decode('W1siICA8ZGl2IGNsYXNzPVwianctdXBkYXRlXCIgaWQ9XCJqd1VwZGF0ZUJveFwiIGFyaWEtbGl2ZT1cInBvbGl0ZVwiPlxuICAgIDxkaXYgY2xhc3M9XCJqdy11cGRhdGUtaGVhZFwiPjxiIGlkPVwiandVcGRhdGVUaXRsZVwiPtin2YTYqtit2K/Zitir2KfYqjwvYj48c3BhbiBpZD1cImp3VXBkYXRlQ2hpcFwiIGNsYXNzPVwianctdXBkYXRlLWNoaXBcIj48L3NwYW4+PC9kaXY+XG4gICAgPHAgaWQ9XCJqd1VwZGF0ZU5vdGVcIj48L3A+XG4gICAgPGEgaWQ9XCJqd1VwZGF0ZUJ0blwiIGNsYXNzPVwianctdXBkYXRlLWJ0blwiIGhyZWY9XCIjXCIgdGFyZ2V0PVwiX2JsYW5rXCIgcmVsPVwibm9vcGVuZXIgbm9yZWZlcnJlclwiIGhpZGRlbj7Yqtit2YXZitmEINin2YTYqtit2K/ZitirPC9hPlxuICA8L2Rpdj5cbiIsICIiXSwgWyIgIDxzZWN0aW9uIGlkPVwiZG93bmxvYWRcIiBjbGFzcz1cInRhYlwiPlxuIiwgIiAgPHNlY3Rpb24gaWQ9XCJkb3dubG9hZFwiIGNsYXNzPVwidGFiXCI+XG4gIDxkaXYgY2xhc3M9XCJqdy11cGRhdGVcIiBpZD1cImp3VXBkYXRlQm94XCIgYXJpYS1saXZlPVwicG9saXRlXCI+XG4gICAgPGRpdiBjbGFzcz1cImp3LXVwZGF0ZS1oZWFkXCI+PGIgaWQ9XCJqd1VwZGF0ZVRpdGxlXCI+2KfZhNiq2K3Yr9mK2KvYp9iqPC9iPjxzcGFuIGlkPVwiandVcGRhdGVDaGlwXCIgY2xhc3M9XCJqdy11cGRhdGUtY2hpcFwiPjwvc3Bhbj48L2Rpdj5cbiAgICA8cCBpZD1cImp3VXBkYXRlTm90ZVwiPjwvcD5cbiAgICA8YSBpZD1cImp3VXBkYXRlQnRuXCIgY2xhc3M9XCJqdy11cGRhdGUtYnRuXCIgaHJlZj1cIiNcIiB0YXJnZXQ9XCJfYmxhbmtcIiByZWw9XCJub29wZW5lciBub3JlZmVycmVyXCIgaGlkZGVuPtiq2K3ZhdmK2YQg2KfZhNiq2K3Yr9mK2Ks8L2E+XG4gIDwvZGl2PlxuIl0sIFsiICAgIGlmKCFydW4pe1xuICAgICAgdGl0bGUudGV4dENvbnRlbnQ9J9in2YTYqtit2K/Zitir2KfYqic7XG4gICAgICBub3RlLnRleHRDb250ZW50PSfYotiu2LEg2KXYtdiv2KfYsSDZhdi52LHZiNmBOiAnK2sudmVyc2lvbisnLiDYp9mB2KrYrSDYp9mE2KrYt9io2YrZgiDYudi02KfZhiDZhtiq2KPZg9ivINil2YbZgyDYudmE2Ykg2KLYrtixINil2LXYr9in2LEuJztcbiAgICAgIHJldHVybjtcbiAgICB9IiwgIiAgICBpZighcnVuKXtcbiAgICAgIC8qINiy2KfYptixINi52YTZiSDYp9mE2YXZiNmC2Lkg2YXYtCDYrNmI2Ycg2KfZhNiq2LfYqNmK2YI6INmE2KfYstmFINmK2LTZiNmBINmF2YTYp9it2LjYp9iqINin2YTYpdi12K/Yp9ixIOKAlCDZiNmF2YbZh9inXG4gICAgICAgICDYp9mE2KrYrdiw2YrYsSDYp9mE2YXZh9mFICjZhtiz2K7YqSDYp9it2KrZitin2LfZitipIOKGkCDYtNmK2YQg2KfZhNmC2K/ZitmFIOKGkCDZhtiy2ZHZhCDYp9mE2KzYr9mK2K8pIOKAlCDZgtio2YQg2KPZiiDYstix2KfYsSDYqtit2YXZitmELiAqL1xuICAgICAgdGl0bGUudGV4dENvbnRlbnQ9J9mC2KjZhCDZhdinINiq2YbYstmR2YQnO1xuICAgICAgbm90ZS50ZXh0Q29udGVudD0oay5ub3Rlcz9rLm5vdGVzKycgJzonJykrJ9ii2K7YsSDYpdi12K/Yp9ixOiAnK2sudmVyc2lvbisnLic7XG4gICAgICByZXR1cm47XG4gICAgfSJdXQ==').decode('utf-8'))
+          p = 'index.html'
+          s = io.open(p, encoding='utf-8').read()
+          for old, new in pairs:
+              if s.count(old) != 1:
+                  sys.exit('anchor not unique (%d): %r' % (s.count(old), old[:60]))
+              s = s.replace(old, new, 1)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print('index.html updated')
+          PY
+
+      - name: Remove the old and duplicate files
+        run: |
+          set -e
+          git rm -q --ignore-unmatch \
+            "index (2).html" \
+            "index (5).html" \
+            index-prev-25a66dcf.html \
+            index-prev-84080f97.html \
+            index-prev-3fc90f35.html \
+            index-scratch.html \
+            Jadwaly_Plus_1.3.2_Reviewed.zip \
+            Jadwaly_Plus_Update_1.3.2.zip \
+            qbank-preview.html \
+            jadwaly-data.txt \
+            "jw-runtime (2).js" \
+            "zaghloul-daily (2).js" \
+            "zaghloul-daily (3).js" \
+            zaghloul-voice.mp3 \
+            zg-lines.mp3 \
+            4-tiny-probe.txt \
+            size-probe-2.txt \
+            7-version.json
+          git rm -q .github/workflows/security-pages-apply.yml
+          echo "--- staged:"
+          git status --short | head -30
+
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "jadwaly-build"
+          git config user.email "build@jadwaly.local"
+          git add -A
+          git commit -q -m "site: تحذير الإصدار قبل زر التحميل + حذف المكرر والقديم"
+          git push origin HEAD:work/security-pages
