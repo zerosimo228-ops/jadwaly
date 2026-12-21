@@ -24,7 +24,7 @@ MANIFEST = os.path.join(ROOT, "scripts", "site-manifest.txt")
 
 # References that were already 404 on the live site before this change.
 # They are listed in the report but do not fail the build.
-KNOWN_MISSING = {"jadwaly-sw.js"}
+KNOWN_MISSING = set()
 
 SCAN_EXT = (".html", ".js", ".css", ".webmanifest")
 REF_RE = re.compile(
