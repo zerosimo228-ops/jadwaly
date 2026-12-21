@@ -4693,12 +4693,12 @@ $z('reloadAppBtn')?.addEventListener('click',()=>location.reload());
   /* قناة الإشعارات: أندرويد ما بيسمحش بتغيير صوت أو أهمية قناة بعد ما تتولد،
      والقناة القديمة (jadwaly-sessions) اتولدت من غير صوت ففضلت ساكتة للأبد.
      الحل: قناة جديدة بصوت + هزة، وكل التذكيرات بتروح عليها. */
-  var JW_CHANNEL='jadwaly-reminders-v2', JW_SOUND='jadwaly_notify';
+  var JW_CHANNEL='jadwaly-reminders-v3', JW_SOUND='jadwaly_notify';
   window.JW_NOTIFY_CHANNEL=JW_CHANNEL; window.JW_NOTIFY_SOUND=JW_SOUND;
   window.jwEnsureNotifyChannel=async function(plugin){
     var P=plugin||LN; if(!P||!P.createChannel) return false;
     try{await P.createChannel({id:JW_CHANNEL,name:'تنبيهات جدولي بلس',description:'تذكير قبل الدرس والامتحان والمهمة، بصوت وهزة',importance:4,visibility:1,lights:true,vibration:true,sound:JW_SOUND})}catch(e){return false}
-    try{if(P.deleteChannel) await P.deleteChannel({id:'jadwaly-sessions'})}catch(e){}
+    try{if(P.deleteChannel){await P.deleteChannel({id:'jadwaly-sessions'});await P.deleteChannel({id:'jadwaly-reminders-v2'})}}catch(e){}
     return true;
   };
   async function ensureChannel(){await window.jwEnsureNotifyChannel(LN)}
@@ -9140,7 +9140,7 @@ function jwCtx(ds){
       var ids=[];
       var notes=upcoming(14,true).filter(function(r){return r.at.getTime()>Date.now()+60000}).slice(0,60).map(function(r,i){
         var id=7000+i; ids.push(id);
-        return {id:id,title:r.title,body:r.body,schedule:{at:r.at},channelId:(window.JW_NOTIFY_CHANNEL||'jadwaly-reminders-v2'),sound:(window.JW_NOTIFY_SOUND||'jadwaly_notify'),autoCancel:true};
+        return {id:id,title:r.title,body:r.body,schedule:{at:r.at},channelId:(window.JW_NOTIFY_CHANNEL||'jadwaly-reminders-v3'),sound:(window.JW_NOTIFY_SOUND||'jadwaly_notify'),autoCancel:true};
       });
       if(notes.length) await LN.schedule({notifications:notes});
       lsSet(NKEY,JSON.stringify(ids));
