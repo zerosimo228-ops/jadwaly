@@ -1,0 +1,55 @@
+# One-shot helper: adds the "uninstall below build N" rule to the update notice
+# on work/security-pages, then deletes itself in the same commit.
+name: security-pages-update-rule
+
+on:
+  push:
+    branches: [work/security-pages]
+    paths:
+      - '.github/workflows/security-pages-update-rule.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: work/security-pages
+          fetch-depth: 0
+
+      - name: Add the uninstall rule to the update notice
+        run: |
+          set -e
+          python3 - <<'PY'
+          import base64, io, json, sys
+          pairs = json.loads(base64.b64decode('W1sid3JpdGUoS0VZLHtjb2RlOmoudmVyc2lvbkNvZGUsdmVyc2lvbjpTdHJpbmcoai52ZXJzaW9ufHwnJyksYXBrOlN0cmluZyhqLmFwa3x8JycpLGRlc2t0b3A6U3RyaW5nKGouZGVza3RvcHx8JycpLG5vdGVzOlN0cmluZyhqLm5vdGVzfHwnJyksYXQ6RGF0ZS5ub3coKX0pOyIsICJ3cml0ZShLRVkse2NvZGU6ai52ZXJzaW9uQ29kZSx2ZXJzaW9uOlN0cmluZyhqLnZlcnNpb258fCcnKSxhcGs6U3RyaW5nKGouYXBrfHwnJyksZGVza3RvcDpTdHJpbmcoai5kZXNrdG9wfHwnJyksbm90ZXM6U3RyaW5nKGoubm90ZXN8fCcnKSx1bmluc3RhbGxCZWxvdzpqLnVuaW5zdGFsbEJlbG93fHwwLGF0OkRhdGUubm93KCl9KTsiXSwgWyIgIGZ1bmN0aW9uIGtub3duKCl7dmFyIGs9cmVhZChLRVkpO3JldHVybiAoayYmdHlwZW9mIGsuY29kZT09PSdudW1iZXInKT9rOm51bGx9XG4iLCAiICBmdW5jdGlvbiBrbm93bigpe3ZhciBrPXJlYWQoS0VZKTtyZXR1cm4gKGsmJnR5cGVvZiBrLmNvZGU9PT0nbnVtYmVyJyk/azpudWxsfVxuICAvKiDYo9mC2YQg2KjZhtin2KEg2YTYp9iy2YUg2YrZhdiz2K0g2KfZhNiq2LfYqNmK2YIg2KfZhNmC2K/ZitmFINmC2KjZhCDYp9mE2KrYrdiv2YrYqyAo2YXZgdiq2KfYrSDYqtmI2YLZiti5INis2K/ZitivKS5cbiAgICAg2KjZitmK2KzZiiDZhdmGIHZlcnNpb24uanNvbjog2YrYpyDYpdmF2Kcg2LHZgtmF2Iwg2YrYpyDYpdmF2Kcge2NvZGUsIHZlcnNpb259LiAqL1xuICBmdW5jdGlvbiB1bmluc3RhbGxSdWxlKGspe1xuICAgIHZhciB1PWsmJmsudW5pbnN0YWxsQmVsb3c7XG4gICAgaWYodSYmdHlwZW9mIHU9PT0nb2JqZWN0Jyl7dmFyIGM9TnVtYmVyKHUuY29kZXx8MCk7cmV0dXJuIGM+MD97Y29kZTpjLGxhYmVsOlN0cmluZyh1LnZlcnNpb258fCcnKX06bnVsbDt9XG4gICAgdmFyIG49TnVtYmVyKHV8fDApO3JldHVybiBuPjA/e2NvZGU6bixsYWJlbDonJ306bnVsbDtcbiAgfVxuIl0sIFsiICAgIGlmKCFydW4pe1xuICAgICAgLyog2LLYp9im2LEg2LnZhNmJINin2YTZhdmI2YLYuSDZhdi0INis2YjZhyDYp9mE2KrYt9io2YrZgjog2YTYp9iy2YUg2YrYtNmI2YEg2YXZhNin2K3YuNin2Kog2KfZhNil2LXYr9in2LEg4oCUINmI2YXZhtmH2KdcbiAgICAgICAgINin2YTYqtit2LDZitixINin2YTZhdmH2YUgKNmG2LPYrtipINin2K3YqtmK2KfYt9mK2Kkg4oaQINi02YrZhCDYp9mE2YLYr9mK2YUg4oaQINmG2LLZkdmEINin2YTYrNiv2YrYrykg4oCUINmC2KjZhCDYo9mKINiy2LHYp9ixINiq2K3ZhdmK2YQuICovXG4gICAgICB0aXRsZS50ZXh0Q29udGVudD0n2YLYqNmEINmF2Kcg2KrZhtiy2ZHZhCc7XG4gICAgICBub3RlLnRleHRDb250ZW50PShrLm5vdGVzP2subm90ZXMrJyAnOicnKSsn2KLYrtixINil2LXYr9in2LE6ICcray52ZXJzaW9uKycuJztcbiAgICAgIHJldHVybjtcbiAgICB9IiwgIiAgICBpZighcnVuKXtcbiAgICAgIC8qINiy2KfYptixINi52YTZiSDYp9mE2YXZiNmC2Lkg2YXYtCDYrNmI2Ycg2KfZhNiq2LfYqNmK2YI6INmF2LQg2LnYp9ix2YHZitmGINmG2LPYrtiq2YfYjCDZgdio2YbZgtmI2YQg2YTZhyDZhdmE2KfYrdi42KfYqlxuICAgICAgICAg2KfZhNil2LXYr9in2LEgKyDYs9i32LEg2LTYsdi32Yog2YjYp9i22K0g2KXZhtmHINmE2YTZiiDZhtiz2K7YqtmHINij2YLYr9mFINmF2YYg2KfZhNmG2LPYrtipINin2YTZhNmKINi62YrZkdix2Kog2KfZhNmF2YHYqtin2K0g2KjYsy4gKi9cbiAgICAgIHRpdGxlLnRleHRDb250ZW50PSfZgtio2YQg2YXYpyDYqtmG2LLZkdmEJztcbiAgICAgIHZhciB2bm90ZT0oay5ub3Rlcz9rLm5vdGVzKycgJzonJykrJ9ii2K7YsSDYpdi12K/Yp9ixOiAnK2sudmVyc2lvbisnLic7XG4gICAgICBpZihydWxlKXtcbiAgICAgICAgdmFyIHJsPXJ1bGUubGFiZWx8fCgn2KjZhtin2KEgJytydWxlLmNvZGUpO1xuICAgICAgICB2bm90ZSs9JyDZhNmIINmG2LPYrtiq2YMg2KPZgtiv2YUg2YXZhiAnK3JsKycg2KjYs9iMINin2LnZhdmEINmG2LPYrtipINin2K3YqtmK2KfYt9mK2Kkg2YXZhiDCq9it2YXYp9mK2Kkg2KjZitin2YbYp9iq2YPCuyDZiNi02YrZhNmH2Kcg2KfZhNij2YjZhNibINij2Yog2YbYs9iu2KkgJytybCsnINij2Ygg2KPYrdiv2Ksg2KjYqtiq2K3Yr9irINi52KfYr9mKINmF2YYg2LrZitixINmF2Kcg2KrYtNmK2YQg2K3Yp9is2KkuJztcbiAgICAgIH1cbiAgICAgIG5vdGUudGV4dENvbnRlbnQ9dm5vdGU7XG4gICAgICByZXR1cm47XG4gICAgfSJdLCBbIiAgICB2YXIgcnVuPXJ1bm5pbmdDb2RlKCksIGs9a25vd24oKTtcbiAgICBidG4uaGlkZGVuPXRydWU7IiwgIiAgICB2YXIgcnVuPXJ1bm5pbmdDb2RlKCksIGs9a25vd24oKSwgcnVsZT11bmluc3RhbGxSdWxlKGspO1xuICAgIGJ0bi5oaWRkZW49dHJ1ZTsiXSwgWyIgICAgaWYoay5jb2RlPnJ1bil7XG4gICAgICB0aXRsZS50ZXh0Q29udGVudD0n2KfZhNiq2K3Yr9mK2Ksg2YTYotiu2LEg2KXYtdiv2KfYsSc7XG4gICAgICBub3RlLnRleHRDb250ZW50PShrLm5vdGVzP2subm90ZXMrJyDCtyAnOicnKSsn2KfZhNil2LXYr9in2LEg2KfZhNis2K/ZitivICcray52ZXJzaW9uKycuJztcbiAgICAgIHZhciBkZXNrPSIsICIgICAgaWYoay5jb2RlPnJ1bil7XG4gICAgICBpZihydWxlJiZydW48cnVsZS5jb2RlKXtcbiAgICAgICAgLyog2YbYs9iu2KrZhyDYo9mC2K/ZhSDZhdmGINin2YTZhtiz2K7YqSDYp9mE2YTZiiDYutmK2ZHYsdiqINmF2YHYqtin2K0g2KfZhNiq2YjZgtmK2Lk6INin2YTYqtit2K/ZitirINmF2LQg2YfZitiq2KvYqNiqINmB2YjZgtmH2KcgKi9cbiAgICAgICAgdGl0bGUudGV4dENvbnRlbnQ9J9mE2KfYstmFINiq2LTZitmEINin2YTYqti32KjZitmCINin2YTZgtiv2YrZhSDYp9mE2KPZiNmEJztcbiAgICAgICAgbm90ZS50ZXh0Q29udGVudD0n2KfZhNil2LXYr9in2LEgJytrLnZlcnNpb24rJyDYqNmF2YHYqtin2K0g2KrZiNmC2YrYuSDYrNiv2YrYr9iMINmB2YXYtCDZh9mK2KrYq9io2Kog2YHZiNmCINmG2LPYrtiq2YMuINin2LnZhdmEINmG2LPYrtipINin2K3YqtmK2KfYt9mK2Kkg2YXZhiDCq9it2YXYp9mK2Kkg2KjZitin2YbYp9iq2YPCuyDihpAg2LTZitmEINin2YTYqti32KjZitmCINin2YTZgtiv2YrZhSDihpAg2YbYstmR2YQg2KfZhNiq2LfYqNmK2YIg2KfZhNis2K/ZitivLic7XG4gICAgICB9IGVsc2Uge1xuICAgICAgICB0aXRsZS50ZXh0Q29udGVudD0n2KfZhNiq2K3Yr9mK2Ksg2YTYotiu2LEg2KXYtdiv2KfYsSc7XG4gICAgICAgIG5vdGUudGV4dENvbnRlbnQ9KGsubm90ZXM/ay5ub3RlcysnIMK3ICc6JycpKyfYp9mE2KXYtdiv2KfYsSDYp9mE2KzYr9mK2K8gJytrLnZlcnNpb24rJy4nO1xuICAgICAgfVxuICAgICAgdmFyIGRlc2s9Il0sIFsiICAgIGlmKHNtYWxsKXNtYWxsLnRleHRDb250ZW50PSfYp9mE2KXYtdiv2KfYsSAnK2sudmVyc2lvbisnINis2KfZh9iyIMK3INin2LbYuti3INiq2LTZiNmBINin2YTYqtmB2KfYtdmK2YQnOyIsICIgICAgdmFyIHJ1bGUyPXVuaW5zdGFsbFJ1bGUoayk7XG4gICAgaWYoc21hbGwpc21hbGwudGV4dENvbnRlbnQ9KHJ1bGUyJiZydW48cnVsZTIuY29kZSk/KCfYp9mE2KXYtdiv2KfYsSAnK2sudmVyc2lvbisnIOKAlCDZhNin2LLZhSDYqti02YrZhCDYp9mE2YLYr9mK2YUg2KfZhNij2YjZhCcpOign2KfZhNil2LXYr9in2LEgJytrLnZlcnNpb24rJyDYrNin2YfYsiDCtyDYp9i22LrYtyDYqti02YjZgSDYp9mE2KrZgdin2LXZitmEJyk7Il1d').decode('utf-8'))
+          p = 'index.html'
+          s = io.open(p, encoding='utf-8').read()
+          for old, new in pairs:
+              if s.count(old) != 1:
+                  sys.exit('anchor not unique (%d): %r' % (s.count(old), old[:60]))
+              s = s.replace(old, new, 1)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          v = base64.b64decode('ewogICJ2ZXJzaW9uIjogIjQuMyIsCiAgInZlcnNpb25Db2RlIjogMzcsCiAgImFwayI6ICJodHRwczovL2dpdGh1Yi5jb20vemVyb3NpbW8yMjgtb3BzL2phZHdhbHkvcmVsZWFzZXMvZG93bmxvYWQvdjQuMy9qYWR3YWx5LXBsdXMtNC4zLWJ1aWxkMzcuYXBrIiwKICAiZGVza3RvcCI6ICJodHRwczovL2dpdGh1Yi5jb20vemVyb3NpbW8yMjgtb3BzL2phZHdhbHkvcmVsZWFzZXMvZG93bmxvYWQvdjQuMy9KYWR3YWx5LVBsdXMtRGVza3RvcC00LjMuMC13aW4teDY0LnppcCIsCiAgIm5vdGVzIjogItmG2LPYrtipIDQuMzog2YLYs9mFINin2YTZhdmE2K7Ytdin2Kog2KfYqtmB2KrYrdiMINmI2K/YrtmI2YQg2KPYs9ix2LnYjCDZiNil2LTYudin2LEg2KrYrdiv2YrYqyDYo9mI2LbYrS4g2YXZh9mFOiDYp9mE2KXYtdiv2KfYsSDYr9mHINio2YXZgdiq2KfYrSDYqtmI2YLZiti5INis2K/Zitiv2Iwg2YHYp9mE2KrYrdiv2YrYqyDZhdi0INmH2YrYqtir2KjYqiDZgdmI2YIg2KfZhNmC2K/ZitmFIOKAlCDYp9i52YXZhCDZhtiz2K7YqSDYp9it2KrZitin2LfZitipINmF2YYgwqvYrdmF2KfZitipINio2YrYp9mG2KfYqtmDwrsg4oaQINi02YrZhCDYp9mE2KrYt9io2YrZgiDYp9mE2YLYr9mK2YUg4oaQINmG2LLZkdmEINin2YTYqti32KjZitmCINin2YTYrNiv2YrYry4iLAogICJ1bmluc3RhbGxCZWxvdyI6IHsKICAgICJjb2RlIjogMzcsCiAgICAidmVyc2lvbiI6ICI0LjMiCiAgfQp9Cg==').decode('utf-8')
+          json.loads(v)
+          io.open('version.json', 'w', encoding='utf-8').write(v)
+          print('index.html and version.json updated')
+          PY
+
+      - name: Remove this helper
+        run: |
+          set -e
+          git rm -q .github/workflows/security-pages-update-rule.yml
+          git status --short
+
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "jadwaly-build"
+          git config user.email "build@jadwaly.local"
+          git add -A
+          git commit -q -m "update: تحذير المسح يظهر بس للنسخ الأقدم من 4.3"
+          git push origin HEAD:work/security-pages
