@@ -9434,7 +9434,14 @@ function jwCtx(ds){
       var vnote=(k.notes?k.notes+' ':'')+'آخر إصدار: '+k.version+'.';
       if(rule){
         var rl=rule.label||('بناء '+rule.code);
-        vnote+=' لو نسختك أقدم من '+rl+' بس، اعمل نسخة احتياطية من «حماية بياناتك» وشيلها الأول؛ أي نسخة '+rl+' أو أحدث بتتحدث عادي من غير ما تشيل حاجة.';
+        /* لو ملاحظات الإصدار نفسها شايلة خطوات النقل (زي ٤.٣) منكررهاش؛
+           بنطمن بس اللي نسخته 4.3 أو أحدث إنه مش محتاج يشيل حاجة. */
+        if(!k.notesCoverMigration){
+          vnote+= (platform()==='desktop')
+            ? (' لو نسختك أقدم من '+rl+' بس: اعمل نسخة احتياطية من «حماية بياناتك» ← شيل النسخة القديمة ← نزّل الجديدة.')
+            : (' لو نسختك أقدم من '+rl+' بس: سجّل حساب في التطبيق القديم الأول (الإعدادات ← «حسابك في جدولي بلس») عشان بياناتك تطلع للسحابة ← شيل التطبيق ← نزّل الجديد ← سجّل دخول بنفس الحساب.');
+        }
+        vnote+=' (لو نسختك '+rl+' أو أحدث، التحديث بيتثبت عادي من غير ما تشيل حاجة.)';
       }
       note.textContent=vnote;
       return;
@@ -9443,7 +9450,7 @@ function jwCtx(ds){
       if(rule&&run<rule.code){
         /* نسخته أقدم من النسخة اللي غيّرت مفتاح التوقيع: التحديث مش هيتثبت فوقها */
         title.textContent='لازم تشيل التطبيق القديم الأول';
-        note.textContent='الإصدار '+k.version+' بمفتاح توقيع جديد، فمش هيتثبت فوق نسختك. اعمل نسخة احتياطية من «حماية بياناتك» ← شيل التطبيق القديم ← نزّل التطبيق الجديد.';
+        note.textContent='الإصدار '+k.version+' بمفتاح توقيع جديد، فمش هيتثبت فوق نسختك. '+migrationSteps();
       } else {
         title.textContent='التحديث لآخر إصدار';
         note.textContent=(k.notes?k.notes+' · ':'')+'الإصدار الجديد '+k.version+'.';
@@ -9515,6 +9522,21 @@ function jwCtx(ds){
   /* جوه التطبيق (WebView / Electron) مفيش ملف محلي أصلاً: المسار النسبي بيرجع 404،
      فبنسأل السيرفر على العنوان المطلق بس. */
   function inApp(){ return !!(window.Capacitor || /Electron/i.test(navigator.userAgent) || /jadwaly-desktop/i.test(navigator.userAgent)); }
+  /* فين المستخدم دلوقتي: أندرويد / ويندوز / متصفح. النسخة الاحتياطية في «حماية بياناتك»
+     مش مضمونة على أندرويد في النسخ القديمة، فالنص بيفرق حسب المنصة. */
+  function platform(){
+    var ua=navigator.userAgent||'';
+    if(/Electron/i.test(ua)||/jadwaly-desktop/i.test(ua))return 'desktop';
+    if(window.Capacitor||/Android/i.test(ua)||/wv\)|; wv/.test(ua))return 'android';
+    return 'web';
+  }
+  /* خطوات الانتقال لنسخة بمفتاح توقيع جديد */
+  function migrationSteps(){
+    if(platform()==='desktop'){
+      return 'اعمل نسخة احتياطية من «حماية بياناتك» ← شيل النسخة القديمة ← نزّل النسخة الجديدة.';
+    }
+    return 'الأول سجّل حساب في التطبيق القديم من «الإعدادات» ← «حسابك في جدولي بلس» عشان دروسك ومهامك تطلع للسحابة، وبعدها شيل التطبيق، نزّل التطبيق الجديد، وسجّل دخول بنفس الحساب وهتلاقي كل حاجة. (زرار «حماية بياناتك» في النسخ القديمة مش مضمون على أندرويد، فمتّكلش عليه.)';
+  }
   function check(force){
     var k=known();
     if(!force&&k&&Date.now()-(k.at||0)<CHECK_MS){render();maybeNotice();return;}
@@ -9522,7 +9544,7 @@ function jwCtx(ds){
     if(!inApp()) req=req.catch(function(){return getJson('version.json');});
     req.then(function(j){
       if(!j||typeof j.versionCode!=='number')throw new Error('bad json');
-      write(KEY,{code:j.versionCode,version:String(j.version||''),apk:String(j.apk||''),desktop:String(j.desktop||''),notes:String(j.notes||''),uninstallBelow:j.uninstallBelow||0,at:Date.now()});
+      write(KEY,{code:j.versionCode,version:String(j.version||''),apk:String(j.apk||''),desktop:String(j.desktop||''),notes:String(j.notes||''),uninstallBelow:j.uninstallBelow||0,notesCoverMigration:!!j.notesCoverMigration,at:Date.now()});
       render();maybeNotice();
     }).catch(function(){render();});
   }
