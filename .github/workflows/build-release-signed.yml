@@ -15,7 +15,7 @@ on:
         required: true
         default: '4.3'
   push:
-    branches: [work/v43-preview]
+    branches: [work/v43-preview, work/v43-signin]
     paths: ['.github/workflows/build-release-signed.yml']
 
 permissions:

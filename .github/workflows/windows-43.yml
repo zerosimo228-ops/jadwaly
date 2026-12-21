@@ -3,7 +3,7 @@ name: Build 4.3 Windows desktop (no release)
 on:
   workflow_dispatch:
   push:
-    branches: [work/v43-preview]
+    branches: [work/v43-preview, work/v43-signin]
     paths: ['.github/workflows/windows-43.yml']
 
 permissions:
