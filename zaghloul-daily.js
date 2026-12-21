@@ -1396,7 +1396,6 @@
     setTimeout(settingsRow, 3000);
     tryAutoplay();
     setTimeout(nudgeOnOpen, 2600);
-    setTimeout(function () { if (ctx()) { loadSprite().catch(function () { }); } }, 1500);
     warm();
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { renderCard(); } });
     window.addEventListener('storage', function (e) {
