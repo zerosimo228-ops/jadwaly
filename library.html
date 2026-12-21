@@ -218,6 +218,9 @@ body.dark .st.off{background:#242942;color:#A6ABC9}
 .subject-btn .s-n{min-width:0;flex:1}
 .subject-btn .s-c{font-size:11.5px;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:4px 10px;white-space:nowrap}
 .subject-btn.all{border-style:dashed}
+.subject-btn .s-soon{display:block;font-size:11px;font-weight:600;color:var(--muted);line-height:1.65;margin-top:3px;white-space:normal}
+.subject-btn.has-soon{align-items:flex-start}
+.list-note{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.9;margin:10px 2px 0;padding:11px 13px;border:1px dashed var(--line);border-radius:var(--r-md);background:var(--surface)}
 .pv-sheet{max-width:780px;max-height:94vh}
 .pv-head{display:flex;align-items:center;gap:9px;padding:11px 13px;border-bottom:1px solid var(--line);background:var(--surface)}
 .pv-head h2{margin:0;font-size:14px;font-weight:800;flex:1;min-width:0;line-height:1.5;overflow-wrap:anywhere}
@@ -300,6 +303,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
 .type-tile.is-soon{cursor:default}
 .type-tile.is-soon:hover{border-color:var(--line);transform:none}
 .type-tile .t-badge{flex:0 0 auto;margin-inline-start:auto}
+.type-tile .t-soon{display:block;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.7;margin-top:4px;white-space:normal}
 .scope{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-1);margin-bottom:12px;overflow:hidden}
 .scope-bar{display:flex;align-items:center;gap:9px;width:100%;padding:11px 13px;background:none;border:0;font:inherit;color:inherit;text-align:right;cursor:pointer}
 .scope-txt{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -401,10 +405,10 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     </div>
 
     <div class="types" id="typeTiles">
-      <button class="type-tile is-soon" type="button" data-kind="summary" aria-disabled="true">
+      <button class="type-tile" type="button" data-kind="summary">
         <span class="t-ic k-summary" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7L18 8v12.5H6.5Z"/><path d="M13 3.5V8h5"/><path d="M9.5 12.5h5M9.5 16h3.5"/></svg></span>
-        <span class="t-copy"><b>ملخصات</b><span class="t-meta">ملخصات المواد والمراجعات<span class="sep">·</span><span data-count="summary">—</span></span></span>
-        <span class="badge b-soon t-badge">قريبًا</span>
+        <span class="t-copy"><b>ملخصات</b><span class="t-meta">ملخصات المواد والمراجعات<span class="sep">·</span><span data-count="summary">—</span></span><span class="t-soon">الملخصات لسه بتتجهز — هتنزل في تحديث قريب</span></span>
+        
         <span class="t-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></span>
       </button>
       <button class="type-tile" type="button" data-kind="assessment">
@@ -698,6 +702,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
 
   var state = { rows: [], loaded: false, kind: '', grade: '', subject: '', term: '', q: '', system: 'aam', sys2: '', scopeOpen: false, bookScopeOpen: false, shaba: '', bshaba: '', track: '', stage: '', madhhab: '', tGrade: '', tSubject: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', pv: { page:1, pages:0, row:null }, part: '', partNo: 0, chapterNo: 0, cycle: '', lessonNo: 0, stepCfg: null, partMode: '', termYear: false };
   var tstate = { data: null, teacher: '', channels: null };
+  var summaryMode = false;
 
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
@@ -1499,9 +1504,11 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     gradePool().forEach(function(r){ if (r.missing && r.subject) missingSubjects[String(r.subject).trim()] = 1; });
     box.className = 'subjects';
     box.innerHTML = list.map(function(s){
-      return '<button class="subject-btn" type="button" data-subject="' + esc(s) + '">'
-        + '<span class="s-n">' + esc(s) + '</span>'
-        + '<span class="s-c">' + (counts[s] ? arFiles(counts[s]) : (missingSubjects[s] ? 'مفيش ملف منشور' : 'لسه فاضي')) + '</span>'
+      var nS = summaryMode ? allRows().filter(function(r){ return r.kind === 'summary' && String(r.subject || '').trim() === s; }).length : (counts[s] || 0);
+      var soon = (summaryMode && !nS) ? '<span class="s-soon">الملخصات لسه بتتجهز — هتنزل في تحديث قريب</span>' : '';
+      return '<button class="subject-btn' + (soon ? ' has-soon' : '') + '" type="button" data-subject="' + esc(s) + '">'
+        + '<span class="s-n">' + esc(s) + soon + '</span>'
+        + '<span class="s-c">' + (nS ? arFiles(nS) : (missingSubjects[s] ? 'مفيش ملف منشور' : 'لسه فاضي')) + '</span>'
         + '</button>';
     }).join('') + (list.length > 1
       ? '<button class="subject-btn all" type="button" data-subject=""><span class="s-n">كل المواد</span><span class="s-c">' + arFiles(gradePool().length) + '</span></button>'
@@ -1643,11 +1650,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     $('fCountRow').classList.toggle('hidden', !rows.length);
     if (!rows.length){
       list.className = '';
-      list.innerHTML = '<div class="state"><b>مفيش ملفات هنا لسه</b>'
-        + (state.kind === 'summary'
-            ? 'ملخصات الدروس هتظهر هنا أول ما ننزّلها، مرتبة مادة ثم ترم ثم درس.'
-            : 'جرّب تغيّر الصف أو المادة، أو ارجع واختار نوع تاني.')
-        + '</div>';
+      list.innerHTML = state.kind === 'summary'
+        ? '<div class="list-note">الملخصات لسه بتتجهز — هتنزل في تحديث قريب</div>'
+        : '<div class="state"><b>مفيش ملفات هنا لسه</b>جرّب تغيّر الصف أو المادة، أو ارجع واختار نوع تاني.</div>';
       return;
     }
     var names = {}, out = [];
@@ -2417,6 +2422,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       if (!k) return;
       if (k === 'teacher'){ state.kind = 'teacher'; showTeachers(); return; }
       state.kind = k;
+      summaryMode = (k === 'summary');
       state.grade = ls(GRADE_KEY) || '';
       if (((state.system === 'azhar') ? 1 : 0) !== (state.grade.indexOf('az-') === 0 ? 1 : 0)) state.grade = '';
       state.shaba = '';
