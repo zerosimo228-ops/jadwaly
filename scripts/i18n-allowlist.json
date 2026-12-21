@@ -1,0 +1,5 @@
+{
+  "_comment": "Arabic strings that stay Arabic on purpose. Each entry needs a reason. The guard in scripts/check-i18n.mjs reads this file.",
+  "strings": {},
+  "patterns": []
+}
