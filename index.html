@@ -9400,6 +9400,13 @@ function jwCtx(ds){
   function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
   function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   function known(){var k=read(KEY);return (k&&typeof k.code==='number')?k:null}
+  /* أقل بناء لازم يمسح التطبيق القديم قبل التحديث (مفتاح توقيع جديد).
+     بييجي من version.json: يا إما رقم، يا إما {code, version}. */
+  function uninstallRule(k){
+    var u=k&&k.uninstallBelow;
+    if(u&&typeof u==='object'){var c=Number(u.code||0);return c>0?{code:c,label:String(u.version||'')}:null;}
+    var n=Number(u||0);return n>0?{code:n,label:''}:null;
+  }
   function dismissedFor(code){var d=read(DISMISS);return !!(d&&d.code===code&&Date.now()-(d.at||0)<24*60*60*1000)}
   /* زرار التحميل في الرئيسية لازم يفتح نفس ملف الـAPK اللي في version.json،
      مش releases/latest (اللي بيرجع 404 لما ينزل إصدار ويندوز بعده). */
@@ -9412,7 +9419,7 @@ function jwCtx(ds){
   function render(){
     syncDownloadCta();
     if(!box)return;
-    var run=runningCode(), k=known();
+    var run=runningCode(), k=known(), rule=uninstallRule(k);
     btn.hidden=true; btn.removeAttribute('href'); chip.textContent='';
     if(!k){
       title.textContent='التحديثات';
@@ -9421,15 +9428,26 @@ function jwCtx(ds){
     }
     chip.textContent='v'+k.version;
     if(!run){
-      /* زائر على الموقع مش جوه التطبيق: لازم يشوف ملاحظات الإصدار — ومنها
-         التحذير المهم (نسخة احتياطية ← شيل القديم ← نزّل الجديد) — قبل أي زرار تحميل. */
+      /* زائر على الموقع مش جوه التطبيق: مش عارفين نسخته، فبنقول له ملاحظات
+         الإصدار + سطر شرطي واضح إنه للي نسخته أقدم من النسخة اللي غيّرت المفتاح بس. */
       title.textContent='قبل ما تنزّل';
-      note.textContent=(k.notes?k.notes+' ':'')+'آخر إصدار: '+k.version+'.';
+      var vnote=(k.notes?k.notes+' ':'')+'آخر إصدار: '+k.version+'.';
+      if(rule){
+        var rl=rule.label||('بناء '+rule.code);
+        vnote+=' لو نسختك أقدم من '+rl+' بس، اعمل نسخة احتياطية من «حماية بياناتك» وشيلها الأول؛ أي نسخة '+rl+' أو أحدث بتتحدث عادي من غير ما تشيل حاجة.';
+      }
+      note.textContent=vnote;
       return;
     }
     if(k.code>run){
-      title.textContent='التحديث لآخر إصدار';
-      note.textContent=(k.notes?k.notes+' · ':'')+'الإصدار الجديد '+k.version+'.';
+      if(rule&&run<rule.code){
+        /* نسخته أقدم من النسخة اللي غيّرت مفتاح التوقيع: التحديث مش هيتثبت فوقها */
+        title.textContent='لازم تشيل التطبيق القديم الأول';
+        note.textContent='الإصدار '+k.version+' بمفتاح توقيع جديد، فمش هيتثبت فوق نسختك. اعمل نسخة احتياطية من «حماية بياناتك» ← شيل التطبيق القديم ← نزّل التطبيق الجديد.';
+      } else {
+        title.textContent='التحديث لآخر إصدار';
+        note.textContent=(k.notes?k.notes+' · ':'')+'الإصدار الجديد '+k.version+'.';
+      }
       var desk=(/Electron/i.test(navigator.userAgent)||/jadwaly-desktop/i.test(navigator.userAgent))&&k.desktop;
       if(desk){btn.href=k.desktop;btn.hidden=false;btn.textContent='تحميل نسخة الكمبيوتر';}
       else if(k.apk){btn.href=k.apk;btn.hidden=false;btn.textContent='تحميل التحديث';}
@@ -9482,7 +9500,8 @@ function jwCtx(ds){
     var seen=read(SEEN); if(seen&&seen.code===k.code&&Date.now()-(seen.at||0)<SEEN_MS)return;
     if(!notice){notice=buildNotice();document.body.appendChild(notice);}
     var small=notice.querySelector('small');
-    if(small)small.textContent='الإصدار '+k.version+' جاهز · اضغط تشوف التفاصيل';
+    var rule2=uninstallRule(k);
+    if(small)small.textContent=(rule2&&run<rule2.code)?('الإصدار '+k.version+' — لازم تشيل القديم الأول'):('الإصدار '+k.version+' جاهز · اضغط تشوف التفاصيل');
     armNotice();
   }
   /* نسخة الاستضافة المطلقة الأول: في التطبيق الملف المحلي مش موجود (localhost / file://) */
@@ -9503,7 +9522,7 @@ function jwCtx(ds){
     if(!inApp()) req=req.catch(function(){return getJson('version.json');});
     req.then(function(j){
       if(!j||typeof j.versionCode!=='number')throw new Error('bad json');
-      write(KEY,{code:j.versionCode,version:String(j.version||''),apk:String(j.apk||''),desktop:String(j.desktop||''),notes:String(j.notes||''),at:Date.now()});
+      write(KEY,{code:j.versionCode,version:String(j.version||''),apk:String(j.apk||''),desktop:String(j.desktop||''),notes:String(j.notes||''),uninstallBelow:j.uninstallBelow||0,at:Date.now()});
       render();maybeNotice();
     }).catch(function(){render();});
   }
