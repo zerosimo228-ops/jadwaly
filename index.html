@@ -1677,6 +1677,40 @@ body.welcome-open{overflow:hidden}
 }
 #zgSoundBtn{transform:translateY(-26px)}
 </style>
+
+<style id="jw-431-touch-and-calendar">
+/* 4.3.1 - phone touch targets + readable month calendar on narrow screens.
+   Layout, colours and order are untouched: only heights/padding grow and the
+   calendar switches to one row per day below 360px. */
+.cal-wd{display:none}
+@media (max-width:900px){
+  :is(button,.secondary,.primary,.mini,.period-choice,.jw-dl-pc-btn,select,
+      button.secondary,button.primary,
+      .panel-head button,.panel-head .secondary,
+      .settings-option .secondary,.settings-option button,
+      #settings .panel>.tool-row>label select){min-height:44px!important}
+  .mini{padding:4px 10px!important}
+  .mini.delete{min-width:44px!important}
+  #calendarPrev,#calendarNext{min-height:44px!important}
+  .jw-top-lang{padding:4px}
+  .jw-top-lang button{height:44px!important;line-height:44px!important;min-width:44px!important}
+  .close{width:44px!important;height:44px!important;min-width:44px!important}
+  .jw3-icon{width:44px!important;height:44px!important;min-width:44px!important}
+  input[type=checkbox][type=checkbox]{width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important}
+  .subject-days .day-chip{min-height:44px!important}
+  .subject-days .day-chip input[type=checkbox][type=checkbox]{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important}
+  input[type=color]{min-width:44px!important;min-height:44px!important}
+}
+@media (max-width:360px){
+  .calendar-grid{grid-template-columns:minmax(0,1fr)!important;gap:7px!important}
+  .calendar-day.head{display:none!important}
+  .calendar-day{display:flex!important;align-items:center;gap:9px;min-height:48px!important;padding:8px 10px!important;border-radius:10px!important;text-align:right!important}
+  .calendar-day strong{font-size:13px!important;min-width:20px;text-align:center;flex:0 0 auto}
+  .cal-wd{display:block;flex:0 0 auto;min-width:38px;font-size:10.5px;color:var(--muted);text-align:right;line-height:1.25}
+  .calendar-events{flex:1 1 auto;display:flex;flex-wrap:wrap;gap:4px;margin-top:0!important;justify-content:flex-start}
+  .calendar-events span{font-size:11px!important;line-height:1.35;padding:4px 7px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;max-width:100%}
+}
+</style>
 </head>
 <body>
 <div id="welcomeScreen" hidden role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
@@ -2464,7 +2498,7 @@ function renderGrades(){let box=$('gradeList');if(!box)return;let arr=[...grades
 window.deleteGrade=id=>{if(confirm('تحذف نتيجة الاختبار؟')){grades=grades.filter(x=>x.id!==id);savePlus();renderGrades()}};
 
 // Monthly calendar.
-function renderCalendar(){let grid=$('calendarGrid');if(!grid)return;let y=calendarCursor.getFullYear(),m=calendarCursor.getMonth();$('calendarLabel').textContent=new Intl.DateTimeFormat('ar-EG',{month:'long',year:'numeric'}).format(calendarCursor);let heads=DAYS.map(d=>`<div class="calendar-day head">${d}</div>`).join('');let first=new Date(y,m,1),offset=(first.getDay()+1)%7,start=new Date(y,m,1-offset);let cells='';for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let key=isoDate(d),isOther=d.getMonth()!==m,isToday=key===isoDate(new Date()),sel=key===isoDate(calendarSelected);let ev=[];dayLessonsFor(d).forEach(x=>ev.push(`درس: ${x.subject}`));exams.filter(x=>x.date===key).forEach(x=>ev.push(`امتحان: ${x.subject}`));tasks.filter(x=>x.dueDate===key).forEach(x=>ev.push(`${x.done?'✓ مهمة مكتملة: ':'مهمة: '}${x.title}`));cells+=`<button type="button" class="calendar-day ${isOther?'other':''} ${isToday?'today':''} ${sel?'selected':''}" data-calendar-date="${key}"><strong>${d.getDate()}</strong><div class="calendar-events">${ev.slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</div></button>`}grid.innerHTML=heads+cells;grid.querySelectorAll('[data-calendar-date]').forEach(b=>b.onclick=()=>{calendarSelected=new Date(b.dataset.calendarDate+'T00:00:00');renderCalendar();showCalendarDetails(calendarSelected)})}
+function renderCalendar(){let grid=$('calendarGrid');if(!grid)return;let y=calendarCursor.getFullYear(),m=calendarCursor.getMonth();$('calendarLabel').textContent=new Intl.DateTimeFormat('ar-EG',{month:'long',year:'numeric'}).format(calendarCursor);let heads=DAYS.map(d=>`<div class="calendar-day head">${d}</div>`).join('');let first=new Date(y,m,1),offset=(first.getDay()+1)%7,start=new Date(y,m,1-offset);let cells='';for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let key=isoDate(d),isOther=d.getMonth()!==m,isToday=key===isoDate(new Date()),sel=key===isoDate(calendarSelected);let ev=[];dayLessonsFor(d).forEach(x=>ev.push(`درس: ${x.subject}`));exams.filter(x=>x.date===key).forEach(x=>ev.push(`امتحان: ${x.subject}`));tasks.filter(x=>x.dueDate===key).forEach(x=>ev.push(`${x.done?'✓ مهمة مكتملة: ':'مهمة: '}${x.title}`));cells+=`<button type="button" class="calendar-day ${isOther?'other':''} ${isToday?'today':''} ${sel?'selected':''}" data-calendar-date="${key}"><strong>${d.getDate()}</strong><small class="cal-wd">${DAYS[(d.getDay()+1)%7]}</small><div class="calendar-events">${ev.slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</div></button>`}grid.innerHTML=heads+cells;grid.querySelectorAll('[data-calendar-date]').forEach(b=>b.onclick=()=>{calendarSelected=new Date(b.dataset.calendarDate+'T00:00:00');renderCalendar();showCalendarDetails(calendarSelected)})}
 function showCalendarDetails(date){let key=isoDate(date),ls=dayLessonsFor(date),ex=exams.filter(x=>x.date===key),ts=tasks.filter(x=>x.dueDate===key);let lines=[...ls.map(x=>`درس ${x.subject}: ${fmt(x.start)} – ${fmt(x.end)}`),...ex.map(x=>`امتحان ${x.subject} ${x.name||''}`),...ts.map(x=>`مهمة ${x.title} (${x.done?'مكتملة':'متبقية'})`)];$('calendarDetails').innerHTML=`<b>${displayDate(key)}</b><br>${lines.length?lines.map(esc).join('<br>'):'لا توجد أحداث مسجلة لهذا اليوم.'}`}
 $('calendarPrev').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);renderCalendar()};$('calendarNext').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()+1);renderCalendar()};
 
