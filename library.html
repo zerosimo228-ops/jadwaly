@@ -964,6 +964,36 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   function arFiles(n){ return arPlural(n, 'ملف واحد', 'ملفين', 'ملفات', 'ملف') || 'لسه فاضي'; }
   function arBooks(n){ return arPlural(n, 'كتاب واحد', 'كتابين', 'كتب', 'كتاب') || 'لسه فاضي'; }
   function fileUrl(r){ return SB + '/storage/v1/object/public/library/' + String(r.storage_path || '').split('/').map(encodeURIComponent).join('/'); }
+  /* الملخص بيتفتح للطالب بس لما يكون له ملف مجمّع حقيقي في الستوراج.
+     الشرط على وجود الملف نفسه (مسار كتاب مجمّع)، مش على النوع لوحده —
+     فأي صف ملخص لسه من غير ملف بيفضل «قريباً» زي ما هو. */
+  var COMPILED_DIR = 'summary/kn2/';
+  function compiledFile(r){
+    var p = String((r && r.storage_path) || '').trim();
+    if (!p) return '';
+    return p.indexOf(COMPILED_DIR) === 0 ? p : '';
+  }
+  /* رقم الصفحة اللي الملخص بيبدأ عندها جوه الكتاب المجمّع */
+  function arDigitsToInt(v){
+    var s = String(v == null ? '' : v).replace(/[\u0660-\u0669]/g, function(d){
+      return String(d.charCodeAt(0) - 0x0660);
+    }).replace(/[^0-9]/g, '');
+    var n = parseInt(s, 10);
+    return (n > 0) ? n : 0;
+  }
+  function bookPage(r){
+    if (!r) return 0;
+    var c = r.page;
+    if (c == null) c = r.page_no;
+    if (c == null) c = r.start_page;
+    if (c == null) c = r.pdf_page;
+    var n = arDigitsToInt(c);
+    if (n) return n;
+    /* لو الرقم متسجل في العنوان: «… — صفحة ٢» */
+    var m = String(r.title || '').match(/صفحة\s*([0-9\u0660-\u0669]+)\s*$/);
+    return m ? arDigitsToInt(m[1]) : 0;
+  }
+  function pageHash(r){ var n = bookPage(r); return n ? ('#page=' + n) : ''; }
   /* الملفات المستضافة: لو الأوبجكت مش موجود، سوبابيز بترجّع 400 بـJSON
      (أو 404) وده اللي الطالب كان بيشوفه بدل التحميل. بنفحص قبل ما نفتح.
      لو الفحص نفسه فشل (شبكة/CORS) بنكمّل عادي عشان ما نمنعش تحميل شغال. */
@@ -1032,7 +1062,8 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
        بنقرا الصفحات بـlimit/offset لحد ما نوصل للعدد الكلي اللي جاي في Content-Range،
        وبنثبّت الترتيب بـid عشان الصفوف اللي ليها نفس created_at ما تتكررش ولا تضيع. */
     var PAGE = 1000;
-    var SEL = 'id,title,grade,subject,kind,term,exam_year,sys2,source,storage_path,external_url,size_bytes,created_at,assess_type,assess_no,part,chapter,chapter_no,lesson,lesson_no';
+    /* select=* عشان لو اتضاف عمود رقم الصفحة بعدين يوصل من غير ما نسمّيه هنا */
+    var SEL = '*';
     function page(from){
       var url = SB + '/rest/v1/library_files?select=' + SEL + '&order=created_at.desc,id.asc&limit=' + PAGE + '&offset=' + from;
       return fetch(url, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, Prefer: 'count=exact' } })
@@ -1776,8 +1807,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     if (size) meta.push('<li>' + size + '</li>');
     var d = fmtDate(r.created_at);
     if (d) meta.push('<li>' + d + '</li>');
-    /* الملخصات لسه مش متاحة للطلاب — سطر على نمط المدرسين بس مقفول */
-    if (r.kind === 'summary'){
+    /* الملخصات لسه مش متاحة للطلاب — سطر على نمط المدرسين بس مقفول.
+       الصفوف اللي ليها ملف مجمّع فعلي بتترسم كارت عادي بمعاينة وتحميل. */
+    if (r.kind === 'summary' && !compiledFile(r)){
       var subBits = [r.subject, r.chapter].filter(Boolean);
       /* ملف الملخص من غير ترم = ملف السنة كلها، ولازم يبان كده قبل ما يفتح */
       var sTerm = termTxt || 'سنة كاملة';
@@ -1985,6 +2017,10 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
           }
           body.appendChild(host);
           pvSetFoot();
+          var goPage = bookPage(row);
+          if (goPage > 1 && goPage <= pv.pages){
+            setTimeout(function(){ if (state.pv.row === want) pvGoTo(goPage); }, 80);
+          }
           if ('IntersectionObserver' in window){
             pv.io = new IntersectionObserver(function(entries){
               for (var e = 0; e < entries.length; e++){
@@ -2002,7 +2038,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       .catch(function(){
         if (state.pv.row !== want) return;
         pvMessage('مش قادرين نعرض الملف ده جوه المكتبة دلوقتي.<br>'
-          + '<a class="pv-alt" href="' + esc(fileUrl(row)) + '" target="_blank" rel="noopener">افتح الملف في نافذة جديدة</a>'
+          + '<a class="pv-alt" href="' + esc(fileUrl(row) + pageHash(row)) + '" target="_blank" rel="noopener">افتح الملف في نافذة جديدة</a>'
           + '<br>أو نزّله من الزرار فوق.');
       });
   }
