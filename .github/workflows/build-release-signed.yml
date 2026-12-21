@@ -36,6 +36,8 @@ jobs:
       JADWALY_VERSION_NAME: ${{ inputs.version_name || '4.3' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Require the four signing secrets
         run: |
