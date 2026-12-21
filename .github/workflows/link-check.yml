@@ -1,0 +1,46 @@
+name: Library link health
+
+# بيفحص كل لينك خارجي في المكتبة وكل ملف مستضاف، وبيكتب النتيجة في
+# data/library-link-status.json اللي library.html بيقراه عشان يعرض
+# «الملف مش موجود» بدل تاب فاضي.
+#
+# مفيش أي كتابة في الداتابيز: الفحص بيقرا library_files بس ويكتب ملف JSON.
+#
+# التشغيل التلقائي: كل اتنين 3 الصبح UTC. الـcron مش بيشتغل غير على الفرع
+# الافتراضي (main)، فهو مش بيأثر على حاجة لحد الدمج.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: library-link-health
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Probe every library link
+        run: python3 scripts/check-library-links.py
+
+      - name: Commit the status file when it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/library-link-status.json
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "library: update link health status"
+            git push
+          fi

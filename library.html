@@ -109,6 +109,8 @@ body.dark .b-assessment{background:#331A28;color:#F0A8C6}
 .btn{flex:1;text-align:center;border-radius:var(--r-sm);padding:10px;font-size:12.5px;font-weight:800;border:1px solid transparent}
 .btn.open{background:var(--brand);color:#fff}
 .btn.dl{background:var(--brand-soft);color:var(--brand);border-color:transparent}
+.btn.is-off{background:var(--surface-2);color:var(--muted);border-color:var(--line);cursor:default;line-height:1.6;font-size:11.5px}
+.act-note{font-size:10.5px;font-weight:700;color:var(--muted);margin-top:6px;text-align:center;line-height:1.6}
 .btn:hover{filter:brightness(.97)}
 
 /* states */
@@ -642,6 +644,17 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   var HIDDEN_IDS = {
     'af487875-feaf-4203-b315-c2dc261dd846': 1
   };
+  /* حالة اللينكات: ملف بيتولّد من فحص آلي (workflow link-check.yml) في
+     data/library-link-status.json. مفتاحه اللينك نفسه، عشان يغطي صفوف
+     المكتبة وصفوف الكتالوج مع بعض. الميت = 404/410 (الملف مش موجود خلاص)،
+     والمقفول = 403/مهلة (مش متاح من الشبكة اللي فحصنا منها، مش بالضرورة ميت). */
+  var LINK_STATUS_SRC = [
+    './data/library-link-status.json',
+    'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/main/data/library-link-status.json'
+  ];
+  var LINK_STATUS = {dead: {}, blocked: {}};
+  var MSG_DEAD = 'الملف مش موجود على موقع الوزارة';
+  var MSG_BLOCKED = 'الملف مش متاح من الشبكة دي';
   var TG_CHAT = 'jadwalyplus';
   /* the posting workflow writes data/telegram-posted.json; main first, the
      posting branch until it is merged */
@@ -921,6 +934,31 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   function arFiles(n){ return arPlural(n, 'ملف واحد', 'ملفين', 'ملفات', 'ملف') || 'لسه فاضي'; }
   function arBooks(n){ return arPlural(n, 'كتاب واحد', 'كتابين', 'كتب', 'كتاب') || 'لسه فاضي'; }
   function fileUrl(r){ return SB + '/storage/v1/object/public/library/' + String(r.storage_path || '').split('/').map(encodeURIComponent).join('/'); }
+  /* الملفات المستضافة: لو الأوبجكت مش موجود، سوبابيز بترجّع 400 بـJSON
+     (أو 404) وده اللي الطالب كان بيشوفه بدل التحميل. بنفحص قبل ما نفتح.
+     لو الفحص نفسه فشل (شبكة/CORS) بنكمّل عادي عشان ما نمنعش تحميل شغال. */
+  var fileState = {};
+  function fileExists(r){
+    if (!r || !r.storage_path) return Promise.resolve(true);
+    if (fileState[r.id] === true) return Promise.resolve(true);
+    return fetch(fileUrl(r), { method: 'HEAD', cache: 'no-store' })
+      .then(function(res){
+        var ok = !(res.status === 400 || res.status === 404 || res.status === 410);
+        if (ok) fileState[r.id] = true;
+        return ok;
+      })
+      .catch(function(){ return true; });
+  }
+  function goDownload(a){
+    var tmp = document.createElement('a');
+    tmp.href = a.getAttribute('href');
+    var dl = a.getAttribute('download');
+    if (dl) tmp.setAttribute('download', dl);
+    tmp.rel = 'noopener';
+    document.body.appendChild(tmp);
+    tmp.click();
+    setTimeout(function(){ if (tmp.parentNode) tmp.parentNode.removeChild(tmp); }, 0);
+  }
   function fileName(r){
     var b = String(r.storage_path || '').split('/').pop();
     return b || (r.kind + '.pdf');
@@ -1021,6 +1059,36 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     var hit = state.tg[row.external_url];
     if (hit && hit.message_id) return String(hit.message_id);
     return null;
+  }
+
+  /* ---------------- link health ---------------- */
+  function loadLinkStatus(){
+    return fetchJson(LINK_STATUS_SRC).then(function(j){
+      LINK_STATUS.dead = (j && j.dead) || {};
+      LINK_STATUS.blocked = (j && j.blocked) || {};
+      LINK_STATUS.unreachable = (j && j.unreachable_hosts) || [];
+    }).catch(function(){});
+  }
+  function linkState(r){
+    if (!r || r.storage_path) return '';
+    var u = String(r.external_url || '').trim();
+    if (!u) return '';
+    if (LINK_STATUS.dead[u]) return 'dead';
+    if (LINK_STATUS.blocked[u]){
+      /* لو الهوست كله مقفول على شبكة الفحص (زي moe.gov.eg اللي بترجع 403
+         لأي حد برّه مصر) منقدرش نقول للطالب إن الملف مش متاح — بيتهيألنا
+         إنه بيفتح عنده عادي. السطر بيظهر بس للروابط اللي اتقفلت لوحدها. */
+      var host = '';
+      try{ host = new URL(u).hostname || ''; }catch(e){ host = ''; }
+      if (LINK_STATUS.unreachable.indexOf(host) >= 0) return '';
+      return 'blocked';
+    }
+    return '';
+  }
+  function linkCheckedOn(r){
+    var u = String((r && r.external_url) || '').trim();
+    var e = LINK_STATUS.dead[u] || LINK_STATUS.blocked[u];
+    return e && e.checked_at ? String(e.checked_at).slice(0, 10) : '';
   }
 
   /* ---------------- chooser ---------------- */
@@ -1654,7 +1722,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       var badge = r.system === 'azhar' ? (r.madhhab ? 'فقه ' + r.madhhab : 'نموذج أزهر') : (r.kind === 'book' ? 'كتاب الوزارة' : 'تقييم من الوزارة');
       var act = r.missing
         ? '<span class="btn open" style="opacity:.65;cursor:default">لسه مفيش ملف منشور</span>'
-        : '<a class="btn open" href="' + esc(r.external_url) + '" target="_blank" rel="noopener">' + (r.system === 'azhar' ? 'افتح الملف' : 'افتح على موقع الوزارة') + '</a>';
+        : (linkState(r) === 'dead'
+          ? '<span class="btn is-off">' + esc(MSG_DEAD) + '</span>'
+          : '<a class="btn open" href="' + esc(r.external_url) + '" target="_blank" rel="noopener">' + (r.system === 'azhar' ? 'افتح الملف' : 'افتح على موقع الوزارة') + '</a>');
       return '<article class="card">'
         + '<div class="card-top"><span class="ficon k-' + esc(r.kind) + '" aria-hidden="true">' + DOC + '</span>'
         +   '<div style="min-width:0;flex:1"><span class="badge b-' + esc(r.kind) + '">' + esc(badge) + '</span>'
@@ -1694,9 +1764,13 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       + '<div class="actions">'
       +   '<button class="btn open" type="button" data-preview="' + esc(r.id) + '">معاينة</button>'
       +   (hosted
-          ? '<a class="btn dl" href="' + esc(downloadUrl(r)) + '" download="' + esc(fileName(r)) + '">تحميل</a>'
-          : '<a class="btn dl" href="' + esc(r.external_url || '#') + '" target="_blank" rel="noopener">' + (r.kind === 'assessment' ? 'افتحه على موقع الوزارة' : 'افتح المصدر') + '</a>')
-      + '</div></article>';
+          ? '<a class="btn dl" data-dl="' + esc(r.id) + '" href="' + esc(downloadUrl(r)) + '" download="' + esc(fileName(r)) + '">تحميل</a>'
+          : (linkState(r) === 'dead'
+             ? '<span class="btn is-off">' + esc(MSG_DEAD) + '</span>'
+             : '<a class="btn dl" href="' + esc(r.external_url || '#') + '" target="_blank" rel="noopener">' + (r.kind === 'assessment' ? 'افتحه على موقع الوزارة' : 'افتح المصدر') + '</a>'))
+      + '</div>'
+      + (linkState(r) === 'blocked' ? '<div class="act-note">' + esc(MSG_BLOCKED) + '</div>' : '')
+      + '</article>';
   }
 
   function render(){
@@ -1903,22 +1977,44 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     state.pv.row = r;
     $('pvTitle').textContent = displayName(r);
     var dl = $('pvDl');
+    var lk = linkState(r);
     if (r.storage_path){
       dl.href = downloadUrl(r);
       dl.setAttribute('download', fileName(r));
+      dl.setAttribute('data-dl', r.id);
       dl.classList.remove('hidden');
     } else if (r.external_url){
       dl.href = r.external_url;
       dl.removeAttribute('download');
+      dl.removeAttribute('data-dl');
       dl.classList.remove('hidden');
     } else {
       dl.classList.add('hidden');
     }
     openSheet('pvSheet');
-    if (r.storage_path){ pvOpenPdf(r); return; }
+    if (r.storage_path){
+      pvMessage('<div class="pv-spin"></div>');
+      fileExists(r).then(function(ok){
+        if (state.pv.row !== r) return;
+        if (!ok){
+          dl.classList.add('hidden');
+          pvMessage('<b>الملف مش موجود على السيرفر دلوقتي</b><br>جرّب تاني بعد شوية، أو اكتب لنا في مجتمع جدولي بلس ونرفعه من تاني.');
+          return;
+        }
+        pvOpenPdf(r);
+      });
+      return;
+    }
     if (r.external_url){
-      pvMessage('الملف ده محفوظ على موقع الوزارة مش جوه المكتبة، فمعاينته بتفتح هناك.<br>'
-        + '<a class="pv-alt" href="' + esc(r.external_url) + '" target="_blank" rel="noopener">افتح الملف على موقع الوزارة</a>');
+      if (lk === 'dead'){
+        dl.classList.add('hidden');
+        pvMessage('<b>' + esc(MSG_DEAD) + '</b><br>اللينك اللي عندنا بقى مش شغال، يعني الوزارة شالت الملف أو نقلته.'
+          + '<br>جرّب ملف تاني من نفس المادة، أو كلّمنا في المجتمع ونظبطه.');
+        return;
+      }
+      pvMessage('الملف ده محفوظ على موقع الوزارة مش جوه المكتبة، فمعاينته بتفتح هناك.'
+        + (lk === 'blocked' ? '<br><b>' + esc(MSG_BLOCKED) + '</b> — جرّب من شبكة تانية.' : '')
+        + '<br><a class="pv-alt" href="' + esc(r.external_url) + '" target="_blank" rel="noopener">افتح الملف على موقع الوزارة</a>');
       return;
     }
     pvMessage('مفيش نسخة من الملف ده نقدر نعرضها.<br>جرّب تاني بعد شوية.');
@@ -2242,6 +2338,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   function confirmBook(id){
     var b = rowById(id);
     if (!b) return;
+    if (linkState(b) === 'dead'){ soonToast(MSG_DEAD); return; }
     var mid = tgIdFor(b);
     if (mid){
       window.open('https://t.me/' + TG_CHAT + '/' + mid, '_blank', 'noopener');
@@ -2473,6 +2570,28 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     soonToastTimer = setTimeout(function(){ el.style.display = 'none'; }, 2600);
   }
 
+  /* التحميل لملف مستضاف: بنتأكد إن الأوبجكت موجود قبل ما نفتح، ولو مش
+     موجود بنعرض رسالة عربية بدل صفحة JSON. */
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[data-dl]') : null;
+    if (!a) return;
+    var r = rowById(a.getAttribute('data-dl'));
+    if (!r || !r.storage_path) return;
+    if (fileState[r.id] === true) return;
+    e.preventDefault();
+    soonToast('بنتأكد من الملف…');
+    fileExists(r).then(function(ok){
+      if (ok){ goDownload(a); return; }
+      soonToast('الملف مش موجود على السيرفر دلوقتي، جرّب تاني بعد شوية.');
+      var sheet = document.getElementById('pvSheet');
+      if (sheet && sheet.classList.contains('open') && state.pv.row === r){
+        var dl = $('pvDl');
+        if (dl) dl.classList.add('hidden');
+        pvMessage('<b>الملف مش موجود على السيرفر دلوقتي</b><br>جرّب تاني بعد شوية، أو اكتب لنا في مجتمع جدولي بلس ونرفعه من تاني.');
+      }
+    });
+  });
+
   [].forEach.call(document.querySelectorAll('#typeTiles .type-tile'), function(t){
     t.addEventListener('click', function(){
       if (t.classList.contains('is-soon')){ soonToast('مفيش ملخصات منشورة لسه — هنضيفها أول ما تنزل.'); return; }
@@ -2551,7 +2670,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     state.loading = true;
     state.loadFailed = false;
     showLoadError(false);
-    Promise.all([load(), loadTg(), loadCatalogue(), loadAzhar(), loadAzharExams(), loadAamExams()]).then(function(res){
+    Promise.all([load(), loadTg(), loadCatalogue(), loadAzhar(), loadAzharExams(), loadAamExams(), (typeof loadLinkStatus === "function" ? loadLinkStatus() : Promise.resolve(null))]).then(function(res){
       state.rows = Array.isArray(res[0]) ? res[0] : [];
       state.tg = res[1] || {};
       dbKeyMemo = null;
