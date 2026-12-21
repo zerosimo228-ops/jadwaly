@@ -5422,7 +5422,7 @@ function jwCtx(ds){
       <button class="jw-acct-link danger" id="jwLogout" type="button">تسجيل الخروج</button>
       <button class="jw-acct-link danger" id="jwDeleteAccount" type="button">حذف حسابي نهائيًا</button>
       <p class="jw-acct-note">حذف الحساب بيمسح بياناتك من السيرفر ومن الجهاز، ومش بيرجع تاني. نزّل نسخة احتياطية الأول لو عايز تحتفظ بحاجة.</p>
-      <p class="jw-acct-note">تسجيل الخروج بيوقف المزامنة على الجهاز ده بس. بياناتك بتفضل عليه، وبتفضل على حسابك.</p>
+      <p class="jw-acct-note">تسجيل الخروج بيمسح نسخة بياناتك من الجهاز (عشان اللي يستخدم التليفون بعدك مايشوفهاش)، وبياناتك بتفضل محفوظة في حسابك على السحابة. سجّل دخولك تاني وهتلاقيها.</p>
     </div>
 
     <div class="jw-acct-view" data-view="forgot" hidden>
@@ -5451,6 +5451,17 @@ function jwCtx(ds){
   <div style="flex:1;min-width:0;font-size:14px;line-height:1.55">دخلت من تطبيق جدولي بلس؟ ارجع للتطبيق عشان حسابك يتفتح جوّه.</div>
   <a id="jwAppReturnBtn" href="#" style="flex:0 0 auto;background:#5a45bd;color:#fff;text-decoration:none;padding:10px 14px;border-radius:12px;font-weight:700;font-size:14px">رجوع للتطبيق</a>
   <button type="button" id="jwAppReturnX" aria-label="إغلاق" style="flex:0 0 auto;background:transparent;border:0;color:#A6ABC9;font-size:18px;cursor:pointer;padding:4px 6px">✕</button>
+</div>
+
+<!-- Asked once, the first time an account meets work that is only on this
+     phone: it follows the student into the account only if they say so. -->
+<div id="jwDeviceData" dir="rtl" style="display:none;position:fixed;inset:0;z-index:2147483100;background:rgba(9,11,26,.55);align-items:center;justify-content:center;padding:18px;font-family:inherit">
+  <div style="max-width:430px;width:100%;background:#171B33;color:#EDEEF9;border:1px solid #2A2F52;border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.45)">
+    <h3 style="margin:0 0 8px;font-size:17px;font-weight:800">في بيانات على الجهاز ده</h3>
+    <p id="jwDeviceDataText" style="margin:0 0 14px;font-size:14px;line-height:1.7;color:#C9CDE6">في بيانات مذاكرة على الجهاز ده. تحب ترفعها على حسابك، ولا تمسحها؟</p>
+    <button type="button" id="jwDeviceDataKeep" style="width:100%;background:#5a45bd;color:#fff;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer">ارفع بيانات الجهاز على حسابي</button>
+    <button type="button" id="jwDeviceDataWipe" style="width:100%;background:transparent;color:#C9CDE6;border:1px solid #2A2F52;border-radius:12px;padding:11px;margin-top:8px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer">امسح بيانات الجهاز</button>
+  </div>
 </div>
 
 <script id="jw-account">
@@ -5590,6 +5601,35 @@ function jwCtx(ds){
   }
   // Decide, before any sync, whether this device's data is the signed-in
   // account's to upload.
+  // One question, asked in the page itself: a native confirm() is not
+  // guaranteed inside the app's WebView, and the answer decides whether the
+  // student's own work follows them into the account or leaves the phone.
+  var deviceAsk = null;
+  function askDeviceData(accountHasData) {
+    if (deviceAsk) return deviceAsk;
+    var box = $('jwDeviceData');
+    if (!box) return Promise.resolve(true);
+    var text = $('jwDeviceDataText');
+    if (text) {
+      text.textContent = accountHasData
+        ? 'في بيانات مذاكرة على الجهاز ده، وفيه بيانات كمان على حسابك. تحب ترفع بيانات الجهاز على حسابك (هتستبدل اللي على الحساب)، ولا تمسحها وتسيب بيانات حسابك زي ما هي؟'
+        : 'في بيانات مذاكرة على الجهاز ده ومش متسجلة على أي حساب. تحب ترفعها على حسابك، ولا تمسحها وتفضل بحساب فاضي؟';
+    }
+    box.style.display = 'flex';
+    deviceAsk = new Promise(function (resolve) {
+      function answer(keep) {
+        box.style.display = 'none';
+        deviceAsk = null;
+        resolve(keep);
+      }
+      var keepBtn = $('jwDeviceDataKeep');
+      var wipeBtn = $('jwDeviceDataWipe');
+      if (keepBtn) keepBtn.onclick = function () { answer(true); };
+      if (wipeBtn) wipeBtn.onclick = function () { answer(false); };
+    });
+    return deviceAsk;
+  }
+
   async function bindAccount(s) {
     if (!s || !s.user_id) return;
     var own = currentOwner();
@@ -5601,11 +5641,18 @@ function jwCtx(ds){
       setOwner(s.user_id);
       return;
     }
-    // No owner recorded yet (first sign-in on this device, or an app updated
-    // from a build that did not record one). The device's work belongs to this
-    // account only when the account is still empty AND this device has never
-    // synced anything: a device that has synced once is holding some account's
-    // data, and a new account must not be fed it.
+    // No owner recorded yet: first sign-in on this device, or an app updated
+    // from a build that did not record one.
+    if (!studyKeys().length) { setOwner(s.user_id); return; }
+    var everSynced = false;
+    try { everSynced = Object.keys(readJSON(TS_KEY, {})).length > 0; } catch (e) { everSynced = false; }
+    if (everSynced) {
+      // this device has synced before, so the work on it belongs to an account
+      // that is not this one: a new account must not be fed it
+      wipeLocal('account_not_empty');
+      setOwner(s.user_id);
+      return;
+    }
     var serverHasData = false;
     try {
       var probe = await api('/data', { method: 'GET' });
@@ -5615,18 +5662,12 @@ function jwCtx(ds){
         return DEVICE_KEYS.indexOf(k) < 0 && k !== OWNER_KEY && k !== BACKUP_KEY;
       }).length);
     } catch (e) { serverHasData = false; }
-    var everSynced = false;
-    try { everSynced = Object.keys(readJSON(TS_KEY, {})).length > 0; } catch (e) { everSynced = false; }
-    if (serverHasData && studyKeys().length && !everSynced) {
-      // بيانات على الجهاز وبيانات على الحساب: مانمسحش شغل الطالب من غير ما نسأله
-      var keepDevice = false;
-      try {
-        keepDevice = window.confirm('في بيانات على الجهاز ده، وفيه بيانات كمان على حسابك.\n\nموافق = ارفع بيانات الجهاز دي على حسابك (هتستبدل اللي على الحساب).\nإلغاء = سيب بيانات حسابك زي ما هي، وبيانات الجهاز هتتشال.');
-      } catch (e) { keepDevice = false; }
-      if (keepDevice) { setOwner(s.user_id); return 'device'; }
-    } else if ((serverHasData || everSynced) && studyKeys().length) {
-      wipeLocal('account_not_empty');
-    }
+    // Work that has never been on an account belongs to whoever is holding the
+    // phone, and putting it on this account is their call: ask before it is
+    // uploaded, and before it is removed.
+    var keepDevice = await askDeviceData(serverHasData);
+    if (keepDevice) { setOwner(s.user_id); return 'device'; }
+    wipeLocal(serverHasData ? 'account_not_empty' : 'new_account');
     setOwner(s.user_id);
   }
 
