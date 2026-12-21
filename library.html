@@ -407,7 +407,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     <div class="types" id="typeTiles">
       <button class="type-tile" type="button" data-kind="summary">
         <span class="t-ic k-summary" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7L18 8v12.5H6.5Z"/><path d="M13 3.5V8h5"/><path d="M9.5 12.5h5M9.5 16h3.5"/></svg></span>
-        <span class="t-copy"><b>ملخصات</b><span class="t-meta">ملخصات المواد والمراجعات<span class="sep">·</span><span data-count="summary">—</span></span><span class="t-soon">الملخصات لسه بتتجهز — هتنزل في تحديث قريب</span></span>
+        <span class="t-copy"><b>ملخصات</b><span class="t-meta">ملخصات المواد والمراجعات<span class="sep">·</span><span data-count="summary">—</span></span><span class="t-soon" style="display:none">لسه مفيش ملخصات منشورة — هنضيفها أول ما تنزل</span></span>
         
         <span class="t-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></span>
       </button>
@@ -1012,6 +1012,15 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       el.textContent = counts[k] ? arFiles(counts[k]) : 'لسه فاضي';
       if (!counts[k]) el.style.opacity = '.65';
     });
+    /* كارت الملخصات: سطر «لسه مفيش ملخصات» بيظهر بس لما العدد الفعلي صفر،
+       والكارت بيتقفل لو مفيش ملخصات ويتفتح أول ما ينزل ملف، بدل نص ثابت. */
+    var sumTile = document.querySelector('#typeTiles .type-tile[data-kind="summary"]');
+    if (sumTile){
+      var sumSoon = sumTile.querySelector('.t-soon');
+      var hasSummaries = counts.summary > 0;
+      if (sumSoon) sumSoon.style.display = hasSummaries ? 'none' : '';
+      sumTile.classList.toggle('is-soon', !hasSummaries);
+    }
     /* كتب الوزارة: نفس عدّاد النافذة بالظبط (الكتب اللي ليها ملف فعلًا) */
     var bc = $('bookCount');
     var nBooks = availableBooks().length;
@@ -1505,7 +1514,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     box.className = 'subjects';
     box.innerHTML = list.map(function(s){
       var nS = summaryMode ? allRows().filter(function(r){ return r.kind === 'summary' && String(r.subject || '').trim() === s; }).length : (counts[s] || 0);
-      var soon = (summaryMode && !nS) ? '<span class="s-soon">الملخصات لسه بتتجهز — هتنزل في تحديث قريب</span>' : '';
+      var soon = (summaryMode && !nS) ? '<span class="s-soon">لسه مفيش ملخصات للمادة دي</span>' : '';
       return '<button class="subject-btn' + (soon ? ' has-soon' : '') + '" type="button" data-subject="' + esc(s) + '">'
         + '<span class="s-n">' + esc(s) + soon + '</span>'
         + '<span class="s-c">' + (nS ? arFiles(nS) : (missingSubjects[s] ? 'مفيش ملف منشور' : 'لسه فاضي')) + '</span>'
@@ -1651,7 +1660,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     if (!rows.length){
       list.className = '';
       list.innerHTML = state.kind === 'summary'
-        ? '<div class="list-note">الملخصات لسه بتتجهز — هتنزل في تحديث قريب</div>'
+        ? '<div class="list-note">مفيش ملخصات للمادة دي لسه — جرّب مادة أو ترم تاني.</div>'
         : '<div class="state"><b>مفيش ملفات هنا لسه</b>جرّب تغيّر الصف أو المادة، أو ارجع واختار نوع تاني.</div>';
       return;
     }
@@ -2417,7 +2426,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
 
   [].forEach.call(document.querySelectorAll('#typeTiles .type-tile'), function(t){
     t.addEventListener('click', function(){
-      if (t.classList.contains('is-soon')){ soonToast('قسم الملخصات لسه بيتجهّز وهيتاح هنا قريب.'); return; }
+      if (t.classList.contains('is-soon')){ soonToast('مفيش ملخصات منشورة لسه — هنضيفها أول ما تنزل.'); return; }
       var k = t.getAttribute('data-kind');
       if (!k) return;
       if (k === 'teacher'){ state.kind = 'teacher'; showTeachers(); return; }

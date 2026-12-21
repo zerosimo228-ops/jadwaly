@@ -34,7 +34,7 @@ a{color:inherit}
 .card{margin-top:16px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
 .card h2{margin:0 0 4px;font-size:16px;color:var(--navy)}
 .card>p.sub{margin:0 0 14px;font-size:12px;color:var(--muted)}
-.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .feature{padding:14px;border:1px solid var(--line);border-radius:15px;background:#fbfaff}
 .feature span{font-size:20px;display:block;margin-bottom:7px}
 .feature b{display:block;font-size:13px;color:var(--navy)}
@@ -120,8 +120,9 @@ img{max-width:100%;height:auto}
     <div class="hero-ico">⬇️</div>
     <h1>حمّل جدولي بلس على الأندرويد</h1>
     <p>نفس دروسك ومهامك وامتحاناتك، من غير ما تفتح المتصفح كل مرة. سجّل الدخول بنفس حسابك وهتلاقي بياناتك زي ما هي.</p>
-    <a class="cta" href="https://github.com/zerosimo228-ops/jadwaly/releases/download/v4.3/jadwaly-plus-4.3-build37.apk" target="_blank" rel="noopener noreferrer">تحميل ملف التطبيق (APK)</a>
-    <p class="hero-note">الإصدار 4.3 · حجم الملف حوالي 6.8 ميجابايت</p>
+    <a class="cta" id="apkBtn" href="https://github.com/zerosimo228-ops/jadwaly/releases/download/v4.3/jadwaly-plus-4.3-build37.apk" target="_blank" rel="noopener noreferrer">تحميل ملف التطبيق (APK)</a>
+    <p class="hero-note">الإصدار <span data-ver>4.3</span> · حجم الملف حوالي 6.8 ميجابايت</p>
+    <p class="hero-note">📱 أندرويد 5.1 (لولي بوب) وأحدث · موبايل أو تابلت</p>
   </section>
 
   <section class="card" id="v43Notice">
@@ -138,8 +139,8 @@ img{max-width:100%;height:auto}
   <section class="card" id="pcInstall">
     <h2>للكمبيوتر (ويندوز 10 و 11)</h2>
     <p class="sub">ثبّت جدولي بلس كتطبيق على الكمبيوتر من المتصفح، من غير أي ملف تنزيل.</p>
-    <a class="pc-dl" href="https://github.com/zerosimo228-ops/jadwaly/releases/download/v4.3/Jadwaly-Plus-Desktop-4.3.0-win-x64.zip" rel="noopener noreferrer">
-      <span>تحميل نسخة الويندوز (ZIP)</span><small>149 ميجا · الإصدار 4.3</small>
+    <a class="pc-dl" id="pcZip" href="https://github.com/zerosimo228-ops/jadwaly/releases/download/v4.3/Jadwaly-Plus-Desktop-4.3.0-win-x64.zip" rel="noopener noreferrer">
+      <span>تحميل نسخة الويندوز (ZIP)</span><small>150 ميجا · الإصدار <span data-ver>4.3</span></small>
     </a>
     <p class="pc-warn">أول مرة بس: ويندوز هيقول «Windows protected your PC» — اضغط More info ثم Run anyway. النسخة مش موقّعة رقميًا، عشان كده التحذير بيظهر مرة واحدة.</p>
     <div class="pc-or">أو ثبّتها من المتصفح من غير تنزيل</div>
@@ -177,6 +178,7 @@ img{max-width:100%;height:auto}
       <div class="feature"><span>📚</span><b>دروسك ومهامك</b><small>جدول الحصص ومهام المذاكرة في مكان واحد.</small></div>
       <div class="feature"><span>☁️</span><b>مزامنة الحساب</b><small>سجّل الدخول وتلاقي بياناتك على أي جهاز.</small></div>
       <div class="feature"><span>📶</span><b>يفتح أوفلاين</b><small>بعد أول فتح، التطبيق يشتغل من غير إنترنت.</small></div>
+      <div class="feature"><span>📚</span><b>المكتبة</b><small>ملخصات وامتحانات وكتب الوزارة مرتبة بالصف والمادة.</small></div>
     </div>
   </section>
 
@@ -191,7 +193,7 @@ img{max-width:100%;height:auto}
 </section>
 <section class="card">
     <h2>طريقة التثبيت</h2>
-    <p class="sub">خطوات بسيطة على أي هاتف أندرويد.</p>
+    <p class="sub">خطوات بسيطة على أي موبايل أو تابلت أندرويد 5.1 وأحدث.</p>
     <ol class="steps">
       <li><b>اضغط زر التحميل</b> وانتظر لما الملف يكتمل.</li>
       <li><b>افتح الملف</b> من شريط التنزيلات أو من إشعار التحميل.</li>
@@ -253,6 +255,22 @@ img{max-width:100%;height:auto}
   if('serviceWorker' in navigator){
     try{ navigator.serviceWorker.register('./jadwaly-sw.js').catch(function(){}); }catch(e){}
   }
+})();
+</script>
+<script id="jw-version-sync">
+/* رقم النسخة وروابط التحميل كلها من version.json، مش مكتوبة بالإيد هنا. */
+(function(){
+  var VJSON='https://zerosimo228-ops.github.io/jadwaly/version.json';
+  function paint(j){
+    if(!j) return;
+    var v=j.version?String(j.version):'';
+    if(v)[].forEach.call(document.querySelectorAll('[data-ver]'),function(el){el.textContent=v;});
+    var apk=document.getElementById('apkBtn'); if(apk&&j.apk) apk.setAttribute('href',String(j.apk));
+    var pc=document.getElementById('pcZip'); if(pc&&j.desktop) pc.setAttribute('href',String(j.desktop));
+  }
+  fetch(VJSON+'?ts='+Date.now(),{cache:'no-store'})
+    .then(function(r){ return r.ok?r.json():Promise.reject(); })
+    .then(paint).catch(function(){});
 })();
 </script>
 </body>
