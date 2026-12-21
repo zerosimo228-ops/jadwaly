@@ -195,14 +195,24 @@ def main():
     stamp = now_iso()
     dead, blocked = {}, {}
     per_host = defaultdict(Counter)
+    # every url is counted in its group, so the report can say exactly how many
+    # of the table's links and how many catalogue links were checked
+    groups = {'library_files': Counter(), 'catalogue': Counter()}
     for u in targets:
         code = results[('external', u)][0]
         host = urllib.parse.urlparse(u).hostname or ''
         per_host[host][str(code)] += 1
+        g = groups['library_files' if ext[u] else 'catalogue']
+        g['urls'] += 1
+        g['rows'] += len(ext[u])
         if code in DEAD_CODES and host not in unjudgeable:
             dead[u] = {'status': code, 'checked_at': stamp, 'host': host, 'rows': len(ext[u])}
+            g['dead'] += 1
         elif code not in OK_CODES:
             blocked[u] = {'status': code, 'checked_at': stamp, 'host': host, 'rows': len(ext[u])}
+            g['blocked'] += 1
+        else:
+            g['ok'] += 1
 
     hosted = [(r['id'], object_url(r['storage_path'])) for r in rows if r.get('storage_path')]
     missing = {}
@@ -230,6 +240,7 @@ def main():
             'hosted_objects_missing': len(missing),
         },
         'per_host': {h: dict(c) for h, c in per_host.items()},
+        'groups': {k: dict(v) for k, v in groups.items()},
         'unreachable_hosts': sorted(h for h in unreachable if h),
         'catch_all_hosts': sorted(h for h in catch_all if h),
         'dead': dead,
