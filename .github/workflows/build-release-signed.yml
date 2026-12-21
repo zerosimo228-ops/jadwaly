@@ -166,7 +166,6 @@ jobs:
           git config user.name "jadwaly-build"
           git config user.email "build@jadwaly.local"
           git checkout -q -B build/v4.3-apk
-          cp jadwaly-plus-4.3.apk apk-sha256.txt apk-cert-sha256.txt .
           git add -f jadwaly-plus-4.3.apk apk-sha256.txt apk-cert-sha256.txt
           git commit -q -m "4.3 build $JADWALY_VERSION_CODE (signed with the new release key)"
           git push -q origin build/v4.3-apk --force
