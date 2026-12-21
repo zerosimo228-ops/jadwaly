@@ -236,7 +236,7 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
       'html.jw-lang-en .btn-arrow,html.jw-lang-en #welcomeStart i{transform:scaleX(-1)}',
       // punctuation at the end of an English sentence must sit at the end of the line,
       // not at its start: an element left with direction:rtl puts it on the wrong side
-      'html.jw-lang-en body :where(p,div,span,small,b,strong,i,em,li,td,th,h1,h2,h3,h4,h5,h6,label,summary,button,a,blockquote){direction:ltr;unicode-bidi:plaintext}',
+      'html.jw-lang-en body :where(p,div,li,td,th,h1,h2,h3,h4,h5,h6,label,summary,button,blockquote,figcaption){direction:ltr;unicode-bidi:plaintext}',
       'html.jw-lang-en #jadwalyCloudOpen,html.jw-lang-en #jadwalyCloudWidget{direction:ltr;unicode-bidi:plaintext;text-align:left}',
       // the sidebar card is 179px wide: give the English label room instead of squeezing it
       'html.jw-lang-en #supportOpen{font-size:12px;line-height:1.3;padding:6px 8px;white-space:normal;text-align:center}'
