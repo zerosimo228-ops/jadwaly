@@ -17,7 +17,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
 .app{display:flex;min-height:100vh}.sidebar{width:245px;background:var(--navy);color:white;padding:26px 18px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#9a8cff,#6353c9);display:grid;place-items:center;font-size:21px}.brand strong{font-size:19px}.brand small{display:block;color:#b9bbd6;margin-top:4px;font-size:11px}.nav{display:grid;gap:8px}.nav button{background:transparent;color:#c7c9df;text-align:right;padding:13px 14px;border-radius:12px;display:flex;align-items:center;gap:12px}.nav button.active,.nav button:hover{background:#ffffff18;color:white}.nav .ico{font-size:18px;width:22px;text-align:center}.side-note{margin-top:auto;background:#ffffff12;border:1px solid #ffffff1c;border-radius:16px;padding:15px;color:#d9daf0;font-size:12px;line-height:1.8}.side-note b{color:white;display:block;font-size:13px;margin-bottom:4px}
 main{flex:1;min-width:0;padding:30px 34px 50px;max-width:1500px;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:26px}.eyebrow{color:var(--purple);font-size:12px;font-weight:bold;margin-bottom:7px}.topbar h1{font-size:27px;margin:0;color:var(--navy)}.date{color:var(--muted);font-size:13px;margin-top:8px}.primary{background:var(--purple);color:white;border-radius:12px;padding:12px 17px;font-weight:bold;box-shadow:0 7px 18px #7564dc30}.primary:hover{background:#6553ce}.secondary{background:var(--purple2);color:#5e50c1;border-radius:10px;padding:10px 13px;font-weight:bold}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:22px}.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px}.stat-icon{width:46px;height:46px;border-radius:14px;background:#f0edff;display:grid;place-items:center;font-size:21px}.stat strong{font-size:25px;display:block;color:var(--navy)}.stat span{font-size:12px;color:var(--muted);display:block;margin-top:5px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:21px;margin-bottom:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.panel-head h2{font-size:17px;margin:0;color:var(--navy)}.panel-head p{font-size:12px;color:var(--muted);margin:6px 0 0}.week{display:grid;grid-template-columns:repeat(7,minmax(105px,1fr));gap:9px;overflow-x:auto;padding-bottom:5px}.day{background:#fafaff;border:1px solid var(--line);border-radius:13px;min-height:185px;padding:10px}.day.today{border:1.5px solid #988be9;background:#f8f6ff}.day-name{font-size:12px;font-weight:bold;color:#555978;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:9px}.lesson{border-radius:9px;padding:9px;margin-bottom:7px;border-right:3px solid var(--purple);background:#eeeaff;font-size:11px;line-height:1.6;overflow-wrap:anywhere}.lesson b{display:block;font-size:12px;margin-bottom:3px}.lesson small{color:#65628a}.empty{color:#a0a2b7;font-size:11px;text-align:center;padding:28px 4px}.bottom-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.list{display:grid;gap:9px}.list-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px}.list-item b{font-size:13px}.list-item small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.actions{display:flex;gap:6px}.mini{background:#f3f2fb;color:#5f5a88;border-radius:8px;padding:7px 9px;font-size:11px}.mini.delete{background:#fff0f2;color:var(--red)}.notice{padding:11px 13px;border-radius:11px;background:#fff7e9;color:#946018;font-size:12px;margin-bottom:12px}.notice.good{background:#eaf8f2;color:#167554}.notice.bad{background:#fff0f2;color:#b33f55}.study-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:12px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:12px;color:#555978;font-weight:bold}.field input,.field select,.field textarea,.study-form input{width:100%;border:1px solid #e3e3ef;background:#fcfcff;border-radius:10px;padding:11px;color:var(--text);outline:none;min-width:0}.field input:focus,.field select:focus,.study-form input:focus{border-color:#9385e9;box-shadow:0 0 0 3px #7564dc16}.modal-backdrop{position:fixed;inset:0;background:#11142d88;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal-backdrop.show{display:flex}.modal{background:white;width:min(520px,100%);border-radius:20px;padding:22px;max-height:92vh;overflow:auto;box-shadow:0 25px 70px #10102c40}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{margin:0;font-size:19px;color:var(--navy)}.close{background:#f2f1f8;border-radius:9px;width:34px;height:34px;color:#666}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.modal-actions{display:flex;gap:9px;margin-top:16px}.modal-actions button{flex:1}.hidden{display:none!important}.tab{display:none}.tab.active{display:block}.mobile-nav{padding-bottom:calc(8px + env(safe-area-inset-bottom));display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:21px;margin-bottom:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.panel-head h2{font-size:17px;margin:0;color:var(--navy)}.panel-head p{font-size:12px;color:var(--muted);margin:6px 0 0}.week{display:grid;grid-template-columns:repeat(7,minmax(105px,1fr));gap:9px;overflow-x:auto;padding-bottom:5px}.day{background:#fafaff;border:1px solid var(--line);border-radius:13px;min-height:185px;padding:10px}.day.today{border:1.5px solid #988be9;background:#f8f6ff}.day-name{font-size:12px;font-weight:bold;color:#555978;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:9px}.lesson{border-radius:9px;padding:9px;margin-bottom:7px;border-right:3px solid var(--purple);background:#eeeaff;font-size:11px;line-height:1.6;overflow-wrap:anywhere}.lesson b{display:block;font-size:12px;margin-bottom:3px}.lesson small{color:#65628a}.empty{color:#a0a2b7;font-size:11px;text-align:center;padding:28px 4px}.bottom-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.list{display:grid;gap:9px}.list-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px}.list-item b{font-size:13px}.list-item small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.actions{display:flex;gap:6px}.mini{background:#f3f2fb;color:#5f5a88;border-radius:8px;padding:7px 9px;font-size:11px}.mini.delete{background:#fff0f2;color:var(--red)}.notice{padding:11px 13px;border-radius:11px;background:#fff7e9;color:#946018;font-size:12px;margin-bottom:12px}.notice.good{background:#eaf8f2;color:#167554}.notice.bad{background:#fff0f2;color:#b33f55}.study-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:12px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:12px;color:#555978;font-weight:bold}.field input,.field select,.field textarea,.study-form input{width:100%;border:1px solid #e3e3ef;background:#fcfcff;border-radius:10px;padding:11px;color:var(--text);outline:none;min-width:0}.field input:focus,.field select:focus,.study-form input:focus{border-color:#9385e9;box-shadow:0 0 0 3px #7564dc16}.modal-backdrop{position:fixed;inset:0;background:#11142d88;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal-backdrop.show{display:flex}.modal{background:white;width:min(520px,100%);border-radius:20px;padding:22px;max-height:92vh;overflow:auto;box-shadow:0 25px 70px #10102c40}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{margin:0;font-size:19px;color:var(--navy)}.close{background:#f2f1f8;border-radius:9px;width:34px;height:34px;color:#666}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.modal-actions{display:flex;gap:9px;margin-top:16px}.modal-actions button{flex:1}.jw-restored-banner{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:60;background:#eaf8f2;color:#167554;border:1px solid #bfe8d6;border-radius:12px;padding:11px 16px;font-size:13px;font-weight:700;box-shadow:0 8px 24px #10102c26;max-width:92vw;text-align:center}.jw-backup-modal{width:min(560px,100%)}.jw-backup-text{width:100%;border:1px solid #e3e3ef;background:#fbfbff;border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;line-height:1.5;color:#333;resize:vertical;min-height:110px;overflow-wrap:anywhere}.jw-backup-list{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}.jw-backup-list li{display:flex;justify-content:space-between;gap:10px;background:#f7f7fc;border:1px solid #ececf6;border-radius:9px;padding:8px 11px;font-size:12px}.jw-backup-list li b{color:#3f3a7a}.hidden{display:none!important}.tab{display:none}.tab.active{display:block}.mobile-nav{padding-bottom:calc(8px + env(safe-area-inset-bottom));display:none}
 .plan-row{display:flex;align-items:flex-start;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;border-right:4px solid var(--purple);background:#fff}
 .plan-time{min-width:105px;font-size:12px;font-weight:bold;color:var(--navy);padding-top:2px}
 .plan-kind{font-size:10px;color:var(--muted);margin-top:4px}.plan-row.study{border-right-color:#7564dc;background:#faf9ff}.plan-row.lesson{border-right-color:#238caa;background:#f4fbfd}.plan-row.meal{border-right-color:#d58a35;background:#fffaf2}.plan-row.break{border-right-color:#329b78;background:#f3fbf7}.plan-title{font-size:13px;font-weight:bold}.plan-desc{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.6}
@@ -1811,7 +1811,7 @@ body.welcome-open{overflow:hidden}
   </section>
   <section id="tools" class="tab">
     <div class="page-intro"><div><span class="intro-kicker">مساعداتك اليومية</span><h2>النسخ الاحتياطي وإدارة بياناتك</h2><p>احتفظ بنسخة احتياطية من بياناتك واسترجعها عند الحاجة.</p></div><span class="intro-icon">🧰</span></div>
-    <div class="panel"><div class="panel-head"><div><h2>حماية بياناتك 💾</h2><p>اعمل نسخة احتياطية من الدروس والمهام والمواد والخطط، أو استرجع نسخة قديمة.</p></div></div><div class="tool-row"><button class="primary" id="exportBackup">⬇️ تنزيل نسخة احتياطية</button><label class="secondary" for="importBackup" style="cursor:pointer">⬆️ استرجاع نسخة</label><input id="importBackup" type="file" accept="application/json,.json" style="display:none"></div><p class="muted-note">بياناتك محفوظة على جهازك. لو عملت حساب في «حسابك في جدولي بلس» بتتزامن مع أجهزتك التانية، ولو مش عامل حساب كل حاجة على الجهاز ده ومحدش بيشوفها غيرك. النسخة الاحتياطية دي ملف كامل تقدر تنزّله وتسترجع منه على أي جهاز.</p><p class="muted-note">الاسترجاع هيستبدل البيانات الحالية بالبيانات الموجودة في النسخة؛ نزّل نسخة من بياناتك الحالية الأول لو محتاج تحتفظ بيها.</p></div>
+    <div class="panel"><div class="panel-head"><div><h2>حماية بياناتك 💾</h2><p>اعمل نسخة احتياطية من الدروس والمهام والمواد والخطط، أو استرجع نسخة قديمة.</p></div></div><div class="tool-row"><button class="primary" id="exportBackup">⬇️ تنزيل نسخة احتياطية</button><label class="secondary" for="importBackup" style="cursor:pointer">⬆️ استرجاع نسخة من ملف</label><input id="importBackup" type="file" accept="application/json,.json" style="display:none"><button class="secondary" id="pasteBackup" type="button">📋 لصق نسخة</button></div><p class="muted-note">بياناتك محفوظة على جهازك. لو عملت حساب في «حسابك في جدولي بلس» بتتزامن مع أجهزتك التانية، ولو مش عامل حساب كل حاجة على الجهاز ده ومحدش بيشوفها غيرك. النسخة الاحتياطية دي ملف كامل تقدر تنزّله وتسترجع منه على أي جهاز.</p><p class="muted-note">في تطبيق أندرويد النسخة بتظهر لك كنص جاهز: اضغط «انسخ النسخة» واحفظها في Notes أو ابعتها لنفسك على واتساب. وبعدين تقدر ترجّعها بـ«لصق نسخة».</p><p class="muted-note">الاسترجاع هيستبدل البيانات الحالية بالبيانات الموجودة في النسخة؛ نزّل نسخة من بياناتك الحالية الأول لو محتاج تحتفظ بيها.</p></div>
   </section>
   <section id="planner" class="tab">
     <div class="page-intro"><div><span class="intro-kicker">تخطيط اليوم</span><h2>جدول مذاكرتك الذكي</h2><p>نظّم جلسات مذاكرتك وراحتك فقط، من غير إدخال مواعيد الدروس أو الحصص.</p></div><span class="intro-icon">🧭</span></div>
@@ -2115,6 +2115,13 @@ body.welcome-open{overflow:hidden}
     </div>
     <p class="support-footnote">اختار وسيلة الدفع المناسبة، وأدخل المبلغ بنفسك داخل تطبيق الدفع. الموقع لا يسحب أي أموال ولا يؤكد وصول التحويل تلقائيًا.</p>
     <div class="support-status" id="supportStatus" role="status" aria-live="polite"></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="jwBackupModal" role="dialog" aria-modal="true" aria-labelledby="jwBackupTitle">
+  <div class="modal jw-backup-modal">
+    <div class="modal-head"><h2 id="jwBackupTitle">نسخة احتياطية</h2><button class="close" id="jwBackupClose" type="button" aria-label="إغلاق">✕</button></div>
+    <div id="jwBackupBody"></div>
+    <div class="modal-actions" id="jwBackupActions"></div>
   </div>
 </div>
 <div id="zaghloolDock" aria-hidden="true"></div>
@@ -2554,8 +2561,265 @@ const syncThemeButtons=()=>{const dark=document.body.classList.contains('dark');
 const JW_BACKUP_SKIP=["jadwaly_sb_session","jadwaly_sync_fp","jadwaly_sync_ts","jadwaly_sync_owner","jadwaly_prev_owner_backup","jadwaly_sync_state","jadwaly_turso_url","jadwaly_turso_token","jadwaly_reminder_sent"];
 function jwBackupStorage(){const out={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||k.indexOf('jadwaly_')!==0)continue;if(JW_BACKUP_SKIP.indexOf(k)>=0)continue;const v=localStorage.getItem(k);if(typeof v==='string')out[k]=v;}}catch(err){}return out;}
 function jwReadLS(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(err){return d;}}
-$('exportBackup').onclick=()=>{let data={version:6,createdAt:new Date().toISOString(),cards:JSON.parse(localStorage.getItem('jadwaly_cards')||'[]'),lessons,tasks,subjects,plans:generatedPlans,datedPlans:JSON.parse(localStorage.getItem('jadwaly_print_date_plans')||'{}'),plannerSettings,planPeriod:localStorage.getItem('jadwaly_plan_period')||'weekly',planStartDate:localStorage.getItem('jadwaly_plan_start_date')||'',track:localStorage.getItem('jadwaly_track')||'عام',examDate:localStorage.getItem('jadwaly_exam_date')||'',exams,grades,notes,focusSessions,reminderSettings,theme:localStorage.getItem('jadwaly_theme')||'light',profile:jwReadLS('jadwaly_profile',null),xp:jwReadLS('jadwaly_xp_v1',null),ladderDays:jwReadLS('jadwaly_ladder_days',null),storage:jwBackupStorage()};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='jadwaly-plus-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-$('importBackup').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());let hasStorage=!!(data&&data.storage&&typeof data.storage==='object');if(!hasStorage&&(!data||!Array.isArray(data.lessons)||!Array.isArray(data.tasks)))throw new Error('bad');if(hasStorage){Object.keys(data.storage).forEach(function(k){if(k.indexOf('jadwaly_')!==0||JW_BACKUP_SKIP.indexOf(k)>=0)return;var v=data.storage[k];if(typeof v!=='string')return;try{localStorage.setItem(k,v);}catch(err){}});}if(!confirm('سيتم استبدال البيانات الحالية بالنسخة المختارة. نزّل نسخة حالية أولًا إن كنت تحتاجها. هل تتابع؟'))return;if(Array.isArray(data.lessons))lessons=data.lessons;if(Array.isArray(data.tasks))tasks=data.tasks;if(Array.isArray(data.subjects))subjects=data.subjects;if(data.plans&&typeof data.plans==='object')generatedPlans=data.plans;if(data.datedPlans&&typeof data.datedPlans==='object')localStorage.setItem('jadwaly_print_date_plans',JSON.stringify(data.datedPlans));if(data.planPeriod)localStorage.setItem('jadwaly_plan_period',data.planPeriod);if(data.planStartDate)localStorage.setItem('jadwaly_plan_start_date',data.planStartDate);if(data.plannerSettings)plannerSettings=data.plannerSettings;localStorage.setItem('jadwaly_track',data.track||'عام');if(data.examDate)localStorage.setItem('jadwaly_exam_date',data.examDate);else localStorage.removeItem('jadwaly_exam_date');exams=Array.isArray(data.exams)?data.exams:[];if(!exams.length&&data.examDate)exams.push({id:'legacy-exam',subject:'امتحان',name:'الموعد المحفوظ سابقًا',date:data.examDate,notes:'موعد محفوظ من الإصدار السابق'});grades=Array.isArray(data.grades)?data.grades:[];notes=Array.isArray(data.notes)?data.notes:[];focusSessions=Array.isArray(data.focusSessions)?data.focusSessions:[];if(Array.isArray(data.cards))localStorage.setItem('jadwaly_cards',JSON.stringify(data.cards));if(window.jadwalyCardsRender)window.jadwalyCardsRender();;if(data.reminderSettings)reminderSettings=data.reminderSettings;save();savePlanner();savePlus();render();renderPlanner();renderSubjects();renderExams();renderGrades();renderNotes();updateExam();$('schoolTrack').value=data.track||'عام';if(data.theme){localStorage.setItem('jadwaly_theme',data.theme);document.body.classList.toggle('dark',data.theme==='dark')}updateNotificationStatus();alert('تم استرجاع النسخة الاحتياطية بنجاح.')}catch(err){alert('الملف مش نسخة احتياطية صحيحة من جدولي بلس.')}finally{e.target.value=''}};
+
+/* ==== v4.3.1: النسخة الاحتياطية تشتغل على أندرويد ====
+   الويب فيو في تطبيق أندرويد مابيحمّلش ملفات: زرار <a download> على blob بيتلغي
+   من غير أي رسالة، فالطالب يفتكر إنه عمل نسخة وهو معملش. هنا بنجهز نص النسخة
+   ونديه للطالب ينسخه أو يشاركه، وبعدها رسالة تأكيد واضحة. المتصفح بيفضل ينزل ملف. */
+function jwBackupEl(id){return document.getElementById(id)}
+function jwBackupFileName(){return 'jadwaly-plus-backup-'+new Date().toISOString().slice(0,10)+'.json'}
+function jwBackupData(){return {version:6,createdAt:new Date().toISOString(),cards:JSON.parse(localStorage.getItem('jadwaly_cards')||'[]'),lessons,tasks,subjects,plans:generatedPlans,datedPlans:JSON.parse(localStorage.getItem('jadwaly_print_date_plans')||'{}'),plannerSettings,planPeriod:localStorage.getItem('jadwaly_plan_period')||'weekly',planStartDate:localStorage.getItem('jadwaly_plan_start_date')||'',track:localStorage.getItem('jadwaly_track')||'عام',examDate:localStorage.getItem('jadwaly_exam_date')||'',exams,grades,notes,focusSessions,reminderSettings,theme:localStorage.getItem('jadwaly_theme')||'light',profile:jwReadLS('jadwaly_profile',null),xp:jwReadLS('jadwaly_xp_v1',null),ladderDays:jwReadLS('jadwaly_ladder_days',null),storage:jwBackupStorage()};}
+function jwBackupText(){return JSON.stringify(jwBackupData(),null,2)}
+function jwIsApp(){try{const c=window.Capacitor;if(c&&typeof c.isNativePlatform==='function'&&c.isNativePlatform())return true;if(c&&c.platform&&c.platform!=='web')return true;}catch(e){}return /wv\)|; wv/i.test(navigator.userAgent||'')}
+function jwBackupClose(){const b=jwBackupEl('jwBackupModal');if(b)b.classList.remove('show')}
+function jwBackupDialog(title,html,actions){
+  const back=jwBackupEl('jwBackupModal');
+  if(!back)return null;
+  jwBackupEl('jwBackupTitle').textContent=title||'نسخة احتياطية';
+  jwBackupEl('jwBackupBody').innerHTML=html||'';
+  const box=jwBackupEl('jwBackupActions');
+  box.innerHTML='';
+  (actions||[]).forEach(function(a){
+    const b=document.createElement('button');
+    b.type='button';b.className=a.cls||'secondary';b.textContent=a.label;
+    b.onclick=function(){try{if(a.onClick)a.onClick(b)}catch(e){}};
+    box.appendChild(b);
+  });
+  back.classList.add('show');
+  return {close:function(){back.classList.remove('show')},box:box};
+}
+async function jwCopyText(text){
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);return true}}catch(e){}
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.focus();ta.select();
+    if(ta.setSelectionRange)ta.setSelectionRange(0,text.length);
+    const ok=document.execCommand('copy');
+    ta.remove();return ok;
+  }catch(e){return false}
+}
+function jwBackupCanShare(text,name){try{if(!navigator.canShare||!window.File)return false;const f=new File([text],name,{type:'application/json'});return navigator.canShare({files:[f]})}catch(e){return false}}
+async function jwBackupShare(text,name){try{const f=new File([text],name,{type:'application/json'});await navigator.share({files:[f],title:'نسخة جدولي بلس الاحتياطية'});return 'ok'}catch(e){return (e&&e.name==='AbortError')?'cancel':'fail'}}
+function jwShowBackupPanel(text,name){
+  const kb=Math.max(1,Math.round(text.length/1024));
+  const canShare=jwBackupCanShare(text,name);
+  const html='<p class="notice">التطبيق على أندرويد مابيسيبنا نحفظ ملف على الجهاز، فانسخ النص اللي تحت واحفظه في Notes أو ابعته لنفسك على واتساب. النص ده هو نسختك الاحتياطية كاملة.</p>'+
+    '<div class="field"><label>نص النسخة ('+kb+' كيلوبايت)</label><textarea id="jwBackupText" class="jw-backup-text" readonly dir="ltr" rows="7"></textarea></div>'+
+    '<div class="notice good" id="jwBackupState" hidden></div>';
+  let dlg=null;
+  const acts=[];
+  if(canShare){
+    acts.push({label:'📤 شارك كملف',cls:'secondary',onClick:async function(){
+      const r=await jwBackupShare(text,name);
+      const st=jwBackupEl('jwBackupState');
+      if(r==='ok'){if(st){st.hidden=false;st.className='notice good';st.textContent='تمت المشاركة ✅ احفظ الملف من النافذة اللي فتحت.'}}
+      else if(r==='cancel'){if(st){st.hidden=false;st.className='notice';st.textContent='قفلت نافذة المشاركة قبل الحفظ. انسخ النص بالزرار التاني.'}}
+      else if(st){st.hidden=false;st.className='notice bad';st.textContent='المشاركة ماشتغلتش على الجهاز ده. انسخ النص بالزرار التاني.'}
+    }});
+  }
+  acts.push({label:'📋 انسخ النسخة',cls:'primary',onClick:async function(btn){
+    const ok=await jwCopyText(text);
+    const st=jwBackupEl('jwBackupState');
+    if(ok){
+      btn.textContent='اتنسخت ✓';
+      if(st){st.hidden=false;st.className='notice good';st.textContent='تم النسخ ✅ الصق النص في Notes أو في رسالة واتساب لنفسك، وده هيبقى ملف النسخة الاحتياطية.'}
+    }else{
+      const ta=jwBackupEl('jwBackupText');
+      if(ta){ta.focus();ta.select()}
+      if(st){st.hidden=false;st.className='notice bad';st.textContent='النسخ التلقائي ماشتغلش. اضغط مطوّل جوه المربع، اختار «تحديد الكل» ثم «نسخ».'}
+    }
+  }});
+  acts.push({label:'تم',cls:'secondary',onClick:function(){if(dlg)dlg.close()}});
+  dlg=jwBackupDialog('نسخة احتياطية جاهزة',html,acts);
+  const ta=jwBackupEl('jwBackupText');
+  if(ta)ta.value=text;
+}
+function jwExportBackup(){
+  let text='';
+  try{text=jwBackupText()}catch(e){
+    jwBackupDialog('مش قدرت أجهز النسخة','<p class="notice bad">حصلت مشكلة وأنا بجمع بياناتك. جرّب تاني، ولو استمرت جرّب من المتصفح.</p>',[{label:'تمام',cls:'primary',onClick:jwBackupClose}]);
+    return;
+  }
+  const name=jwBackupFileName();
+  if(jwIsApp()){jwShowBackupPanel(text,name);return}
+  let ok=false;
+  try{
+    const blob=new Blob([text],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=name;a.rel='noopener';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){try{URL.revokeObjectURL(url)}catch(e){}},3000);
+    ok=true;
+  }catch(e){ok=false}
+  if(ok){
+    jwBackupDialog('النسخة نزلت ✅','<p class="notice good">ملف <b>'+name+'</b> نزل في مجلد التنزيلات على جهازك.</p><p class="muted-note">لو مش لاقي الملف، اضغط «انسخ النص بدل كده» وهتاخد النسخة كلها كنص تنسخه وتحفظه في Notes.</p>',[
+      {label:'انسخ النص بدل كده',cls:'secondary',onClick:function(){jwBackupClose();jwShowBackupPanel(text,name)}},
+      {label:'تمام',cls:'primary',onClick:jwBackupClose}
+    ]);
+    return;
+  }
+  jwShowBackupPanel(text,name);
+}
+function jwParseBackup(text){
+  let data;
+  try{data=JSON.parse(String(text==null?'':text).trim())}catch(e){return {error:'النص اللي لصقته مش نسخة احتياطية من جدولي بلس. اتأكد إنك نسخت النص كله من أوله لآخره.'}}
+  if(!data||typeof data!=='object')return {error:'النص اللي لصقته مش نسخة احتياطية من جدولي بلس.'};
+  const hasStorage=!!(data.storage&&typeof data.storage==='object');
+  const hasLists=Array.isArray(data.lessons)||Array.isArray(data.tasks)||Array.isArray(data.subjects)||Array.isArray(data.exams);
+  if(!hasStorage&&!hasLists)return {error:'الملف مش نسخة احتياطية صحيحة من جدولي بلس.'};
+  return {data:data,hasStorage:hasStorage};
+}
+function jwBackupStored(data,key){
+  const st=(data&&data.storage&&typeof data.storage==='object')?data.storage:null;
+  if(!st||typeof st[key]!=='string')return null;
+  try{const v=JSON.parse(st[key]);return v==null?null:v}catch(e){return null}
+}
+function jwBkEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function jwBackupSummaryHTML(data,hasStorage){
+  const arr=function(v){return Array.isArray(v)?v.length:0};
+  const lessons=Array.isArray(data.lessons)?data.lessons:jwBackupStored(data,'jadwaly_lessons');
+  const tasks=Array.isArray(data.tasks)?data.tasks:jwBackupStored(data,'jadwaly_tasks');
+  const subjects=Array.isArray(data.subjects)?data.subjects:jwBackupStored(data,'jadwaly_subjects');
+  const exams=Array.isArray(data.exams)?data.exams:jwBackupStored(data,'jadwaly_exams');
+  const cards=Array.isArray(data.cards)?data.cards:jwBackupStored(data,'jadwaly_cards');
+  const appts=jwBackupStored(data,'jadwaly_exam_appointments');
+  const profile=(data.profile&&typeof data.profile==='object')?data.profile:jwBackupStored(data,'jadwaly_profile');
+  const xp=(data.xp&&typeof data.xp==='object')?data.xp:jwBackupStored(data,'jadwaly_xp_v1');
+  const ladder=data.ladderDays?data.ladderDays:jwBackupStored(data,'jadwaly_ladder_days');
+  const row=function(label,value){return '<li><span>'+label+'</span><b>'+value+'</b></li>'};
+  let html='';
+  html+=row('المواد',arr(subjects));
+  html+=row('الدروس',arr(lessons));
+  html+=row('المهام',arr(tasks));
+  html+=row('الامتحانات',arr(exams));
+  if(arr(appts))html+=row('مواعيد امتحانات مخصصة',arr(appts));
+  if(arr(cards))html+=row('بطاقات المراجعة',arr(cards));
+  const name=profile&&String(profile.name||'').trim();
+  if(name)html+=row('الاسم',jwBkEsc(name));
+  const stage=profile&&String(profile.stage||'').trim();
+  if(stage)html+=row('المرحلة',jwBkEsc(stage)+(profile.year?' - '+jwBkEsc(profile.year):''));
+  if(xp&&Number(xp.total))html+=row('النقط',Number(xp.total));
+  if(Array.isArray(ladder)&&ladder.length)html+=row('أيام المذاكرة المسجلة',ladder.length);
+  return '<ul class="jw-backup-list">'+html+'</ul>';
+}
+function jwApplyBackup(data){
+  const keys=[];
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('jadwaly_')===0)keys.push(k)}}catch(e){}
+  const before={};
+  keys.forEach(function(k){try{before[k]=localStorage.getItem(k)}catch(e){}});
+  const setRaw=function(k,v){if(k.indexOf('jadwaly_')!==0)return;if(JW_BACKUP_SKIP.indexOf(k)>=0)return;if(typeof v!=='string')return;localStorage.setItem(k,v)};
+  const setJSON=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  try{
+    if(Array.isArray(data.lessons))setJSON('jadwaly_lessons',data.lessons);
+    if(Array.isArray(data.tasks))setJSON('jadwaly_tasks',data.tasks);
+    if(Array.isArray(data.subjects))setJSON('jadwaly_subjects',data.subjects);
+    if(data.plans&&typeof data.plans==='object')setJSON('jadwaly_plans',data.plans);
+    if(data.plannerSettings&&typeof data.plannerSettings==='object')setJSON('jadwaly_plan_settings',data.plannerSettings);
+    if(data.datedPlans&&typeof data.datedPlans==='object')setJSON('jadwaly_print_date_plans',data.datedPlans);
+    if(typeof data.planPeriod==='string'&&data.planPeriod)localStorage.setItem('jadwaly_plan_period',data.planPeriod);
+    if(typeof data.planStartDate==='string'&&data.planStartDate)localStorage.setItem('jadwaly_plan_start_date',data.planStartDate);
+    if(typeof data.track==='string'&&data.track)localStorage.setItem('jadwaly_track',data.track);
+    if(typeof data.examDate==='string'&&data.examDate)localStorage.setItem('jadwaly_exam_date',data.examDate);
+    else if(!(data.storage&&typeof data.storage==='object'&&typeof data.storage.jadwaly_exam_date==='string'))localStorage.removeItem('jadwaly_exam_date');
+    if(Array.isArray(data.exams))setJSON('jadwaly_exams',data.exams);
+    if(Array.isArray(data.grades))setJSON('jadwaly_grades',data.grades);
+    if(Array.isArray(data.notes))setJSON('jadwaly_notes',data.notes);
+    if(Array.isArray(data.focusSessions))setJSON('jadwaly_focus_sessions',data.focusSessions);
+    if(data.reminderSettings&&typeof data.reminderSettings==='object')setJSON('jadwaly_reminders',data.reminderSettings);
+    if(Array.isArray(data.cards))setJSON('jadwaly_cards',data.cards);
+    if(typeof data.theme==='string'&&data.theme)localStorage.setItem('jadwaly_theme',data.theme);
+    if(data.profile&&typeof data.profile==='object')setJSON('jadwaly_profile',data.profile);
+    if(data.xp&&typeof data.xp==='object')setJSON('jadwaly_xp_v1',data.xp);
+    if(data.ladderDays)setJSON('jadwaly_ladder_days',data.ladderDays);
+    // اللقطة الخام بتتكتب آخر حاجة: هي اللي كانت محفوظة فعلاً على الجهاز وقت النسخة،
+    // فأي فرق بينها وبين قيم الشاشة القديمة يتحل لصالحها.
+    if(data.storage&&typeof data.storage==='object')Object.keys(data.storage).forEach(function(k){setRaw(k,data.storage[k])});
+    return {ok:true};
+  }catch(err){
+    try{
+      const now=[];
+      for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('jadwaly_')===0)now.push(k)}
+      now.forEach(function(k){if(!(k in before)){try{localStorage.removeItem(k)}catch(e){}}});
+      Object.keys(before).forEach(function(k){try{localStorage.setItem(k,before[k])}catch(e){}});
+    }catch(e2){}
+    return {ok:false,error:err};
+  }
+}
+function jwAskRestore(data,hasStorage){
+  const created=data.createdAt?String(data.createdAt).slice(0,10):'';
+  const html='<p class="notice bad">الاسترجاع هيستبدل بياناتك الحالية باللي في النسخة. لو محتاج تحتفظ بالحالي، اعمل نسخة منه الأول.</p>'+
+    jwBackupSummaryHTML(data,hasStorage)+
+    (created?'<p class="muted-note">تاريخ النسخة: '+created+'</p>':'');
+  jwBackupDialog('استرجاع نسخة احتياطية',html,[
+    {label:'نعم، استرجع النسخة',cls:'primary',onClick:function(){
+      const r=jwApplyBackup(data);
+      if(!r.ok){
+        jwBackupDialog('الاسترجاع مكمّلش','<p class="notice bad">حصلت مشكلة وأنا بسترجع النسخة، ورجّعنا بياناتك القديمة زي ما كانت. جرّب تاني.</p>',[{label:'تمام',cls:'primary',onClick:jwBackupClose}]);
+        return;
+      }
+      try{sessionStorage.setItem('jadwaly_backup_restored','1')}catch(e){}
+      location.reload();
+    }},
+    {label:'لأ، إلغاء',cls:'secondary',onClick:jwBackupClose}
+  ]);
+}
+function jwImportBackupText(text){
+  const parsed=jwParseBackup(text);
+  if(parsed.error){
+    jwBackupDialog('النسخة مش مقروءة','<p class="notice bad">'+parsed.error+'</p>',[{label:'تمام',cls:'primary',onClick:jwBackupClose}]);
+    return;
+  }
+  jwAskRestore(parsed.data,parsed.hasStorage);
+}
+function jwShowPasteBackup(){
+  const html='<p class="muted-note">لو معاك نسخة على شكل نص (من Notes أو من رسالة واتساب لنفسك)، الصقها هنا. ولو معاك ملف، استخدم «استرجاع نسخة» من صفحة الأدوات.</p>'+
+    '<div class="field"><label>نص النسخة</label><textarea id="jwPasteBackupText" class="jw-backup-text" dir="ltr" rows="8"></textarea></div>'+
+    '<div class="notice bad" id="jwPasteState" hidden></div>';
+  jwBackupDialog('لصق نسخة احتياطية',html,[
+    {label:'استرجع النسخة',cls:'primary',onClick:function(){
+      const ta=jwBackupEl('jwPasteBackupText');
+      const v=ta?ta.value:'';
+      if(!String(v).trim()){
+        const st=jwBackupEl('jwPasteState');
+        if(st){st.hidden=false;st.textContent='الصق نص النسخة الأول.'}
+        return;
+      }
+      jwImportBackupText(v);
+    }},
+    {label:'إلغاء',cls:'secondary',onClick:jwBackupClose}
+  ]);
+}
+$('exportBackup').onclick=jwExportBackup;
+const jwPasteBackupBtn=jwBackupEl('pasteBackup');
+if(jwPasteBackupBtn)jwPasteBackupBtn.onclick=jwShowPasteBackup;
+$('importBackup').onchange=async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;let text='';try{text=await file.text()}catch(err){text=''}finally{e.target.value=''}jwImportBackupText(text)};
+const jwBackupCloseBtn=jwBackupEl('jwBackupClose');
+if(jwBackupCloseBtn)jwBackupCloseBtn.onclick=jwBackupClose;
+const jwBackupBackdrop=jwBackupEl('jwBackupModal');
+if(jwBackupBackdrop)jwBackupBackdrop.addEventListener('click',function(ev){if(ev.target===jwBackupBackdrop)jwBackupClose()});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')jwBackupClose()});
+/* بعد الاسترجاع بنعمل تحديث للصفحة على طول: الشاشات بتقرا البيانات من localStorage
+   من جديد، وأي قيمة قديمة في الذاكرة مابتلحقش تكتب فوق النسخة المسترجعة. */
+(function(){
+  var flag='jadwaly_backup_restored';
+  try{if(sessionStorage.getItem(flag)!=='1')return;sessionStorage.removeItem(flag)}catch(e){return}
+  function show(){
+    try{
+      var el=document.createElement('div');
+      el.className='jw-restored-banner';
+      el.setAttribute('role','status');
+      var acct=false;
+      try{acct=!!localStorage.getItem('jadwaly_sb_session')}catch(e){}
+      el.textContent='تم استرجاع النسخة الاحتياطية ✅'+(acct?' البيانات دي هتتزامن مع حسابك.':'');
+      document.body.appendChild(el);
+      setTimeout(function(){try{el.remove()}catch(e){}},9000);
+    }catch(e){}
+  }
+  if(document.body)show();else document.addEventListener('DOMContentLoaded',show);
+})();
 
 // Ensure all added screens are painted on first load, and task completion updates every statistic.
 const oldToggleTask=window.toggleTask;
