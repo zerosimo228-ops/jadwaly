@@ -4272,10 +4272,16 @@ $z('reloadAppBtn')?.addEventListener('click',()=>location.reload());
 
 <script id="jw2-polish-js">
 (function(){
-  // Western digits everywhere (Egyptian apps convention)
-  var origDate=Date.prototype.toLocaleDateString, origNum=Number.prototype.toLocaleString;
-  Date.prototype.toLocaleDateString=function(l,o){ if(typeof l==='string'&&l.indexOf('ar')===0){ l='ar-EG-u-nu-latn'; } return origDate.call(this,l,o); };
-  Number.prototype.toLocaleString=function(l,o){ if(typeof l==='string'&&l.indexOf('ar')===0){ l='ar-EG-u-nu-latn'; } return origNum.call(this,l,o); };
+  // Western digits everywhere (Egyptian apps convention), and en-GB in English mode
+  var origDate=Date.prototype.toLocaleDateString, origTime=Date.prototype.toLocaleTimeString, origNum=Number.prototype.toLocaleString;
+  function jwLoc(l){
+    var en=false; try{ en=localStorage.getItem('jadwaly_lang')==='en'; }catch(e){}
+    if(en) return 'en-GB';
+    return (typeof l==='string'&&l.indexOf('ar')===0) ? 'ar-EG-u-nu-latn' : l;
+  }
+  Date.prototype.toLocaleDateString=function(l,o){ return origDate.call(this,jwLoc(l),o); };
+  Date.prototype.toLocaleTimeString=function(l,o){ return origTime.call(this,jwLoc(l),o); };
+  Number.prototype.toLocaleString=function(l,o){ return origNum.call(this,jwLoc(l),o); };
   // proxy menu items -> existing hidden controls
   document.addEventListener('click',function(e){
     var t=e.target.closest('[data-jw-proxy]'); if(!t) return;
