@@ -1647,8 +1647,50 @@ html.jw-boot::after{content:"جدولي بلس";position:fixed;left:0;right:0;to
 })();
 </script>
 <style id="jw-v43-nav">.sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;align-self:flex-start}.nav{gap:5px}.nav-label{padding:13px 13px 3px;color:#9699bb;font-size:11px;font-weight:700;letter-spacing:.2px}@media(max-width:900px){.sidebar{width:218px}.nav-label{font-size:10.5px}}</style>
+<style id="jw-welcome2-css">
+body.welcome-open{overflow:hidden}
+#welcomeScreen{position:fixed;inset:0;z-index:600;display:grid;place-items:center;overflow:hidden;padding:22px;background:radial-gradient(circle at 14% 18%,#7666dd55,transparent 32%),radial-gradient(circle at 88% 82%,#9b8cf355,transparent 30%),linear-gradient(140deg,#10142e,#23204e 56%,#342b68)}
+#welcomeScreen[hidden]{display:none!important}
+#welcomeScreen .welcome-card{position:relative;z-index:2;width:min(510px,100%);padding:clamp(26px,6vw,44px) clamp(20px,6vw,40px);border:1px solid #ffffff28;border-radius:26px;text-align:center;color:#fff;background:linear-gradient(150deg,#ffffff19,#ffffff0b);box-shadow:0 28px 90px #05071970}
+#welcomeScreen .welcome-mark{width:60px;height:60px;margin:0 auto 16px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#a99cff,#6956d2);font-size:30px;box-shadow:0 12px 34px #6758cf66}
+#welcomeScreen .welcome-overline{font-size:12px;color:#d2cdfc;margin-bottom:8px}
+#welcomeScreen h1{font-size:clamp(30px,8vw,44px);margin:0 0 14px;color:#fff}
+#welcomeScreen .welcome-quote{font-size:clamp(13px,3.4vw,16px);line-height:2;color:#f0eeff;margin:0 auto 20px}
+#welcomeScreen .welcome-points{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-bottom:22px}
+#welcomeScreen .welcome-points span{padding:7px 11px;border:1px solid #ffffff25;background:#ffffff12;border-radius:30px;color:#e4e0ff;font-size:11px}
+#welcomeScreen .welcome-enter{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:15px 18px;border-radius:14px;color:#221d4f;background:linear-gradient(100deg,#c6bcff,#eeeaff);font-weight:bold;font-size:15px;cursor:pointer}
+#welcomeScreen .welcome-foot{display:block;margin-top:14px;color:#c2bee8;font-size:10px}
+</style>
+<style id="jw-touch-targets">
+/* توسيع مساحة اللمس بدون تغيير الشكل */
+@media (max-width:900px){
+  #jwStartHide,#jwSetupLater,#jwSetupOpen,#jadwalyCloudOpen,#addLessonWeek,.jw3-icon,#zgSoundBtn,.jw-tap{position:relative}
+  #jwStartHide::after,#jwSetupLater::after,#jwSetupOpen::after,#jadwalyCloudOpen::after,#addLessonWeek::after,
+  .jw3-icon::after,#zgSoundBtn::after,.jw-tap::after{
+    content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);
+  }
+}
+/* زغلول ما يغطيش نص الكارت على التابلت */
+@media (min-width:651px) and (max-width:1100px){
+  #zaghloolFloat{width:88px;height:132px}
+  #zaghloolFloat .zaghlool-bubble{bottom:126px}
+}
+#zgSoundBtn{transform:translateY(-26px)}
+</style>
 </head>
 <body>
+<div id="welcomeScreen" hidden role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="welcome-card">
+    <div class="welcome-mark">✦</div>
+    <div class="welcome-overline">أهلاً بيك في مساحتك الجديدة</div>
+    <h1 id="welcomeTitle">جدولي</h1>
+    <p class="welcome-quote">اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحَزن إذا شئت سهلاً.<br><br>مش لازم تنجز كل حاجة مرة واحدة؛<br>كل خطوة صغيرة ومنتظمة بتقرّبك من هدفك.</p>
+    <div class="welcome-points"><span>📚 دروسك</span><span>🎯 خطتك</span><span>✨ إنجازك</span></div>
+    <button class="welcome-enter" id="welcomeEnter" type="button">اضغط هنا وابدأ <span>←</span></button>
+    <span class="welcome-foot">تقدر تسجّل حسابك في أي وقت من زرار 👤 فوق</span>
+  </div>
+</div>
+
 <div class="app">
 <aside class="sidebar">
   <div class="brand"><div class="brand-mark">✦</div><div><strong>جدولي بلس</strong><small>نظّم وقتك وحقق هدفك</small></div></div>
@@ -2446,11 +2488,11 @@ async function initServiceWorker(){if(!window.isSecureContext||!('serviceWorker'
   let keep=null;
   for(const r of existing){
     const u=(r.active&&r.active.scriptURL)||(r.waiting&&r.waiting.scriptURL)||(r.installing&&r.installing.scriptURL)||'';
-    if(/\/sw\.js$/.test(u)){ try{ await r.unregister(); }catch(e){} }
-    else if(/jadwaly-sw\.js$/.test(u)){ keep=r; }
+    if(/jadwaly-sw\.js$/.test(u)){ try{ await r.unregister(); }catch(e){} }
+    else if(/\/sw\.js$/.test(u)){ keep=r; }
   }
   if(keep){swRegistration=keep;updateNotificationStatus();return keep}
-  swRegistration=await navigator.serviceWorker.register('./jadwaly-sw.js');
+  swRegistration=await navigator.serviceWorker.register('./sw.js');
   await navigator.serviceWorker.ready;updateNotificationStatus();return swRegistration}catch(err){swRegistration=null;updateNotificationStatus();return null}}
 function showInAppReminder(title,body){let toast=document.createElement('div');toast.className='reminder-toast';toast.innerHTML=`<b>${esc(title)}</b>${esc(body)}`;document.body.appendChild(toast);setTimeout(()=>toast.remove(),7000)}
 $('enableNotifications').onclick=async()=>{if(!notificationAvailable()){alert('المتصفح لا يدعم الإشعارات؛ ستظهر التذكيرات داخل الموقع فقط.');return}if(!window.isSecureContext){alert('افتح الموقع من عنوان HTTPS أو localhost لمنح إذن الإشعارات.');updateNotificationStatus();return}try{let p=await Notification.requestPermission();if(p==='granted')await initServiceWorker();updateNotificationStatus();if(p==='granted')alert('تم منح الإذن. سإشعارات الموبايل بتشتغل لما يكون ملف التنبيهات موجود جانب الصفحة.')}catch(e){alert('تعذر طلب إذن الإشعارات من المتصفح.')}};
@@ -4532,20 +4574,22 @@ $z('reloadAppBtn')?.addEventListener('click',()=>location.reload());
   if(window.Capacitor) return;
   if(!('serviceWorker' in navigator)) return;
   if(location.protocol!=='https:'&&location.protocol!=='http:') return;
-  // ملف تشغيل واحد بس. التسجيل القديم (sw.js) كان بيتكرر كل فتحة ويخلي
-  // الموبايل يفتح نسخة قديمة الأول، وبيبطّأ الفتح.
-  window.addEventListener('load',async function(){
-    try{
-      var regs=await navigator.serviceWorker.getRegistrations();
-      var keep=null;
+  // ملف تشغيل واحد بس: sw.js. أي تسجيل قديم لـ jadwaly-sw.js بيتشال،
+  // ولو مفيش تسجيل لـ sw.js بيتسجل هنا، ولو موجود بنطلب منه يتحدّث.
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.getRegistrations().then(function(regs){
+      var keep=null, kill=[];
       for(var i=0;i<regs.length;i++){
         var r=regs[i];
         var u=(r.active&&r.active.scriptURL)||(r.waiting&&r.waiting.scriptURL)||(r.installing&&r.installing.scriptURL)||'';
-        if(/\/sw\.js$/.test(u)){ try{ await r.unregister(); }catch(e){} }
-        else if(/jadwaly-sw\.js$/.test(u)){ keep=r; }
+        if(/jadwaly-sw\.js$/.test(u)) kill.push(r);
+        else if(/\/sw\.js$/.test(u)) keep=r;
       }
-      if(!keep) await navigator.serviceWorker.register('jadwaly-sw.js');
-    }catch(e){}
+      return Promise.all(kill.map(function(r){return r.unregister().catch(function(){})})).then(function(){
+        if(keep){ try{ keep.update(); }catch(e){} return keep; }
+        return navigator.serviceWorker.register('./sw.js');
+      });
+    }).catch(function(e){ try{console.warn('sw register failed',e);}catch(_){} });
   });
 })();
 </script>
@@ -6208,13 +6252,16 @@ function jwCtx(ds){
   // One way in, whatever opened the door: the code, a password, or Google.
   async function afterSignIn() {
     lastSync = 0;
-    status('اتصلت. بجيب بياناتك…', 'ok');
     render();
-    showView('account');
-    await syncNow({ importLegacyIfEmpty: true, reloadOnChange: true });
+    // v4.3 fix: let the student in the moment the account answers, and pull the
+    // data in the background. Before this, the sheet waited for bind + pull +
+    // push (three network round trips) before it closed, which is what made
+    // login feel slow.
     var wasGated = $('jwAcctSheet').classList.contains('gate');
     setGate(false);
     if (!wasGated) closeSheet();
+    status('اتصلت. بجيب بياناتك…', 'ok');
+    syncNow({ importLegacyIfEmpty: true, reloadOnChange: true }).catch(function () {});
     // the profile flow waits for this on a new device
     try { window.dispatchEvent(new Event('jadwaly:signed-in')); } catch (e) {}
   }
@@ -6660,12 +6707,8 @@ function jwCtx(ds){
     // A first visit with no account opens on the account itself: the sheet is
     // the door, and «ادخل من غير حساب» is right there for anyone who wants
     // straight in. Once skipped, it never comes back on this device.
-    if (!session() && !deepView && !localOnly && !justSignedOut) {
-      setGate(true);
-      openSheet('auth');
-      setMode('signup');
-      status('اعمل حساب في دقيقة، وبياناتك تفضل معاك على أي جهاز. مش عايز؟ ادخل من غير حساب.', 'ok');
-    }
+    // v4.3 fix: a first visit shows the welcome screen, never a login wall.
+    // The account stays optional, behind the 👤 button, exactly as 4.2 behaved.
 
     // the study-profile card is where a student first tells us who they are:
     // a good moment for one plain invitation, not a second gate.
@@ -10098,7 +10141,7 @@ function jwCtx(ds){
 })();
 </script>
 <script src="./i18n.js"></script>
-<script src="./zaghloul-daily.js" defer></script>
+<script src="./zaghloul-daily.js?v=77576" defer></script>
 <script id="jw-zg3d-boot">
 /* The mascot's 3D scene lives in ./zg3d.js. It is loaded once the page has painted AND the
    mascot is actually on screen, so the document stays small and a first-run welcome card does
@@ -10442,5 +10485,26 @@ function jwCtx(ds){
 })();
 </script>
 <script id="jw-ask-loader">(function(){var ready=null;function load(){if(ready)return ready;ready=new Promise(function(ok,no){var s=document.createElement('script');s.src='ask/engine.js';s.async=true;s.onload=function(){ok();};s.onerror=function(){no(new Error('ask'));};document.head.appendChild(s);});return ready;}window.jwAskLoad=load;})();</script>
+<script id="jw-welcome2-js">
+(function(){
+  var KEY='jadwaly_welcome_seen';
+  var el=document.getElementById('welcomeScreen');
+  if(!el) return;
+  function close(){
+    el.hidden=true;
+    document.body.classList.remove('welcome-open');
+    try{ localStorage.setItem(KEY,'1'); }catch(e){}
+  }
+  var btn=document.getElementById('welcomeEnter');
+  if(btn) btn.addEventListener('click',close);
+  el.addEventListener('click',function(e){ if(e.target===el) close(); });
+  var seen=false;
+  try{ seen = localStorage.getItem(KEY)==='1'; }catch(e){}
+  if(!seen){
+    el.hidden=false;
+    document.body.classList.add('welcome-open');
+  }
+})();
+</script>
 </body>
 </html>

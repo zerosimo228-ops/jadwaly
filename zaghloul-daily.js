@@ -805,12 +805,11 @@
       voiceBtn.style.left = Math.round(bl) + 'px';
       voiceBtn.style.top = Math.round(bt) + 'px';
     }
+    /* the switch lives at the top of every page, not beside the mascot */
     if (soundBtn) {
-      var r2 = r || mascotRect();
-      var sl = r2 ? Math.min(innerWidth - 38, Math.max(6, r2.left - 34)) : 6;
-      var st2 = r2 ? Math.min(innerHeight - 38, Math.max(6, r2.top + r2.height - 34)) : innerHeight - 90;
-      soundBtn.style.left = Math.round(sl) + 'px';
-      soundBtn.style.top = Math.round(st2) + 'px';
+      soundBtn.style.top = '58px';
+      soundBtn.style.right = '8px';
+      soundBtn.style.left = 'auto';
     }
   }
 
@@ -1320,26 +1319,62 @@
      inset on scroll, so pin the place he was in when the scroll started and put
      it back on every scroll event. The drag position is what gets pinned. */
   var pinTop = null, pinLeft = null, pinTimer = 0, pinning = false;
+  /* the place he stands in is captured once — at boot, after a drag, or on a
+     resize — and a scroll never changes it, whatever the app writes */
+  function captureAnchor() {
+    var b = mascotEl();
+    if (!b) return;
+    if (b.classList.contains('dragging')) return;
+    var r = b.getBoundingClientRect();
+    if (!r.width && !r.height) return;
+    pinTop = Math.round(r.top);
+    pinLeft = Math.round(r.left);
+  }
+
   function pinMascot() {
     var b = mascotEl();
     if (!b) return;
-    if (!pinning || pinTop == null) {
-      var r = b.getBoundingClientRect();
-      /* keep the anchor unless he was really moved (a drag or a peek), so a
-         small drift from the app never becomes the new place */
-      if (pinTop == null || Math.abs(Math.round(r.top) - pinTop) > 40 || Math.abs(Math.round(r.left) - pinLeft) > 40) {
-        pinTop = Math.round(r.top);
-        pinLeft = Math.round(r.left);
-      }
-      pinning = true;
-    }
+    if (pinTop == null) captureAnchor();
+    if (pinTop == null) return;
+    if (b.classList.contains('dragging')) return;
+    pinning = true;
     b.style.setProperty('inset', pinTop + 'px auto auto ' + pinLeft + 'px', 'important');
+    /* no glide while the page moves: he is either where he stands or nowhere */
+    b.style.setProperty('transition', 'none', 'important');
     clearTimeout(pinTimer);
-    pinTimer = setTimeout(function () { pinning = false; }, 220);
+    pinTimer = setTimeout(function () { pinning = false; try { b.style.removeProperty('transition'); } catch (e) { } }, 600);
   }
+  /* The app re-writes his inset on scroll and sometimes a beat later, so watch
+     the style attribute too: while a scroll is running, any change that moves
+     him goes straight back to the place he was in when the scroll started. */
+  function watchStyle() {
+    var b = mascotEl();
+    if (!b || b.__zgWatch) return;
+    b.__zgWatch = true;
+    try {
+      if (!window.MutationObserver) return;
+      var mo = new MutationObserver(function () {
+        if (pinTop == null) return;
+        if (b.classList.contains('dragging')) return;   /* he is in the student's hand */
+        var r = b.getBoundingClientRect();
+        if (Math.abs(Math.round(r.top) - pinTop) > 2 || Math.abs(Math.round(r.left) - pinLeft) > 2) {
+          b.style.setProperty('inset', pinTop + 'px auto auto ' + pinLeft + 'px', 'important');
+        }
+      });
+      mo.observe(b, { attributes: true, attributeFilter: ['style', 'class'] });
+    } catch (e) { }
+  }
+
   function hookScroll() {
     try {
       window.addEventListener('scroll', function () { pinMascot(); if (soundBtn) voicePlace(); }, { passive: true });
+      watchStyle();
+      setTimeout(captureAnchor, 1500);
+      setTimeout(captureAnchor, 4000);
+      document.addEventListener('pointerup', function () { setTimeout(captureAnchor, 400); }, true);
+      /* no capture on resize: a mobile scroll fires resize when the URL bar hides */
+      setTimeout(watchStyle, 1500);
+      setTimeout(watchStyle, 4000);
       document.addEventListener('scroll', pinMascot, { passive: true, capture: true });
       window.addEventListener('touchmove', function () { if (!pinning) pinMascot(); }, { passive: true });
     } catch (e) { }
