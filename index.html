@@ -2157,14 +2157,195 @@ body.welcome-open{overflow:hidden}
 <section id="jadwalyHelpBox" aria-label="مساعد استخدام جدولي بلس" aria-live="polite"><header class="jh-head"><b>🤖 مساعد جدولي</b><button id="jadwalyHelpClose" type="button">✕</button></header><div class="jh-messages" id="jadwalyHelpMessages"><div class="jh-msg">أهلًا بيك! أنا اسأل جدولي. اسألني عن أي كلمة أو ميزة، وهشرحلك معناها وأهميتها وطريقة استخدامها. تقدر كمان تسأل سؤال متابعة.</div><div class="jh-quick" aria-label="أسئلة سريعة"><button type="button" data-jh-q="إزاي أضيف درس؟">إضافة درس</button><button type="button" data-jh-q="إزاي أطبع جدول؟">طباعة جدول</button><button type="button" data-jh-q="إزاي أنقل بياناتي لجهاز تاني؟">النسخ الاحتياطي</button><button type="button" data-jh-q="إزاي أتواصل مع المطور؟">المطوّر</button></div></div><form class="jh-input" id="jadwalyHelpForm"><input id="jadwalyHelpInput" autocomplete="off" maxlength="300" placeholder="اكتب سؤالك هنا..."><button type="submit">إرسال</button></form></section>
 
 
+<script id="jw-safe-storage">
+/* ==== v4.3.1: storage that cannot take the app down ====
+   A damaged value, a browser that blocks storage (a webview inside Facebook,
+   Instagram or WhatsApp) or a full disk used to throw before the app ran, and
+   the student got a dead screen with no way out. Below: one guarded read for
+   every key the app loads, a memory fallback when the device storage is
+   closed, a clear notice when a save fails, and a screen that lists the
+   damaged keys and lets the student download what is fine or start fresh.
+   Nothing is deleted without a tap. */
+(function(){
+  var MEM={}, SMEM={};
+  var real=null, sreal=null;
+  function isQuota(e){return !!e&&(e.name==='QuotaExceededError'||e.name==='NS_ERROR_DOM_QUOTA_REACHED'||e.code===22||e.code===1014);}
+  function has(o,k){return Object.prototype.hasOwnProperty.call(o,k);}
+  function makeShim(get,set,mem){
+    return {
+      getItem:function(k){k=String(k);var r=get();if(!r)return has(mem,k)?mem[k]:null;try{return r.getItem(k);}catch(e){set(null);return has(mem,k)?mem[k]:null;}},
+      setItem:function(k,v){k=String(k);v=String(v);var r=get();if(!r){mem[k]=v;return;}try{r.setItem(k,v);}catch(e){if(isQuota(e))throw e;set(null);mem[k]=v;}},
+      removeItem:function(k){k=String(k);delete mem[k];var r=get();if(!r)return;try{r.removeItem(k);}catch(e){set(null);}},
+      clear:function(){var ks=Object.keys(mem);for(var i=0;i<ks.length;i++)delete mem[ks[i]];var r=get();if(!r)return;try{r.clear();}catch(e){set(null);}},
+      key:function(i){var r=get();if(!r){var ks=Object.keys(mem);return i>=0&&i<ks.length?ks[i]:null;}try{return r.key(i);}catch(e){return null;}},
+      get length(){var r=get();if(!r)return Object.keys(mem).length;try{return r.length;}catch(e){return 0;}}
+    };
+  }
+  try{ real=window.localStorage; real.setItem('__jw_probe__','1'); real.removeItem('__jw_probe__'); }catch(e){ if(!isQuota(e)) real=null; }
+  try{ sreal=window.sessionStorage; sreal.setItem('__jw_probe__','1'); sreal.removeItem('__jw_probe__'); }catch(e){ sreal=null; }
+  var lsShim=makeShim(function(){return real;},function(v){real=v;},MEM);
+  var ssShim=makeShim(function(){return sreal;},function(v){sreal=v;},SMEM);
+  try{Object.defineProperty(window,'localStorage',{value:lsShim,configurable:true,writable:true});}catch(e){}
+  try{Object.defineProperty(window,'sessionStorage',{value:ssShim,configurable:true,writable:true});}catch(e){}
+
+  var broken=[];
+  function isObj(v){return v!==null&&typeof v==='object'&&!Array.isArray(v);}
+  function note(key,reason){for(var i=0;i<broken.length;i++){if(broken[i].key===key)return;}broken.push({key:key,reason:reason});}
+
+  // One guarded read: try/catch, a type check, and the fallback the app expects.
+  function jwSafeRead(key,fallback,validate,store){
+    var st=store||lsShim, raw;
+    try{ raw=st.getItem(key); }catch(e){ return fallback; }
+    if(raw===null||raw===undefined||raw==='') return fallback;
+    var val;
+    try{ val=JSON.parse(raw); }catch(e){ note(key,'parse'); return fallback; }
+    if(val===null||val===undefined){ if(validate) note(key,'null'); return fallback; }
+    if(validate&&!validate(val)){ note(key,'type'); return fallback; }
+    return val;
+  }
+  window.jwSafeRead=jwSafeRead;
+  window.jwIsObj=isObj;
+  window.jwStorageClosed=function(){return !real;};
+  window.jwBrokenKeys=function(){return broken.slice();};
+
+  /* ---------- notices ---------- */
+  var CSS='#jwSafeBanner{position:fixed;left:0;right:0;top:0;z-index:2147482000;background:#7c2323;color:#fff;font-family:Tahoma,Arial,sans-serif;font-size:13px;line-height:1.8;padding:10px 44px 10px 14px;text-align:center;direction:rtl;box-shadow:0 3px 14px rgba(0,0,0,.28)}'
+   +'#jwSafeBanner b{display:block;font-size:13.5px;margin-bottom:2px}'
+   +'#jwSafeBanner button{position:absolute;left:9px;top:9px;background:rgba(255,255,255,.18);border:0;color:#fff;width:26px;height:26px;border-radius:9px;cursor:pointer;font-size:14px;line-height:1}'
+   +'#jwSafeToast{position:fixed;left:14px;right:14px;bottom:18px;z-index:2147482400;background:#2a2450;color:#fff;font-family:Tahoma,Arial,sans-serif;font-size:13px;line-height:1.8;padding:12px 16px;border-radius:14px;text-align:center;direction:rtl;box-shadow:0 12px 34px rgba(0,0,0,.34)}'
+   +'#jwSafeModal{position:fixed;inset:0;z-index:2147482100;background:rgba(10,10,28,.72);display:grid;place-items:center;padding:16px;direction:rtl}'
+   +'#jwSafeModal .jw-safe-card{position:relative;background:#fff;color:#1d1b33;border-radius:20px;width:100%;max-width:470px;max-height:88vh;overflow:auto;padding:22px 22px 18px;box-shadow:0 26px 70px rgba(0,0,0,.4);font-family:Tahoma,Arial,sans-serif}'
+   +'#jwSafeModal h2{margin:0 0 10px;font-size:18px;color:#3a2a86}'
+   +'#jwSafeModal p{margin:0 0 12px;font-size:13px;line-height:1.9;color:#4a4766}'
+   +'#jwSafeModal ul{margin:0 0 16px;padding:0;list-style:none}'
+   +'#jwSafeModal li{background:#f7f5ff;border:1px solid #e4defb;border-radius:12px;padding:9px 12px;margin-bottom:7px;font-size:13px}'
+   +'#jwSafeModal li b{display:block;color:#2c2464}'
+   +'#jwSafeModal li small{color:#7b7794;font-size:11.5px}'
+   +'#jwSafeModal .jw-safe-actions{display:flex;gap:9px;flex-wrap:wrap}'
+   +'#jwSafeModal .jw-safe-actions button{flex:1;min-width:150px;padding:12px 14px;border-radius:13px;font-family:inherit;font-size:13.5px;font-weight:bold;cursor:pointer;border:0}'
+   +'#jwSafeModal #jwSafeDownload{background:linear-gradient(100deg,#7a68e6,#5a45bd);color:#fff}'
+   +'#jwSafeModal #jwSafeReset{background:#fff;color:#7c2323;border:1.5px solid #e6c9c9}'
+   +'#jwSafeModal .jw-safe-note{font-size:12px;color:#2f7a4f;margin:10px 0 0;min-height:1px}'
+   +'#jwSafeModal .jw-safe-x{position:absolute;left:12px;top:10px;background:#f2f0fa;border:0;color:#4a4766;width:28px;height:28px;border-radius:9px;cursor:pointer;font-size:14px}'
+   +'#jwSafeChip{position:fixed;left:14px;bottom:14px;z-index:2147481900;background:#7c2323;color:#fff;border:0;border-radius:14px;padding:10px 14px;font-family:Tahoma,Arial,sans-serif;font-size:12.5px;font-weight:bold;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.28);direction:rtl}';
+  function style(){ if(document.getElementById('jwSafeCss'))return; var s=document.createElement('style'); s.id='jwSafeCss'; s.textContent=CSS; (document.head||document.documentElement).appendChild(s); }
+  function el(tag,html){var e=document.createElement(tag);if(html!=null)e.innerHTML=html;return e;}
+
+  function banner(title,body){
+    style();
+    var old=document.getElementById('jwSafeBanner'); if(old) old.remove();
+    var b=el('div','<b>'+title+'</b>'+(body?'<span>'+body+'</span>':''));
+    b.id='jwSafeBanner'; b.setAttribute('role','status');
+    var x=el('button','✕'); x.type='button'; x.setAttribute('aria-label','إغلاق التنبيه'); x.onclick=function(){b.remove();};
+    b.appendChild(x); document.body.appendChild(b);
+  }
+  var toastTimer=null;
+  function toast(text){
+    style();
+    var old=document.getElementById('jwSafeToast'); if(old) old.remove();
+    var t=el('div',text); t.id='jwSafeToast'; t.setAttribute('role','status'); document.body.appendChild(t);
+    clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.remove();},8000);
+  }
+  window.jwStorageError=function(){
+    banner('مساحة التخزين على الجهاز امتلأت','آخر تغيير مش محفوظ على الجهاز. نزّل نسخة احتياطية من «حماية بياناتك» بعد ما تفضّي مساحة، وبعدها التغيير هيبدأ يتحفظ تاني.');
+    toast('⚠️ مساحة التخزين امتلأت — آخر تغيير مش محفوظ على الجهاز.');
+  };
+
+  var LABELS={jadwaly_lessons:'الدروس',jadwaly_tasks:'المهام',jadwaly_subjects:'المواد',jadwaly_exams:'الامتحانات',jadwaly_grades:'الدرجات',jadwaly_notes:'الملاحظات',jadwaly_focus_sessions:'جلسات التركيز',jadwaly_reminders:'التذكيرات',jadwaly_plans:'خطط المذاكرة',jadwaly_plan_settings:'إعدادات منظّم اليوم',jadwaly_print_date_plans:'جداول التواريخ',jadwaly_cards:'بطاقات المراجعة',jadwaly_profile:'بياناتك الشخصية',jadwaly_xp_v1:'نقاطك',jadwaly_ladder_days:'سلسلة الأسئلة',jadwaly_exam_appointments:'مواعيد الامتحانات'};
+  var REASONS={parse:'الملف المحفوظ ناقص أو مش سليم',null:'الملف محفوظ فاضي (null)',type:'المحتوى مش بالشكل اللي التطبيق بيفهمه'};
+
+  function salvage(){
+    var data={}, skipped=[];
+    try{
+      for(var i=0;i<lsShim.length;i++){
+        var k=lsShim.key(i);
+        if(!k||k.indexOf('jadwaly_')!==0) continue;
+        var raw=lsShim.getItem(k);
+        if(raw===null||raw===undefined||raw==='') continue;
+        var good=true;
+        try{ var v=JSON.parse(raw); if(v===null) good=false; }
+        catch(e){ var c=raw.charAt(0); if(c==='{'||c==='['||c==='"') good=false; }
+        if(good) data[k]=raw; else skipped.push(k);
+      }
+    }catch(e){}
+    var out={app:'jadwaly-plus',kind:'salvage',createdAt:new Date().toISOString(),note:'كل البيانات اللي اتقرأت سليمة من الجهاز. المفاتيح اللي في skipped كانت بايظة.',data:data,skipped:skipped};
+    var blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url; a.download='jadwaly-plus-salvage-'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},1500);
+    return {saved:Object.keys(data).length,skipped:skipped.length};
+  }
+
+  function chip(){
+    if(document.getElementById('jwSafeChip'))return;
+    style();
+    var c=el('button','⚠️ مشكلة في البيانات'); c.id='jwSafeChip'; c.type='button'; c.onclick=problemModal;
+    document.body.appendChild(c);
+  }
+
+  function problemModal(){
+    style();
+    var old=document.getElementById('jwSafeModal'); if(old) old.remove();
+    var ov=el('div'); ov.id='jwSafeModal'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
+    var card=el('div'); card.className='jw-safe-card';
+    var rows=broken.map(function(p){return '<li><b>'+(LABELS[p.key]||p.key)+'</b><small>'+(REASONS[p.reason]||'محتوى مش مقروء')+'</small></li>';}).join('');
+    card.innerHTML='<h2>في مشكلة في بياناتك ⚠️</h2>'
+      +'<p>بعض اللي محفوظ على الجهاز مش مقروء، فالتطبيق فتح من غيره. مفيش حاجة اتمسحت، وبياناتك التانية زي ما هي.</p>'
+      +'<ul>'+rows+'</ul>'
+      +'<div class="jw-safe-actions"><button type="button" id="jwSafeDownload">⬇️ نزّل اللي سليم</button>'
+      +'<button type="button" id="jwSafeReset">ابدأ من جديد</button></div>'
+      +'<p class="jw-safe-note" id="jwSafeNote"></p>'
+      +'<button type="button" class="jw-safe-x" id="jwSafeClose" aria-label="إغلاق">✕</button>';
+    ov.appendChild(card); document.body.appendChild(ov);
+    card.querySelector('#jwSafeDownload').onclick=function(){
+      var r=salvage();
+      card.querySelector('#jwSafeNote').textContent='اتنزّل ملف فيه '+r.saved+' حاجة سليمة'+(r.skipped?('، وسِيب '+r.skipped+' بايظة زي ما هي'):'')+'.';
+    };
+    card.querySelector('#jwSafeReset').onclick=function(){
+      var msg='هيتمسح بس الملفات البايظة اللي فوق، وباقي بياناتك هتفضل زي ما هي. تحب نكمّل؟';
+      if(!window.confirm(msg)) return;
+      for(var i=0;i<broken.length;i++){ try{ lsShim.removeItem(broken[i].key); }catch(e){} }
+      try{ location.reload(); }catch(e){}
+    };
+    card.querySelector('#jwSafeClose').onclick=function(){ ov.remove(); chip(); };
+    ov.addEventListener('click',function(e){ if(e.target===ov){ ov.remove(); chip(); } });
+  }
+
+  function init(){
+    if(!real){
+      banner('التخزين مقفول في المتصفح ده','التطبيق شغال عادي، لكن أي تعديل مش هيتحفظ على الجهاز بعد ما تقفل الصفحة. لو فاتح جدولي بلس من جوه تطبيق زي فيسبوك أو إنستجرام، افتحه من Chrome أو Safari عشان بياناتك تتحفظ.');
+    }
+    if(broken.length) problemModal();
+  }
+  function boot(){ setTimeout(init,350); }
+  if(document.readyState==='complete') boot();
+  else document.addEventListener('DOMContentLoaded',boot);
+})();
+</script>
 <script>
 const DAYS=['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 const COLORS=['#7564dc','#238caa','#d58a35','#329b78','#d05f85','#6379c8','#8b6a9f'];
 const $=id=>document.getElementById(id);
-let lessons=JSON.parse(localStorage.getItem('jadwaly_lessons')||'[]');
-let tasks=JSON.parse(localStorage.getItem('jadwaly_tasks')||'[]');
-let subjects=JSON.parse(localStorage.getItem('jadwaly_subjects')||'[]');
-const save=()=>{localStorage.setItem('jadwaly_lessons',JSON.stringify(lessons));localStorage.setItem('jadwaly_tasks',JSON.stringify(tasks));localStorage.setItem('jadwaly_subjects',JSON.stringify(subjects));window.jadwalyCloudScheduleSave?.();};
+// Every key below is read through jwSafeRead: a damaged value falls back to an
+// empty list instead of killing the whole app, and the key is reported on the
+// «في مشكلة في بياناتك» screen. The stored value itself is never touched here.
+let lessons=jwSafeRead('jadwaly_lessons',[],Array.isArray);
+let tasks=jwSafeRead('jadwaly_tasks',[],Array.isArray);
+let subjects=jwSafeRead('jadwaly_subjects',[],Array.isArray);
+const save=()=>{
+ try{
+  localStorage.setItem('jadwaly_lessons',JSON.stringify(lessons));
+  localStorage.setItem('jadwaly_tasks',JSON.stringify(tasks));
+  localStorage.setItem('jadwaly_subjects',JSON.stringify(subjects));
+ }catch(err){
+  // a full disk used to swallow the write: the task showed on screen and was
+  // gone after a reload, with nothing said. Say it.
+  if(window.jwStorageError)window.jwStorageError();
+ }
+ try{window.jadwalyCloudScheduleSave?.();}catch(err){}
+};
 const mins=t=>{let [h,m]=t.split(':').map(Number);return h*60+m};
 const fmt=t=>{let [h,m]=t.split(':').map(Number),amp=h>=12?'م':'ص',hh=h%12||12;return `${hh}:${String(m).padStart(2,'0')} ${amp}`};
 const today=(new Date().getDay()+1)%7;
@@ -2183,7 +2364,6 @@ function render(){
  $('statLessons').textContent=lessons.length;$('statToday').textContent=lessons.filter(x=>x.day===today).length;
  let todayList=lessons.filter(x=>x.day===today).sort((a,b)=>a.start.localeCompare(b.start));
  let total=0;todayList.forEach(x=>total+=mins(x.end)-mins(x.start));$('statFree').textContent=todayList.length?`${Math.max(0,Math.floor((16*60-total)/60))} س تقريبًا`:'اليوم فاضي';
- $('weekGrid').addEventListener('click',e=>{const day=e.target.closest('.day');if(!day)return;if(window.innerWidth>650)return;day.classList.toggle('expanded')});
  $('weekGrid').innerHTML=DAYS.map((d,i)=>{let ls=lessons.filter(x=>x.day===i).sort((a,b)=>a.start.localeCompare(b.start));return `<div class="day ${i===today?'today':''}"><div class="day-name">${d}${i===today?' •':''}</div><div class="day-lessons">${ls.length?ls.map(lessonCard).join(''):'<span class="day-none" aria-label="مفيش دروس">—</span>'}</div></div>`}).join('');
  $('todayLessons').innerHTML=todayList.length?todayList.map(x=>`<div class="list-item"><div><b>${esc(x.subject)}</b><small>${fmt(x.start)} – ${fmt(x.end)}${x.teacher?' · '+esc(x.teacher):''}</small></div></div>`).join(''):'<div class="empty">مفيش دروس النهارده. يوم مناسب لترتيب مذاكرتك!</div>';
  let gaps=[];let cursor=8*60;todayList.forEach(x=>{if(mins(x.start)>cursor)gaps.push([cursor,mins(x.start)]);cursor=Math.max(cursor,mins(x.end))});if(cursor<22*60)gaps.push([cursor,22*60]);
@@ -2195,6 +2375,10 @@ function render(){
  $('studyList').innerHTML=tasks.length?tasks.map(t=>`<div class="list-item"><label style="display:flex;align-items:center;gap:10px;flex:1"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')" style="width:18px;height:18px;accent-color:#7564dc"><span><b style="${t.done?'text-decoration:line-through;color:#999':''}">${esc(t.title)}</b><small>${esc(t.subject||'مهمة مذاكرة')}</small></span></label><button class="mini delete" onclick="deleteTask('${t.id}')">حذف</button></div>`).join(''):'<div class="empty">مفيش مهام لسه. اكتب أول مهمة مذاكرة ليك.</div>';
  renderSubjects();
 }
+// Bound once, outside render(): render() runs on every save, and a listener
+// added inside it stacked a new one each time, so the first tap on a day did
+// nothing (it needed as many taps as renders).
+$('weekGrid').addEventListener('click',e=>{const day=e.target.closest('.day');if(!day)return;if(window.innerWidth>650)return;day.classList.toggle('expanded')});
 function openModal(l){$('lessonModal').classList.add('show');$('lessonId').value=l?.id||'';$('modalTitle').textContent=l?'تعديل الدرس':'إضافة درس جديد';$('subject').value=l?.subject||'';$('teacher').value=l?.teacher||'';$('day').value=l?.day??today;$('location').value=l?.location||'';$('start').value=l?.start||'16:00';$('end').value=l?.end||'17:00';$('modalConflict').innerHTML='';}
 function closeModal(){$('lessonModal').classList.remove('show')}
 ['addLessonWeek','addLessonList'].forEach(id=>$(id).onclick=()=>openModal());
@@ -2208,9 +2392,16 @@ window.toggleTask=id=>{tasks=tasks.map(t=>t.id===id?{...t,done:!t.done,doneAt:!t
 window.deleteTask=id=>{tasks=tasks.filter(t=>t.id!==id);save();render()};
 
 
-let generatedPlans=JSON.parse(localStorage.getItem('jadwaly_plans')||'{}');
-let plannerSettings=JSON.parse(localStorage.getItem('jadwaly_plan_settings')||'null')||{start:'07:00',end:'22:00',length:50};
-function savePlanner(){localStorage.setItem('jadwaly_plans',JSON.stringify(generatedPlans));localStorage.setItem('jadwaly_plan_settings',JSON.stringify(plannerSettings));window.jadwalyCloudScheduleSave?.();window.jadwalyNativeSync?.();}
+let generatedPlans=jwSafeRead('jadwaly_plans',{},jwIsObj);
+let plannerSettings=jwSafeRead('jadwaly_plan_settings',null,jwIsObj)||{start:'07:00',end:'22:00',length:50};
+function savePlanner(){
+ try{
+  localStorage.setItem('jadwaly_plans',JSON.stringify(generatedPlans));
+  localStorage.setItem('jadwaly_plan_settings',JSON.stringify(plannerSettings));
+ }catch(err){ if(window.jwStorageError)window.jwStorageError(); }
+ try{window.jadwalyCloudScheduleSave?.();}catch(err){}
+ try{window.jadwalyNativeSync?.();}catch(err){}
+}
 function timeText(n){let h=Math.floor(n/60),m=n%60;return fmt(`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`)}
 function addPlanBlock(arr,start,duration,type,title,desc=''){arr.push({start,end:start+duration,type,title,desc})}
 let planWeights=null;
@@ -2317,27 +2508,29 @@ renderPlanner();
 
 // ===================== Jadwaly Plus enhancement layer =====================
 // Existing storage keys and original data structures are retained. New data uses additive keys.
-let exams = JSON.parse(localStorage.getItem('jadwaly_exams') || '[]');
-let grades = JSON.parse(localStorage.getItem('jadwaly_grades') || '[]');
-let notes = JSON.parse(localStorage.getItem('jadwaly_notes') || '[]');
-let focusSessions = JSON.parse(localStorage.getItem('jadwaly_focus_sessions') || '[]');
-let reminderSettings = JSON.parse(localStorage.getItem('jadwaly_reminders') || 'null') || {enabled:false, lessonLead:10, taskLead:1440};
+let exams = jwSafeRead('jadwaly_exams',[],Array.isArray);
+let grades = jwSafeRead('jadwaly_grades',[],Array.isArray);
+let notes = jwSafeRead('jadwaly_notes',[],Array.isArray);
+let focusSessions = jwSafeRead('jadwaly_focus_sessions',[],Array.isArray);
+let reminderSettings = jwSafeRead('jadwaly_reminders',null,jwIsObj) || {enabled:false, lessonLead:10, taskLead:1440};
 let activeTaskFilter = 'all';
 let calendarCursor = new Date(); calendarCursor.setDate(1);
 let calendarSelected = new Date();
-let reminderSent = new Set(JSON.parse(sessionStorage.getItem('jadwaly_reminder_sent') || '[]'));
+let reminderSent = new Set(jwSafeRead('jadwaly_reminder_sent',[],Array.isArray,sessionStorage));
 let timerMode = 'focus';
 let timerRunning = false;
 let timerDeadline = 0;
 let swRegistration = null;
 
 function savePlus(){
-  localStorage.setItem('jadwaly_exams',JSON.stringify(exams));
-  localStorage.setItem('jadwaly_grades',JSON.stringify(grades));
-  localStorage.setItem('jadwaly_notes',JSON.stringify(notes));
-  localStorage.setItem('jadwaly_focus_sessions',JSON.stringify(focusSessions));
-  localStorage.setItem('jadwaly_reminders',JSON.stringify(reminderSettings));
-  window.jadwalyCloudScheduleSave?.();
+  try{
+    localStorage.setItem('jadwaly_exams',JSON.stringify(exams));
+    localStorage.setItem('jadwaly_grades',JSON.stringify(grades));
+    localStorage.setItem('jadwaly_notes',JSON.stringify(notes));
+    localStorage.setItem('jadwaly_focus_sessions',JSON.stringify(focusSessions));
+    localStorage.setItem('jadwaly_reminders',JSON.stringify(reminderSettings));
+  }catch(err){ if(window.jwStorageError)window.jwStorageError(); }
+  try{ window.jadwalyCloudScheduleSave?.(); }catch(err){}
 }
 function safeId(){return 'j'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function isoDate(d){let x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`}
@@ -2554,7 +2747,7 @@ const syncThemeButtons=()=>{const dark=document.body.classList.contains('dark');
 const JW_BACKUP_SKIP=["jadwaly_sb_session","jadwaly_sync_fp","jadwaly_sync_ts","jadwaly_sync_owner","jadwaly_prev_owner_backup","jadwaly_sync_state","jadwaly_turso_url","jadwaly_turso_token","jadwaly_reminder_sent"];
 function jwBackupStorage(){const out={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||k.indexOf('jadwaly_')!==0)continue;if(JW_BACKUP_SKIP.indexOf(k)>=0)continue;const v=localStorage.getItem(k);if(typeof v==='string')out[k]=v;}}catch(err){}return out;}
 function jwReadLS(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(err){return d;}}
-$('exportBackup').onclick=()=>{let data={version:6,createdAt:new Date().toISOString(),cards:JSON.parse(localStorage.getItem('jadwaly_cards')||'[]'),lessons,tasks,subjects,plans:generatedPlans,datedPlans:JSON.parse(localStorage.getItem('jadwaly_print_date_plans')||'{}'),plannerSettings,planPeriod:localStorage.getItem('jadwaly_plan_period')||'weekly',planStartDate:localStorage.getItem('jadwaly_plan_start_date')||'',track:localStorage.getItem('jadwaly_track')||'عام',examDate:localStorage.getItem('jadwaly_exam_date')||'',exams,grades,notes,focusSessions,reminderSettings,theme:localStorage.getItem('jadwaly_theme')||'light',profile:jwReadLS('jadwaly_profile',null),xp:jwReadLS('jadwaly_xp_v1',null),ladderDays:jwReadLS('jadwaly_ladder_days',null),storage:jwBackupStorage()};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='jadwaly-plus-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('exportBackup').onclick=()=>{let data={version:6,createdAt:new Date().toISOString(),cards:jwSafeRead('jadwaly_cards',[],Array.isArray),lessons,tasks,subjects,plans:generatedPlans,datedPlans:jwSafeRead('jadwaly_print_date_plans',{},jwIsObj),plannerSettings,planPeriod:localStorage.getItem('jadwaly_plan_period')||'weekly',planStartDate:localStorage.getItem('jadwaly_plan_start_date')||'',track:localStorage.getItem('jadwaly_track')||'عام',examDate:localStorage.getItem('jadwaly_exam_date')||'',exams,grades,notes,focusSessions,reminderSettings,theme:localStorage.getItem('jadwaly_theme')||'light',profile:jwReadLS('jadwaly_profile',null),xp:jwReadLS('jadwaly_xp_v1',null),ladderDays:jwReadLS('jadwaly_ladder_days',null),storage:jwBackupStorage()};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='jadwaly-plus-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('importBackup').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());let hasStorage=!!(data&&data.storage&&typeof data.storage==='object');if(!hasStorage&&(!data||!Array.isArray(data.lessons)||!Array.isArray(data.tasks)))throw new Error('bad');if(hasStorage){Object.keys(data.storage).forEach(function(k){if(k.indexOf('jadwaly_')!==0||JW_BACKUP_SKIP.indexOf(k)>=0)return;var v=data.storage[k];if(typeof v!=='string')return;try{localStorage.setItem(k,v);}catch(err){}});}if(!confirm('سيتم استبدال البيانات الحالية بالنسخة المختارة. نزّل نسخة حالية أولًا إن كنت تحتاجها. هل تتابع؟'))return;if(Array.isArray(data.lessons))lessons=data.lessons;if(Array.isArray(data.tasks))tasks=data.tasks;if(Array.isArray(data.subjects))subjects=data.subjects;if(data.plans&&typeof data.plans==='object')generatedPlans=data.plans;if(data.datedPlans&&typeof data.datedPlans==='object')localStorage.setItem('jadwaly_print_date_plans',JSON.stringify(data.datedPlans));if(data.planPeriod)localStorage.setItem('jadwaly_plan_period',data.planPeriod);if(data.planStartDate)localStorage.setItem('jadwaly_plan_start_date',data.planStartDate);if(data.plannerSettings)plannerSettings=data.plannerSettings;localStorage.setItem('jadwaly_track',data.track||'عام');if(data.examDate)localStorage.setItem('jadwaly_exam_date',data.examDate);else localStorage.removeItem('jadwaly_exam_date');exams=Array.isArray(data.exams)?data.exams:[];if(!exams.length&&data.examDate)exams.push({id:'legacy-exam',subject:'امتحان',name:'الموعد المحفوظ سابقًا',date:data.examDate,notes:'موعد محفوظ من الإصدار السابق'});grades=Array.isArray(data.grades)?data.grades:[];notes=Array.isArray(data.notes)?data.notes:[];focusSessions=Array.isArray(data.focusSessions)?data.focusSessions:[];if(Array.isArray(data.cards))localStorage.setItem('jadwaly_cards',JSON.stringify(data.cards));if(window.jadwalyCardsRender)window.jadwalyCardsRender();;if(data.reminderSettings)reminderSettings=data.reminderSettings;save();savePlanner();savePlus();render();renderPlanner();renderSubjects();renderExams();renderGrades();renderNotes();updateExam();$('schoolTrack').value=data.track||'عام';if(data.theme){localStorage.setItem('jadwaly_theme',data.theme);document.body.classList.toggle('dark',data.theme==='dark')}updateNotificationStatus();alert('تم استرجاع النسخة الاحتياطية بنجاح.')}catch(err){alert('الملف مش نسخة احتياطية صحيحة من جدولي بلس.')}finally{e.target.value=''}};
 
 // Ensure all added screens are painted on first load, and task completion updates every statistic.
@@ -5616,6 +5809,10 @@ function jwCtx(ds){
         keepDevice = window.confirm('في بيانات على الجهاز ده، وفيه بيانات كمان على حسابك.\n\nموافق = ارفع بيانات الجهاز دي على حسابك (هتستبدل اللي على الحساب).\nإلغاء = سيب بيانات حسابك زي ما هي، وبيانات الجهاز هتتشال.');
       } catch (e) { keepDevice = false; }
       if (keepDevice) { setOwner(s.user_id); return 'device'; }
+      // The dialog says cancel clears the device copy. Without this the device
+      // keys stayed put and the next push uploaded them into the account we
+      // just told the student we would not touch.
+      wipeLocal('account_not_empty');
     } else if ((serverHasData || everSynced) && studyKeys().length) {
       wipeLocal('account_not_empty');
     }
