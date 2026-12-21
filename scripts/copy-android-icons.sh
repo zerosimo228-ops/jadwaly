@@ -11,3 +11,10 @@ cp android-res/mipmap-xxxhdpi/* "$RES/mipmap-xxxhdpi/"
 cp android-res/mipmap-anydpi-v26/* "$RES/mipmap-anydpi-v26/"
 cp android-res/drawable/* "$RES/drawable/"
 cp android-res/values/* "$RES/values/"
+
+# Notification sound: Android only plays a sound for a channel whose sound is a
+# real raw resource. Without this file the channel is silent (that was the bug).
+if [ -d android-res/raw ]; then
+  mkdir -p "$RES/raw"
+  cp android-res/raw/* "$RES/raw/"
+fi
