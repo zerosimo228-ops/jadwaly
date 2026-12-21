@@ -1,0 +1,48 @@
+name: 4.3 finishing touches (download button and Windows asset)
+on:
+  push:
+    paths: ['.github/workflows/finish-43.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  cta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Point the static fallback at the 4.3 APK
+        run: |
+          set -e
+          echo "before: $(grep -c 'releases/download/v4.2/jadwaly-plus.apk' index.html || true)"
+          sed -i 's#releases/download/v4\.2/jadwaly-plus\.apk#releases/download/v4.3/jadwaly-plus-4.3-build37.apk#g' index.html
+          echo "after: $(grep -c 'releases/download/v4.2/jadwaly-plus.apk' index.html || true)"
+          grep -o 'releases/download/v4\.3/jadwaly-plus-4.3-build37\.apk' index.html | head -3
+      - name: Commit
+        run: |
+          set -e
+          git config user.name jadwaly-build
+          git config user.email build@jadwaly.local
+          git add index.html
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -q -m "4.3: the in-app download button falls back to the 4.3 APK, never 4.2"; git push origin HEAD:main; fi
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Take the Windows zip from the finished build run
+        uses: actions/download-artifact@v4
+        with:
+          name: jadwaly-plus-4.3-windows
+          run-id: 50718360002
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dist
+      - name: Show what arrived
+        run: ls -l dist
+      - name: Upload it to the v4.3 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          gh release upload v4.3 dist/*.zip --clobber
+          gh release view v4.3 --json assets --jq '.assets[] | "\(.name) \(.size)"'
