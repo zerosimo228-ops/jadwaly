@@ -2755,7 +2755,7 @@ const syncThemeButtons=()=>{const dark=document.body.classList.contains('dark');
 
 // Expanded backup while retaining the old backup format and fields.
 /* ==== v4.3 backup restore ==== */
-const JW_BACKUP_SKIP=["jadwaly_sb_session","jadwaly_sync_fp","jadwaly_sync_ts","jadwaly_sync_owner","jadwaly_prev_owner_backup","jadwaly_sync_state","jadwaly_turso_url","jadwaly_turso_token","jadwaly_reminder_sent"];
+const JW_BACKUP_SKIP=["jadwaly_sb_session","jadwaly_sync_fp","jadwaly_sync_ts","jadwaly_sync_owner","jadwaly_prev_owner_backup","jadwaly_sync_state","jadwaly_turso_url","jadwaly_turso_token","jadwaly_reminder_sent","jadwaly_sync_v2"];
 function jwBackupStorage(){const out={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||k.indexOf('jadwaly_')!==0)continue;if(JW_BACKUP_SKIP.indexOf(k)>=0)continue;const v=localStorage.getItem(k);if(typeof v==='string')out[k]=v;}}catch(err){}return out;}
 function jwReadLS(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(err){return d;}}
 
@@ -5980,7 +5980,11 @@ function jwCtx(ds){
     // the welcome card belongs to the device, not to a student's work: a
     // sign-out wipe or an account switch must never bring it back
     'jadwaly_welcome_seen',
-    SESS_KEY, FP_KEY, TS_KEY
+    SESS_KEY, FP_KEY, TS_KEY,
+    // v2 bookkeeping: this device's own merge memory, never uploaded
+    'jadwaly_sync_v2',
+    'jadwaly_conflict_seen',
+    'jadwaly_sync_snap'
   ];
   // the only keys that are a student's own schoolwork. Everything else the app
   // writes by itself (theme, onboarding, profile, mascot, daily-question state)
@@ -6078,6 +6082,8 @@ function jwCtx(ds){
     }
     try { ls().removeItem(TS_KEY); } catch (e) {}
     try { ls().removeItem(FP_KEY); } catch (e) {}
+    try { ls().removeItem(SYNC_KEY); } catch (e) {}
+    try { ls().removeItem('jadwaly_sync_snap'); } catch (e) {}
     try { ls().removeItem(BACKUP_KEY); } catch (e) {}
     return keys.length;
   }
@@ -6488,13 +6494,584 @@ function jwCtx(ds){
 
   /* ---------------------------------------------------------------- sync --- */
 
+  /* v2 — merge item by item, never the whole list.
+   *
+   * The account still holds one record per key ({d, ts}), so the server, the
+   * backup file and an older build all keep reading it exactly as before.
+   * What changed is what a device does with those records: every lesson, task,
+   * exam, grade, note and card carries an id and an updatedAt, and a sync
+   * merges them one by one instead of letting the last push replace the list.
+   *
+   *   - union by id; the newer updatedAt wins when both sides changed an item
+   *   - a delete leaves a tombstone (id + deletedAt), so the item cannot come
+   *     back from the other device
+   *   - a real conflict (the same item edited on both devices since the last
+   *     sync) keeps BOTH versions: the newer one stays the item and the other
+   *     is saved beside it as a copy, and the student is told about it
+   *
+   * Bookkeeping for one device lives in jadwaly_sync_v2 and is never uploaded;
+   * tombstones and the conflict list are ordinary keys, so they travel.
+   */
+
+  var SYNC_KEY = 'jadwaly_sync_v2';
+  var TOMB_KEY = 'jadwaly_tombstones';
+  var CONF_KEY = 'jadwaly_sync_conflicts';
+  var SYNC_SCHEMA = 2;
+  var TOMB_KEEP = 120 * 24 * 60 * 60 * 1000;
+  var CONFLICT_KEEP = 30 * 24 * 60 * 60 * 1000;
+  var CONFLICT_MAX = 40;
+
+  function isObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
+
+  function parseJSON(raw) {
+    if (typeof raw !== 'string' || !raw) return undefined;
+    try { return JSON.parse(raw); } catch (e) { return undefined; }
+  }
+
+  function h32(str) {
+    var h = 5381;
+    for (var i = 0; i < str.length; i++) h = ((h * 33) ^ str.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  }
+
+  // Same content, same string: key order does not matter, and the sync's own
+  // stamps are not content, so stamping an item never looks like an edit.
+  function canon(v) {
+    if (v === undefined) return 'u';
+    if (v === null) return 'n';
+    if (typeof v === 'number') return isFinite(v) ? '#' + v : 'n';
+    if (typeof v === 'boolean') return v ? 't' : 'f';
+    if (typeof v === 'string') return JSON.stringify(v);
+    if (Array.isArray(v)) {
+      var parts = [];
+      for (var i = 0; i < v.length; i++) parts.push(canon(v[i]));
+      return '[' + parts.join(',') + ']';
+    }
+    var keys = Object.keys(v).sort(), out = [];
+    for (var j = 0; j < keys.length; j++) {
+      var k = keys[j];
+      if (k === 'updatedAt' || k === '_conflictOf' || k === '_conflictAt') continue;
+      out.push(JSON.stringify(k) + ':' + canon(v[k]));
+    }
+    return '{' + out.join(',') + '}';
+  }
+
+  function itemTime(item) {
+    if (!isObj(item)) return 0;
+    var v = item.updatedAt;
+    if (typeof v === 'number' && isFinite(v)) return v;
+    if (typeof v === 'string' && v) { var t = Date.parse(v); return isNaN(t) ? 0 : t; }
+    return 0;
+  }
+
+  // The stable identity of one row inside a list.
+  function itemId(storageKey, item) {
+    if (!isObj(item)) return 'v:' + canon(item);
+    var id = item.id;
+    if (typeof id === 'string' && id) return id;
+    if (typeof id === 'number' && isFinite(id)) return String(id);
+    if (storageKey === 'jadwaly_subjects') {
+      var nm = String(item.name || '').trim();
+      if (nm) return 'name:' + nm;
+    }
+    return 'h:' + h32(canon(item));
+  }
+
+  function indexList(storageKey, list) {
+    var map = {};
+    if (!Array.isArray(list)) return map;
+    for (var i = 0; i < list.length; i++) {
+      var id = itemId(storageKey, list[i]);
+      if (!id || map[id] !== undefined) continue;
+      map[id] = list[i];
+    }
+    return map;
+  }
+
+  // The stamp is a number, except where the app already keeps an ISO string
+  // (a note's updatedAt) and reads it as one.
+  function stampItem(item, when, storageKey) {
+    var copy = {};
+    for (var k in item) if (Object.prototype.hasOwnProperty.call(item, k)) copy[k] = item[k];
+    if (typeof item.updatedAt === 'string' || storageKey === 'jadwaly_notes') {
+      try { copy.updatedAt = new Date(when).toISOString(); } catch (e) { copy.updatedAt = when; }
+    } else {
+      copy.updatedAt = when;
+    }
+    return copy;
+  }
+
+  // Only the student's own schoolwork is worth interrupting them over. A
+  // counter (daily question, xp, plans) is settled quietly.
+  var CONFLICT_KEYS = {
+    jadwaly_lessons: 1, jadwaly_tasks: 1, jadwaly_exams: 1, jadwaly_grades: 1,
+    jadwaly_notes: 1, jadwaly_cards: 1, jadwaly_subjects: 1
+  };
+  function wantsConflict(storageKey) {
+    return !!CONFLICT_KEYS[String(storageKey || '').split('/')[0]];
+  }
+
+  // A key this device keeps in the account. Device flags (session, theme,
+  // mascot position) and the sync's own bookkeeping stay out.
+  function syncable(k) {
+    return typeof k === 'string' && k.indexOf('jadwaly_') === 0 &&
+      EXCLUDE.indexOf(k) < 0 && k !== OWNER_KEY && k !== BACKUP_KEY;
+  }
+
+  function sameValue(a, b) {
+    if (a === b) return true;
+    var va = parseJSON(a), vb = parseJSON(b);
+    if (va === undefined || vb === undefined) return a === b;
+    return canon(va) === canon(vb);
+  }
+
+  /* ------------------------------------------------- the merge itself --- */
+
+  function mergeScalar(storageKey, base, local, remote, ctx) {
+    var cb = canon(base), cl = canon(local), cr = canon(remote);
+    if (cl === cr) return { value: local, changed: false };
+    var localChanged = cl !== cb, remoteChanged = cr !== cb;
+    if (localChanged && !remoteChanged) return { value: local, changed: true };
+    if (!localChanged && remoteChanged) return { value: remote, changed: true };
+    // both sides set it to something different: keep one, but say so
+    var pick = cl > cr ? local : remote;
+    noteConflict(ctx, storageKey, '', 'value', local, remote);
+    return { value: pick, changed: true };
+  }
+
+  function mergeMap(storageKey, base, local, remote, now, ctx) {
+    var order = [], seen = {}, i, k;
+    function add(src) {
+      if (!isObj(src)) return;
+      for (var key in src) {
+        if (!Object.prototype.hasOwnProperty.call(src, key) || seen[key]) continue;
+        seen[key] = 1; order.push(key);
+      }
+    }
+    add(local); add(remote); add(base);
+    var out = {};
+    for (i = 0; i < order.length; i++) {
+      k = order[i];
+      var sub = mergeValue(storageKey + '/' + k,
+        base ? base[k] : undefined,
+        local ? local[k] : undefined,
+        remote ? remote[k] : undefined, now, ctx);
+      if (sub.value !== undefined) out[k] = sub.value;
+    }
+    return { value: out, changed: canon(out) !== canon(local) };
+  }
+
+  function mergeList(storageKey, base, local, remote, now, ctx) {
+    var nested = storageKey.indexOf('/') >= 0;
+    var tombs = nested ? {} : (ctx.tombs[storageKey] || {});
+    var bMap = indexList(storageKey, base);
+    var lMap = indexList(storageKey, local);
+    var rMap = indexList(storageKey, remote);
+    var order = [], seen = {}, i, id;
+
+    function push(idv) { if (!seen[idv]) { seen[idv] = 1; order.push(idv); } }
+    if (local) for (i = 0; i < local.length; i++) push(itemId(storageKey, local[i]));
+    if (remote) for (i = 0; i < remote.length; i++) push(itemId(storageKey, remote[i]));
+    if (base) for (i = 0; i < base.length; i++) push(itemId(storageKey, base[i]));
+
+    var fallback = Number(ctx.keyStamp[storageKey]) || now;
+    var out = [], copies = [];
+
+    for (i = 0; i < order.length; i++) {
+      id = order[i];
+      var b = bMap[id], l = lMap[id], r = rMap[id];
+      var t = Number(tombs[id]) || 0;
+      if (t) {
+        // a deleted item stays deleted unless it was saved again after the delete
+        if (!(l && itemTime(l) > t)) l = undefined;
+        if (!(r && itemTime(r) > t)) r = undefined;
+        if (!(b && itemTime(b) > t)) b = undefined;
+      }
+      var cb = canon(b), cl = canon(l), cr = canon(r);
+      var localChanged = cl !== cb, remoteChanged = cr !== cb;
+      var pick, loser = null, reason = '';
+
+      if (!localChanged && !remoteChanged) {
+        pick = l !== undefined ? l : r;
+      } else if (localChanged && !remoteChanged) {
+        pick = l;
+        if (pick !== undefined && !itemTime(pick)) pick = stampItem(pick, now, storageKey);
+      } else if (!localChanged && remoteChanged) {
+        pick = r;
+      } else if (cl === cr) {
+        pick = l !== undefined ? l : r;
+      } else if (l !== undefined && r !== undefined) {
+        // the same item edited on both devices: keep the newer one and the
+        // other as a copy beside it, so nothing is dropped in silence
+        var lt = itemTime(l), rt = itemTime(r);
+        var keepLocal = lt > rt || (lt === rt && cl > cr);
+        pick = keepLocal ? l : r;
+        loser = wantsConflict(storageKey) ? (keepLocal ? r : l) : null;
+        reason = 'edit';
+        if (pick !== undefined && !itemTime(pick)) pick = stampItem(pick, now, storageKey);
+      } else if (l !== undefined) {
+        // the other device deleted it
+        reason = 'delete';
+        if (t && t >= itemTime(l)) { pick = undefined; loser = l; }
+        else { pick = l; noteConflict(ctx, storageKey, id, 'edited-after-delete', l, null); }
+      } else if (r !== undefined) {
+        // this device deleted it
+        reason = 'delete';
+        if (t && t >= itemTime(r)) { pick = undefined; noteConflict(ctx, storageKey, id, 'deleted-here', null, r); }
+        else { pick = r; noteConflict(ctx, storageKey, id, 'edited-after-delete', null, r); }
+      } else {
+        pick = undefined;
+      }
+
+      if (pick === undefined) {
+        if (b !== undefined && !t && !nested) {
+          ctx.tombs[storageKey] = ctx.tombs[storageKey] || {};
+          ctx.tombs[storageKey][id] = now;
+        }
+        continue;
+      }
+
+      if (t && itemTime(pick) > t && !nested) {
+        delete ctx.tombs[storageKey][id];
+      }
+      if (!itemTime(pick) && !nested) pick = stampItem(pick, fallback, storageKey);
+      out.push(pick);
+
+      if (loser) {
+        var copyId = id + '~c' + h32(canon(loser));
+        if (!seen[copyId] && !lMap[copyId] && !rMap[copyId] && !bMap[copyId]) {
+          var copy = stampItem(loser, itemTime(loser) || now, storageKey);
+          copy.id = copyId;
+          copy._conflictOf = id;
+          copy._conflictAt = now;
+          seen[copyId] = 1;
+          copies.push(copy);
+        }
+        noteConflict(ctx, storageKey, id, reason || 'edit', l, r);
+      }
+    }
+
+    var value = out.concat(copies);
+    return { value: value, changed: canon(value) !== canon(local) };
+  }
+
+  function mergeValue(storageKey, base, local, remote, now, ctx) {
+    if (Array.isArray(local) || Array.isArray(remote) || Array.isArray(base)) {
+      return mergeList(storageKey,
+        Array.isArray(base) ? base : undefined,
+        Array.isArray(local) ? local : undefined,
+        Array.isArray(remote) ? remote : undefined, now, ctx);
+    }
+    if (isObj(local) || isObj(remote) || isObj(base)) {
+      return mergeMap(storageKey,
+        isObj(base) ? base : undefined,
+        isObj(local) ? local : undefined,
+        isObj(remote) ? remote : undefined, now, ctx);
+    }
+    return mergeScalar(storageKey, base, local, remote, ctx);
+  }
+
+  function noteConflict(ctx, storageKey, id, reason, mine, theirs) {
+    if (!wantsConflict(storageKey)) return;
+    var entry = {
+      id: h32(storageKey + '|' + id + '|' + reason + '|' + canon(theirs)),
+      key: storageKey,
+      itemId: id || '',
+      reason: reason,
+      at: ctx.now,
+      local: mine === undefined ? null : mine,
+      remote: theirs === undefined ? null : theirs
+    };
+    for (var i = 0; i < ctx.conflicts.length; i++) {
+      if (ctx.conflicts[i].id === entry.id) return;
+    }
+    ctx.conflicts.push(entry);
+  }
+
+  /* --------------------------------------------- this device's memory --- */
+
+  function syncMeta() {
+    var m = readJSON(SYNC_KEY, null);
+    if (m && m.v === SYNC_SCHEMA && isObj(m.base)) {
+      if (!isObj(m.keyStamp)) m.keyStamp = {};
+      return m;
+    }
+    return upgradeMeta();
+  }
+
+  // One-time upgrade. Items written before this build have no updatedAt, so
+  // they take the timestamp of their key (when the account last saw that list)
+  // and get stamped into the data once. The merge starts with no known common
+  // version, which is the safe ancestor: nothing already on the device can be
+  // read as a deletion, so the first sync is a union, never a wipe.
+  function upgradeMeta() {
+    var now = serverNow() || Date.now();
+    var ts = readJSON(TS_KEY, {});
+    var m = { v: SYNC_SCHEMA, base: {}, keyStamp: {}, upgradedAt: now };
+    var keys = Object.keys(ls());
+    var wrote = false;
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (!syncable(k) || k === TOMB_KEY || k === CONF_KEY) continue;
+      var raw = ls().getItem(k);
+      var v = parseJSON(raw);
+      if (!Array.isArray(v) || !v.length) continue;
+      var stamp = Number(ts[k]) || now;
+      m.keyStamp[k] = stamp;
+      var out = [], touched = false;
+      for (var j = 0; j < v.length; j++) {
+        if (isObj(v[j]) && !itemTime(v[j])) { out.push(stampItem(v[j], stamp, k)); touched = true; }
+        else out.push(v[j]);
+      }
+      if (touched) {
+        try { ls().setItem(k, JSON.stringify(out)); wrote = true; } catch (e) {}
+      }
+    }
+    m.wrote = wrote;
+    writeJSON(SYNC_KEY, m);
+    return m;
+  }
+
+  /* ---------------------------------------------------------- tombstones --- */
+
+  function pruneTombs(tombs, now) {
+    var out = {}, cut = now - TOMB_KEEP, k, id;
+    for (k in tombs) {
+      if (!Object.prototype.hasOwnProperty.call(tombs, k) || !isObj(tombs[k])) continue;
+      var keep = {};
+      for (id in tombs[k]) {
+        var t = Number(tombs[k][id]) || 0;
+        if (t && t >= cut) keep[id] = t;
+      }
+      if (Object.keys(keep).length) out[k] = keep;
+    }
+    return out;
+  }
+
+  function mergeTombstones(base, local, remote) {
+    var out = {};
+    function add(src) {
+      if (!isObj(src)) return;
+      for (var k in src) {
+        if (!Object.prototype.hasOwnProperty.call(src, k) || !isObj(src[k])) continue;
+        if (!out[k]) out[k] = {};
+        for (var id in src[k]) {
+          if (!Object.prototype.hasOwnProperty.call(src[k], id)) continue;
+          var t = Number(src[k][id]) || 0;
+          if (t && !(out[k][id] >= t)) out[k][id] = t;
+        }
+      }
+    }
+    add(base); add(local); add(remote);
+    return out;
+  }
+
+  function appendConflicts(list, now) {
+    var cur = readJSON(CONF_KEY, []);
+    if (!Array.isArray(cur)) cur = [];
+    var have = {}, i;
+    for (i = 0; i < cur.length; i++) if (cur[i] && cur[i].id) have[cur[i].id] = 1;
+    var added = 0;
+    for (i = 0; i < list.length; i++) {
+      if (!have[list[i].id]) { cur.push(list[i]); have[list[i].id] = 1; added++; }
+    }
+    var cut = now - CONFLICT_KEEP;
+    cur = cur.filter(function (e) { return e && Number(e.at) >= cut; });
+    if (cur.length > CONFLICT_MAX) cur = cur.slice(cur.length - CONFLICT_MAX);
+    if (added) writeJSON(CONF_KEY, cur);
+    return added;
+  }
+
+  /* ------------------------------------------------------- the sync loop --- */
+
+  // Put what the account holds and what this device holds together.
+  function mergeAll(records, now) {
+    var meta = syncMeta();
+    var ts = readJSON(TS_KEY, {});
+    var changed = !!meta.wrote;
+    meta.wrote = false;
+    var ctx = {
+      now: now,
+      tombs: readJSON(TOMB_KEY, {}) || {},
+      conflicts: [],
+      keyStamp: meta.keyStamp || {}
+    };
+
+    // the deletions first: a list can only be merged once we know what was deleted
+    var tombRec = records && records[TOMB_KEY];
+    if (tombRec && typeof tombRec.d === 'string') {
+      var mergedTomb = mergeTombstones(parseJSON(tombRec.d), ctx.tombs, ctx.tombs);
+      var tombRaw = JSON.stringify(pruneTombs(mergedTomb, now));
+      if (tombRaw !== ls().getItem(TOMB_KEY)) {
+        try { ls().setItem(TOMB_KEY, tombRaw); changed = true; } catch (e) {}
+      }
+      ctx.tombs = parseJSON(tombRaw) || {};
+      meta.base[TOMB_KEY] = tombRaw;
+      ts[TOMB_KEY] = Math.max(Number(ts[TOMB_KEY]) || 0, Number(tombRec.ts) || 0);
+    }
+
+    var keys = Object.keys(records || {});
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (k === TOMB_KEY || !syncable(k)) continue;
+      var rec = records[k];
+      if (!rec || typeof rec.d !== 'string') continue;
+      ts[k] = Math.max(Number(ts[k]) || 0, Number(rec.ts) || 0);
+      var remoteRaw = rec.d;
+      var localRaw = ls().getItem(k);
+      if (localRaw === remoteRaw) { meta.base[k] = remoteRaw; continue; }
+      var merged = mergeValue(k, parseJSON(meta.base[k]), parseJSON(localRaw), parseJSON(remoteRaw), now, ctx);
+      var outRaw = merged.value === undefined ? null : JSON.stringify(merged.value);
+      if (outRaw !== localRaw) {
+        // the app may have saved while we were on the network: only write when
+        // the value we merged is still the value on the device
+        if (ls().getItem(k) !== localRaw) continue;
+        try {
+          if (outRaw === null) ls().removeItem(k);
+          else ls().setItem(k, outRaw);
+          changed = true;
+        } catch (e) { continue; }
+      }
+      // The common version for the next merge is what the ACCOUNT holds, not
+      // what this device holds: a local change that has not been pushed yet
+      // must still look like a local change, never like a deletion elsewhere.
+      meta.base[k] = remoteRaw;
+    }
+
+    var finalTomb = JSON.stringify(pruneTombs(ctx.tombs, now));
+    if (finalTomb !== ls().getItem(TOMB_KEY)) {
+      try { ls().setItem(TOMB_KEY, finalTomb); changed = true; } catch (e) {}
+    }
+    if (appendConflicts(ctx.conflicts, now)) changed = true;
+    writeJSON(TS_KEY, ts);
+    writeJSON(SYNC_KEY, meta);
+    return changed;
+  }
+
+  /* ------------------------------------------------------- what the student sees --- */
+
+  // A conflict is never silent: the copy stays in the list, and this card says
+  // in plain words what happened and offers to put a deleted one back.
+  var CONF_SEEN = 'jadwaly_conflict_seen';
+  var KEY_LABEL = {
+    jadwaly_lessons: 'الدروس', jadwaly_tasks: 'المهام', jadwaly_exams: 'الامتحانات',
+    jadwaly_grades: 'الدرجات', jadwaly_notes: 'الملاحظات', jadwaly_cards: 'كروت المراجعة',
+    jadwaly_subjects: 'المواد'
+  };
+
+  function conflictLabel(key) {
+    var k = String(key || '').split('/')[0];
+    return KEY_LABEL[k] || 'بياناتك';
+  }
+
+  function conflictLine(e) {
+    var where = conflictLabel(e.key);
+    if (e.reason === 'edit') return where + ': نفس العنصر اتعدّل على جهازين — سيبنا النسختين، شوف المكرر وامسح اللي مش محتاجه.';
+    if (e.reason === 'deleted-here') return where + ': اتحذف على الجهاز ده واتعدّل على الجهاز التاني — الحذف اتنفذ، والنسخة المعدّلة محفوظة هنا.';
+    if (e.reason === 'edited-after-delete') return where + ': اتحذف على جهاز واتعدّل على التاني — سيبنا النسخة المعدّلة.';
+    if (e.reason === 'value') return where + ': اتغيّرت على الجهازين في نفس الوقت — محتفظين بالقيمة الأحدث.';
+    return where + ': اتغيّرت على جهازين في نفس الوقت.';
+  }
+
+  function hideConflictCard() {
+    var el = document.getElementById('jwConflictCard');
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+  }
+
+  function restoreConflict(id) {
+    var list = readJSON(CONF_KEY, []);
+    if (!Array.isArray(list)) return;
+    var entry = null, i;
+    for (i = 0; i < list.length; i++) if (list[i] && list[i].id === id) { entry = list[i]; break; }
+    if (!entry) return;
+    var item = entry.remote || entry.local;
+    var k = String(entry.key || '').split('/')[0];
+    if (!item || !syncable(k)) return;
+    var cur = parseJSON(ls().getItem(k));
+    if (!Array.isArray(cur)) cur = [];
+    var copy = {};
+    for (var f in item) if (Object.prototype.hasOwnProperty.call(item, f)) copy[f] = item[f];
+    copy.id = (copy.id || entry.itemId || ('r' + Date.now().toString(36))) + '~r' + Date.now().toString(36);
+    copy.updatedAt = Date.now();
+    cur.push(copy);
+    try { ls().setItem(k, JSON.stringify(cur)); } catch (e) { return; }
+    var tombs = readJSON(TOMB_KEY, {});
+    if (isObj(tombs[k]) && entry.itemId) { delete tombs[k][entry.itemId]; writeJSON(TOMB_KEY, tombs); }
+    var rest = [];
+    for (i = 0; i < list.length; i++) if (list[i] && list[i].id !== id) rest.push(list[i]);
+    writeJSON(CONF_KEY, rest);
+    try { window.jadwalyCloudScheduleSave && window.jadwalyCloudScheduleSave(); } catch (e) {}
+    window.location.reload();
+  }
+
+  function showConflictCard(fresh) {
+    if (document.getElementById('jwConflictCard')) return;
+    var box = document.createElement('div');
+    box.id = 'jwConflictCard';
+    box.setAttribute('dir', 'rtl');
+    box.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:40;' +
+      'width:min(430px,calc(100vw - 24px));background:#fff;color:#1d2138;border:1px solid #e2ddf7;' +
+      'border-radius:16px;box-shadow:0 14px 40px #10102c2e;padding:14px 16px;font-size:12.5px;line-height:1.8;' +
+      'font-family:inherit;text-align:right';
+    var title = document.createElement('b');
+    title.textContent = 'تعديل حصل على جهازين في نفس الوقت';
+    title.style.cssText = 'display:block;margin-bottom:6px;font-size:13.5px';
+    box.appendChild(title);
+    var seen = {}, i;
+    for (i = 0; i < fresh.length && i < 4; i++) {
+      var e = fresh[i];
+      if (seen[e.key + '|' + e.itemId]) continue;
+      seen[e.key + '|' + e.itemId] = 1;
+      var line = document.createElement('div');
+      line.style.cssText = 'margin:6px 0;color:#4a4f6b';
+      line.textContent = '• ' + conflictLine(e);
+      if (e.reason === 'deleted-here' || e.reason === 'edited-after-delete') {
+        var btn = document.createElement('button');
+        btn.textContent = 'رجّع النسخة دي';
+        btn.style.cssText = 'margin-inline-start:6px;background:#efeaff;color:#4b3bb5;border:0;border-radius:8px;' +
+          'padding:5px 9px;font-size:11.5px;font-family:inherit;cursor:pointer';
+        (function (id) { btn.onclick = function () { restoreConflict(id); }; })(e.id);
+        line.appendChild(btn);
+      }
+      box.appendChild(line);
+    }
+    var ok = document.createElement('button');
+    ok.textContent = 'تمام';
+    ok.style.cssText = 'margin-top:8px;background:#5b47d6;color:#fff;border:0;border-radius:10px;padding:8px 16px;' +
+      'font-size:12px;font-family:inherit;cursor:pointer';
+    ok.onclick = function () {
+      var max = 0;
+      for (var j = 0; j < fresh.length; j++) max = Math.max(max, Number(fresh[j].at) || 0);
+      try { ls().setItem(CONF_SEEN, String(max)); } catch (e) {}
+      hideConflictCard();
+    };
+    box.appendChild(ok);
+    document.body.appendChild(box);
+  }
+
+  function checkConflicts() {
+    var list = readJSON(CONF_KEY, []);
+    if (!Array.isArray(list) || !list.length) return;
+    var seen = Number(ls().getItem(CONF_SEEN)) || 0;
+    var fresh = [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && Number(list[i].at) > seen) fresh.push(list[i]);
+    }
+    if (fresh.length) showConflictCard(fresh);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { window.setTimeout(checkConflicts, 1200); });
+  } else {
+    window.setTimeout(checkConflicts, 1200);
+  }
+
   function collect() {
     var out = {};
     var keys = Object.keys(ls());
     for (var i = 0; i < keys.length; i++) {
       var k = keys[i];
-      if (k.indexOf('jadwaly_') !== 0) continue;
-      if (EXCLUDE.indexOf(k) >= 0) continue;
+      if (!syncable(k)) continue;
       var v = ls().getItem(k);
       if (typeof v === 'string') out[k] = v;
     }
@@ -6507,77 +7084,112 @@ function jwCtx(ds){
     return h.toString(36) + ':' + str.length.toString(36);
   }
 
-  function applyServer(payload) {
-    if (!payload || !payload.records) return false;
-    var ts = readJSON(TS_KEY, {});
-    var fps = readJSON(FP_KEY, {});
-    var changed = false;
-    var keys = Object.keys(payload.records);
-    for (var i = 0; i < keys.length; i++) {
-      var k = keys[i];
-      var rec = payload.records[k];
-      if (!rec || typeof rec.d !== 'string') continue;
-      if (k === OWNER_KEY || k === BACKUP_KEY || EXCLUDE.indexOf(k) >= 0) continue;
-      if ((ts[k] || 0) >= rec.ts) continue;
-      try { ls().setItem(k, rec.d); } catch (e) { continue; }
-      ts[k] = rec.ts;
-      fps[k] = fp(rec.d);
-      changed = true;
-    }
-    writeJSON(TS_KEY, ts);
-    writeJSON(FP_KEY, fps);
-    return changed;
+  // One cheap number for "did anything on this device change since the last
+  // sync", so an idle page does not read the whole account every 45 seconds.
+  var SNAP_KEY = 'jadwaly_sync_snap';
+  var lastFetchAt = 0;
+
+  function snapshotFp() {
+    var rec = collect();
+    var keys = Object.keys(rec).sort(), parts = [];
+    for (var i = 0; i < keys.length; i++) parts.push(keys[i] + '=' + fp(rec[keys[i]]));
+    return fp(parts.join('|'));
   }
 
-  // The newest server timestamp this device has already applied.
-  function newestTs() {
-    var ts = readJSON(TS_KEY, {});
-    var max = 0;
-    for (var k in ts) {
-      if (!ts.hasOwnProperty(k)) continue;
-      var v = Number(ts[k]) || 0;
-      if (v > max) max = v;
-    }
-    return max;
+  function worthSyncing(force) {
+    if (force) return true;
+    var snap = snapshotFp();
+    try { if (snap !== ls().getItem(SNAP_KEY)) return true; } catch (e) { return true; }
+    return (Date.now() - lastFetchAt) > 120000;
   }
 
-  // Ask only for the rows that changed since the last sync. The free Turso plan
-  // counts rows read, so re-reading the whole account on every boot is exactly
-  // the cost to avoid.
+  function markSynced() {
+    try { ls().setItem(SNAP_KEY, snapshotFp()); } catch (e) {}
+  }
+
+  // The student is typing, or a modal is open: a sync that rewrites the data
+  // under them would fight their next save. Wait for a quiet moment.
+  function editingNow() {
+    try {
+      var ae = document.activeElement;
+      if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) {
+        if (!ae.closest || !ae.closest('#jwAcctSheet')) return true;
+      }
+      var mods = document.querySelectorAll('.modal-backdrop');
+      for (var i = 0; i < mods.length; i++) {
+        if (mods[i] && mods[i].classList && mods[i].classList.contains('show')) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  async function fetchAll() {
+    lastFetchAt = Date.now();
+    var data = await api('/data', { method: 'GET' });
+    var now = Number(data && data.now) || Date.now();
+    setServerNow(now);
+    lastSync = now;
+    return { records: (data && data.records) || {}, now: now };
+  }
+
   async function pull() {
-    var since = serverNow() || newestTs();
-    var data = await api('/data' + (since > 0 ? '?since=' + since : ''), { method: 'GET' });
-    lastSync = data.now || Date.now();
-    setServerNow(data.now);
-    return applyServer(data);
+    if (!session()) return false;
+    if (editingNow()) return false;
+    var data = await fetchAll();
+    return mergeAll(data.records, data.now);
   }
 
   async function push(force) {
     if (pushing || !session()) return false;
     // Never upload this device's data into an account it does not belong to.
     if (currentOwner() !== session().user_id) return false;
+    if (!force && editingNow()) return false;
+    if (!worthSyncing(force)) return false;
     pushing = true;
     try {
+      var data = await fetchAll();
+      var now = data.now;
+      // what the account holds goes in first, so nothing it has is overwritten
+      var changed = mergeAll(data.records, now);
+
       var records = collect();
-      var fps = readJSON(FP_KEY, {});
-      var now = serverNow() || Date.now();
-      var out = {};
       var keys = Object.keys(records);
+      var out = {};
       for (var i = 0; i < keys.length; i++) {
         var k = keys[i];
-        if (!force && fps[k] === fp(records[k])) continue;
+        var rec = data.records[k];
+        if (!force && rec && typeof rec.d === 'string' && sameValue(rec.d, records[k])) continue;
         out[k] = { d: records[k], ts: now };
       }
-      if (!Object.keys(out).length) return false;
-      var data = await api('/data', { method: 'POST', body: { records: out } });
-      var saved = readJSON(FP_KEY, {});
-      for (var j = 0; j < keys.length; j++) {
-        if (out[keys[j]]) saved[keys[j]] = fp(records[keys[j]]);
+      if (!Object.keys(out).length) {
+        markSynced();
+        if (changed) maybeReload(true);
+        return changed;
       }
-      writeJSON(FP_KEY, saved);
-      lastSync = data.now || Date.now();
-      setServerNow(data.now);
-      applyServer(data);
+
+      var res = await api('/data', { method: 'POST', body: { records: out } });
+      var rnow = Number(res && res.now) || now;
+      setServerNow(rnow);
+      lastSync = rnow;
+
+      // The server keeps a record only when its ts is newer, so the base this
+      // device merges against next time is what the server actually kept.
+      var kept = (res && res.records) || {};
+      var meta = syncMeta();
+      var fps = readJSON(FP_KEY, {});
+      for (var j = 0; j < keys.length; j++) {
+        var kk = keys[j];
+        if (!out[kk]) continue;
+        var keptRec = kept[kk];
+        if (keptRec && typeof keptRec.d === 'string' && sameValue(keptRec.d, out[kk].d)) {
+          meta.base[kk] = out[kk].d;
+          fps[kk] = fp(out[kk].d);
+        }
+      }
+      writeJSON(SYNC_KEY, meta);
+      writeJSON(FP_KEY, fps);
+      markSynced();
+      if (changed) maybeReload(true);
       render();
       return true;
     } finally {
