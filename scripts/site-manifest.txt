@@ -10,7 +10,6 @@ index.html
 download.html
 library.html
 privacy.html
-dev.html
 library-admin.html
 robots.txt
 
