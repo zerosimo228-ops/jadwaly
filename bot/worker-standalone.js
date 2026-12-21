@@ -353,8 +353,8 @@ export function createBot(kb, options = {}) {
     const top = (ctx.suggestions || []).slice(0, 3);
     const chips = top.length ? top : GENERIC_CHIPS;
     return {
-      text: 'مش متأكد إني فهمت السؤال ده، ومش هخمّن عليك.\n'
-        + 'لو سؤالك عن التطبيق: التنزيل، المكتبة، الملخصات، أسئلة اليوم، الحساب، أو مشكلة معينة — اختار من اللي تحت أو اكتب السؤال بطريقة تانية.',
+      text: 'مش متأكد إني فهمت قصدك بالظبط، ومش هخمّن.\n'
+        + 'تقصد أي حاجة من دول؟ اختار واحدة وأنا أجاوبك بالتفصيل، أو اكتب سؤالك بطريقة تانية.',
       chips,
       entryId: null,
       confident: false,
