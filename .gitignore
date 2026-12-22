@@ -2,3 +2,6 @@ node_modules/
 android/
 dist/
 .DS_Store
+
+# the deploy workflow builds _site from scripts/site-manifest.txt
+_site/
