@@ -61,14 +61,18 @@
       if (!device) return;
       payload.device = device;
       var ctrl = null;
+      var abortTimer = null;
       try {
         ctrl = new AbortController();
-        setTimeout(function() {
+        /* 2.5s was cutting the event off on a slow phone network, so the visit
+           never reached the counter. The request is fire-and-forget: give it
+           12s, then drop it. */
+        abortTimer = setTimeout(function() {
           try {
             ctrl.abort();
           } catch (e) {
           }
-        }, 2500);
+        }, 12000);
       } catch (e) {
       }
       fetch(BASE + "/event", {
@@ -78,7 +82,10 @@
         keepalive: true,
         cache: "no-store",
         signal: ctrl ? ctrl.signal : void 0
+      }).then(function() {
+        if (abortTimer) clearTimeout(abortTimer);
       }).catch(function() {
+        if (abortTimer) clearTimeout(abortTimer);
       });
     } catch (e) {
     }
