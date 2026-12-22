@@ -77,6 +77,31 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
   DICT["تحميل"] = "Download";
   DICT["السابق"] = "Previous";
 
+  /* grade names and the file/book/channel chips the library builds at runtime */
+  DICT["أولى ابتدائي"] = "First primary";
+  DICT["تانية ابتدائي"] = "Second primary";
+  DICT["تالتة ابتدائي"] = "Third primary";
+  DICT["رابعة ابتدائي"] = "Fourth primary";
+  DICT["خامسة ابتدائي"] = "Fifth primary";
+  DICT["سادسة ابتدائي"] = "Sixth primary";
+  DICT["أولى إعدادي"] = "First preparatory";
+  DICT["تانية إعدادي"] = "Second preparatory";
+  DICT["تالتة إعدادي"] = "Third preparatory";
+  DICT["أولى ثانوي"] = "First secondary";
+  DICT["تانية ثانوي"] = "Second secondary";
+  DICT["تالتة ثانوي"] = "Third secondary";
+  DICT["كل الصفوف"] = "All grades";
+  DICT["ملف"] = "File";
+  DICT["كتاب"] = "Book";
+  DICT["قناة"] = "Channel";
+  DICT["الصفوف"] = "Grades";
+
+  DICT["أولى بكالوريا"] = "First baccalaureate";
+  DICT["تانية بكالوريا"] = "Second baccalaureate";
+  DICT["ثالثة بكالوريا"] = "Third baccalaureate";
+  DICT["الثانوية العامة"] = "General secondary";
+  DICT["الثانوية الأزهرية"] = "Azhar secondary";
+
   var ROOTS = ['__body'];
 
   function getLang() { try { return localStorage.getItem(KEY) === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; } }
@@ -99,6 +124,9 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
   }
   function lat(s) { return s.replace(/[\u0660-\u0669]/g, function (d) { return ADIG[d]; }); }
   var PATTERNS = [
+    [/^(\d+)\s*ملف$/, function (m) { return m[1] + (m[1] === '1' ? ' file' : ' files'); }],
+    [/^(\d+)\s*كتاب$/, function (m) { return m[1] + (m[1] === '1' ? ' book' : ' books'); }],
+    [/^(\d+)\s*قناة$/, function (m) { return m[1] + (m[1] === '1' ? ' channel' : ' channels'); }],
     [/^≈\s*([\d.]+)\s*ميجابايت$/, function (m) { return '≈ ' + m[1] + ' MB'; }],
     [/^ويندوز 10 و 11 · ZIP · ([\d.]+) ميجا$/, function (m) { return 'Windows 10 and 11 · ZIP · ' + m[1] + ' MB'; }],
     [/^· حجم الملف حوالي ([\d.]+)\s*ميجابايت$/, function (m) { return '· File size about ' + m[1] + ' MB'; }],
