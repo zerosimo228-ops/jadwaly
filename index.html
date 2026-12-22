@@ -7488,16 +7488,21 @@ function jwCtx(ds){
     status('بنجهز الدخول بجوجل…', 'ok');
     // In the Android build the page runs from https://localhost inside a
     // WebView. Capacitor hands any other address to Chrome, and Google refuses
-    // to sign anyone in inside a WebView, so the answer can never come back to
-    // the page that asked. The app signs in in Chrome and comes back through
-    // its own link (see the deep-link block below).
+    // to sign anyone in inside a WebView, so the sign-in itself happens in the
+    // browser. What matters is where the answer lands. The app asks Supabase to
+    // come back through its own link (com.jadwaly.plus://auth-callback), so
+    // Android hands the session straight back to this page.
+    //
+    // Until now the answer went to the site instead, so the session landed in
+    // Chrome: signed in there, not in the app, and getting it across depended
+    // on noticing a bar on the site and tapping it.
     var native = isNativeApp();
     if (native) markAuthStart();
-    var redirect = native ? SITE_HOME : window.location.origin + window.location.pathname;
+    var redirect = native ? APP_CALLBACK : window.location.origin + window.location.pathname;
     var url = SB + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirect);
     if (!native) { window.location.href = url; return; }
     if (openInBrowser(url)) {
-      status('كمّل دخولك في المتصفح اللي فتح. لما تخلص دوس «رجوع للتطبيق» وهتلاقي حسابك مفتوح هنا.', 'ok');
+      status('كمّل دخولك في المتصفح اللي فتح. هترجع للتطبيق لوحدك وتلاقي حسابك مفتوح هنا.', 'ok');
     } else {
       status('مش قادر أفتح المتصفح. ادخل بالإيميل دلوقتي، أو جرّب تاني.', 'error');
     }
@@ -7989,6 +7994,20 @@ function jwCtx(ds){
         }
       });
       if (handle && handle.catch) handle.catch(function () {});
+    } catch (e) {}
+    // The sign-in happens in the browser. If the student is back in the app
+    // with no session, say so instead of leaving a sheet that looks like
+    // nothing happened. The deep link and this wake-up can arrive in either
+    // order, so look again a moment later.
+    try {
+      CapApp.addListener('appStateChange', function (s) {
+        if (!s || !s.isActive) return;
+        if (session() || !authStartIsRecent()) return;
+        window.setTimeout(function () {
+          if (session() || !authStartIsRecent()) return;
+          status('الدخول لسه مكملش. لو صفحة المتصفح لسه مفتوحة، كمّل هناك وارجع للتطبيق تاني.', 'error');
+        }, 2500);
+      });
     } catch (e) {}
     // the app was closed when the link arrived
     try {
