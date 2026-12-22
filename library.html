@@ -394,6 +394,17 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   .seg{display:flex;gap:6px;background:#EEF1F8;border:1px solid #E2E7F3;border-radius:14px;padding:5px;margin:2px 0 14px}
   .seg-btn{flex:1;border:0;background:transparent;color:#43506B;font:inherit;font-weight:800;font-size:13.5px;padding:11px 8px;border-radius:11px;cursor:pointer;line-height:1.3;min-height:42px}
   .seg-btn.on{background:#fff;color:#1B3A8B;box-shadow:0 2px 8px -3px rgba(23,44,97,.35)}
+  /* شاشة المنهج: الترم والفصل والدرس في مكان واحد */
+  .cur-terms{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+  .cur-terms .chip{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+  .cur-n{font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;background:#EEF1F8;color:#5A6A8C}
+  .cur-terms .chip.on .cur-n{background:#ffffff2e;color:#fff}
+  .cur-chap{margin:0 0 16px}
+  .cur-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:0 2px}
+  .cur-head b{font-size:14px;font-weight:800;color:var(--ink)}
+  .cur-all{border:1px solid var(--line);background:var(--surface);color:var(--brand);border-radius:999px;padding:7px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .cur-chap .subject-btn + .subject-btn{margin-top:8px}
+  body.dark .cur-n{background:#243052;color:#A9B6D4}
   body.dark .seg{background:#1A2338;border-color:#26314B}
   body.dark .seg-btn{color:#A9B6D4}
   body.dark .seg-btn.on{background:#243052;color:#DCE6FF}
@@ -1543,8 +1554,127 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       var hasLessonRows = rows.some(function(r){ return String(r.part) === 'lesson'; });
       if (!hasLessonRows) state.partMode = 'full';
       else if (state.partMode !== 'full') state.partMode = 'lesson';
+      showCurriculum();
+      return;
     }
     showPartStep();
+  }
+
+  /* ---------------- شاشة المنهج (الملخصات) ----------------
+     ترتيب الطالب: السنة ← المادة ← الترم ← الفصل ← الدرس. الشاشة دي
+     بتجمع الترم والفصل والدرس في مكان واحد، والدرس اللي ليه ملف واحد
+     بيفتح الملف على طول — عشان يوصل للملف بأقل عدد دوسات. */
+  function curTerms(){
+    var seen = {}, out = [];
+    subjectPool().forEach(function(r){
+      var t = String(r.term || '');
+      if (seen[t]) return;
+      seen[t] = 1; out.push(t);
+    });
+    var order = ['first','second',''];
+    out.sort(function(a,b){ return order.indexOf(a) - order.indexOf(b); });
+    return out;
+  }
+  function curPool(){
+    var rows = subjectPool();
+    if (state.termYear) return rows.filter(function(r){ return String(r.term || '') === ''; });
+    if (state.term) return rows.filter(function(r){ return String(r.term || '') === state.term; });
+    return rows;
+  }
+  function curOpenRow(id){
+    var r = rowById(id);
+    if (!r) return;
+    if (r.kind === 'summary' && !compiledFile(r)){ soonToast('الملخص ده لسه بيتجهّز وهيتاح هنا قريب.'); return; }
+    if (r.storage_path){ openPreview(r.id); return; }
+    if (r.external_url){ window.open(r.external_url, '_blank', 'noopener'); return; }
+    soonToast('الملخص ده لسه بيتجهّز وهيتاح هنا قريب.');
+  }
+  function curLessonItems(rows){
+    var seen = {}, out = [];
+    rows.forEach(function(r){
+      var no = Number(r.lesson_no || 0);
+      var key = no ? 'n' + no : 't' + String(r.lesson || r.title || '');
+      if (!seen[key]){
+        seen[key] = { no: no, name: String(r.lesson || r.title || ''), rows: [] };
+        out.push(seen[key]);
+      }
+      seen[key].rows.push(r);
+    });
+    out.sort(function(a, b){
+      if (a.no && b.no) return a.no - b.no;
+      if (a.no) return -1;
+      if (b.no) return 1;
+      return String(a.name).localeCompare(String(b.name), 'ar');
+    });
+    return out;
+  }
+  function showCurriculum(){
+    hideViews();
+    $('stepView').classList.remove('hidden');
+    paintPartToggle();
+    $('backFromStep').innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>المواد';
+    $('stepTitle').textContent = state.subject || KIND_TITLE[state.kind] || '';
+    $('stepSub').textContent = state.partMode === 'full'
+      ? 'ملفات الفصل والترم كامل.'
+      : 'الترم والفصل والدرس في شاشة واحدة.';
+    var rows = curPool();
+    var html = [];
+    var ts = curTerms();
+    if (ts.length > 1){
+      html.push('<div class="cur-terms">' + ts.map(function(t){
+        var on = (t === '') ? !!state.termYear : (!!state.term && state.term === t && !state.termYear);
+        var n = subjectPool().filter(function(r){ return String(r.term || '') === t; }).length;
+        return '<button class="chip' + (on ? ' on' : '') + '" type="button" data-cterm="' + esc(t) + '">'
+          + esc(termLabel(t) || 'المنهج كامل') + '<span class="cur-n">' + arNum(n) + '</span></button>';
+      }).join('') + '</div>');
+    }
+    if (state.partMode === 'full'){
+      var fulls = rows.filter(function(r){ return String(r.part || '') !== 'lesson'; });
+      if (!fulls.length){
+        html.push('<div class="list-note">مفيش ملف كامل للمادة دي — ارجع لـ«ملخص الدرس لوحده».</div>');
+      } else {
+        html.push('<div class="cur-chap">' + fulls.map(function(r){
+          return '<button class="subject-btn cur-lesson" type="button" data-crow="' + esc(r.id) + '">'
+            + '<span class="s-n">' + esc(displayName(r)) + '</span>'
+            + '<span class="s-c">' + (compiledFile(r) ? arFiles(1) : 'قريباً') + '</span></button>';
+        }).join('') + '</div>');
+      }
+      $('stepBox').className = 'subjects';
+      $('stepBox').innerHTML = html.join('');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    var lessons = rows.filter(function(r){ return String(r.part || '') === 'lesson'; });
+    var chapters = {}, order = [];
+    lessons.forEach(function(r){
+      var n = Number(r.chapter_no || 0);
+      if (!chapters[n]){ chapters[n] = []; order.push(n); }
+      chapters[n].push(r);
+    });
+    order.sort(function(a, b){ return a - b; });
+    order.forEach(function(n){
+      var rs = chapters[n];
+      var items = curLessonItems(rs);
+      var chapN = rs.filter(function(r){ return String(r.part || '') === 'chapter'; }).length;
+      html.push('<div class="cur-chap">'
+        + '<div class="cur-head"><b>' + esc(n ? 'الفصل ' + chapterWord(n) : 'دروس من غير فصل') + '</b>'
+        + (chapN ? '<button class="cur-all" type="button" data-cchap="' + n + '">الفصل كله · ' + arFiles(chapN) + '</button>' : '')
+        + '</div>'
+        + items.map(function(it){
+            var one = it.rows.length === 1 ? it.rows[0] : null;
+            return '<button class="subject-btn cur-lesson" type="button" data-clesson="' + n + '|' + it.no + '|' + esc(it.name) + '"'
+              + (one ? ' data-crow="' + esc(one.id) + '"' : '') + '>'
+              + '<span class="s-n">' + (it.no ? arNum(it.no) + '. ' : '') + esc(it.name || '') + '</span>'
+              + '<span class="s-c">' + arFiles(it.rows.length) + '</span></button>';
+          }).join('')
+        + '</div>');
+    });
+    if (!order.length){
+      html.push('<div class="list-note">المادة دي ملهاش دروس منفصلة — شوف «الفصل/الترم كامل».</div>');
+    }
+    $('stepBox').className = 'subjects';
+    $('stepBox').innerHTML = html.join('');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function showPartStep(){
@@ -2526,6 +2656,35 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     state.subject = ''; state.term = ''; state.q = '';
     buildGradeSelects();
     showSubjects();
+  });
+  $('stepBox').addEventListener('click', function(e){
+    var ct = e.target.closest('[data-cterm]');
+    if (ct){
+      var t = ct.getAttribute('data-cterm');
+      state.term = t; state.termYear = (t === '');
+      resetBranch();
+      showCurriculum();
+      return;
+    }
+    var cr = e.target.closest('[data-crow]');
+    if (cr){ curOpenRow(cr.getAttribute('data-crow')); return; }
+    var cc = e.target.closest('[data-cchap]');
+    if (cc){
+      state.part = 'chapter'; state.chapterNo = Number(cc.getAttribute('data-cchap') || 0);
+      state.partNo = 0; state.lessonNo = 0; state.lessonName = '';
+      showList(); state.listBack = showCurriculum;
+      return;
+    }
+    var cl = e.target.closest('[data-clesson]');
+    if (cl){
+      var parts = cl.getAttribute('data-clesson').split('|');
+      state.part = 'lesson'; state.chapterNo = Number(parts[0] || 0);
+      state.lessonNo = Number(parts[1] || 0);
+      state.lessonName = Number(parts[1] || 0) ? '' : parts.slice(2).join('|');
+      state.partNo = 0;
+      showList(); state.listBack = showCurriculum;
+      return;
+    }
   });
   $('stepBox').addEventListener('click', function(e){
     var b = e.target.closest('[data-step]');
