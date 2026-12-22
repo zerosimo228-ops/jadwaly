@@ -13,6 +13,19 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
   'use strict';
   var KEY = 'jadwaly_lang';
   var AR = /[\u0600-\u06FF]/;
+  /* strings added after the first English pass (backup, sign-out, app hand-off) */
+  DICT["⬆️ استرجاع نسخة من ملف"] = "⬆️ Restore a copy from a file";
+  DICT["📋 لصق نسخة"] = "📋 Paste a copy";
+  DICT["في تطبيق أندرويد النسخة بتظهر لك كنص جاهز: اضغط «انسخ النسخة» واحفظها في Notes أو ابعتها لنفسك على واتساب. وبعدين تقدر ترجّعها بـ«لصق نسخة»."] = "In the Android app the backup appears as ready-made text: tap «Copy the backup» and save it in Notes, or send it to yourself on WhatsApp. Then you can bring it back with «Paste a copy».";
+  DICT["نسخة احتياطية"] = "Backup";
+  DICT["تسجيل الخروج بيمسح نسخة بياناتك من الجهاز (عشان اللي يستخدم التليفون بعدك مايشوفهاش)، وبياناتك بتفضل محفوظة في حسابك على السحابة. سجّل دخولك تاني وهتلاقيها."] = "Signing out deletes the copy of your data on this device (so whoever uses the phone after you cannot see it), and your data stays saved in your account in the cloud. Sign in again and you will find it.";
+  DICT["دخلت من تطبيق جدولي بلس؟ ارجع للتطبيق عشان حسابك يتفتح جوّه."] = "Came in from the Jadwaly Plus app? Go back to the app so your account opens inside it.";
+  DICT["رجوع للتطبيق"] = "Back to the app";
+  DICT["في بيانات على الجهاز ده"] = "There is data on this device";
+  DICT["في بيانات مذاكرة على الجهاز ده. تحب ترفعها على حسابك، ولا تمسحها؟"] = "There is study data on this device. Do you want to upload it to your account, or delete it?";
+  DICT["ارفع بيانات الجهاز على حسابي"] = "Upload this device's data to my account";
+  DICT["امسح بيانات الجهاز"] = "Delete this device's data";
+
   var ROOTS = ['__body'];
 
   function getLang() { try { return localStorage.getItem(KEY) === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; } }
@@ -35,6 +48,10 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
   }
   function lat(s) { return s.replace(/[\u0660-\u0669]/g, function (d) { return ADIG[d]; }); }
   var PATTERNS = [
+    [/^≈\s*([\d.]+)\s*ميجابايت$/, function (m) { return '≈ ' + m[1] + ' MB'; }],
+    [/^ويندوز 10 و 11 · ZIP · ([\d.]+) ميجا$/, function (m) { return 'Windows 10 and 11 · ZIP · ' + m[1] + ' MB'; }],
+    [/^· حجم الملف حوالي ([\d.]+)\s*ميجابايت$/, function (m) { return '· File size about ' + m[1] + ' MB'; }],
+    [/^(\d+)\s*ميجا\s*·\s*الإصدار$/, function (m) { return m[1] + ' MB · version'; }],
     [/^· حجم الملف حوالي (.+)$/, function (m) { return '· File size about ' + m[1]; }],
     [/^(\d+)\s*ميجا\s*·\s*الإصدار\s*(.+)$/, function (m) { return m[1] + ' MB · version ' + m[2]; }],
     [/^خطوة\s*([\d\u0660-\u0669]+)\s+من\s*([\d\u0660-\u0669]+)$/, function (m) { return 'Step ' + lat(m[1]) + ' of ' + lat(m[2]); }],
