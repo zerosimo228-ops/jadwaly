@@ -810,7 +810,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     var s = String(sys || '');
     if (code === 'sec1') return s === 'old' ? 'أولى ثانوي (قديم)' : 'أولى بكالوريا';
     if (code === 'sec2') return s === 'old' ? 'تانية ثانوي (قديم)' : 'تانية بكالوريا';
-    if (code === 'sec3') return s === 'bac' ? 'ثالثة ثانوي (بكالوريا)' : 'ثالثة ثانوي (الثانوية العامة)';
+    /* البكالوريا المصرية مطبقة على أولى وتانية ثانوي بس، وتالتة ثانوي
+       ثانوية عامة مهما كان فلتر النظام — مفيش «تالتة ثانوي بكالوريا». */
+    if (code === 'sec3') return 'ثالثة ثانوي (الثانوية العامة)';
     return gradeShort(code);
   }
   /* فلتر النظام (جديد/قديم): في العام بيمس الصفوف الثانوية بس، وفي الأزهر
@@ -980,10 +982,13 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
      الشرط على وجود الملف نفسه (مسار كتاب مجمّع)، مش على النوع لوحده —
      فأي صف ملخص لسه من غير ملف بيفضل «قريباً» زي ما هو. */
   var COMPILED_DIR = 'summary/kn2/';
+  /* الملخص بيتفتح لو له ملف حقيقي في الستوراج، أياً كان المجلد اللي هو فيه.
+     القفل القديم كان على kn2 لوحده، فخلّى ١٠٣ ملف (كل الرياضيات وكل الإعدادي)
+     يظهروا «قريباً» والملف نفسه موجود ومتاح. */
   function compiledFile(r){
     var p = String((r && r.storage_path) || '').trim();
     if (!p) return '';
-    return p.indexOf(COMPILED_DIR) === 0 ? p : '';
+    return p.indexOf('summary/') === 0 ? p : '';
   }
   /* رقم الصفحة اللي الملخص بيبدأ عندها جوه الكتاب المجمّع */
   function arDigitsToInt(v){
@@ -1465,13 +1470,13 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     stagesFor(state.system).forEach(function(st){
       var shown = [];
       st[1].forEach(function(id){
-        (isSecGrade(id) ? ['bac', 'old'] : ['']).forEach(function(sys){
+        ((id === 'sec3') ? ['old'] : (isSecGrade(id) ? ['bac', 'old'] : [''])).forEach(function(sys){
           var n = counts[id + '|' + sys];
           if (n) shown.push({ grade: id, sys: sys, n: n });
         });
       });
       if (!shown.length) return;
-      html.push('<div class="s-head">' + esc(st[0] === 'ثانوي' ? 'ثانوي وبكالوريا' : st[0]) + '</div>');
+      html.push('<div class="s-head">' + esc(st[0]) + '</div>');
       html.push('<div class="year-chips">' + shown.map(function(x){
         return '<button class="year-chip" type="button" data-year="' + esc(x.grade) + '" data-levelsys="' + esc(x.sys) + '">'
           + esc(levelName(x.grade, x.sys)) + '<span>' + arFiles(x.n) + '</span></button>';
