@@ -26,6 +26,57 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
   DICT["ارفع بيانات الجهاز على حسابي"] = "Upload this device's data to my account";
   DICT["امسح بيانات الجهاز"] = "Delete this device's data";
 
+  /* the library page's own labels (Arabic/English switch) */
+  DICT["المكتبة | جدولي بلس"] = "Library | Jadwaly Plus";
+  DICT["الموقع"] = "Site";
+  DICT["اختار نوع الملف"] = "Choose the file type";
+  DICT["كل نوع لوحده، عشان توصل للي محتاجه بسرعة."] = "Each type on its own, so you reach what you need quickly.";
+  DICT["ملخصات"] = "Summaries";
+  DICT["ملخصات المواد والمراجعات"] = "Subject summaries and revision";
+  DICT["لسه مفيش ملخصات منشورة — هنضيفها أول ما تنزل"] = "No summaries published yet — we will add them as soon as they are out";
+  DICT["التقييمات"] = "Assessments";
+  DICT["التقييمات الأسبوعية من الوزارة"] = "The ministry's weekly assessments";
+  DICT["امتحانات"] = "Exams";
+  DICT["امتحانات السنين اللي فاتت"] = "Exams from past years";
+  DICT["نماذج استرشادية"] = "Sample papers";
+  DICT["النماذج اللي بتنزل من الإدارة"] = "The sample papers the administration releases";
+  DICT["قنوات المدرسين"] = "Teacher channels";
+  DICT["ملفات مجانية بقت عند المدرسين نفسهم"] = "Free files that now sit with the teachers themselves";
+  DICT["كتب الوزارة على تيليجرام"] = "Ministry books on Telegram";
+  DICT["كتب الوزارة نفسها، مش من عندنا"] = "The ministry's own books, not ours";
+  DICT["كل الأنواع"] = "All types";
+  DICT["اختار السنة والمادة، وبعدها تفتح المدرس اللي عايزه."] = "Pick the year and the subject, then open the teacher you want.";
+  DICT["السنة والمادة"] = "Year and subject";
+  DICT["الصف"] = "Grade";
+  DICT["دي قنوات المدرسين نفسهم على تيليجرام. اضغط على أي مدرس يفتحلك قناته، وكل ملفات مجانية بتنزل هناك عند صاحبها — إحنا مش بنستضيفها."] = "These are the teachers' own Telegram channels. Tap any teacher to open their channel; every free file is published there by its owner — we do not host them.";
+  DICT["اختار السنة"] = "Choose the year";
+  DICT["تصفية السنة"] = "Year filter";
+  DICT["عام · جديد وقديم · كل الصفوف"] = "General · new and old · all grades";
+  DICT["تغيير"] = "Change";
+  DICT["النظام"] = "System";
+  DICT["جديد ولا قديم"] = "New or old";
+  DICT["الشعبة"] = "Track";
+  DICT["المذهب"] = "School";
+  DICT["نماذج ثالثة ثانوي الجديدة بننزّلها على قناة جدولي بلس في تيليجرام."] = "We post the new third-secondary sample papers on the Jadwaly Plus Telegram channel.";
+  DICT["أول ما تنزل من الوزارة بننشرها هناك."] = "As soon as the ministry releases them, we publish them there.";
+  DICT["افتح القناة"] = "Open the channel";
+  DICT["طريقة العرض"] = "View";
+  DICT["تصفية"] = "Filter";
+  DICT["ابحث باسم الملف..."] = "Search by file name...";
+  DICT["الملفات دي بتتحدّث كل ما تنزل حاجة جديدة من الإدارة أو من المدرسين."] = "These files are updated whenever something new comes from the administration or the teachers.";
+  DICT["عشان تنظّم مذاكرتك وتشوف جدولك."] = "So you can organize your study and see your schedule.";
+  DICT["كل كتب الوزارة، مرتبة بالصف والمادة."] = "Every ministry book, sorted by grade and subject.";
+  DICT["الكتب دي كتب الوزارة نفسها، مش إحنا اللي عملناها. بنجيبها لك من موقع الوزارة زي ما هي."] = "These are the ministry's own books, not something we made. We bring them to you from the ministry's site as they are.";
+  DICT["تصفية الكتب"] = "Book filter";
+  DICT["المرحلة"] = "Stage";
+  DICT["السنة"] = "Year";
+  DICT["ابحث باسم الكتاب..."] = "Search by book name...";
+  DICT["بحث في الكتب"] = "Search the books";
+  DICT["اختار الكتاب واضغط «تأكيد»."] = "Choose the book and tap «Confirm».";
+  DICT["معاينة"] = "Preview";
+  DICT["تحميل"] = "Download";
+  DICT["السابق"] = "Previous";
+
   var ROOTS = ['__body'];
 
   function getLang() { try { return localStorage.getItem(KEY) === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; } }

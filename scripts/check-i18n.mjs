@@ -40,8 +40,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const AR = /[\u0600-\u06FF]/;
 
 const CONFIG = {
-  gated: ['index.html', 'download.html'],
-  reportOnly: ['library.html'],
+  gated: ['index.html', 'download.html', 'library.html'],
+  reportOnly: ['privacy.html'],
   allowlistFile: 'scripts/i18n-allowlist.json',
   attrs: ['placeholder', 'aria-label', 'title', 'alt'],
   skipTags: new Set(['script', 'style', 'textarea', 'input', 'code', 'pre']),
