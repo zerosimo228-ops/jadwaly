@@ -102,6 +102,11 @@ var DICT={"جدولي بلس | تنظيم دروسك ومذاكرتك": "Jadwaly
   DICT["الثانوية العامة"] = "General secondary";
   DICT["الثانوية الأزهرية"] = "Azhar secondary";
 
+  DICT["ثالثة ثانوي (الثانوية العامة)"] = "Third secondary (general)";
+  DICT["ثالثة ثانوي (بكالوريا)"] = "Third secondary (baccalaureate)";
+  DICT["أولى ثانوي (قديم)"] = "First secondary (old)";
+  DICT["تانية ثانوي (قديم)"] = "Second secondary (old)";
+
   var ROOTS = ['__body'];
 
   function getLang() { try { return localStorage.getItem(KEY) === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; } }
