@@ -4,10 +4,25 @@
    - a page is cached only when it really is the app (successful, same origin, carries the app marker)
    - a slow network falls back to the cached copy instead of a blank screen
    - with nothing cached, the student gets a real Arabic page, never a white text screen */
-var CACHE = 'jadwaly-shell-4.3.0';
+/* اسم الكاش مربوط بإصدار الموقع: بنقراه من version.json وقت التثبيت، فأي إصدار
+   جديد = كاش جديد، والكاش القديم بيتمسح عند التنشيط. لو القراءة فشلت (نت واقف
+   وقت التثبيت) بنرجع للثابت ده — ولازم يتغيّر مع كل تعديل بننشره. */
+var CACHE_FALLBACK = 'jadwaly-shell-4.3.1';
+var CACHE = CACHE_FALLBACK;
+function cacheNameFromVersion(){
+  return fetch('./version.json?ts=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (v) {
+      if (!v) return CACHE_FALLBACK;
+      var name = String(v.version || '').trim();
+      if (v.versionCode != null) name += (name ? '-' : '') + String(v.versionCode);
+      return name ? ('jadwaly-shell-' + name) : CACHE_FALLBACK;
+    })
+    .catch(function () { return CACHE_FALLBACK; });
+}
 var SHELL = ['./','./index.html','./download.html','./manifest.json','./manifest.webmanifest','./version.json','./privacy.html','./data/qbank.json','./zaghlool-character.png','./icons/icon-192.png','./icons/icon-512.png','./fonts/tajawal-400-arabic.woff2','./fonts/tajawal-700-arabic.woff2','./fonts/tajawal-800-arabic.woff2','./fonts/tajawal-400-latin.woff2','./fonts/tajawal-700-latin.woff2'];
 var APP_MARK = 'jw-app-version-code';
-var NET_WAIT = 10000;
+var NET_WAIT = 3000;
 
 var OFFLINE_HTML = [
 '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">',
@@ -41,8 +56,11 @@ var OFFLINE_HTML = [
 ].join('');
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) {
-    return Promise.all(SHELL.map(function (u) { return c.add(u).catch(function () {}); }));
+  e.waitUntil(cacheNameFromVersion().then(function (name) {
+    CACHE = name;
+    return caches.open(CACHE).then(function (c) {
+      return Promise.all(SHELL.map(function (u) { return c.add(u).catch(function () {}); }));
+    });
   }).then(function () { return self.skipWaiting(); }));
 });
 
@@ -70,6 +88,9 @@ self.addEventListener('fetch', function (e) {
     (req.headers.get('accept') || '').indexOf('text/html') >= 0 ||
     /\/index\.html$/.test(url.pathname);
   if (isDoc) { e.respondWith(navFetch(req)); return; }
+  /* version.json هو اللي بيقول للطالب إن فيه تحديث — لازم يتقرا من الشبكة
+     الأول، وإلا إشعار التحديث بيفضل على رقم قديم متخزّن من وقت التثبيت. */
+  if (/\/version\.json$/.test(url.pathname)) { e.respondWith(jsonFetch(req)); return; }
   e.respondWith(assetFetch(req));
 });
 
@@ -119,6 +140,38 @@ function cachedDoc(req) {
   }).then(function (hit) {
     return hit || new Response(OFFLINE_HTML, {
       status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }
+    });
+  });
+}
+
+/* نفس فكرة الصفحة: الشبكة الأول بمهلة قصيرة، وبعدها الكاش */
+function jsonFetch(req) {
+  return new Promise(function (resolve) {
+    var settled = false;
+    function fromCache() {
+      caches.match(req).then(function (hit) {
+        resolve(hit || new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } }));
+      });
+    }
+    var timer = setTimeout(function () {
+      if (settled) return;
+      settled = true;
+      fromCache();
+    }, NET_WAIT);
+    fetch(req).then(function (res) {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (res && res.ok) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { return c.put(req, copy); }).catch(function () {});
+      }
+      resolve(res);
+    }).catch(function () {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      fromCache();
     });
   });
 }

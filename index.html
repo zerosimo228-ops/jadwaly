@@ -2741,7 +2741,7 @@ async function initServiceWorker(){if(!window.isSecureContext||!('serviceWorker'
     else if(/\/sw\.js$/.test(u)){ keep=r; }
   }
   if(keep){swRegistration=keep;updateNotificationStatus();return keep}
-  swRegistration=await navigator.serviceWorker.register('./sw.js');
+  swRegistration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
   await navigator.serviceWorker.ready;updateNotificationStatus();return swRegistration}catch(err){swRegistration=null;updateNotificationStatus();return null}}
 function showInAppReminder(title,body){let toast=document.createElement('div');toast.className='reminder-toast';toast.innerHTML=`<b>${esc(title)}</b>${esc(body)}`;document.body.appendChild(toast);setTimeout(()=>toast.remove(),7000)}
 $('enableNotifications').onclick=async()=>{if(!notificationAvailable()){alert('المتصفح لا يدعم الإشعارات؛ ستظهر التذكيرات داخل الموقع فقط.');return}if(!window.isSecureContext){alert('افتح الموقع من عنوان HTTPS أو localhost لمنح إذن الإشعارات.');updateNotificationStatus();return}try{let p=await Notification.requestPermission();if(p==='granted')await initServiceWorker();updateNotificationStatus();if(p==='granted')alert('تم منح الإذن. سإشعارات الموبايل بتشتغل لما يكون ملف التنبيهات موجود جانب الصفحة.')}catch(e){alert('تعذر طلب إذن الإشعارات من المتصفح.')}};
@@ -5120,7 +5120,7 @@ $z('reloadAppBtn')?.addEventListener('click',()=>location.reload());
       }
       return Promise.all(kill.map(function(r){return r.unregister().catch(function(){})})).then(function(){
         if(keep){ try{ keep.update(); }catch(e){} return keep; }
-        return navigator.serviceWorker.register('./sw.js');
+        return navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
       });
     }).catch(function(e){ try{console.warn('sw register failed',e);}catch(_){} });
   });
