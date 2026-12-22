@@ -1,5 +1,10 @@
 {
   "_comment": "Arabic strings that stay Arabic on purpose. Each entry needs a reason. The guard in scripts/check-i18n.mjs reads this file.",
   "strings": {},
-  "patterns": []
+  "patterns": [
+    {
+      "pattern": "^نسخة\\s+[0-9][^:]*:",
+      "reason": "Release notes are written once in version.json and shown as-is; English release notes need their own field in version.json (a release-notes decision), not a translation of Arabic prose."
+    }
+  ]
 }
