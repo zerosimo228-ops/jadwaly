@@ -275,5 +275,13 @@ img{max-width:100%;height:auto}
 })();
 </script>
 <script src="./i18n.js"></script>
+
+<style id="jw-432-touch-targets">
+/* 4.3.2 — مساحة لمس ٤٤×٤٤. الشكل زي ما هو: الزراير بقت ٤٤ بكسل ارتفاع
+   والروابط اللي جوه سطر ليها مساحة لمس شفافة ٤٤×٤٤ حوالينها. */
+.site-link,.back,.back-chip,.chip{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+.foot a{position:relative;display:inline-block}
+.foot a::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+</style>
 </body>
 </html>

@@ -12154,7 +12154,9 @@ html body .support-top-row{gap:var(--jw-gap)!important}
 /* كل أزرار الهيدر على ٤٠ بكسل: ستايلات متأخرة بتحط !important، فالكتابة inline
    بتضمن المقاس النهائي. مفيش وظيفة اتغيّرت. */
 (function(){
-  var H='40px';
+  /* 4.3.2: على الموبايل والتابلت ارتفاع أزرار الهيدر ٤٤ بكسل (حد اللمس)، وعلى
+     الديسكتوب ٤٠ زي ما هو. كله بنفس الارتفاع في الحالتين. */
+  var H=(window.matchMedia&&window.matchMedia('(max-width:900px)').matches)?'44px':'40px';
   var ids=['zgSoundBtn','jwHeaderTheme','jw3Gear','jw3Burger','jwHelpBtn','topThemeToggle','jadwalyCloudOpen','supportOpen','desktopAskJadwaly','globalSearch'];
   function tidy(){
     ids.forEach(function(id){
@@ -12174,9 +12176,48 @@ html body .support-top-row{gap:var(--jw-gap)!important}
   }
   tidy();
   [200,600,1500,3000,5000].forEach(function(t){ setTimeout(tidy,t); });
+  window.addEventListener('resize',function(){ tidy(); });
   try{ new MutationObserver(tidy).observe(document.body,{childList:true,subtree:true}); }catch(e){}
   window.jwHeaderTidy=tidy;
 })();
 </script>
+
+<style id="jw-432-touch-targets">
+/* 4.3.2 — مساحة لمس ٤٤×٤٤ لكل عنصر تفاعلي. مفيش خط اتغيّر ومفيش لون اتغيّر:
+   اللي بيتوسّع هو مساحة اللمس بس (::after شفاف حوالين العنصر). */
+html body .jw-daypager button,
+html body .zg-plan-done,
+html body #topThemeToggle,
+html body #desktopAskJadwaly,
+html body #timerPause,
+html body #timerResume,
+html body #timerReset,
+html body .mini,
+html body #addLessonWeek,
+html body #jwStudyMore,
+html body #jwHelpBtn,
+html body #supportOpen,
+html body #jadwalyCloudOpen,
+html body #zgSoundBtn{position:relative}
+html body .jw-daypager button::after,
+html body .zg-plan-done::after,
+html body #topThemeToggle::after,
+html body #desktopAskJadwaly::after,
+html body #timerPause::after,
+html body #timerResume::after,
+html body #timerReset::after,
+html body .mini::after,
+html body #addLessonWeek::after,
+html body #jwStudyMore::after,
+html body #jwHelpBtn::after,
+html body #supportOpen::after,
+html body #jadwalyCloudOpen::after,
+html body #zgSoundBtn::after{
+  content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)
+}
+html body .jw-daypager button::after{z-index:2}
+/* القوائم المنسدلة: ٤٤ بكسل ارتفاع (كانت ٤٢) */
+html body #timerMinutes,html body #restMinutes{min-height:44px!important}
+</style>
 </body>
 </html>
