@@ -176,7 +176,45 @@ function jsonFetch(req) {
   });
 }
 
+/* الملفات اللي بتتغيّر مع كل نشر (js/css) لازم تتقرا من الشبكة الأول: الكاش
+   الأول كان بيخلّي الطالب يفضل على i18n.js قديم ل weeks، فالواجهة تفضل عربي. */
+function isCode(url) {
+  return /\.(js|css)$/i.test(url.pathname);
+}
+
+function codeFetch(req) {
+  return new Promise(function (resolve) {
+    var settled = false;
+    function fromCache() {
+      caches.match(req).then(function (hit) {
+        resolve(hit || new Response('', { status: 504, statusText: 'Offline' }));
+      });
+    }
+    var timer = setTimeout(function () {
+      if (settled) return;
+      settled = true;
+      fromCache();
+    }, NET_WAIT);
+    fetch(req).then(function (res) {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (res && res.ok && res.type === 'basic') {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { return c.put(req, copy); }).catch(function () {});
+      }
+      resolve(res);
+    }).catch(function () {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      fromCache();
+    });
+  });
+}
+
 function assetFetch(req) {
+  if (isCode(new URL(req.url))) return codeFetch(req);
   return caches.match(req).then(function (hit) {
     if (hit) return hit;
     return fetch(req).then(function (res) {
