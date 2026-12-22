@@ -16,6 +16,10 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   /* strings added after the first English pass (backup, sign-out, app hand-off) */
   DICT["⬆️ استرجاع نسخة من ملف"] = "⬆️ Restore a copy from a file";
   DICT["📋 لصق نسخة"] = "📋 Paste a copy";
+  /* the same two buttons when the emoji sits outside the text node */
+  DICT["استرجاع نسخة من ملف"] = "Restore a copy from a file";
+  DICT["لصق نسخة"] = "Paste a copy";
+  DICT["قبل ما تنزّل"] = "Before you download";
   DICT["في تطبيق أندرويد النسخة بتظهر لك كنص جاهز: اضغط «انسخ النسخة» واحفظها في Notes أو ابعتها لنفسك على واتساب. وبعدين تقدر ترجّعها بـ«لصق نسخة»."] = "In the Android app the backup appears as ready-made text: tap «Copy the backup» and save it in Notes, or send it to yourself on WhatsApp. Then you can bring it back with «Paste a copy».";
   DICT["نسخة احتياطية"] = "Backup";
   DICT["تسجيل الخروج بيمسح نسخة بياناتك من الجهاز (عشان اللي يستخدم التليفون بعدك مايشوفهاش)، وبياناتك بتفضل محفوظة في حسابك على السحابة. سجّل دخولك تاني وهتلاقيها."] = "Signing out deletes the copy of your data on this device (so whoever uses the phone after you cannot see it), and your data stays saved in your account in the cloud. Sign in again and you will find it.";
