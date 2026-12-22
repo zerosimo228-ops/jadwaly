@@ -9641,7 +9641,7 @@ function jwCtx(ds){
     b.dataset.edgepeek=side;
     b.style.setProperty('transition','none','important');
     /* بنقصّ الصندوق من تحت (مش بنغير مقاس الكانفس) عشان الراس تفضل بنفس حجمها */
-    b.style.setProperty('clip-path','inset(25% -'+PEEK_PAD+'px 47% -'+PEEK_PAD+'px)','important');
+    b.style.setProperty('clip-path','inset(25% -'+PEEK_PAD+'px 39% -'+PEEK_PAD+'px)','important');
   }
   function edgePeekPlace(){
     var side=b.dataset.edgepeek; if(!side) return;
@@ -9653,7 +9653,7 @@ function jwCtx(ds){
      الصندوق، وعلى الشمال بتبدأ عند ~٣٥٪. بنحسب المكان عشان الراس تفضل كاملة
      وملزوقة في حرف الشاشة (٣ بكسل فرق) مهما كان مقاس الشاشة. */
     var _bw=nat[0];
-    var _l=(side==='left')?Math.round(7-0.32*_bw):Math.max(0,Math.round(vw()-3-0.75*_bw));
+    var _l=(side==='left')?Math.round(11-0.32*_bw):Math.max(0,Math.round(vRight()-11-0.75*_bw));
     b.style.setProperty('right','auto','important');
     b.style.setProperty('bottom','auto','important');
     b.style.setProperty('left',_l+'px','important');
@@ -9798,12 +9798,21 @@ function jwCtx(ds){
   try{ var s=JSON.parse(localStorage.getItem(POS)||'null'); if(s&&typeof s.x==='number'){ if(s.dock) s.dock=null; saved=s; if(s.arm) edgeArm=true; } }catch(e){}
 
   function vw(){return document.documentElement.clientWidth||innerWidth}
+  /* مع زوم الصفحة (١٢٥٪ مثلاً) clientWidth بيفضل بعرض التخطيط، والشاشة اللي الطالب
+     شايفها أضيق — فبنحسب الحرف على visualViewport عشان الدب مايقفش برّه الشاشة. */
+  function vRight(){
+    var w=vw();
+    try{ var vv=window.visualViewport;
+      if(vv&&vv.width>0){ var r=vv.width+(vv.offsetLeft||0); if(r>0) w=Math.min(w,r); }
+    }catch(e){}
+    return w;
+  }
   function vh(){return window.innerHeight||document.documentElement.clientHeight}
   function box(){var r=b.getBoundingClientRect();return {w:r.width||52,h:r.height||72}}
   function laneTop(){var n=document.querySelector('.mobile-nav');var nh=n?n.getBoundingClientRect().height:0;var v=window.innerHeight||document.documentElement.clientHeight;return Math.max(8,Math.round(v-nh-LANE));}
   function ceEdge(){var l=0,r=vw();try{var s=document.querySelector('.sidebar');if(s){var st=getComputedStyle(s);if(st.display!=='none'&&st.visibility!=='hidden'&&s.offsetWidth>60){var q=s.getBoundingClientRect();if(q.left>vw()*0.55)r=Math.min(r,q.left);else if(q.right<vw()*0.45)l=Math.max(l,q.right)}}}catch(e){}return {l:l,r:r}}
   function navTop(){var n=document.querySelector('.mobile-nav');var t=n?n.getBoundingClientRect().top:vh();return Math.min(t||vh(),vh())}
-  function bounds(){var z=box();return {minX:0,maxX:Math.max(0,ceEdge().r-z.w),minY:8,maxY:Math.max(8,vh()-12)}}
+  function bounds(){var z=box();return {minX:0,maxX:Math.max(0,Math.min(ceEdge().r,vRight())-z.w),minY:8,maxY:Math.max(8,vh()-12)}}
   function clamp(x,y){var g=bounds();return {x:Math.min(Math.max(x,g.minX),g.maxX),y:Math.min(Math.max(y,g.minY),g.maxY)}}
   function put(x,y,anim){
     b.style.setProperty('transition',anim?'left .32s ease, top .32s ease, width .32s ease, height .32s ease':'none','important');
@@ -10097,7 +10106,7 @@ function jwCtx(ds){
     if(dragging||popping)return;
     if(!b.dataset.edgepeek && saved && (saved.dock==='left'||saved.dock==='right')){ edgePeekSet(saved.dock); edgePeekPlace(); return; }
     if(b.dataset.edgepeek){ edgePeekPlace(); return; }
-    var p=saved?{x:saved.x,y:saved.y,dock:null}:{x:Math.max(8,vw()-box().w+2),y:Math.max(8,navTop()-box().h-14),dock:null};
+    var p=saved?{x:saved.x,y:saved.y,dock:null}:{x:Math.max(8,vRight()-box().w+2),y:Math.max(8,navTop()-box().h-14),dock:null};
     /* مكانه الافتراضي في الركن اليمين تحت — بس لو واقف على صورة زغلول الصغيرة في كارت
        «زغلول النهارده» بيبان دبّين. بنطلّعه لفوق على نفس حرف الشاشة لحد ما يبقى فاضي. */
     var wantPeek=false;
@@ -10236,7 +10245,7 @@ function jwCtx(ds){
     var c=cur(), z=box(), dock=null;
     /* وصل لطرف الشاشة بالسحب؟ الجسم يختفي والراس بس تفضل داخلة */
     /* الجانبين بس: لو قرب من حرف المحتوى (اللي بيوصل له بالسحب) بيتلزق في حرف الشاشة */
-    var _rEdge=Math.max(ceEdge().r,0);
+    var _rEdge=Math.max(Math.min(ceEdge().r,vRight()),0);
     if(c.x<=SNAP) dock='left'; else if(c.x+z.w>=_rEdge-SNAP) dock='right';
     if(dock==='left'||dock==='right'){ c.y=Math.min(Math.max(c.y,8),navTop()-headH()-6); }
     else if(dock==='bottom'){ c.x=Math.min(Math.max(c.x,4),ceEdge().r-z.w-4); }

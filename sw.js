@@ -7,7 +7,7 @@
 /* اسم الكاش مربوط بإصدار الموقع: بنقراه من version.json وقت التثبيت، فأي إصدار
    جديد = كاش جديد، والكاش القديم بيتمسح عند التنشيط. لو القراءة فشلت (نت واقف
    وقت التثبيت) بنرجع للثابت ده — ولازم يتغيّر مع كل تعديل بننشره. */
-var CACHE_FALLBACK = 'jadwaly-shell-4.3.1';
+var CACHE_FALLBACK = 'jadwaly-shell-4.3.2';
 var CACHE = CACHE_FALLBACK;
 function cacheNameFromVersion(){
   return fetch('./version.json?ts=' + Date.now(), { cache: 'no-store' })
