@@ -161,6 +161,16 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   DICT["استخدام جدولي بلس للمعلومات اللي بتيجي من واجهات برمجة تطبيقات جوجل بيتوافق مع سياسة بيانات مستخدم خدمات واجهات برمجة تطبيقات جوجل (Google API Services User Data Policy)، بما في ذلك متطلبات الاستخدام المحدود (Limited Use)."] = "Jadwaly Plus's use of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.";
   DICT["جدولي بلس — سياسة الخصوصية · 22 ديسمبر 2026"] = "Jadwaly Plus — Privacy Policy · 22 December 2026";
 
+  /* the library's new single-screen flow (counts and labels built at runtime) */
+  DICT["السنة الأول، وبعدها المادة."] = "The year first, then the subject.";
+  DICT["ملف واحد"] = "1 file";
+  DICT["ملفين"] = "2 files";
+  DICT["دروس من غير فهرس"] = "Lessons without an index";
+  DICT["كل المواد"] = "All subjects";
+  DICT["الترم والفصل والدرس في شاشة واحدة."] = "Term, chapter and lesson on one screen.";
+  DICT["ملخص الدرس لوحده"] = "Lesson summary only";
+  DICT["الفصل/الترم كامل"] = "Whole chapter/term";
+
   var ROOTS = ['__body'];
 
   function getLang() { try { return localStorage.getItem(KEY) === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; } }
@@ -183,6 +193,9 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   }
   function lat(s) { return s.replace(/[\u0660-\u0669]/g, function (d) { return ADIG[d]; }); }
   var PATTERNS = [
+    [/^(\d+)\s*ملفات$/, function (m) { return m[1] + ' files'; }],
+    [/^(\d+)\s*ملف$/, function (m) { return m[1] + ' files'; }],
+    [/^(\d+)\s*درس$/, function (m) { return m[1] + (m[1] === '1' ? ' lesson' : ' lessons'); }],
     [/^(\d+)\s*ملف$/, function (m) { return m[1] + (m[1] === '1' ? ' file' : ' files'); }],
     [/^(\d+)\s*كتاب$/, function (m) { return m[1] + (m[1] === '1' ? ' book' : ' books'); }],
     [/^(\d+)\s*قناة$/, function (m) { return m[1] + (m[1] === '1' ? ' channel' : ' channels'); }],
