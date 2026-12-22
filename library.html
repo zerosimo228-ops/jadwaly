@@ -1890,7 +1890,11 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     el.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
-  var PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  /* pdf.js is served from the site itself: a school network that blocks the
+     CDN used to take the whole file preview down. The CDN is only the fallback
+     for a page opened from somewhere else (a saved copy, the preview build). */
+  var PDFJS_BASE = './vendor/pdfjs/';
+  var PDFJS_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
   var pdfjsLoading = null;
 
   /* The library ships PDFs only, so the preview renders the PDF itself in the
@@ -1901,17 +1905,22 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     if (pdfjsLoading) return pdfjsLoading;
     pdfjsLoading = new Promise(function(resolve, reject){
       if (window.pdfjsLib){ resolve(window.pdfjsLib); return; }
-      var s = document.createElement('script');
-      s.src = PDFJS_BASE + 'pdf.min.js';
-      s.async = true;
-      s.onload = function(){
-        try{
-          window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
-          resolve(window.pdfjsLib);
-        }catch(err){ reject(err); }
-      };
-      s.onerror = function(){ reject(new Error('pdfjs')); };
-      document.head.appendChild(s);
+      function inject(base, onFail){
+        var s = document.createElement('script');
+        s.src = base + 'pdf.min.js';
+        s.async = true;
+        s.onload = function(){
+          try{
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.js';
+            resolve(window.pdfjsLib);
+          }catch(err){ reject(err); }
+        };
+        s.onerror = function(){ onFail(); };
+        document.head.appendChild(s);
+      }
+      inject(PDFJS_BASE, function(){
+        inject(PDFJS_CDN, function(){ reject(new Error('pdfjs')); });
+      });
     });
     return pdfjsLoading;
   }

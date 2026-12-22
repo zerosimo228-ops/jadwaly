@@ -32,6 +32,7 @@ icons/
 fonts/
 shots/
 ask/
+vendor/pdfjs/
 
 # --- data the pages fetch ----------------------------------------------
 data/qbank.json
