@@ -429,6 +429,10 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
       '.jw-top-lang button.on{background:#4b3fd0;color:#fff;box-shadow:0 2px 8px #4b3fd04d}',
       '.jw-top-lang button:focus-visible{outline:2px solid #7564dc;outline-offset:2px}',
       '@media(max-width:700px){.jw-top-lang button{min-width:44px;padding:0 9px;font-size:12px}}',
+      /* 4.3.2: توجل اللغة مساحة لمسه ٤٤×٤٤ من غير ما شكله يتغيّر */
+      '.jw-top-lang{overflow:visible}',
+      '.jw-top-lang button{position:relative}',
+      '.jw-top-lang button::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}',
       '.jw-top-wrap{display:flex;justify-content:flex-end;padding:8px 16px 0;position:relative;z-index:6}',
       'html.jw-lang-en .mobile-nav{direction:ltr}',
       'html.jw-lang-en [dir="rtl"]{direction:ltr!important}',
