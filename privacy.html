@@ -36,6 +36,7 @@ body.dark .meta,body.dark footer,body.dark .top small{color:#9aa0c6}
 </head>
 <body>
 <div class="wrap">
+<main id="jwLangHost" style="display:block"></main>
   <div class="top">
     <img src="icons/icon-192.png" alt="جدولي بلس">
     <div><b>جدولي بلس</b><small>تنظيم دروسك ومذاكرتك</small></div>
@@ -138,5 +139,6 @@ try {
   if (localStorage.getItem("jadwaly_theme") === "dark") document.body.classList.add("dark");
 } catch (e) {}
 </script>
+<script src="./i18n.js"></script>
 </body>
 </html>
