@@ -171,6 +171,22 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   DICT["ملخص الدرس لوحده"] = "Lesson summary only";
   DICT["الفصل/الترم كامل"] = "Whole chapter/term";
 
+  DICT["البرمجة والذكاء الاصطناعي"] = "Programming and artificial intelligence";
+  DICT["التربية الدينية الإسلامية"] = "Islamic religious education";
+  DICT["العلوم المتكاملة"] = "Integrated science";
+  DICT["الفلسفة والمنطق"] = "Philosophy and logic";
+  DICT["اللغة الإنجليزية"] = "English language";
+  DICT["اللغة العربية"] = "Arabic language";
+  DICT["التاريخ"] = "History";
+  DICT["الرياضيات"] = "Mathematics";
+  DICT["العلوم"] = "Science";
+  DICT["الفصل الأول"] = "Chapter 1";
+  DICT["الفصل التاني"] = "Chapter 2";
+  DICT["الفصل التالت"] = "Chapter 3";
+  DICT["الفصل الرابع"] = "Chapter 4";
+  DICT["الفصل الخامس"] = "Chapter 5";
+  DICT["الفصل السادس"] = "Chapter 6";
+
   var ROOTS = ['__body'];
 
   function getLang() { try { return localStorage.getItem(KEY) === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; } }
@@ -193,6 +209,8 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   }
   function lat(s) { return s.replace(/[\u0660-\u0669]/g, function (d) { return ADIG[d]; }); }
   var PATTERNS = [
+    [/^عام\s*·\s*جديد\s*·\s*(.+)$/, function (m) { return 'General · new · ' + (DICT[m[1]] || m[1]); }],
+    [/^عام\s*·\s*جديد وقديم\s*·\s*(.+)$/, function (m) { return 'General · new and old · ' + (DICT[m[1]] || m[1]); }],
     [/^([\d\u0660-\u0669]+)\s*ملفات$/, function (m) { return lat(m[1]) + ' files'; }],
     [/^([\d\u0660-\u0669]+)\s*ملف$/, function (m) { return lat(m[1]) + ' files'; }],
     [/^([\d\u0660-\u0669]+)\s*درس$/, function (m) { return lat(m[1]) + ' lessons'; }],
