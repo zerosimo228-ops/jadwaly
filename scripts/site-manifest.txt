@@ -11,6 +11,7 @@ download.html
 library.html
 privacy.html
 library-admin.html
+dev.html
 robots.txt
 
 # --- app shell ---------------------------------------------------------

@@ -79,6 +79,20 @@ if [ -f scripts/prune-www.py ]; then
   fi
 fi
 
+# --- ship vendor/ inside the app ---------------------------------------------
+# The build assembles www from an explicit file list, so a new directory is not
+# picked up there. vendor/ holds pdf.js, which the library viewer loads from a
+# local path (a school network blocks cdnjs). This runs after cap sync, so the
+# files land in the WebView's own asset folder.
+if [ -d vendor ]; then
+  PUB="android/app/src/main/assets/public"
+  if [ -d "$PUB" ]; then
+    mkdir -p "$PUB/vendor"
+    cp -a vendor/. "$PUB/vendor/"
+    echo "vendor/ copied into the app: $(find "$PUB/vendor" -type f | wc -l) files"
+  fi
+fi
+
 # --- dark launch screen -------------------------------------------------------
 # The generated project launches on a white splash. The app itself is dark
 # (#0f1330), so the first frame the student sees matches it instead of flashing
