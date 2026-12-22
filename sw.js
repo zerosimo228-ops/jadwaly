@@ -20,7 +20,7 @@ function cacheNameFromVersion(){
     })
     .catch(function () { return CACHE_FALLBACK; });
 }
-var SHELL = ['./','./index.html','./download.html','./manifest.json','./manifest.webmanifest','./version.json','./privacy.html','./data/qbank.json','./zaghlool-character.png','./icons/icon-192.png','./icons/icon-512.png','./fonts/tajawal-400-arabic.woff2','./fonts/tajawal-700-arabic.woff2','./fonts/tajawal-800-arabic.woff2','./fonts/tajawal-400-latin.woff2','./fonts/tajawal-700-latin.woff2'];
+var SHELL = ['./','./index.html','./download.html','./manifest.json','./manifest.webmanifest','./version.json','./privacy.html','./zaghlool-character.png','./icons/icon-192.png','./icons/icon-512.png','./fonts/tajawal-400-arabic.woff2','./fonts/tajawal-700-arabic.woff2','./fonts/tajawal-800-arabic.woff2','./fonts/tajawal-400-latin.woff2','./fonts/tajawal-700-latin.woff2'];
 var APP_MARK = 'jw-app-version-code';
 var NET_WAIT = 3000;
 

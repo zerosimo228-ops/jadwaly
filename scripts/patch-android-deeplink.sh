@@ -17,6 +17,56 @@ if [ ! -f "$MANIFEST" ]; then
   exit 1
 fi
 
+# --- manifest hardening ------------------------------------------------------
+# Two settings the generated project does not set, both fixed here because the
+# android project is rebuilt from scratch on every run. This runs before the
+# deep-link check below, which exits early when the link is already there.
+#
+# allowBackup=false: the WebView keeps the Supabase session and the Turso token
+# in localStorage, so with the default allowBackup="true" Android copies a
+# student's sign-in into the phone's cloud backup (and restores it onto another
+# device). Nothing here needs Android's backup; the app has its own
+# «حماية بياناتك» file and cloud sync.
+#
+# SCHEDULE_EXACT_ALARM: the local-notifications plugin asks the system whether
+# it may use an exact alarm and, without this permission declared, always falls
+# back to an inexact one - a reminder can then land minutes after the lesson
+# starts. Declaring it lets the plugin use exact alarms once the student allows
+# "Alarms & reminders" for the app.
+python3 - "$MANIFEST" <<'PY'
+import re
+import sys
+
+path = sys.argv[1]
+src = open(path, encoding='utf-8').read()
+done = []
+
+m = re.search(r'<application\b[^>]*>', src)
+if not m:
+    print('::error::<application> not found in the manifest')
+    sys.exit(1)
+tag = m.group(0)
+if 'android:allowBackup=' in tag:
+    new = re.sub(r'android:allowBackup="[^"]*"', 'android:allowBackup="false"', tag)
+else:
+    new = tag[:-1] + ' android:allowBackup="false">'
+if new != tag:
+    src = src[:m.start()] + new + src[m.end():]
+    done.append('allowBackup=false')
+
+if 'SCHEDULE_EXACT_ALARM' not in src:
+    src = src.replace(
+        '<application',
+        '<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>\n    <application',
+        1,
+    )
+    done.append('SCHEDULE_EXACT_ALARM')
+
+open(path, 'w', encoding='utf-8').write(src)
+print('manifest hardening: ' + (', '.join(done) if done else 'already in place'))
+PY
+grep -n 'allowBackup\|SCHEDULE_EXACT_ALARM' "$MANIFEST"
+
 if grep -q "android:host=\"$HOST\"" "$MANIFEST"; then
   echo "deep link already declared in $MANIFEST"
   exit 0
