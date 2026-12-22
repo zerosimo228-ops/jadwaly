@@ -193,9 +193,9 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   }
   function lat(s) { return s.replace(/[\u0660-\u0669]/g, function (d) { return ADIG[d]; }); }
   var PATTERNS = [
-    [/^(\d+)\s*ملفات$/, function (m) { return m[1] + ' files'; }],
-    [/^(\d+)\s*ملف$/, function (m) { return m[1] + ' files'; }],
-    [/^(\d+)\s*درس$/, function (m) { return m[1] + (m[1] === '1' ? ' lesson' : ' lessons'); }],
+    [/^([\d\u0660-\u0669]+)\s*ملفات$/, function (m) { return lat(m[1]) + ' files'; }],
+    [/^([\d\u0660-\u0669]+)\s*ملف$/, function (m) { return lat(m[1]) + ' files'; }],
+    [/^([\d\u0660-\u0669]+)\s*درس$/, function (m) { return lat(m[1]) + ' lessons'; }],
     [/^(\d+)\s*ملف$/, function (m) { return m[1] + (m[1] === '1' ? ' file' : ' files'); }],
     [/^(\d+)\s*كتاب$/, function (m) { return m[1] + (m[1] === '1' ? ' book' : ' books'); }],
     [/^(\d+)\s*قناة$/, function (m) { return m[1] + (m[1] === '1' ? ' channel' : ' channels'); }],
