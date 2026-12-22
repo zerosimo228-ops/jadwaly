@@ -1722,6 +1722,7 @@ body.welcome-open{overflow:hidden}
   .jw3-brand small{font-size:11.5px!important}
 }
 </style>
+
 </head>
 <body>
 <div id="welcomeScreen" hidden role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
@@ -9653,7 +9654,11 @@ function jwCtx(ds){
      الصندوق، وعلى الشمال بتبدأ عند ~٣٥٪. بنحسب المكان عشان الراس تفضل كاملة
      وملزوقة في حرف الشاشة (٣ بكسل فرق) مهما كان مقاس الشاشة. */
     var _bw=nat[0];
-    var _l=(side==='left')?Math.round(11-0.32*_bw):Math.max(0,Math.round(vRight()-11-0.75*_bw));
+/* على الشاشات الكبيرة الشريط الجانبي على اليمين: الراس تلزق في حرف المحتوى
+       (يسار الشريط) بدل ما تغطي أزرار القائمة. على الموبايل مفيش شريط فبتفضل حرف الشاشة. */
+    var _edgeR=Math.min(vRight(),Math.max(0,ceEdge().r));
+    var _m=(vw()>=901)?24:(vw()>=651?24:11);   /* على الشاشة الكبيرة مسافة أكبر عن الشريط الجانبي */
+    var _l=(side==='left')?Math.round(11-0.32*_bw):Math.max(0,Math.round(_edgeR-_m-0.75*_bw));
     b.style.setProperty('right','auto','important');
     b.style.setProperty('bottom','auto','important');
     b.style.setProperty('left',_l+'px','important');
@@ -12028,6 +12033,70 @@ function jwCtx(ds){
     el.hidden=false;
     document.body.classList.add('welcome-open');
   }
+})();
+</script>
+<style id="jw-header-tidy">
+/* اسلام ٢٢ ديسمبر: «وظبط ورتب الأزرار اللي فوق الصفحة» — نفس ارتفاع الأزرار،
+   مسافات متساوية، مفيش تقاطع، ومحاذاة واضحة. مفيش زرار اتشال ووظايفه زي ما هي. */
+html body{--jw-h:40px;--jw-r:12px;--jw-gap:8px}
+html body #zgSoundBtn{top:14px!important;left:14px!important;width:var(--jw-h)!important;height:var(--jw-h)!important;min-width:var(--jw-h)!important;border-radius:var(--jw-r)!important;font-size:16px!important;padding:0!important}
+html body #jwTopLang{margin-left:46px!important;margin-top:14px!important;height:var(--jw-h)!important;min-height:var(--jw-h)!important;padding:0!important;border-radius:var(--jw-r)!important;display:inline-flex!important;align-items:stretch!important;overflow:hidden!important;box-sizing:border-box!important}
+html body #jwTopLang button{height:var(--jw-h)!important;min-height:var(--jw-h)!important;padding:0 14px!important;font-size:12.5px!important;border-radius:0!important;box-sizing:border-box!important}
+html body .jw3-top{gap:var(--jw-gap)!important;align-items:center!important}
+html body #jwHeaderTheme,html body #jw3Gear,html body #jw3Burger{width:var(--jw-h)!important;height:var(--jw-h)!important;min-width:var(--jw-h)!important;max-width:var(--jw-h)!important;border-radius:var(--jw-r)!important;padding:0!important}
+html body .jw3-top .jw3-brand{font-size:15px!important;line-height:1.15!important}
+html body header.topbar .top-actions{gap:var(--jw-gap)!important;align-items:center!important;justify-content:flex-start!important}
+html body #jwHelpBtn,html body #topThemeToggle,html body #desktopAskJadwaly,html body #globalSearch,html body #jadwalyCloudOpen,html body #supportOpen{
+  height:var(--jw-h)!important;min-height:var(--jw-h)!important;max-height:var(--jw-h)!important;border-radius:var(--jw-r)!important;font-size:12.5px!important;box-sizing:border-box!important}
+html body #jwHelpBtn,html body #desktopAskJadwaly,html body #jadwalyCloudOpen,html body #supportOpen{padding:0 14px!important}
+html body #topThemeToggle{width:var(--jw-h)!important;min-width:var(--jw-h)!important;flex:0 0 var(--jw-h)!important;padding:0!important}
+html body #globalSearch{padding:0 12px!important}
+/* إيقاع رأسي واحد: ١٠ بكسل بين كل بلوك، وسطر الدخول/الدعم متساوي */
+html body .jw-top-wrap{height:var(--jw-h)!important;min-height:var(--jw-h)!important;align-items:center!important;margin-bottom:10px!important;padding:0!important}
+html body #jwTopLang{margin-top:0!important}
+html body .jw3-top{margin-bottom:10px!important}
+html body .support-top-row{gap:var(--jw-gap)!important}
+@media (max-width:650px){
+  html body header.topbar .top-actions{display:flex!important;flex-wrap:wrap!important;gap:var(--jw-gap)!important}
+  html body header.topbar .top-actions .global-search{flex:1 1 100%!important;width:100%!important;order:-1!important}
+  html body header.topbar .top-actions>button{flex:1 1 0!important;min-width:0!important}
+  html body .support-top-row{gap:var(--jw-gap)!important;justify-content:stretch!important}
+  html body #jadwalyCloudWidget,html body .support-entry-row{flex:1 1 0!important;min-width:0!important}
+  html body #jadwalyCloudOpen,html body #supportOpen{flex:1 1 0!important;width:100%!important}
+}
+@media (min-width:901px){
+  html body #zgSoundBtn{top:16px!important;left:16px!important}
+  html body #jwTopLang{margin-left:34px!important;margin-top:10px!important}
+  html body header.topbar .top-actions .global-search{flex:1 1 220px!important;max-width:320px!important}
+}
+</style>
+</body>
+<script id="jw-header-tidy-js">
+/* كل أزرار الهيدر على ٤٠ بكسل: ستايلات متأخرة بتحط !important، فالكتابة inline
+   بتضمن المقاس النهائي. مفيش وظيفة اتغيّرت. */
+(function(){
+  var H='40px';
+  var ids=['zgSoundBtn','jwHeaderTheme','jw3Gear','jw3Burger','jwHelpBtn','topThemeToggle','jadwalyCloudOpen','supportOpen','desktopAskJadwaly','globalSearch'];
+  function tidy(){
+    ids.forEach(function(id){
+      var e=document.getElementById(id); if(!e) return;
+      if(getComputedStyle(e).display==='none') return;
+      e.style.setProperty('height',H,'important');
+      e.style.setProperty('min-height',H,'important');
+      e.style.setProperty('max-height',H,'important');
+      if(id!=='globalSearch') e.style.setProperty('border-radius','12px','important');
+      if(id==='topThemeToggle'){ e.style.setProperty('width',H,'important'); e.style.setProperty('min-width',H,'important'); }
+    });
+    var lg=document.getElementById('jwTopLang');
+    if(lg){ lg.style.setProperty('height',H,'important'); lg.style.setProperty('min-height',H,'important');
+      Array.prototype.forEach.call(lg.querySelectorAll('button'),function(b){
+        b.style.setProperty('height',H,'important'); b.style.setProperty('min-height',H,'important'); });
+    }
+  }
+  tidy();
+  [200,600,1500,3000,5000].forEach(function(t){ setTimeout(tidy,t); });
+  try{ new MutationObserver(tidy).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  window.jwHeaderTidy=tidy;
 })();
 </script>
 </body>
