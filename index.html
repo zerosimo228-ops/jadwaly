@@ -5,6 +5,40 @@
 <meta name="jw-app-version-code" content="__JW_VERSION_CODE__">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#171b3b">
+<script id="jw-old-webview-guard">
+/* متصفح النظام القديم مش بيفهم الجافاسكريبت الجديدة، فالنتيجة كانت شاشة بيضا.
+   السكريبت ده مكتوب بـES5 قديمة عشان يشتغل هو نفسه على المتصفحات دي، وبيقيس
+   إصدار الكروم من الـUA. لو أقدم من ٨٠ بيقول للطالب بالعربي يعمل تحديث
+   لـAndroid System WebView بدل ما يقف قدام صفحة فاضية. من غير ما نرفع minSdk. */
+(function () {
+  try {
+    var ua = navigator.userAgent || '';
+    var m = /Chrome\/(\d+)/.exec(ua);
+    if (!m) return;
+    var v = parseInt(m[1], 10);
+    if (!v || v >= 80) return;
+    function show() {
+      var box = document.createElement('div');
+      box.setAttribute('dir', 'rtl');
+      box.setAttribute('style', 'position:fixed;inset:0;z-index:2147483647;background:#0f1330;color:#eef0ff;' +
+        'font-family:Tahoma,Arial,sans-serif;padding:26px 22px;box-sizing:border-box;text-align:center;' +
+        'display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.9');
+      box.innerHTML =
+        '<div style="font-size:20px;font-weight:bold;margin-bottom:12px">متصفح الجهاز قديم</div>' +
+        '<div style="font-size:14px;max-width:420px;color:#c9cdf0">جدولي بلس محتاج متصفح أحدث عشان يشتغل على الجهاز ده. ' +
+        'افتح «Google Play» وحدّث تطبيق <b>Android System WebView</b> (أو <b>Chrome</b>)، وبعدها افتح جدولي بلس تاني.</div>' +
+        '<a href="https://play.google.com/store/apps/details?id=com.google.android.webview" ' +
+        'style="margin-top:18px;display:inline-block;background:#7564dc;color:#fff;text-decoration:none;' +
+        'padding:12px 20px;border-radius:12px;font-weight:bold;font-size:14px">افتح Google Play</a>' +
+        '<div style="margin-top:14px;font-size:11.5px;color:#8f95c4">إصدار المتصفح عندك: ' + v + '</div>';
+      document.body.innerHTML = '';
+      document.body.appendChild(box);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show);
+    else show();
+  } catch (e) {}
+})();
+</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2749,7 +2783,7 @@ $('enableNotifications').onclick=async()=>{if(!notificationAvailable()){alert('�
 $('notificationsEnabled').onchange=e=>{reminderSettings.enabled=e.target.checked;savePlus();updateNotificationStatus()};$('lessonReminderLead').onchange=e=>{reminderSettings.lessonLead=Number(e.target.value);savePlus()};$('taskReminderLead').onchange=e=>{reminderSettings.taskLead=Number(e.target.value);savePlus()};
 function sendNotice(title,body,key){if(reminderSent.has(key))return;reminderSent.add(key);sessionStorage.setItem('jadwaly_reminder_sent',JSON.stringify([...reminderSent]));if(!notificationAvailable()||Notification.permission!=='granted'){showInAppReminder(title,body);return}const options={body,tag:key,dir:'rtl',lang:'ar',icon:'icons/icon-192.png',badge:'icons/icon-192.png',silent:false,vibrate:[200,100,200],renotify:true};(async()=>{try{if(!swRegistration&&window.isSecureContext&&('serviceWorker' in navigator))swRegistration=await navigator.serviceWorker.getRegistration();if(swRegistration&&swRegistration.showNotification){await swRegistration.showNotification(title,options)}else{new Notification(title,options)}}catch(err){showInAppReminder(title,body)}})()}
 function checkReminders(){if(!reminderSettings.enabled||!notificationAvailable()||Notification.permission!=='granted')return;let now=new Date(),todayIndex=(now.getDay()+1)%7,nowM=now.getHours()*60+now.getMinutes();lessons.filter(x=>x.day===todayIndex).forEach(x=>{let diff=mins(x.start)-nowM;if(diff>=0&&diff<=Number(reminderSettings.lessonLead)){let key=`lesson-${isoDate(now)}-${x.id}`;sendNotice('موعد درس قريب',`${x.subject} يبدأ بعد ${diff} دقيقة`,key)}});tasks.filter(x=>x.dueDate).forEach(x=>{let target=new Date(x.dueDate+'T09:00:00'),diff=Math.round((target-now)/60000);if(!x.done&&diff>=0&&diff<=Number(reminderSettings.taskLead)){let key=`task-${x.id}-${x.dueDate}`;sendNotice('تذكير بمهمة مذاكرة',`${x.title} · ${x.subject||''}`,key)}})}
-updateNotificationStatus();initServiceWorker();setInterval(checkReminders,30000);
+updateNotificationStatus();if(!window.Capacitor)initServiceWorker();setInterval(checkReminders,30000);
 
 // Search through real records and open the matching section.
 const tabTitles={cards:'بطاقات المراجعة',prayer:'مواقيت الصلاة',download:'تحميل التطبيق',home:'أهلاً بيك 👋',lessons:'دروسك كلها',study:'مهام مذاكرتك',planner:'منظّم يومك الذكي',printStudioPage:'طباعة الجداول',subjects:'خطة المواد',tools:'النسخ الاحتياطي',exams:'الامتحانات',grades:'درجاتي',calendar:'التقويم الشهري',notes:'دفتر الملاحظات',helpGuide:'شرح استخدام الموقع',settings:'الإعدادات'};
@@ -7458,6 +7492,7 @@ function jwCtx(ds){
     // the page that asked. The app signs in in Chrome and comes back through
     // its own link (see the deep-link block below).
     var native = isNativeApp();
+    if (native) markAuthStart();
     var redirect = native ? SITE_HOME : window.location.origin + window.location.pathname;
     var url = SB + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirect);
     if (!native) { window.location.href = url; return; }
@@ -7811,6 +7846,21 @@ function jwCtx(ds){
   // and has to be handed back: the app listens on this link, and any page that
   // arrives holding a session offers one tap on it.
   var APP_CALLBACK = 'com.jadwaly.plus://auth-callback';
+  /* لينك الدخول مقبول بس لو التطبيق نفسه بدأ عملية دخول قريبة. من غير الشرط ده
+     أي حد يبعت للطالب لينك فيه access_token وياخد جلسته. */
+  var AUTH_START_KEY = 'jw_auth_started_at';
+  var AUTH_LINK_MAX_MS = 15 * 60 * 1000;
+  function markAuthStart() {
+    try { localStorage.setItem(AUTH_START_KEY, String(Date.now())); } catch (e) {}
+  }
+  function authStartIsRecent() {
+    var t = 0;
+    try { t = parseInt(localStorage.getItem(AUTH_START_KEY) || '0', 10) || 0; } catch (e) { t = 0; }
+    return t > 0 && (Date.now() - t) <= AUTH_LINK_MAX_MS;
+  }
+  function clearAuthStart() {
+    try { localStorage.removeItem(AUTH_START_KEY); } catch (e) {}
+  }
   var SITE_HOME = 'https://zerosimo228-ops.github.io/jadwaly/';
   var incomingAuthHash = '';
 
@@ -7910,6 +7960,13 @@ function jwCtx(ds){
       return 'error';
     }
     if (!params.access_token || !params.refresh_token) return '';
+    if (!authStartIsRecent()) {
+      /* لينك جاي من برّه التطبيق: مرفوض، ومفيش جلسة بتتحفظ */
+      status('اللينك ده مش من محاولة دخول بدأتها من التطبيق. افتح التطبيق واختار «الدخول بجوجل» من جوه، وبعدها ارجع باللينك اللي هيطلع لك.', 'error');
+      openSheet(session() ? 'account' : 'auth');
+      return 'error';
+    }
+    clearAuthStart();
     adoptSession(params);
     render();
     if (session()) afterSignIn();

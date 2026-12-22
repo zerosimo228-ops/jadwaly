@@ -67,6 +67,43 @@ print('manifest hardening: ' + (', '.join(done) if done else 'already in place')
 PY
 grep -n 'allowBackup\|SCHEDULE_EXACT_ALARM' "$MANIFEST"
 
+# --- drop files the app never loads ------------------------------------------
+# The build assembles www by copying whole folders, so files only the build
+# scripts read end up inside every student's download. prune-www.py deletes a
+# file only when nothing in the tree mentions its name. It runs here because
+# this script is not part of the android inputs zip and runs before gradle.
+if [ -f scripts/prune-www.py ]; then
+  python3 scripts/prune-www.py www || true
+  if [ -d android/app/src/main/assets/public ]; then
+    python3 scripts/prune-www.py android/app/src/main/assets/public || true
+  fi
+fi
+
+# --- dark launch screen -------------------------------------------------------
+# The generated project launches on a white splash. The app itself is dark
+# (#0f1330), so the first frame the student sees matches it instead of flashing
+# white. android-res/ is not part of the inputs zip, so it survives the unzip.
+RES0="android/app/src/main/res"
+if [ -f android-res/drawable/splash.png ]; then
+  mkdir -p "$RES0/drawable"
+  cp android-res/drawable/splash.png "$RES0/drawable/splash.png"
+  echo "dark splash copied to $RES0/drawable/splash.png"
+fi
+if [ -f "$RES0/values/styles.xml" ]; then
+  python3 - "$RES0/values/styles.xml" <<'PYS'
+import re, sys
+path = sys.argv[1]
+src = open(path, encoding='utf-8').read()
+out = re.sub(r'(<style name="AppTheme\.NoActionBarLaunch"[\s\S]*?<item name="android:background">)[^<]*(</item>)',
+             r'\1#0f1330\2', src, count=1)
+if out == src:
+    print('launch style: no background item to change (splash image is dark already)')
+else:
+    open(path, 'w', encoding='utf-8').write(out)
+    print('launch style background set to #0f1330')
+PYS
+fi
+
 if grep -q "android:host=\"$HOST\"" "$MANIFEST"; then
   echo "deep link already declared in $MANIFEST"
   exit 0
