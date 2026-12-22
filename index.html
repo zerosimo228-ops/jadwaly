@@ -7852,9 +7852,12 @@ function jwCtx(ds){
   // arrives holding a session offers one tap on it.
   var APP_CALLBACK = 'com.jadwaly.plus://auth-callback';
   /* لينك الدخول مقبول بس لو التطبيق نفسه بدأ عملية دخول قريبة. من غير الشرط ده
-     أي حد يبعت للطالب لينك فيه access_token وياخد جلسته. */
+     أي حد يبعت للطالب لينك فيه access_token وياخد جلسته.
+     المدة نص ساعة مش ربع: أول دخول بجوجل بياخد وقت (اختيار الحساب، تأكيد، كود،
+     نت بطيء)، ولينك سليم بعد ١٥ دقيقة كان بيترفض، فالتطبيق يرجع الطالب «كأنه
+     مسجلش» وهو مسجل فعلاً. */
   var AUTH_START_KEY = 'jw_auth_started_at';
-  var AUTH_LINK_MAX_MS = 15 * 60 * 1000;
+  var AUTH_LINK_MAX_MS = 30 * 60 * 1000;
   function markAuthStart() {
     try { localStorage.setItem(AUTH_START_KEY, String(Date.now())); } catch (e) {}
   }
