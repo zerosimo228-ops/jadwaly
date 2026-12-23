@@ -45,6 +45,7 @@ data/exams-aam.json
 data/teacher-channels.json
 data/telegram-posted.json
 data/library-link-status.json
+data/library-candidates.json
 
 # --- Zaghloul's voice lines --------------------------------------------
 # (zaghloul-voice.mp3 and zg-lines.mp3 are not referenced by any page)
