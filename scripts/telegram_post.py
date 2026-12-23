@@ -71,7 +71,40 @@ def esc(text):
     return (str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
 
 
+def load_items_from_env():
+    """بنود جاهزة جاية من لوحة الإدارة «حدّث المكتبة» (ITEMS_JSON).
+
+    لوحة الإدارة بتبعت الملفات اللي اتوافق عليها بالتصنيف بتاعها، فمش بنعيد
+    فلترة النماذج هنا: اللي اختاره المسؤول هو اللي بيتنشر.
+    """
+    raw = json.loads(os.environ["ITEMS_JSON"])
+    if not isinstance(raw, list):
+        raise SystemExit("ITEMS_JSON لازم يكون قايمة JSON.")
+    kind_map = {"guide": "model_exam", "exam": "past_paper", "book": "textbook"}
+    items = []
+    for it in raw:
+        url = (it.get("url") or "").strip()
+        if not url:
+            continue
+        items.append({
+            "url": url,
+            "subject": it.get("subject") or "",
+            "title": it.get("title") or "",
+            "year": "",
+            "format": "PDF",
+            "channel": True,
+            "_kind": kind_map.get(it.get("kind") or "", "model_exam"),
+            "_grade": it.get("grade_label") or it.get("grade") or "",
+            "_grade_id": it.get("grade") or "",
+            "_stage": "",
+            "_from_panel": True,
+        })
+    return items
+
+
 def load_items():
+    if (os.environ.get("ITEMS_JSON") or "").strip():
+        return load_items_from_env()
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     items = []
     for stage in data.get("stages", []):
@@ -124,6 +157,8 @@ def year_suffix(item):
 
 
 def display_title(item):
+    if item.get("_from_panel") and (item.get("title") or "").strip():
+        return item["title"].strip()
     subject = (item.get("subject") or "").strip()
     if item["_kind"] == "textbook":
         rtype = item.get("resource_type")
@@ -396,7 +431,7 @@ def main():
     record = record_of(json.loads(RECORD_FILE.read_text(encoding="utf-8")) if RECORD_FILE.exists() else {})
     posted = record["posted"]
 
-    model_urls = {it["url"] for it in items if is_excluded(it)}
+    model_urls = {it["url"] for it in items if is_excluded(it) and not it.get("_from_panel")}
     dropped = [url for url in posted if url in model_urls]
     for url in dropped:
         posted.pop(url, None)
@@ -409,7 +444,7 @@ def main():
     for item in items:
         if item.get("channel") is False:
             continue
-        if is_excluded(item):
+        if is_excluded(item) and not item.get("_from_panel"):
             continue
         if grade_filter is not None and item["_grade"] not in grade_filter and item["_grade_id"] not in grade_filter:
             continue

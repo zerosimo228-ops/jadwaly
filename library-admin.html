@@ -70,6 +70,51 @@ code{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;
       </div>
     </section>
 
+    <section class="panel" id="scanPanel">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <h2 style="margin:0">حدّث المكتبة</h2>
+          <div class="hint" id="scanMeta">«اعرض الجديد» بيقرا آخر فحص: اللي نزل من الوزارة ومن قنوات المدرسين ولسه مش في المكتبة.</div>
+        </div>
+        <div class="row">
+          <button class="primary" id="scanLoad" type="button">اعرض الجديد</button>
+          <a class="ghost" id="scanRerun" href="https://github.com/zerosimo228-ops/jadwaly/actions/workflows/library-scan.yml" target="_blank" rel="noopener" style="text-decoration:none;padding:10px 15px;border-radius:10px;background:var(--brand-soft);color:var(--brand);font-weight:800">فحص جديد</a>
+        </div>
+      </div>
+      <div id="scanSources" class="hint" style="margin-top:10px"></div>
+      <div id="scanBody" class="hidden" style="margin-top:12px">
+        <div class="row" id="scanKinds"></div>
+        <div class="grid3" style="margin-top:10px">
+          <div class="f"><label for="scanGrade">الصف</label><select id="scanGrade"></select></div>
+          <div class="f"><label for="scanTerm">الترم</label><select id="scanTerm"><option value="">الكل</option><option value="first">الأول</option><option value="second">الثاني</option></select></div>
+          <div class="f"><label for="scanQ">بحث</label><input id="scanQ" placeholder="اسم المادة أو الملف"></div>
+        </div>
+        <div class="row" style="justify-content:space-between;margin:4px 0 8px">
+          <div class="row">
+            <label style="display:flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:var(--muted);margin:0"><input type="checkbox" id="scanAll" style="width:auto"> تحديد كل المعروض</label>
+            <span class="hint" id="scanSel" style="margin:0">مفيش اختيار</span>
+          </div>
+          <div class="row">
+            <button class="ghost" id="scanIgnore" type="button">تجاهل</button>
+            <button class="primary" id="scanAdd" type="button">أضف للمكتبة</button>
+          </div>
+        </div>
+        <div style="overflow:auto;max-height:58vh;border:1px solid var(--line);border-radius:10px">
+          <table id="scanTbl"><thead><tr>
+            <th style="width:26px"></th><th>العنوان</th><th>الصف</th><th>النوع</th><th>المادة</th><th>المصدر والتاريخ</th>
+          </tr></thead><tbody id="scanRows"></tbody></table>
+        </div>
+        <div class="row" id="scanMore" style="margin-top:8px"></div>
+        <div class="msg" id="scanMsg"></div>
+      </div>
+      <div id="tgBox" class="hidden" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+        <h2 style="font-size:13px">للنشر في قناة تيليجرام</h2>
+        <p class="hint">النماذج الاسترشادية الجديدة اللي اخترتها. توكن البوت مش موجود في المتصفح (ده صح)، فالنشر بيتم من تشغيلة GitHub: افتح «فحص جديد» ← تبويب Actions ← «نشر نماذج المكتبة في تيليجرام» ← الصق الكود ده في الخانة. بعد النشر المكتبة بتعرض لينك القناة جنب النموذج تلقائيًا.</p>
+        <div class="f"><label for="tgPayload">الكود</label><textarea class="token" id="tgPayload" readonly style="min-height:120px"></textarea></div>
+        <div class="row"><button class="ghost" id="tgCopy" type="button">انسخ</button><span class="hint" id="tgHint" style="margin:0"></span></div>
+      </div>
+    </section>
+
     <section class="panel">
       <h2>رفع ملف</h2>
       <form id="upForm">
@@ -474,6 +519,244 @@ code{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;
       });
     }).then(function(){ msg('bigMsg', 'تمت الإضافة ✓', true); return loadRows(); })
       .catch(function(err){ msg('bigMsg', err.message, false); });
+  });
+
+
+  /* ---------- حدّث المكتبة ---------- */
+  var SCAN_BRANCH = 'feat/library-update';
+  var SCAN_URLS = [
+    'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/' + SCAN_BRANCH + '/data/library-candidates.json',
+    'https://cdn.jsdelivr.net/gh/zerosimo228-ops/jadwaly@' + SCAN_BRANCH + '/data/library-candidates.json',
+    'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/main/data/library-candidates.json',
+    'https://cdn.jsdelivr.net/gh/zerosimo228-ops/jadwaly@main/data/library-candidates.json'
+  ];
+  var IGN_KEY = 'jw_lib_scan_ignored';
+  var KIND_AR = {book:'كتاب', assessment:'تقييم', guide:'نموذج استرشادي', exam:'امتحان سنة سابقة', summary:'ملخص'};
+  var scan = { data: null, items: [], kind: '', grade: '', term: '', q: '', page: 100, sel: {}, ignored: {} };
+  try{ (JSON.parse(localStorage.getItem(IGN_KEY) || '[]') || []).forEach(function(id){ scan.ignored[id] = 1; }); }catch(e){}
+
+  function scanSaveIgnored(){
+    try{ localStorage.setItem(IGN_KEY, JSON.stringify(Object.keys(scan.ignored))); }catch(e){}
+  }
+  function scanHost(u){
+    try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return ''; }
+  }
+  function scanDate(s){
+    if (!s) return '';
+    var d = new Date(s);
+    if (isNaN(d)) return String(s);
+    return d.toLocaleDateString('ar-EG', { day:'numeric', month:'short' });
+  }
+  function scanSelCount(){ return Object.keys(scan.sel).length; }
+  function scanPaintSel(){ $('scanSel').textContent = scanSelCount() ? ('المختار: ' + scanSelCount()) : 'مفيش اختيار'; }
+
+  function scanLoad(){
+    hideMsg('scanMsg');
+    $('scanLoad').disabled = true;
+    $('scanMeta').textContent = 'بيجيب آخر فحص...';
+    var i = 0;
+    function next(){
+      if (i >= SCAN_URLS.length) return Promise.reject(new Error('مفيش ملف فحص لحد دلوقتي — اضغط «فحص جديد» وشغّل الفحص.'));
+      var u = SCAN_URLS[i++] + '?t=' + Date.now();
+      return fetch(u, { cache: 'no-store' }).then(function(r){
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).catch(function(){ return next(); });
+    }
+    next().then(function(j){
+      scan.data = j;
+      scan.items = (j.items || []).filter(function(it){ return it && it.url && !scan.ignored[it.id || it.url]; });
+      scan.page = 100;
+      $('scanMeta').textContent = 'آخر فحص: ' + (j.generated_at ? new Date(j.generated_at).toLocaleString('ar-EG') : 'غير معروف')
+        + ' · الجديد: ' + scan.items.length;
+      var st = (j.sources || []).map(function(s){
+        var ok = s.status === 'ok';
+        return '<span style="display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:999px;background:' + (ok ? '#E7F7F1' : '#FDEBEE') + ';color:' + (ok ? '#0B6B51' : '#A32C40') + '">'
+          + (ok ? '✓ ' : '⚠ ') + esc(s.name || s.id) + (ok ? (' — ' + (s.found || 0)) : (' — ' + (s.error || 'متعذّر'))) + '</span>';
+      }).join('');
+      $('scanSources').innerHTML = st + '<div style="margin-top:6px">فحص موقع الوزارة بيتعمل من متصفح (الموقع بيرفض السيرفرات)، فحص قنوات المدرسين بيشتغل تلقائي.</div>';
+      $('scanBody').classList.remove('hidden');
+      scanPaintKinds();
+      scanPaintGrades();
+      scanRender();
+    }).catch(function(err){
+      $('scanMeta').textContent = err.message;
+    }).then(function(){ $('scanLoad').disabled = false; });
+  }
+
+  function scanPaintKinds(){
+    var counts = {all: scan.items.length};
+    scan.items.forEach(function(it){ counts[it.kind] = (counts[it.kind] || 0) + 1; });
+    var chips = [['', 'الكل']].concat(Object.keys(KIND_AR).map(function(k){ return [k, KIND_AR[k]]; }));
+    $('scanKinds').innerHTML = chips.map(function(c){
+      var n = c[0] ? (counts[c[0]] || 0) : counts.all;
+      return '<button class="ghost" type="button" data-skind="' + c[0] + '" style="' + (scan.kind === c[0] ? 'outline:2px solid var(--brand)' : '') + '">' + esc(c[1]) + ' (' + n + ')</button>';
+    }).join('');
+  }
+  function scanPaintGrades(){
+    var seen = {};
+    scan.items.forEach(function(it){ if (it.grade) seen[it.grade] = it.grade_label || it.grade; });
+    $('scanGrade').innerHTML = '<option value="">كل الصفوف</option>' + Object.keys(seen).map(function(g){
+      return '<option value="' + esc(g) + '">' + esc(seen[g]) + '</option>';
+    }).join('');
+    $('scanGrade').value = scan.grade;
+  }
+  function scanFiltered(){
+    var q = scan.q.toLowerCase();
+    return scan.items.filter(function(it){
+      if (scan.kind && it.kind !== scan.kind) return false;
+      if (scan.grade && it.grade !== scan.grade) return false;
+      if (scan.term && (it.term || '') !== scan.term) return false;
+      if (q && (String(it.title || '') + ' ' + String(it.subject || '')).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+  }
+  function scanGradeSelect(it){
+    var opts = [['kg1','رياض أطفال ١'],['kg2','رياض أطفال ٢'],['primary1','الأول الابتدائي'],['primary2','الثاني الابتدائي'],['primary3','الثالث الابتدائي'],['primary4','الرابع الابتدائي'],['primary5','الخامس الابتدائي'],['primary6','السادس الابتدائي'],['prep1','الأول الإعدادي'],['prep2','الثاني الإعدادي'],['prep3','الثالث الإعدادي'],['sec1','الأول الثانوي'],['sec2','الثاني الثانوي'],['sec3','الثالث الثانوي']];
+    var have = {};
+    opts.forEach(function(o){ have[o[0]] = 1; });
+    if (it.grade && !have[it.grade]) opts.unshift([it.grade, it.grade]);
+    return '<select data-sgrade="' + esc(it.id) + '" style="padding:4px 6px;font-size:12px">' + opts.map(function(o){
+      return '<option value="' + o[0] + '"' + (it.grade === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>';
+    }).join('') + '</select>';
+  }
+  function scanKindSelect(it){
+    return '<select data-skindsel="' + esc(it.id) + '" style="padding:4px 6px;font-size:12px">' + Object.keys(KIND_AR).map(function(k){
+      return '<option value="' + k + '"' + (it.kind === k ? ' selected' : '') + '>' + esc(KIND_AR[k]) + '</option>';
+    }).join('') + '</select>';
+  }
+  function scanRender(){
+    var list = scanFiltered();
+    var shown = list.slice(0, scan.page);
+    $('scanRows').innerHTML = shown.length ? shown.map(function(it){
+      return '<tr data-sid="' + esc(it.id) + '">'
+        + '<td><input type="checkbox" data-scheck="' + esc(it.id) + '"' + (scan.sel[it.id] ? ' checked' : '') + ' style="width:auto"></td>'
+        + '<td><b>' + esc(it.title) + '</b>' + (it.note ? '<div class="hint">' + esc(it.note) + '</div>' : '') + '</td>'
+        + '<td>' + scanGradeSelect(it) + '</td>'
+        + '<td>' + scanKindSelect(it) + '</td>'
+        + '<td><input data-ssubject="' + esc(it.id) + '" value="' + esc(it.subject || '') + '" style="padding:4px 6px;font-size:12px;min-width:110px"></td>'
+        + '<td><a href="' + esc(it.source_page || it.url) + '" target="_blank" rel="noopener">' + esc(scanHost(it.url)) + '</a>'
+        + '<div class="hint">' + esc(it.source || '') + (it.published_at ? ' · ' + scanDate(it.published_at) : (it.found_at ? ' · ' + scanDate(it.found_at) : '')) + '</div></td>'
+        + '</tr>';
+    }).join('') : '<tr><td colspan="6" style="color:var(--muted)">مفيش جديد في الفلتر ده.</td></tr>';
+    $('scanMore').innerHTML = list.length > scan.page
+      ? '<button class="ghost" type="button" id="scanMoreBtn">اعرض ' + Math.min(100, list.length - scan.page) + ' كمان (' + list.length + ' نتيجة)</button>'
+      : '<span class="hint">' + list.length + ' نتيجة</span>';
+    scanPaintSel();
+  }
+
+  function scanById(id){
+    for (var i = 0; i < scan.items.length; i++) if (scan.items[i].id === id) return scan.items[i];
+    return null;
+  }
+
+  function scanRec(it){
+    var r = { title: it.title, grade: it.grade || '', subject: it.subject || 'عام', kind: it.kind,
+              term: it.term || null, exam_year: it.year || null, source: 'link',
+              storage_path: null, external_url: it.url, size_bytes: 0, mime: '' };
+    if (it.kind === 'assessment'){ r.assess_type = 'weekly'; if (it.assess_no) r.assess_no = it.assess_no; }
+    return r;
+  }
+
+  function scanAdd(){
+    var picked = Object.keys(scan.sel).map(scanById).filter(Boolean);
+    if (!picked.length) return msg('scanMsg', 'اختار حاجة الأول.', false);
+    var missing = picked.filter(function(it){ return !it.grade; });
+    if (missing.length) return msg('scanMsg', 'فيه ' + missing.length + ' عنصر من غير صف — ظبّط الصف الأول.', false);
+    if (!confirm('تضيف ' + picked.length + ' عنصر للمكتبة؟ مش بيتحذف منهم حاجة.')) return;
+    hideMsg('scanMsg');
+    $('scanAdd').disabled = true;
+    var added = 0, failed = 0;
+    function chunk(arr, n){ var out = []; for (var i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n)); return out; }
+    var groups = chunk(picked, 50);
+    ensureSession().then(function(){
+      return groups.reduce(function(chain, group){
+        return chain.then(function(){
+          return fetch(SB + '/rest/v1/library_files', {
+            method: 'POST',
+            headers: Object.assign({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }, authHeaders()),
+            body: JSON.stringify(group.map(scanRec))
+          }).then(function(r){
+            if (!r.ok) return r.text().then(function(t){ throw new Error(t.slice(0, 160)); });
+            added += group.length;
+          }).catch(function(err){
+            failed += group.length;
+            msg('scanMsg', 'بعض العناصر فشلت: ' + err.message, false);
+          });
+        });
+      }, Promise.resolve());
+    }).then(function(){
+      picked.forEach(function(it){
+        scan.items = scan.items.filter(function(x){ return x.id !== it.id; });
+        delete scan.sel[it.id];
+      });
+      msg('scanMsg', 'اتضاف ' + added + ' عنصر للمكتبة ✓' + (failed ? (' — فشل ' + failed) : ''), !failed);
+      scanPaintKinds();
+      scanRender();
+      loadRows();
+      var tgItems = picked.filter(function(it){ return it.kind === 'guide'; });
+      if (tgItems.length) showTg(tgItems);
+    }).catch(function(err){
+      msg('scanMsg', 'الإضافة فشلت: ' + err.message, false);
+    }).then(function(){ $('scanAdd').disabled = false; });
+  }
+
+  function showTg(items){
+    $('tgBox').classList.remove('hidden');
+    $('tgPayload').value = JSON.stringify(items.map(function(it){
+      return { title: it.title, grade: it.grade, grade_label: it.grade_label, subject: it.subject, kind: it.kind, url: it.url };
+    }), null, 1);
+    $('tgHint').textContent = items.length + ' نموذج جاهز للنشر';
+  }
+
+  $('scanLoad').addEventListener('click', scanLoad);
+  $('scanKinds').addEventListener('click', function(e){
+    var b = e.target.closest('[data-skind]');
+    if (!b) return;
+    scan.kind = b.getAttribute('data-skind');
+    scan.page = 100;
+    scanPaintKinds();
+    scanRender();
+  });
+  $('scanGrade').addEventListener('change', function(){ scan.grade = this.value; scan.page = 100; scanRender(); });
+  $('scanTerm').addEventListener('change', function(){ scan.term = this.value; scan.page = 100; scanRender(); });
+  $('scanQ').addEventListener('input', function(){ scan.q = this.value.trim(); scan.page = 100; scanRender(); });
+  $('scanMore').addEventListener('click', function(e){ if (e.target.id === 'scanMoreBtn'){ scan.page += 100; scanRender(); } });
+  $('scanAll').addEventListener('change', function(){
+    var on = this.checked;
+    scanFiltered().forEach(function(it){ if (on) scan.sel[it.id] = 1; else delete scan.sel[it.id]; });
+    scanRender();
+  });
+  $('scanRows').addEventListener('change', function(e){
+    var t = e.target;
+    if (t.getAttribute('data-scheck')){
+      var id = t.getAttribute('data-scheck');
+      if (t.checked) scan.sel[id] = 1; else delete scan.sel[id];
+      scanPaintSel();
+      return;
+    }
+    var gid = t.getAttribute('data-sgrade');
+    if (gid){ var a = scanById(gid); if (a) a.grade = t.value; return; }
+    var kid = t.getAttribute('data-skindsel');
+    if (kid){ var b = scanById(kid); if (b) b.kind = t.value; return; }
+    var sid = t.getAttribute('data-ssubject');
+    if (sid){ var c = scanById(sid); if (c) c.subject = t.value.trim(); }
+  });
+  $('scanIgnore').addEventListener('click', function(){
+    var ids = Object.keys(scan.sel);
+    if (!ids.length) return msg('scanMsg', 'اختار حاجة الأول.', false);
+    ids.forEach(function(id){ scan.ignored[id] = 1; });
+    scanSaveIgnored();
+    scan.items = scan.items.filter(function(it){ return !scan.sel[it.id]; });
+    scan.sel = {};
+    msg('scanMsg', 'اتجاهل ' + ids.length + ' عنصر (مش هيظهر تاني على الجهاز ده).', true);
+    scanPaintKinds();
+    scanRender();
+  });
+  $('tgCopy').addEventListener('click', function(){
+    var el = $('tgPayload');
+    el.select();
+    try{ document.execCommand('copy'); $('tgHint').textContent = 'اتنسخ ✓'; }catch(e){ $('tgHint').textContent = 'اختار الكود وانسخه يدوي.'; }
   });
 
   /* ---------- boot ---------- */
