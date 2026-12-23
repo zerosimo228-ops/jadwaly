@@ -3,6 +3,15 @@ name: Build 4.3 Windows desktop (no release)
 
 on:
   workflow_dispatch:
+    inputs:
+      version_code:
+        description: 'versionCode'
+        required: true
+        default: '46'
+      version_name:
+        description: 'versionName'
+        required: true
+        default: '4.3.2'
   push:
     branches: [work/v43-preview, work/v43-signin]
     paths: ['.github/workflows/windows-43.yml']
@@ -11,8 +20,8 @@ permissions:
   contents: write
 
 env:
-  JADWALY_VERSION_CODE: '37'
-  JADWALY_VERSION_NAME: '4.3'
+  JADWALY_VERSION_CODE: ${{ inputs.version_code || '46' }}
+  JADWALY_VERSION_NAME: ${{ inputs.version_name || '4.3.2' }}
 
 jobs:
   build:
@@ -61,7 +70,7 @@ jobs:
           json.dump(vj, open('desktop/app/version.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
           pkg = {
               "name": "jadwaly-plus-desktop",
-              "version": vn + ".0",
+              "version": vn,
               "description": "Jadwaly Plus for Windows",
               "main": "main.js",
               "author": "zerosimo228-ops",
@@ -69,7 +78,7 @@ jobs:
               "build": {
                   "appId": "com.jadwaly.plus.desktop",
                   "productName": "Jadwaly Plus",
-                  "artifactName": "Jadwaly-Plus-Desktop-" + vn + ".0-win-x64.zip",
+                  "artifactName": "Jadwaly-Plus-Desktop-" + vn + "-win-x64.zip",
                   "directories": {"output": "dist"},
                   "files": ["main.js", "app/**/*"],
                   "win": {"target": [{"target": "zip", "arch": ["x64"]}], "icon": "app/icons/icon-512.png"}
@@ -130,3 +139,15 @@ jobs:
             desktop/dist/*.zip
             zip-sha256.txt
           retention-days: 30
+
+      - name: Upload the zip to the draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          TAG="v${{ env.JADWALY_VERSION_NAME }}"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --draft --title "جدولي بلس ${{ env.JADWALY_VERSION_NAME }}" --notes "draft — assets under verification"
+          fi
+          gh release upload "$TAG" desktop/dist/*.zip zip-sha256.txt --clobber
+          gh release view "$TAG" --json assets --jq '.assets[].name'
