@@ -1,12 +1,13 @@
 {
-  "version": "4.3.1",
-  "versionCode": 40,
-  "apk": "https://github.com/zerosimo228-ops/jadwaly/releases/download/v4.3.1/jadwaly-plus-4.3.1-build40.apk",
-  "desktop": "https://github.com/zerosimo228-ops/jadwaly/releases/download/v4.3.1/Jadwaly-Plus-Desktop-4.3.1-win-x64.zip",
-  "notes": "نسخة 4.3.1: قسم الملخصات بقى متاح للي ملفه جاهز، وإصلاح صوت الإشعارات (بقى بيرن فعلاً)، وتحسينات في المكتبة والتقويم والوضع الإنجليزي، وتحسين العرض على الشاشات الصغيرة. التحديث بيتثبت فوق النسخة الحالية، وبياناتك وحسابك زي ما هم.",
+  "version": "4.3.2",
+  "versionCode": 46,
+  "apk": "https://github.com/zerosimo228-ops/jadwaly/releases/download/v4.3.2/jadwaly-plus-4.3.2-build46.apk",
+  "desktop": "https://github.com/zerosimo228-ops/jadwaly/releases/download/v4.3.2/Jadwaly-Plus-Desktop-4.3.2-win-x64.zip",
+  "notes": "نسخة 4.3.2: قسم الملخصات بقى متاح بالكامل (٢٨٢ ملخص لكل الصفوف والمواد)، والمكتبة بشاشة منهج واحدة، والتطبيق بيفتح حتى لو تخزين الجهاز بايظ، والواجهة الإنجليزية كاملة، وإصلاح تسجيل الدخول بجوجل جوه التطبيق. مهم: الإصدار ده بمفتاح توقيع جديد، فمش هيتثبت فوق النسخة القديمة — خد نسخة احتياطية من «حماية بياناتك» ← احذف النسخة القديمة ← نزّل وثبّت الجديدة ← سجّل دخول بنفس الحساب.",
+  "notesEn": "Version 4.3.2: the Summaries section is fully open (282 summaries across all grades and subjects), the library uses a single curriculum screen, the app opens even if device storage is broken, the English UI is complete, and Google sign-in inside the app is fixed. Important: this build uses a new signing key, so it will not install over the old version - back up from Data Protection, uninstall the old app, install the new one, then sign in with the same account.",
   "uninstallBelow": {
-    "code": 37,
-    "version": "4.3"
+    "code": 46,
+    "version": "4.3.2"
   },
-  "notesCoverMigration": false
+  "notesCoverMigration": true
 }
