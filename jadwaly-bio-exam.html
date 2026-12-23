@@ -491,6 +491,20 @@ var Q = JSON.parse(document.getElementById('quiz-data').textContent);
   function other() { return lang === 'ar' ? 'en' : 'ar'; }
   function pick(o) { return o[lang] || o.ar; }
   function srcLabel(v) { return lang === 'en' ? v.replace(/^\s*ص\s*/, 'p. ') : v; }
+  var lastScore = 0;
+  function statWord(kind, n) {
+    if (lang === 'en') {
+      var base = kind === 'ok' ? 'correct answer' : 'wrong answer';
+      return n === 1 ? base : base + 's';
+    }
+    if (n === 2) return kind === 'ok' ? 'إجابتين صح' : 'إجابتين غلط';
+    if (n >= 3 && n <= 10) return kind === 'ok' ? 'إجابات صح' : 'إجابات غلط';
+    return kind === 'ok' ? 'إجابة صح' : 'إجابة غلط';
+  }
+  function statLabels() {
+    $('#stOkL').textContent = statWord('ok', lastScore);
+    $('#stNoL').textContent = statWord('no', Q.length - lastScore);
+  }
   function correctCount() {
     var c = 0;
     for (var i = 0; i < Q.length; i++) if (ans[i] === Q[i].a) c++;
@@ -537,8 +551,7 @@ var Q = JSON.parse(document.getElementById('quiz-data').textContent);
     }).join('');
     $('#startBtn').textContent = t().startBtn;
     $('#startNote').textContent = t().startNote;
-    $('#stOkL').textContent = t().stOk;
-    $('#stNoL').textContent = t().stNo;
+    statLabels();
     $('#reviewBtn').textContent = t().review;
     $('#againBtn').textContent = t().again;
     $('#againBtn2').textContent = t().again;
@@ -639,6 +652,8 @@ var Q = JSON.parse(document.getElementById('quiz-data').textContent);
     $('#resSub').textContent = b === 'high' ? t().resSubHigh : b === 'mid' ? t().resSubMid : t().resSubLow;
     $('#stOk').textContent = score;
     $('#stNo').textContent = n - score;
+    lastScore = score;
+    statLabels();
     $('#zagResMsg').textContent = b === 'high' ? t().zagHigh : b === 'mid' ? t().zagMid : t().zagLow;
     $('#reviewBtn').style.display = score === n ? 'none' : '';
     var ring = $('#ringVal');
