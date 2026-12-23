@@ -189,6 +189,17 @@ button{font-family:inherit}
 .fb p{margin-top:7px;font-size:13.5px;color:var(--ink-2);line-height:1.75}
 .fb .ans{margin-top:8px;font-size:13px;font-weight:700;color:var(--ink)}
 
+.res-meta{margin-top:14px;padding:12px 14px;border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--line);text-align:center}
+.res-meta b{display:block;font-size:13.5px}
+.res-meta small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;font-weight:700}
+.lock-note{margin-top:12px;text-align:center;font-size:11.5px;color:var(--muted);font-weight:700}
+.lock-top{text-align:center}
+.lock-top h1{font-size:23px;margin-top:10px;line-height:1.45}
+.lock-top .sub{color:var(--ink-2);font-size:13px;margin-top:6px}
+.lock-score{margin:18px 0 4px;text-align:center;padding:16px;border-radius:var(--r-md);background:var(--brand-soft)}
+.lock-score b{display:block;font-size:34px;color:var(--brand);font-weight:800;direction:ltr;unicode-bidi:isolate}
+.lock-score span{display:block;font-size:13px;color:var(--ink-2);font-weight:700;margin-top:4px;direction:ltr;unicode-bidi:isolate}
+
 /* ===== result ===== */
 .result-head{text-align:center}
 .ring{width:172px;height:172px;margin:6px auto 4px;position:relative}
@@ -259,6 +270,29 @@ button{font-family:inherit}
   </header>
 
   <main>
+    <!-- ============ LOCKED (already done) ============ -->
+    <section class="screen" id="s-locked" aria-labelledby="lockTitle">
+      <div class="card">
+        <div class="lock-top">
+          <span class="pill" id="lockPill"></span>
+          <h1 id="lockTitle"></h1>
+          <p class="sub" id="lockSub"></p>
+        </div>
+        <div class="lock-score">
+          <b id="lockScore"></b>
+          <span id="lockPct"></span>
+        </div>
+        <div class="res-meta">
+          <b id="lockExam"></b>
+          <small id="lockGrade"></small>
+          <small id="lockDate"></small>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="lockBtn" type="button"></button>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ START ============ -->
     <section class="screen on" id="s-start" aria-labelledby="startTitle">
       <div class="card">
@@ -329,6 +363,12 @@ button{font-family:inherit}
           <div class="stat no"><b id="stNo">0</b><span id="stNoL"></span></div>
         </div>
         <div class="zag-line"><img id="zagRes" alt="زغلول"><span id="zagResMsg"></span></div>
+        <div class="res-meta">
+          <b id="resExam"></b>
+          <small id="resGrade"></small>
+          <small id="resDate"></small>
+        </div>
+        <p class="lock-note" id="resLockNote" hidden></p>
         <div class="btn-row two">
           <button class="btn btn-ghost" id="reviewBtn" type="button"></button>
           <button class="btn btn-primary" id="againBtn" type="button"></button>
@@ -357,26 +397,26 @@ button{font-family:inherit}
      ============================================================ -->
 <script id="quiz-data" type="application/json">
 [
-{"src":"ص 41","a":1,"ar":{"q":"أي العبارات التالية تعبّر عن أهمية التكاثر للأحياء؟","o":["يضمن بقاء الفرد نفسه حياً","يؤمّن استمرار النوع على الأرض","يزيد من عمر الفرد","يعوّض تعطّل الوظائف الحيوية الأخرى"],"e":"الفرد قد يعيش طبيعياً بدون تكاثر، حتى لو أُزيلت أعضاؤه التناسلية، لكن التكاثر هو الوظيفة التي تؤمّن استمرار النوع، ولو تعطّلت جماعياً أدّى ذلك إلى انقراض النوع."},"en":{"q":"Which statement best expresses why reproduction matters to living organisms?","o":["It keeps the individual itself alive","It secures the survival of the species on Earth","It lengthens the individual's lifespan","It replaces the other vital functions"],"e":"An individual can live normally without reproducing, even if its reproductive organs are removed. But reproduction is the function that secures the species' survival; if it stops across the species, the species becomes extinct."}},
-{"src":"ص 41","a":2,"ar":{"q":"أي مجموعة من الأحياء تنتج عادةً نسلاً أقل من غيرها؟","o":["الأحياء المائية","الأحياء الطفيلية","الأحياء المتقدمة طويلة العمر","الأحياء البدائية قصيرة العمر"],"e":"قدرات التكاثر تختلف باختلاف البيئة والمخاطر: المائية تنتج أكثر من أقرانها على اليابسة، والطفيلية أكثر من الحرة، والبدائية قصيرة العمر أكثر من المتقدمة طويلة العمر، لأن هذه الأخيرة تلقى رعاية وحماية من الآباء."},"en":{"q":"Which group of organisms usually produces the fewest offspring?","o":["Aquatic organisms","Parasitic organisms","Advanced, long-lived organisms","Primitive, short-lived organisms"],"e":"Reproductive capacity varies with environment and risk: aquatic organisms produce more than land ones, parasites more than free-living ones, and primitive short-lived organisms more than advanced long-lived ones, because the latter receive parental care and protection."}},
 {"src":"ص 42","a":1,"ar":{"q":"التكاثر اللاجنسي يعتمد على انقسام يجعل عدد الصبغيات في الأفراد الجديدة مساوياً لعددها في الكائن الأصل. ما هو؟","o":["الانقسام الميوزي","الانقسام الميتوزي","الانقسام الاختزالي","التقطّع"],"e":"التكاثر اللاجنسي يعتمد على الانقسام الميتوزي، لذلك تخرج الأفراد الجديدة بعدد الصبغيات نفسه الموجود في خلايا الكائن الأصل."},"en":{"q":"Asexual reproduction uses a type of division that keeps the chromosome number of the new individuals the same as the parent's. Which one?","o":["Meiosis","Mitosis","Reduction division","Schizogony"],"e":"Asexual reproduction relies on mitosis, so the new individuals carry exactly the chromosome number found in the parent's cells."}},
-{"src":"ص 42","a":0,"ar":{"q":"في الانشطار الثنائي، ما الذي يحدث أولاً في الخلية؟","o":["تنقسم النواة ميتوزياً ثم تنشطر الخلية إلى خليتين","تتكوّن لاقحة ثم تنقسم","ينشأ بروز جانبي على الخلية","تنقسم النواة ميوزياً"],"e":"في الانشطار الثنائي تنقسم النواة ميتوزياً أولاً، ثم تنشطر الخلية التي تمثّل جسم الكائن إلى خليتين يصبح كل منهما فرداً جديداً، كما في الأميبا والبراميسيوم والبكتيريا."},"en":{"q":"In binary fission, what happens first inside the cell?","o":["The nucleus divides by mitosis, then the cell splits into two","A zygote forms and then divides","A side bud grows out of the cell","The nucleus divides by meiosis"],"e":"In binary fission the nucleus divides by mitosis first, then the cell body splits into two cells, each becoming a new individual, as in Amoeba, Paramecium and bacteria."}},
+{"src":"ص 41","a":1,"ar":{"q":"أي العبارات التالية تعبّر عن أهمية التكاثر للأحياء؟","o":["يضمن بقاء الفرد نفسه حياً","يؤمّن استمرار النوع على الأرض","يزيد من عمر الفرد","يعوّض تعطّل الوظائف الحيوية الأخرى"],"e":"الفرد قد يعيش طبيعياً بدون تكاثر، حتى لو أُزيلت أعضاؤه التناسلية، لكن التكاثر هو الوظيفة التي تؤمّن استمرار النوع، ولو تعطّلت جماعياً أدّى ذلك إلى انقراض النوع."},"en":{"q":"Which statement best expresses why reproduction matters to living organisms?","o":["It keeps the individual itself alive","It secures the survival of the species on Earth","It lengthens the individual's lifespan","It replaces the other vital functions"],"e":"An individual can live normally without reproducing, even if its reproductive organs are removed. But reproduction is the function that secures the species' survival; if it stops across the species, the species becomes extinct."}},
 {"src":"ص 42","a":1,"ar":{"q":"عندما تسوء الظروف المحيطة بالأميبا، ماذا تفعل؟","o":["تتحول إلى جرثومة ذات جدار سميك","تفرز حول جسمها غلافاً كيتينياً وتنقسم داخله عدة مرات","تكوّن لاقحة جرثومية","تتبرعم وتنفصل عن الأم"],"e":"في الظروف غير المناسبة تفرز الأميبا غلافاً كيتينياً حول جسمها للحماية، وتنقسم بداخله عدة مرات بالانشطار الثنائي المتكرر، فتنتج أميبات صغيرة تتحرر فور تحسّن الظروف."},"en":{"q":"When conditions around Amoeba become unfavourable, what does it do?","o":["It turns into a spore with a thick wall","It secretes a chitinous coat around itself and divides repeatedly inside it","It forms a zygospore","It buds and separates from the parent"],"e":"In unfavourable conditions Amoeba secretes a chitinous coat for protection and divides repeatedly inside it by binary fission, producing small amoebae that are released as soon as conditions improve."}},
-{"src":"ص 43","a":0,"ar":{"q":"في تبرعم الخميرة، أين تذهب إحدى النواتين الناتجتين عن انقسام النواة ميتوزياً؟","o":["تهاجر نحو البرعم","تتحلل وتختفي","تندمج مع نواة الخلية الأم","تتحول إلى جرثومة"],"e":"ينشأ البرعم كبروز جانبي على الخلية الأصلية، ثم تنقسم النواة ميتوزياً إلى نواتين: واحدة تبقى في خلية الأم، والأخرى تهاجر نحو البرعم الذي ينمو تدريجياً حتى يكتمل."},"en":{"q":"During budding in yeast, where does one of the two nuclei produced by mitosis go?","o":["It migrates into the bud","It breaks down and disappears","It fuses with the parent nucleus","It turns into a spore"],"e":"The bud starts as a side outgrowth of the parent cell. The nucleus divides by mitosis into two: one stays in the parent cell, the other migrates into the bud, which keeps growing until it is complete."}},
-{"src":"ص 43","a":1,"ar":{"q":"ماذا يحدث لقدرة التجدد مع ارتقاء الحيوان؟","o":["تزداد تدريجياً","تقل، حتى تقتصر في الفقاريات العليا على التئام الجروح","لا تتأثر بدرجة الرقي","تختفي تماماً في كل الحيوانات"],"e":"القدرة على التجدد تقل بترقي الحيوان: بعض القشريات والبرمائيات تستعيض الأجزاء المبتورة فقط، أما في الفقاريات العليا فلا تتجاوز عملية التئام الجروح في الجلد والأوعية الدموية والعضلات."},"en":{"q":"What happens to the power of regeneration as animals become more advanced?","o":["It increases gradually","It decreases, until in higher vertebrates it is limited to wound healing","It is unaffected by the animal's level","It disappears completely in all animals"],"e":"Regeneration decreases as animals advance: some crustaceans and amphibians only replace amputated parts, while in higher vertebrates it goes no further than wound healing in skin, blood vessels and muscles."}},
-{"src":"ص 44","a":0,"ar":{"q":"إذا قُطعت دودة البالاناريا إلى جزأين طولياً، فماذا ينتج؟","o":["فردان مستقلان","جزء ينمو والآخر يموت","لا ينمو أي جزء","لاقحة واحدة"],"e":"البالاناريا من الديدان المفلطحة التي تعيش في الماء العذب، وتتجدد حتى لو قُطعت إلى عدة أجزاء عرضياً أو جزأين طولياً، وينمو كل جزء إلى فرد مستقل."},"en":{"q":"If a planarian is cut lengthwise into two parts, what results?","o":["Two independent individuals","One part grows and the other dies","Neither part grows","A single zygote"],"e":"Planaria are flatworms of fresh water. They regenerate even when cut into several transverse pieces or two lengthwise parts, and each part grows into an independent individual."}},
-{"src":"ص 44","a":1,"ar":{"q":"ما الصفة التي تجعل الجراثيم وسيلة تكاثر فعّالة في الظروف القاسية؟","o":["احتواؤها على بلاستيدات خضراء","جدارها السميك وكمية الماء الضئيلة فيها","ذيلها الذي يحرّكها في الهواء","انقسامها الميوزي فقط"],"e":"الجرثومة تتكوّن من سيتوبلازم به كمية ضئيلة من الماء ونواة وجدار سميك، ولذلك تتحمل الظروف القاسية وتنتشر لمسافات بعيدة، وعند وصولها إلى وسط ملائم تمتص الماء وتنقسم ميتوزياً لتعطي فرداً جديداً."},"en":{"q":"What makes spores an effective way of reproduction in harsh conditions?","o":["They contain chloroplasts","Their thick wall and the very small amount of water inside","A tail that moves them through the air","They divide only by meiosis"],"e":"A spore is cytoplasm with very little water, a nucleus and a thick wall. That lets it survive harsh conditions and travel long distances; in a suitable medium it absorbs water and divides by mitosis into a new individual."}},
-{"src":"ص 45","a":2,"ar":{"q":"في نحل العسل، أي الأفراد ينتج عن بويضة غير مخصّبة؟","o":["الملكة","الشغالات","الذكور","كل الأفراد السابقة"],"e":"في التوالد البكري تنمو البويضة بدون إخصاب فتكوّن ذكور النحل، وهي أحادية المجموعة الصبغية (ن)، أما البويضة المخصّبة فتكوّن الملكة أو الشغالات (٢ن) حسب نوع الغذاء."},"en":{"q":"In honey bees, which individuals develop from an unfertilised egg?","o":["The queen","The workers","The drones (males)","All of the above"],"e":"In parthenogenesis an egg develops without fertilisation into a drone, which is haploid (n). A fertilised egg becomes the queen or a worker (2n), depending on the food."}},
-{"src":"ص 46","a":1,"ar":{"q":"في تجربة زراعة أنسجة الجزر، ما الذي وُضع في الوسط الغذائي لدفع الأنسجة للنمو؟","o":["ماء مقطّر فقط","لبن جوز الهند الغني بالهرمونات النباتية والعناصر الغذائية","أملاح معدنية بدون هرمونات","مضاد حيوي يمنع الانقسام"],"e":"وُضعت أجزاء صغيرة من نبات الجزر في أنابيب بها لبن جوز الهند، الذي يحتوي على جميع الهرمونات النباتية والعناصر الغذائية، فنمت الأجزاء وتميّزت إلى نبات جزر كامل. وهذا أكّد أن الخلية النباتية تحمل المعلومات الوراثية الكاملة."},"en":{"q":"In the carrot tissue-culture experiment, what was put in the medium to drive the tissue to grow?","o":["Distilled water only","Coconut milk, rich in plant hormones and nutrients","Mineral salts without hormones","An antibiotic that blocks division"],"e":"Small carrot pieces were placed in tubes with coconut milk, which contains all the plant hormones and nutrients. The pieces grew and differentiated into a whole carrot plant, confirming that a plant cell carries the complete genetic information."}},
-{"src":"ص 47","a":1,"ar":{"q":"لماذا يعتمد التكاثر الجنسي على الانقسام الميوزي عند تكوين الأمشاج؟","o":["ليحافظ على العدد ٢ن في الأمشاج","ليختزل عدد الصبغيات إلى النصف (ن)، ثم يعود العدد الأصلي بالإخصاب","لينتج أفراداً مطابقة للأب تماماً","لأنه يضاعف عدد الصبغيات في كل جيل"],"e":"الميوزي يختزل عدد الصبغيات إلى النصف في الأمشاج، وعند الإخصاب تندمج نواة المشيج الذكري مع نواة المشيج الأنثوي فتتكوّن اللاقحة ويعود العدد الأصلي للصبغيات (٢ن)."},"en":{"q":"Why does sexual reproduction rely on meiosis when gametes are formed?","o":["To keep the 2n number in the gametes","To reduce the chromosome number to n in the gametes, so fertilisation restores the original number","To produce individuals identical to the father","Because it doubles the chromosome number every generation"],"e":"Meiosis halves the chromosome number in the gametes. At fertilisation the male and female nuclei fuse into a zygote, and the original 2n number is restored."}},
-{"src":"ص 48","a":0,"ar":{"q":"ما الفرق بين الاقتران السلمي والاقتران الجانبي في طحلب الإسبيروجيرا؟","o":["السلمي بين خيطين متجاورين، والجانبي بين خلايا متجاورة في الخيط نفسه","السلمي بين خلايا الخيط نفسه، والجانبي بين خيطين","كلاهما يحدث بين خيطين متجاورين","الجانبي يحتاج ماءً والسلمي لا يحتاج"],"e":"في الاقتران السلمي يتجاور خيطان طولياً وتتكوّن قناة اقتران بين الخلايا المتقابلة، فيهاجر البروتوبلازم من خيط إلى الآخر. أما الجانبي فيحدث بين خلايا متجاورة في الخيط نفسه، من خلال فتحة في الجدار الفاصل بينهما."},"en":{"q":"What is the difference between scalariform and lateral conjugation in Spirogyra?","o":["Scalariform is between two adjacent filaments; lateral is between neighbouring cells of the same filament","Scalariform is between cells of the same filament; lateral is between two filaments","Both happen between two adjacent filaments","Lateral needs water and scalariform does not"],"e":"In scalariform conjugation two filaments lie side by side, a conjugation tube forms between facing cells, and protoplasm migrates from one filament into the other. Lateral conjugation happens between neighbouring cells of the same filament, through an opening in the wall between them."}},
-{"src":"ص 48","a":1,"ar":{"q":"بعد تحسّن الظروف، تنقسم اللاقحة الجرثومية في الإسبيروجيرا انقساماً...","o":["ميتوزياً يكوّن خيطاً جديداً مباشرة","ميوزياً يكوّن أربعة أنوية أحادية المجموعة الصبغية","ثنائياً يكوّن نواتين فقط","ولا تنقسم أبداً"],"e":"تنقسم اللاقحة الجرثومية ميوزياً فتتكوّن أربعة أنوية أحادية المجموعة الصبغية، يتحد منها ثلاثة، وتنقسم الرابعة ليتكوّن خيط جديد فردي الصبغيات."},"en":{"q":"After conditions improve, the zygospore of Spirogyra divides by...","o":["mitosis directly into a new filament","meiosis into four haploid nuclei","a two-way division into two nuclei only","It never divides"],"e":"The zygospore divides by meiosis into four haploid nuclei. Three of them unite, and the fourth divides to form a new haploid filament."}},
-{"src":"ص 49","a":1,"ar":{"q":"أي مما يلي يميّز المشيج الأنثوي عن المشيج الذكري؟","o":["أنه متحرك بذيل","أنه ساكن وغني بالغذاء وينتج بأعداد قليلة","أنه ينتج بأعداد كبيرة جداً","أنه يفقد معظم السيتوبلازم"],"e":"المشيج الأنثوي يتكوّن في المبيض ويبقى ساكناً حتى الإخصاب، لذلك يكون مستديراً وغنيّاً بالغذاء وينتج بأعداد قليلة، بعكس المشيج الذكري الذي يزوّد بذيل للحركة وينتج بأعداد كبيرة."},"en":{"q":"Which of the following distinguishes the female gamete from the male gamete?","o":["It is motile with a tail","It is stationary, rich in food and produced in small numbers","It is produced in very large numbers","It loses most of its cytoplasm"],"e":"The female gamete forms in the ovary and stays stationary until fertilisation, so it is round, rich in food and produced in small numbers. The male gamete has a tail for movement and is produced in large numbers."}},
-{"src":"ص 49","a":0,"ar":{"q":"في أي المجموعات التالية يكون الإخصاب خارجياً؟","o":["الأسماك العظمية والضفادع","الأسماك الغضروفية","الزواحف والطيور","الثدييات"],"e":"الإخصاب الخارجي يحدث خارج جسم الأنثى كما في الأسماك العظمية والضفادع، أما الإخصاب الداخلي فيحدث داخل جسم الأنثى كما في الأسماك الغضروفية والزواحف والطيور والثدييات."},"en":{"q":"In which of these groups is fertilisation external?","o":["Bony fish and frogs","Cartilaginous fish","Reptiles and birds","Mammals"],"e":"External fertilisation happens outside the female's body, as in bony fish and frogs. Internal fertilisation happens inside the female's body, as in cartilaginous fish, reptiles, birds and mammals."}},
-{"src":"ص 49","a":0,"ar":{"q":"ما المقصود بتعاقب الأجيال؟","o":["تتابع جيل يتكاثر جنسياً مع جيل أو أكثر يتكاثر لاجنسياً في دورة الحياة","أن يتكاثر الفرد لاجنسياً طوال حياته","تزاوج فردين من نوعين مختلفين","تعاقب فصول السنة على الكائن الحي"],"e":"في تعاقب الأجيال يتعاقب في دورة الحياة جيل يتكاثر جنسياً مع جيل أو أكثر يتكاثر لاجنسياً، فيجني الكائن ميزتي سرعة التكاثر والتنوع الوراثي، وقد يتبع ذلك تباين في المحتوى الصبغي لخلايا تلك الأجيال."},"en":{"q":"What does alternation of generations mean?","o":["A generation that reproduces sexually alternates with one or more generations that reproduce asexually in the life cycle","An individual reproduces asexually all its life","Two individuals of different species mate","The seasons alternate around the organism"],"e":"In alternation of generations a sexually reproducing generation alternates with one or more asexual generations in the life cycle, giving both speed of reproduction and genetic variety. The chromosome content of the generations may differ too."}},
 {"src":"ص 50","a":0,"ar":{"q":"أين تتكاثر الأسپوروزيتات لاجنسياً بعد دخولها جسم الإنسان في دورة حياة بلازموديوم الملاريا؟","o":["في الكبد","في كريات الدم الحمراء","في معدة البعوضة","في الغدد اللعابية للبعوضة"],"e":"بعد لدغة أنثى الأنوفليس المصابة تصل الأسپوروزيتات إلى الكبد، حيث تتكاثر لاجنسياً بما يعرف بالتقطّع (Schizogony) لتنتج الميروزيتات التي تنتقل بعد ذلك لتصيب كريات الدم الحمراء."},"en":{"q":"Where do sporozoites multiply asexually after entering the human body in the malaria parasite's life cycle?","o":["In the liver","In red blood cells","In the mosquito's stomach","In the mosquito's salivary glands"],"e":"After an infected female Anopheles bites, sporozoites travel to the liver and multiply asexually by schizogony, producing merozoites that then move on to infect red blood cells."}},
+{"src":"ص 42","a":0,"ar":{"q":"في الانشطار الثنائي، ما الذي يحدث أولاً في الخلية؟","o":["تنقسم النواة ميتوزياً ثم تنشطر الخلية إلى خليتين","تتكوّن لاقحة ثم تنقسم","ينشأ بروز جانبي على الخلية","تنقسم النواة ميوزياً"],"e":"في الانشطار الثنائي تنقسم النواة ميتوزياً أولاً، ثم تنشطر الخلية التي تمثّل جسم الكائن إلى خليتين يصبح كل منهما فرداً جديداً، كما في الأميبا والبراميسيوم والبكتيريا."},"en":{"q":"In binary fission, what happens first inside the cell?","o":["The nucleus divides by mitosis, then the cell splits into two","A zygote forms and then divides","A side bud grows out of the cell","The nucleus divides by meiosis"],"e":"In binary fission the nucleus divides by mitosis first, then the cell body splits into two cells, each becoming a new individual, as in Amoeba, Paramecium and bacteria."}},
+{"src":"ص 45","a":2,"ar":{"q":"في نحل العسل، أي الأفراد ينتج عن بويضة غير مخصّبة؟","o":["الملكة","الشغالات","الذكور","كل الأفراد السابقة"],"e":"في التوالد البكري تنمو البويضة بدون إخصاب فتكوّن ذكور النحل، وهي أحادية المجموعة الصبغية (ن)، أما البويضة المخصّبة فتكوّن الملكة أو الشغالات (٢ن) حسب نوع الغذاء."},"en":{"q":"In honey bees, which individuals develop from an unfertilised egg?","o":["The queen","The workers","The drones (males)","All of the above"],"e":"In parthenogenesis an egg develops without fertilisation into a drone, which is haploid (n). A fertilised egg becomes the queen or a worker (2n), depending on the food."}},
+{"src":"ص 47","a":1,"ar":{"q":"لماذا يعتمد التكاثر الجنسي على الانقسام الميوزي عند تكوين الأمشاج؟","o":["ليحافظ على العدد ٢ن في الأمشاج","ليختزل عدد الصبغيات إلى النصف (ن)، ثم يعود العدد الأصلي بالإخصاب","لينتج أفراداً مطابقة للأب تماماً","لأنه يضاعف عدد الصبغيات في كل جيل"],"e":"الميوزي يختزل عدد الصبغيات إلى النصف في الأمشاج، وعند الإخصاب تندمج نواة المشيج الذكري مع نواة المشيج الأنثوي فتتكوّن اللاقحة ويعود العدد الأصلي للصبغيات (٢ن)."},"en":{"q":"Why does sexual reproduction rely on meiosis when gametes are formed?","o":["To keep the 2n number in the gametes","To reduce the chromosome number to n in the gametes, so fertilisation restores the original number","To produce individuals identical to the father","Because it doubles the chromosome number every generation"],"e":"Meiosis halves the chromosome number in the gametes. At fertilisation the male and female nuclei fuse into a zygote, and the original 2n number is restored."}},
+{"src":"ص 43","a":0,"ar":{"q":"في تبرعم الخميرة، أين تذهب إحدى النواتين الناتجتين عن انقسام النواة ميتوزياً؟","o":["تهاجر نحو البرعم","تتحلل وتختفي","تندمج مع نواة الخلية الأم","تتحول إلى جرثومة"],"e":"ينشأ البرعم كبروز جانبي على الخلية الأصلية، ثم تنقسم النواة ميتوزياً إلى نواتين: واحدة تبقى في خلية الأم، والأخرى تهاجر نحو البرعم الذي ينمو تدريجياً حتى يكتمل."},"en":{"q":"During budding in yeast, where does one of the two nuclei produced by mitosis go?","o":["It migrates into the bud","It breaks down and disappears","It fuses with the parent nucleus","It turns into a spore"],"e":"The bud starts as a side outgrowth of the parent cell. The nucleus divides by mitosis into two: one stays in the parent cell, the other migrates into the bud, which keeps growing until it is complete."}},
 {"src":"ص 50","a":0,"ar":{"q":"لماذا تتكرر أعراض حمى الملاريا كل يومين؟","o":["لأن الميروزيتات تتحرر بأعداد هائلة كل يومين بعد تفتّت كريات الدم الحمراء المصابة","لأن البعوضة تلدغ المصاب كل يومين","لأن الطفيل يتكاثر جنسياً كل يومين في الدم","لأن الكبد يجدد خلاياه كل يومين"],"e":"الميروزيتات تقضي في كريات الدم الحمراء عدة دورات لاجنسية، ثم تتحرر بأعداد هائلة كل يومين بعد تفتّت الكريات المصابة، وتنطلق مواد سامة فيظهر على المصاب ارتفاع الحرارة والرعشة والعرق الغزير."},"en":{"q":"Why do the symptoms of malarial fever repeat every two days?","o":["Because merozoites are released in huge numbers every two days as infected red blood cells burst","Because the mosquito bites the patient every two days","Because the parasite reproduces sexually in the blood every two days","Because the liver renews its cells every two days"],"e":"Merozoites pass through several asexual cycles in red blood cells, then are released in huge numbers every two days as the infected cells burst. Toxic substances are released, and the patient shows high fever, shivering and heavy sweating."}},
-{"src":"ص 51","a":1,"ar":{"q":"في دورة حياة السرخس، أي طور يتكاثر جنسياً بالأمشاج؟","o":["الطور الجرثومي (٢ن)","الطور المشيجي (ن)","الجراثيم","النبات الجرثومي الجديد"],"e":"الطور المشيجي هو الجسم القلبي الذي ينمو فوق التربة الرطبة، ويحمل الأنثريديا (مناسل مذكرة) والأرشيجونيا (مناسل مؤنثة)، فتندمج الأمشاج بداخله مكوّنة اللاقحة التي تنمو إلى نبات جرثومي جديد. أما الطور الجرثومي فيتكاثر لاجنسياً بالجراثيم."},"en":{"q":"In the fern life cycle, which stage reproduces sexually by gametes?","o":["The sporophyte stage (2n)","The gametophyte stage (n)","The spores","The new sporophyte plant"],"e":"The gametophyte is the heart-shaped body that grows on moist soil and carries antheridia (male organs) and archegonia (female organs). Gametes fuse inside it into a zygote that grows into a new sporophyte, while the sporophyte reproduces asexually by spores."}}
+{"src":"ص 49","a":0,"ar":{"q":"ما المقصود بتعاقب الأجيال؟","o":["تتابع جيل يتكاثر جنسياً مع جيل أو أكثر يتكاثر لاجنسياً في دورة الحياة","أن يتكاثر الفرد لاجنسياً طوال حياته","تزاوج فردين من نوعين مختلفين","تعاقب فصول السنة على الكائن الحي"],"e":"في تعاقب الأجيال يتعاقب في دورة الحياة جيل يتكاثر جنسياً مع جيل أو أكثر يتكاثر لاجنسياً، فيجني الكائن ميزتي سرعة التكاثر والتنوع الوراثي، وقد يتبع ذلك تباين في المحتوى الصبغي لخلايا تلك الأجيال."},"en":{"q":"What does alternation of generations mean?","o":["A generation that reproduces sexually alternates with one or more generations that reproduce asexually in the life cycle","An individual reproduces asexually all its life","Two individuals of different species mate","The seasons alternate around the organism"],"e":"In alternation of generations a sexually reproducing generation alternates with one or more asexual generations in the life cycle, giving both speed of reproduction and genetic variety. The chromosome content of the generations may differ too."}},
+{"src":"ص 44","a":0,"ar":{"q":"إذا قُطعت دودة البالاناريا إلى جزأين طولياً، فماذا ينتج؟","o":["فردان مستقلان","جزء ينمو والآخر يموت","لا ينمو أي جزء","لاقحة واحدة"],"e":"البالاناريا من الديدان المفلطحة التي تعيش في الماء العذب، وتتجدد حتى لو قُطعت إلى عدة أجزاء عرضياً أو جزأين طولياً، وينمو كل جزء إلى فرد مستقل."},"en":{"q":"If a planarian is cut lengthwise into two parts, what results?","o":["Two independent individuals","One part grows and the other dies","Neither part grows","A single zygote"],"e":"Planaria are flatworms of fresh water. They regenerate even when cut into several transverse pieces or two lengthwise parts, and each part grows into an independent individual."}},
+{"src":"ص 49","a":0,"ar":{"q":"في أي المجموعات التالية يكون الإخصاب خارجياً؟","o":["الأسماك العظمية والضفادع","الأسماك الغضروفية","الزواحف والطيور","الثدييات"],"e":"الإخصاب الخارجي يحدث خارج جسم الأنثى كما في الأسماك العظمية والضفادع، أما الإخصاب الداخلي فيحدث داخل جسم الأنثى كما في الأسماك الغضروفية والزواحف والطيور والثدييات."},"en":{"q":"In which of these groups is fertilisation external?","o":["Bony fish and frogs","Cartilaginous fish","Reptiles and birds","Mammals"],"e":"External fertilisation happens outside the female's body, as in bony fish and frogs. Internal fertilisation happens inside the female's body, as in cartilaginous fish, reptiles, birds and mammals."}},
+{"src":"ص 48","a":1,"ar":{"q":"بعد تحسّن الظروف، تنقسم اللاقحة الجرثومية في الإسبيروجيرا انقساماً...","o":["ميتوزياً يكوّن خيطاً جديداً مباشرة","ميوزياً يكوّن أربعة أنوية أحادية المجموعة الصبغية","ثنائياً يكوّن نواتين فقط","ولا تنقسم أبداً"],"e":"تنقسم اللاقحة الجرثومية ميوزياً فتتكوّن أربعة أنوية أحادية المجموعة الصبغية، يتحد منها ثلاثة، وتنقسم الرابعة ليتكوّن خيط جديد فردي الصبغيات."},"en":{"q":"After conditions improve, the zygospore of Spirogyra divides by...","o":["mitosis directly into a new filament","meiosis into four haploid nuclei","a two-way division into two nuclei only","It never divides"],"e":"The zygospore divides by meiosis into four haploid nuclei. Three of them unite, and the fourth divides to form a new haploid filament."}},
+{"src":"ص 43","a":1,"ar":{"q":"ماذا يحدث لقدرة التجدد مع ارتقاء الحيوان؟","o":["تزداد تدريجياً","تقل، حتى تقتصر في الفقاريات العليا على التئام الجروح","لا تتأثر بدرجة الرقي","تختفي تماماً في كل الحيوانات"],"e":"القدرة على التجدد تقل بترقي الحيوان: بعض القشريات والبرمائيات تستعيض الأجزاء المبتورة فقط، أما في الفقاريات العليا فلا تتجاوز عملية التئام الجروح في الجلد والأوعية الدموية والعضلات."},"en":{"q":"What happens to the power of regeneration as animals become more advanced?","o":["It increases gradually","It decreases, until in higher vertebrates it is limited to wound healing","It is unaffected by the animal's level","It disappears completely in all animals"],"e":"Regeneration decreases as animals advance: some crustaceans and amphibians only replace amputated parts, while in higher vertebrates it goes no further than wound healing in skin, blood vessels and muscles."}},
+{"src":"ص 44","a":1,"ar":{"q":"ما الصفة التي تجعل الجراثيم وسيلة تكاثر فعّالة في الظروف القاسية؟","o":["احتواؤها على بلاستيدات خضراء","جدارها السميك وكمية الماء الضئيلة فيها","ذيلها الذي يحرّكها في الهواء","انقسامها الميوزي فقط"],"e":"الجرثومة تتكوّن من سيتوبلازم به كمية ضئيلة من الماء ونواة وجدار سميك، ولذلك تتحمل الظروف القاسية وتنتشر لمسافات بعيدة، وعند وصولها إلى وسط ملائم تمتص الماء وتنقسم ميتوزياً لتعطي فرداً جديداً."},"en":{"q":"What makes spores an effective way of reproduction in harsh conditions?","o":["They contain chloroplasts","Their thick wall and the very small amount of water inside","A tail that moves them through the air","They divide only by meiosis"],"e":"A spore is cytoplasm with very little water, a nucleus and a thick wall. That lets it survive harsh conditions and travel long distances; in a suitable medium it absorbs water and divides by mitosis into a new individual."}},
+{"src":"ص 41","a":2,"ar":{"q":"أي مجموعة من الأحياء تنتج عادةً نسلاً أقل من غيرها؟","o":["الأحياء المائية","الأحياء الطفيلية","الأحياء المتقدمة طويلة العمر","الأحياء البدائية قصيرة العمر"],"e":"قدرات التكاثر تختلف باختلاف البيئة والمخاطر: المائية تنتج أكثر من أقرانها على اليابسة، والطفيلية أكثر من الحرة، والبدائية قصيرة العمر أكثر من المتقدمة طويلة العمر، لأن هذه الأخيرة تلقى رعاية وحماية من الآباء."},"en":{"q":"Which group of organisms usually produces the fewest offspring?","o":["Aquatic organisms","Parasitic organisms","Advanced, long-lived organisms","Primitive, short-lived organisms"],"e":"Reproductive capacity varies with environment and risk: aquatic organisms produce more than land ones, parasites more than free-living ones, and primitive short-lived organisms more than advanced long-lived ones, because the latter receive parental care and protection."}},
+{"src":"ص 48","a":0,"ar":{"q":"ما الفرق بين الاقتران السلمي والاقتران الجانبي في طحلب الإسبيروجيرا؟","o":["السلمي بين خيطين متجاورين، والجانبي بين خلايا متجاورة في الخيط نفسه","السلمي بين خلايا الخيط نفسه، والجانبي بين خيطين","كلاهما يحدث بين خيطين متجاورين","الجانبي يحتاج ماءً والسلمي لا يحتاج"],"e":"في الاقتران السلمي يتجاور خيطان طولياً وتتكوّن قناة اقتران بين الخلايا المتقابلة، فيهاجر البروتوبلازم من خيط إلى الآخر. أما الجانبي فيحدث بين خلايا متجاورة في الخيط نفسه، من خلال فتحة في الجدار الفاصل بينهما."},"en":{"q":"What is the difference between scalariform and lateral conjugation in Spirogyra?","o":["Scalariform is between two adjacent filaments; lateral is between neighbouring cells of the same filament","Scalariform is between cells of the same filament; lateral is between two filaments","Both happen between two adjacent filaments","Lateral needs water and scalariform does not"],"e":"In scalariform conjugation two filaments lie side by side, a conjugation tube forms between facing cells, and protoplasm migrates from one filament into the other. Lateral conjugation happens between neighbouring cells of the same filament, through an opening in the wall between them."}},
+{"src":"ص 51","a":1,"ar":{"q":"في دورة حياة السرخس، أي طور يتكاثر جنسياً بالأمشاج؟","o":["الطور الجرثومي (٢ن)","الطور المشيجي (ن)","الجراثيم","النبات الجرثومي الجديد"],"e":"الطور المشيجي هو الجسم القلبي الذي ينمو فوق التربة الرطبة، ويحمل الأنثريديا (مناسل مذكرة) والأرشيجونيا (مناسل مؤنثة)، فتندمج الأمشاج بداخله مكوّنة اللاقحة التي تنمو إلى نبات جرثومي جديد. أما الطور الجرثومي فيتكاثر لاجنسياً بالجراثيم."},"en":{"q":"In the fern life cycle, which stage reproduces sexually by gametes?","o":["The sporophyte stage (2n)","The gametophyte stage (n)","The spores","The new sporophyte plant"],"e":"The gametophyte is the heart-shaped body that grows on moist soil and carries antheridia (male organs) and archegonia (female organs). Gametes fuse inside it into a zygote that grows into a new sporophyte, while the sporophyte reproduces asexually by spores."}},
+{"src":"ص 46","a":1,"ar":{"q":"في تجربة زراعة أنسجة الجزر، ما الذي وُضع في الوسط الغذائي لدفع الأنسجة للنمو؟","o":["ماء مقطّر فقط","لبن جوز الهند الغني بالهرمونات النباتية والعناصر الغذائية","أملاح معدنية بدون هرمونات","مضاد حيوي يمنع الانقسام"],"e":"وُضعت أجزاء صغيرة من نبات الجزر في أنابيب بها لبن جوز الهند، الذي يحتوي على جميع الهرمونات النباتية والعناصر الغذائية، فنمت الأجزاء وتميّزت إلى نبات جزر كامل. وهذا أكّد أن الخلية النباتية تحمل المعلومات الوراثية الكاملة."},"en":{"q":"In the carrot tissue-culture experiment, what was put in the medium to drive the tissue to grow?","o":["Distilled water only","Coconut milk, rich in plant hormones and nutrients","Mineral salts without hormones","An antibiotic that blocks division"],"e":"Small carrot pieces were placed in tubes with coconut milk, which contains all the plant hormones and nutrients. The pieces grew and differentiated into a whole carrot plant, confirming that a plant cell carries the complete genetic information."}},
+{"src":"ص 49","a":1,"ar":{"q":"أي مما يلي يميّز المشيج الأنثوي عن المشيج الذكري؟","o":["أنه متحرك بذيل","أنه ساكن وغني بالغذاء وينتج بأعداد قليلة","أنه ينتج بأعداد كبيرة جداً","أنه يفقد معظم السيتوبلازم"],"e":"المشيج الأنثوي يتكوّن في المبيض ويبقى ساكناً حتى الإخصاب، لذلك يكون مستديراً وغنيّاً بالغذاء وينتج بأعداد قليلة، بعكس المشيج الذكري الذي يزوّد بذيل للحركة وينتج بأعداد كبيرة."},"en":{"q":"Which of the following distinguishes the female gamete from the male gamete?","o":["It is motile with a tail","It is stationary, rich in food and produced in small numbers","It is produced in very large numbers","It loses most of its cytoplasm"],"e":"The female gamete forms in the ovary and stays stationary until fertilisation, so it is round, rich in food and produced in small numbers. The male gamete has a tail for movement and is produced in large numbers."}}
 ]
 </script>
 <script>
@@ -414,6 +454,14 @@ var Q = JSON.parse(document.getElementById('quiz-data').textContent);
       resHigh: 'ممتاز!',
       resMid: 'كويس جداً',
       resLow: 'محتاج مراجعة',
+      resExam: 'أحياء — الوحدة التالتة، الدرس الأول',
+      resGrade: 'الصف الثالث الثانوي · الترم الأول · من كتاب الوزارة 2026/2027',
+      datePrefix: 'التاريخ: ',
+      lockTitle: 'إنت عملت الامتحان ده قبل كده',
+      lockSub: 'المحاولة واحدة لكل متصفح، ودرجتك محفوظة هنا. تقدر تشوف نتيجتك تاني في أي وقت.',
+      lockBtn: 'شوف نتيجتك',
+      lockNote: 'محاولة واحدة لكل متصفح — الامتحان مقفول بعد ما خلّصته.',
+      lockPill: 'أحياء · 3 ثانوي · الترم الأول',
       resSubHigh: 'درجة عالية، والدرس ده بقى في جيبك.',
       resSubMid: 'أساس حلو — راجع الغلطات وهتوصل للدرجة النهائية.',
       resSubLow: 'متزعلش، المراجعة هي اللي بتفرق. اقرأ الشرح وجرّب تاني.',
@@ -459,6 +507,14 @@ var Q = JSON.parse(document.getElementById('quiz-data').textContent);
       resHigh: 'Excellent!',
       resMid: 'Pretty good',
       resLow: 'Needs review',
+      resExam: 'Biology — Unit 3, Lesson 1',
+      resGrade: '3rd secondary · Term 1 · Ministry book 2026/2027',
+      datePrefix: 'Date: ',
+      lockTitle: "You've already taken this exam",
+      lockSub: 'One attempt per browser, and your score is kept here. You can open your result again any time.',
+      lockBtn: 'See your result',
+      lockNote: 'One attempt per browser — the exam is locked after you finish it.',
+      lockPill: 'Biology · 3rd secondary · Term 1',
       resSubHigh: 'A high score — this lesson is in your pocket.',
       resSubMid: 'A solid base. Review the misses and you are at full marks.',
       resSubLow: "Don't worry, review is what makes the difference. Read the explanations and try again.",
@@ -556,6 +612,17 @@ var Q = JSON.parse(document.getElementById('quiz-data').textContent);
     $('#againBtn').textContent = t().again;
     $('#againBtn2').textContent = t().again;
     $('#backResBtn').textContent = t().back;
+    $('#resExam').textContent = t().resExam;
+    $('#resGrade').textContent = t().resGrade;
+    $('#resDate').textContent = t().datePrefix + prettyDate(window.__resDate);
+    $('#resLockNote').textContent = t().lockNote;
+    $('#lockPill').textContent = t().lockPill;
+    $('#lockTitle').textContent = t().lockTitle;
+    $('#lockSub').textContent = t().lockSub;
+    $('#lockBtn').textContent = t().lockBtn;
+    $('#lockExam').textContent = t().resExam;
+    $('#lockGrade').textContent = t().resGrade;
+    $('#lockDate').textContent = t().datePrefix + prettyDate(window.__lockDate);
     $('#revTitle').textContent = t().revTitle;
 
     applyTheme(document.body.classList.contains('dark'), false);
@@ -640,11 +707,33 @@ var Q = JSON.parse(document.getElementById('quiz-data').textContent);
     else finish();
   }
 
+
+  /* ---------- one attempt per browser ---------- */
+  var KEY = 'jw-bio-done-v1';
+  function savedResult() {
+    try { var v = localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+  }
+  function saveResult(score) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ s: score, n: Q.length, d: new Date().toISOString() }));
+    } catch (e) {}
+  }
+  function prettyDate(iso) {
+    var d = iso ? new Date(iso) : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    try {
+      return new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB',
+        { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+    } catch (e) { return d.toISOString().slice(0, 10); }
+  }
+
   /* ---------- result ---------- */
   function band(pct) { return pct >= 85 ? 'high' : pct >= 60 ? 'mid' : 'low'; }
 
-  function renderResult(animate) {
-    var n = Q.length, score = correctCount(), pct = Math.round((score / n) * 100);
+  function renderResult(animate, override) {
+    var n = Q.length;
+    var score = (typeof override === 'number') ? override : correctCount();
+    var pct = Math.round((score / n) * 100);
     var b = band(pct);
     $('#resPct').textContent = pct + '%';
     $('#resScore').innerHTML = '<span class="num">' + score + ' / ' + n + '</span>';
@@ -655,7 +744,9 @@ var Q = JSON.parse(document.getElementById('quiz-data').textContent);
     lastScore = score;
     statLabels();
     $('#zagResMsg').textContent = b === 'high' ? t().zagHigh : b === 'mid' ? t().zagMid : t().zagLow;
-    $('#reviewBtn').style.display = score === n ? 'none' : '';
+    $('#reviewBtn').style.display = (score === n || typeof override === 'number') ? 'none' : '';
+    $('#resLockNote').hidden = (typeof override !== 'number');
+    $('#againBtn').style.display = (typeof override === 'number') ? 'none' : '';
     var ring = $('#ringVal');
     var off = C * (1 - pct / 100);
     if (animate) {
@@ -669,6 +760,8 @@ var Q = JSON.parse(document.getElementById('quiz-data').textContent);
   }
 
   function finish() {
+    window.__resDate = new Date().toISOString();
+    saveResult(correctCount());
     show('s-result');
     renderResult(true);
   }
@@ -732,6 +825,23 @@ var Q = JSON.parse(document.getElementById('quiz-data').textContent);
     $('#themeBtn').addEventListener('click', function () {
       applyTheme(!document.body.classList.contains('dark'), true);
     });
+
+    $('#lockBtn').addEventListener('click', function () {
+      var r = savedResult();
+      show('s-result');
+      renderResult(false, r ? r.s : 0);
+    });
+
+    var done = savedResult();
+    if (done) {
+      window.__lockDate = done.d;
+      window.__resDate = done.d;
+      var lp = Math.round((done.s / done.n) * 100);
+      $('#lockScore').innerHTML = '<span class="num">' + done.s + ' / ' + done.n + '</span>';
+      $('#lockPct').textContent = lp + '%';
+      $('#lockDate').textContent = t().datePrefix + prettyDate(done.d);
+      show('s-locked');
+    }
 
     /* keyboard: 1-4 pick an option, Enter goes next */
     document.addEventListener('keydown', function (e) {
