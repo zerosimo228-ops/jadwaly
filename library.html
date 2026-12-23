@@ -348,6 +348,8 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   .badge.b-soon{background:#FFF4E0;color:#9A6100;border:1px solid #F3D9A8;margin-inline-start:6px}
   /* ترم الملف: لازم يبان قبل ما الطالب يفتح الملف */
   .badge.b-term{background:#EEF2FF;color:#3B4AA8;border:1px solid #D5DCFB;margin-inline-start:6px;white-space:nowrap}
+  .btn.tg{background:#EAF3FF;color:#1B5FBF;border-color:transparent}
+  body.dark .btn.tg{background:#16233B;color:#8FB8F5}
   body.dark .badge.b-term{background:#252A48;color:#C7CEFF;border-color:#3A4270}
   .term-inline{color:#3B4AA8;font-weight:800}
   body.dark .term-inline{color:#C7CEFF}
@@ -1969,6 +1971,11 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     return true;
   }
 
+  function tgUrl(row){
+    var mid = tgIdFor(row);
+    return mid ? ('https://t.me/' + TG_CHAT + '/' + mid) : '';
+  }
+
   function card(r, name){
     if (r.bc){
       var m2 = [];
@@ -2016,6 +2023,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     return '<article class="card" data-row="' + esc(r.id) + '">'
       + '<div class="card-top"><span class="ficon k-' + esc(r.kind) + '" aria-hidden="true">' + DOC + '</span>'
       +   '<div style="min-width:0;flex:1"><span class="badge b-' + esc(r.kind) + '">' + esc(KIND_LABEL[r.kind] || r.kind) + '</span>' + termBadge
+
       +   '<h3>' + esc(name) + '</h3></div>'
       + '</div>'
       + '<ul class="meta">' + meta.join('') + '</ul>'
@@ -2026,6 +2034,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
           : (linkState(r) === 'dead'
              ? '<span class="btn is-off">' + esc(MSG_DEAD) + '</span>'
              : '<a class="btn dl" href="' + esc(r.external_url || '#') + '" target="_blank" rel="noopener">' + (r.kind === 'assessment' ? 'افتحه على موقع الوزارة' : 'افتح المصدر') + '</a>'))
+      +   (tgUrl(r) ? '<a class="btn tg" href="' + esc(tgUrl(r)) + '" target="_blank" rel="noopener">على القناة</a>' : '')
       + '</div>'
       + (linkState(r) === 'blocked' ? '<div class="act-note">' + esc(MSG_BLOCKED) + '</div>' : '')
       + '</article>';
