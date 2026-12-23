@@ -13,6 +13,7 @@ privacy.html
 library-admin.html
 dev.html
 robots.txt
+exams/bio-3sec-u3l1.html
 
 # --- app shell ---------------------------------------------------------
 manifest.json
