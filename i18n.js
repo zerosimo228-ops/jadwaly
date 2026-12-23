@@ -191,6 +191,34 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   DICT["الفصل الخامس"] = "Chapter 5";
   DICT["الفصل السادس"] = "Chapter 6";
 
+
+  /* «غلطاتي»: الشاشة اللي بتجمع أسئلة الطالب اللي غلط فيها وامتحان عليها */
+  DICT["غلطاتي"] = "My mistakes";
+  DICT["🧩 غلطاتي"] = "🧩 My mistakes";
+  DICT["غلطاتك المحفوظة"] = "Your saved mistakes";
+  DICT["فاضية"] = "empty";
+  DICT["مفتوحة"] = "open";
+  DICT["اتظبطت"] = "fixed";
+  DICT["اتظبط"] = "Fixed";
+  DICT["افتح غلطاتي"] = "Open my mistakes";
+  DICT["امتحان على غلطاتي"] = "Exam on my mistakes";
+  DICT["امتحان على غلطاتك يثبّتها."] = "An exam on your mistakes fixes them.";
+  DICT["أول ما تغلط في سؤال في «أسئلة اليوم» هيظهر هنا، وتقدر تعمل عليه امتحان."] = "The first question you get wrong in «Today's questions» shows up here, and you can take an exam on it.";
+  DICT["أول ما تغلط في سؤال في «أسئلة اليوم» هيظهر هنا لوحده، وتقدر تعمل عليه امتحان."] = "The first question you get wrong in «Today's questions» shows up here on its own, and you can take an exam on it.";
+  DICT["كل غلطاتك اتظبطت ✓ — راجعهم وقت ما تحب."] = "All your mistakes are fixed ✓ — review them whenever you like.";
+  DICT["اختار عدد الأسئلة، وهنختار من غلطاتك اللي لسه مفتوحة."] = "Choose how many questions; we pick from the mistakes you have not fixed yet.";
+  DICT["مفيش غلطات مفتوحة — امتحان جديد لما تغلط في سؤال تاني."] = "No open mistakes — a new exam once you get another question wrong.";
+  DICT["لسه مفيش غلطات"] = "No mistakes yet";
+  DICT["روح لأسئلة اليوم"] = "Go to today's questions";
+  DICT["علّمها اتظبطت"] = "Mark as fixed";
+  DICT["خلصت امتحان غلطاتك"] = "You finished your mistakes exam";
+  DICT["كلهم صح، عاش 👏"] = "All correct, well done 👏";
+  DICT["تمام، والباقي هيرجع لك في امتحان تاني."] = "Good — the rest will come back in another exam.";
+  DICT["خد وقتك في اللي فاتك، وارجع لهم تاني."] = "Take your time with the ones you missed, then come back to them.";
+  DICT["امتحان تاني"] = "Another exam";
+  DICT["رجّعني لغلطاتي"] = "Back to my mistakes";
+  DICT["الإجابة الصح اتعلّمت بالأخضر"] = "The correct answer is marked in green";
+
   var ROOTS = ['__body'];
 
   function getLang() { try { return localStorage.getItem(KEY) === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; } }
@@ -213,6 +241,18 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   }
   function lat(s) { return s.replace(/[\u0660-\u0669]/g, function (d) { return ADIG[d]; }); }
   var PATTERNS = [
+    /* «غلطاتي»: الأسطر اللي بتتبني بالأرقام، قبل الأنماط العامة اللي تحت */
+    [/^غلطة واحدة$/, function () { return '1 mistake'; }],
+    [/^غلطتين$/, function () { return '2 mistakes'; }],
+    [/^(\d+)\s+غلطات$/, function (m) { return m[1] + ' mistakes'; }],
+    [/^(\d+)\s+غلطة$/, function (m) { return m[1] + ' mistake' + (m[1] === '1' ? '' : 's'); }],
+    [/^(\d+)\s+أسئلة$/, function (m) { return m[1] + ' questions'; }],
+    [/^إجابتك:\s*(.+)$/, function (m) { return 'Your answer: ' + m[1]; }],
+    [/^الإجابة الصح:\s*(.+)$/, function (m) { return 'Correct answer: ' + m[1]; }],
+    [/^آخر غلطة:\s*(.+)$/, function (m) { return 'Last mistake: ' + m[1]; }],
+    [/^(\d+)\s+من\s+(\d+)\s+صح$/, function (m) { return m[1] + ' of ' + m[2] + ' correct'; }],
+    [/^اتظبط\s+(\d+)\s+من\s+(\d+)\s*—\s*والباقي لسه في غلطاتك\.$/, function (m) { return m[1] + ' of ' + m[2] + ' fixed — the rest are still in your mistakes.'; }],
+    [/^(.*?)\s*·\s*امتحان على غلطاتك يثبّتها\.$/, function (m) { return m[1] + ' · An exam on your mistakes fixes them.'; }],
     [/^عام\s*·\s*جديد\s*·\s*(.+)$/, function (m) { return 'General · new · ' + (DICT[m[1]] || m[1]); }],
     [/^عام\s*·\s*جديد وقديم\s*·\s*(.+)$/, function (m) { return 'General · new and old · ' + (DICT[m[1]] || m[1]); }],
     [/^([\d\u0660-\u0669]+)\s*ملفات$/, function (m) { return lat(m[1]) + ' files'; }],
