@@ -369,9 +369,8 @@ button{font-family:inherit}
           <small id="resDate"></small>
         </div>
         <p class="lock-note" id="resLockNote" hidden></p>
-        <div class="btn-row two">
-          <button class="btn btn-ghost" id="reviewBtn" type="button"></button>
-          <button class="btn btn-primary" id="againBtn" type="button"></button>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="reviewBtn" type="button"></button>
         </div>
       </div>
     </section>
@@ -384,9 +383,6 @@ button{font-family:inherit}
                 style="width:auto;min-height:44px;padding:8px 14px;font-size:13px"></button>
       </div>
       <div id="revList"></div>
-      <div class="btn-row">
-        <button class="btn btn-primary" id="againBtn2" type="button"></button>
-      </div>
     </section>
   </main>
 </div>
@@ -609,8 +605,6 @@ var Q = JSON.parse(document.getElementById('quiz-data').textContent);
     $('#startNote').textContent = t().startNote;
     statLabels();
     $('#reviewBtn').textContent = t().review;
-    $('#againBtn').textContent = t().again;
-    $('#againBtn2').textContent = t().again;
     $('#backResBtn').textContent = t().back;
     $('#resExam').textContent = t().resExam;
     $('#resGrade').textContent = t().resGrade;
@@ -746,7 +740,6 @@ var Q = JSON.parse(document.getElementById('quiz-data').textContent);
     $('#zagResMsg').textContent = b === 'high' ? t().zagHigh : b === 'mid' ? t().zagMid : t().zagLow;
     $('#reviewBtn').style.display = (score === n || typeof override === 'number') ? 'none' : '';
     $('#resLockNote').hidden = (typeof override !== 'number');
-    $('#againBtn').style.display = (typeof override === 'number') ? 'none' : '';
     var ring = $('#ringVal');
     var off = C * (1 - pct / 100);
     if (animate) {
@@ -790,8 +783,21 @@ var Q = JSON.parse(document.getElementById('quiz-data').textContent);
     $('#revList').innerHTML = html;
   }
 
+  function showLocked() {
+    var done = savedResult();
+    if (!done) { show('s-start'); return; }
+    window.__lockDate = done.d;
+    window.__resDate = done.d;
+    var lp = Math.round((done.s / done.n) * 100);
+    $('#lockScore').innerHTML = '<span class="num">' + done.s + ' / ' + done.n + '</span>';
+    $('#lockPct').textContent = lp + '%';
+    $('#lockDate').textContent = t().datePrefix + prettyDate(done.d);
+    show('s-locked');
+  }
+
   /* ---------- start / reset ---------- */
   function start() {
+    if (savedResult()) { showLocked(); return; }
     idx = 0; ans = []; locked = false;
     show('s-quiz');
     renderQ();
@@ -816,8 +822,6 @@ var Q = JSON.parse(document.getElementById('quiz-data').textContent);
 
     $('#startBtn').addEventListener('click', start);
     $('#nextBtn').addEventListener('click', next);
-    $('#againBtn').addEventListener('click', start);
-    $('#againBtn2').addEventListener('click', start);
     $('#reviewBtn').addEventListener('click', function () { show('s-review'); renderReview(); });
     $('#backResBtn').addEventListener('click', function () { show('s-result'); });
     $('#langAr').addEventListener('click', function () { applyLang('ar', true); });
@@ -832,16 +836,7 @@ var Q = JSON.parse(document.getElementById('quiz-data').textContent);
       renderResult(false, r ? r.s : 0);
     });
 
-    var done = savedResult();
-    if (done) {
-      window.__lockDate = done.d;
-      window.__resDate = done.d;
-      var lp = Math.round((done.s / done.n) * 100);
-      $('#lockScore').innerHTML = '<span class="num">' + done.s + ' / ' + done.n + '</span>';
-      $('#lockPct').textContent = lp + '%';
-      $('#lockDate').textContent = t().datePrefix + prettyDate(done.d);
-      show('s-locked');
-    }
+    showLocked();
 
     /* keyboard: 1-4 pick an option, Enter goes next */
     document.addEventListener('keydown', function (e) {
