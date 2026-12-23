@@ -109,11 +109,18 @@ body.dark .b-assessment{background:#331A28;color:#F0A8C6}
 .btn{flex:1;text-align:center;border-radius:var(--r-sm);padding:10px;font-size:12.5px;font-weight:800;border:1px solid transparent}
 .btn.open{background:var(--brand);color:#fff}
 .btn.dl{background:var(--brand-soft);color:var(--brand);border-color:transparent}
+.btn.is-off{background:var(--surface-2);color:var(--muted);border-color:var(--line);cursor:default;line-height:1.6;font-size:11.5px}
+.act-note{font-size:10.5px;font-weight:700;color:var(--muted);margin-top:6px;text-align:center;line-height:1.6}
 .btn:hover{filter:brightness(.97)}
 
 /* states */
 .state{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r-md);padding:34px 18px;text-align:center;color:var(--muted);font-size:13px}
 .state b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+.load-error{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--brand-soft);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.7}
+.load-error b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.load-error .le-txt{flex:1;min-width:170px}
+.load-error .le-btn{background:var(--brand);color:#fff;border:0;border-radius:var(--r-sm);padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.load-error .le-btn:hover{filter:brightness(.97)}
 .skel{height:118px;border-radius:var(--r-md);background:linear-gradient(90deg,var(--surface-2),var(--surface),var(--surface-2));background-size:200% 100%;animation:sh 1.2s linear infinite;border:1px solid var(--line)}
 @keyframes sh{0%{background-position:0 0}100%{background-position:-200% 0}}
 .foot{margin-top:22px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.9}
@@ -218,6 +225,9 @@ body.dark .st.off{background:#242942;color:#A6ABC9}
 .subject-btn .s-n{min-width:0;flex:1}
 .subject-btn .s-c{font-size:11.5px;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:4px 10px;white-space:nowrap}
 .subject-btn.all{border-style:dashed}
+.subject-btn .s-soon{display:block;font-size:11px;font-weight:600;color:var(--muted);line-height:1.65;margin-top:3px;white-space:normal}
+.subject-btn.has-soon{align-items:flex-start}
+.list-note{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.9;margin:10px 2px 0;padding:11px 13px;border:1px dashed var(--line);border-radius:var(--r-md);background:var(--surface)}
 .pv-sheet{max-width:780px;max-height:94vh}
 .pv-head{display:flex;align-items:center;gap:9px;padding:11px 13px;border-bottom:1px solid var(--line);background:var(--surface)}
 .pv-head h2{margin:0;font-size:14px;font-weight:800;flex:1;min-width:0;line-height:1.5;overflow-wrap:anywhere}
@@ -300,6 +310,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
 .type-tile.is-soon{cursor:default}
 .type-tile.is-soon:hover{border-color:var(--line);transform:none}
 .type-tile .t-badge{flex:0 0 auto;margin-inline-start:auto}
+.type-tile .t-soon{display:block;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.7;margin-top:4px;white-space:normal}
 .scope{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-1);margin-bottom:12px;overflow:hidden}
 .scope-bar{display:flex;align-items:center;gap:9px;width:100%;padding:11px 13px;background:none;border:0;font:inherit;color:inherit;text-align:right;cursor:pointer}
 .scope-txt{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -356,6 +367,19 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   .net-note b{font-weight:800;color:#3E4C6B}
   body.dark .net-note{background:#161E30;border-color:#26314B;color:#9FADC9}
   body.dark .net-note b{color:#C6D2EA}
+  /* شريط حالة تحميل المكتبة: «محتاجة نت» أو «جزء مش محمّل» + زرار «جرّب تاني» */
+  .lib-status{margin:10px 0 0}
+  .lib-status .net-note{margin:0 0 10px}
+  .lib-parts{display:flex;flex-direction:column;gap:2px;font-size:12.5px;line-height:1.7;color:#6B7893;background:#F5F7FC;border:1px solid #E7EBF5;border-radius:12px;padding:6px 12px;margin:0 0 16px}
+  .lib-part{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:7px 0;border-top:1px dashed #E2E7F3}
+  .lib-part:first-child{border-top:0}
+  .lib-part b{font-weight:800;color:#3E4C6B}
+  .lib-retry{border:1px solid #C9D4EC;background:#fff;color:#1B3A8B;font:inherit;font-weight:800;font-size:12.5px;padding:7px 14px;border-radius:10px;cursor:pointer;min-height:34px;flex:none}
+  .lib-retry:disabled{opacity:.6;cursor:default}
+  body.dark .lib-parts{background:#161E30;border-color:#26314B;color:#9FADC9}
+  body.dark .lib-part{border-color:#26314B}
+  body.dark .lib-part b{color:#C6D2EA}
+  body.dark .lib-retry{background:#1A2338;border-color:#31406A;color:#C6D2EA}
   body.dark .badge.b-soon{background:#3A2E12;color:#F2C879;border-color:#5A4720}
   /* اختيار السنة/النظام: chips أفقية مضغوطة بدل القايمة الرأسية */
   .year-wrap{display:block}
@@ -372,6 +396,17 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   .seg{display:flex;gap:6px;background:#EEF1F8;border:1px solid #E2E7F3;border-radius:14px;padding:5px;margin:2px 0 14px}
   .seg-btn{flex:1;border:0;background:transparent;color:#43506B;font:inherit;font-weight:800;font-size:13.5px;padding:11px 8px;border-radius:11px;cursor:pointer;line-height:1.3;min-height:42px}
   .seg-btn.on{background:#fff;color:#1B3A8B;box-shadow:0 2px 8px -3px rgba(23,44,97,.35)}
+  /* شاشة المنهج: الترم والفصل والدرس في مكان واحد */
+  .cur-terms{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+  .cur-terms .chip{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+  .cur-n{font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;background:#EEF1F8;color:#5A6A8C}
+  .cur-terms .chip.on .cur-n{background:#ffffff2e;color:#fff}
+  .cur-chap{margin:0 0 16px}
+  .cur-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:0 2px}
+  .cur-head b{font-size:14px;font-weight:800;color:var(--ink)}
+  .cur-all{border:1px solid var(--line);background:var(--surface);color:var(--brand);border-radius:999px;padding:7px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .cur-chap .subject-btn + .subject-btn{margin-top:8px}
+  body.dark .cur-n{background:#243052;color:#A9B6D4}
   body.dark .seg{background:#1A2338;border-color:#26314B}
   body.dark .seg-btn{color:#A9B6D4}
   body.dark .seg-btn.on{background:#243052;color:#DCE6FF}
@@ -379,6 +414,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
 </head>
 <body>
 <div class="wrap">
+<main id="jwLangHost" style="display:block"></main>
 
   <header class="top">
     <a class="brand" href="./index.html" aria-label="جدولي بلس">
@@ -388,14 +424,11 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     <a class="site-link" href="./index.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6.5 9.5V20h11V9.5"/></svg>الموقع</a>
   </header>
 
+  <div id="libStatus" class="lib-status" hidden></div>
 
   <!-- 1) the type chooser -->
   <section id="chooseView">
 
-    <p class="net-note" id="netNote">
-      <span aria-hidden="true">📶</span>
-      <span><b>المكتبة محتاجة نت</b> عشان تفتح.</span>
-    </p>
 
     <div class="pick-head">
       <h2>اختار نوع الملف</h2>
@@ -403,10 +436,10 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     </div>
 
     <div class="types" id="typeTiles">
-      <button class="type-tile is-soon" type="button" data-kind="summary" aria-disabled="true">
+      <button class="type-tile" type="button" data-kind="summary">
         <span class="t-ic k-summary" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7L18 8v12.5H6.5Z"/><path d="M13 3.5V8h5"/><path d="M9.5 12.5h5M9.5 16h3.5"/></svg></span>
-        <span class="t-copy"><b>ملخصات</b><span class="t-meta">ملخصات المواد والمراجعات<span class="sep">·</span><span data-count="summary">—</span></span></span>
-        <span class="badge b-soon t-badge">قريبًا</span>
+        <span class="t-copy"><b>ملخصات</b><span class="t-meta">ملخصات المواد والمراجعات<span class="sep">·</span><span data-count="summary">—</span></span><span class="t-soon" style="display:none">لسه مفيش ملخصات منشورة — هنضيفها أول ما تنزل</span></span>
+        
         <span class="t-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></span>
       </button>
       <button class="type-tile" type="button" data-kind="assessment">
@@ -627,8 +660,74 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   /* صفوف مخفية عن العرض بس: الصف بيفضل في الجدول والملف بيفضل في الستوراج،
      ومش بيتعرض للطالب. بنشيله بعد التحميل بدل أي حذف من الداتابيز. */
   var HIDDEN_IDS = {
-    'af487875-feaf-4203-b315-c2dc261dd846': 1
+    'af487875-feaf-4203-b315-c2dc261dd846': 1,
+    /* صفوف ملخصات من غير ملف خالص (مراجعات و pptx وأربعة صفوف «مناهج الأزهر
+       الشرعية» ظاهرة جوه صفوف عام). مش ملخصات درس درس، فمش بتتعرض للطالب
+       وهي في الجدول زي ما هي. */
+    '14a3bfdb-dd8f-4286-8935-14903be31604': 1,
+    'a47e40ae-949e-4293-a33b-2b3f946877f7': 1,
+    '62796780-53bd-4b94-8298-5911b92fd22a': 1,
+    '6244bb37-2bde-46a5-b57f-3439e911ce80': 1,
+    '1b22c887-c0e9-4199-862a-7599b764a0f5': 1,
+    '41796279-d9ff-405d-b9df-7cbab5a8d1df': 1,
+    '1ad79a61-e99a-45c9-9a39-1c92277a2f9b': 1,
+    'c8303730-8e82-4272-98a3-82f313b08d2c': 1,
+    '43d7353d-6445-48d4-98a8-9920fc3809d1': 1,
+    '215d2d8e-110e-4442-b2f8-e771fcde6ae0': 1,
+    '30a852fc-4b61-49bc-b4d0-0da0401d777f': 1,
+    /* الرياضيات البحتة تالتة ثانوي: النسخة الرقيقة (kn-) بتتشال، والأغنى (math-) هي اللي تفضل */
+    'f747b154-8c62-4743-99be-1f4ebbe32ba0': 1,
+    'c090cdce-f607-4ccd-8fd6-752055055acf': 1,
+    'fd56da0b-c1f9-41a5-8602-660b9c13d180': 1,
+    'df684819-32ff-4b02-b9cb-194d9db5d8d5': 1,
+    '91555e75-de83-4904-a386-d54634511ae6': 1,
+    '9110e52d-272f-45b0-85f2-efb6ed44f165': 1,
+    /* صفوف ملخصات قديمة ليها نسخة أحدث بنفس الدرس (فحص ٢٢ ديسمبر):
+       النسخة الأحدث ظاهرة، والقديمة بتتشال من العرض بس — مفيش حذف من الجدول. */
+    '06f2c4ae-07b6-4122-9b48-1899bb1c7f15': 1,
+    '74f2e131-a5c5-4f9a-9882-24c34ae55866': 1,
+    '3da2ad3e-9115-4ffc-b2c4-a9884b84fd18': 1,
+    '7e448a37-be1f-47f9-8ed5-c7033da16dab': 1,
+    'b449a1c4-9874-4903-a51c-8f9deaf51b59': 1,
+    'fba9c14e-3b72-482d-9d3b-5c5fb447c0ab': 1,
+    'ddd7e899-6596-44a6-bfa6-d21f2e5045c3': 1,
+    '7956b092-433d-4287-87b2-1162313ef8cb': 1,
+    'e2447bc7-e284-4b06-b490-83b659a527fb': 1,
+    'fef1e885-8d64-4359-995f-a7201a9f9c34': 1,
+    '62bd4352-ae43-4e42-b7a6-5e961ec915aa': 1,
+    'ba18a90c-228a-4d88-af19-7734e4b20165': 1,
+    '0bec4938-4206-4469-833b-13408b7999d1': 1,
+    'b374cf9e-50ec-43a1-a5d4-9cbd0b006e30': 1,
+    '84b8bb1e-2cae-4dcc-80af-2c1703632fb1': 1,
+    '29bc0da9-313f-4c49-9eaf-8c04cd6c3c49': 1,
+    'a2c11247-f7cc-481f-9079-9d4d70705574': 1,
+    'cd404b14-3beb-4d31-afac-ee8c573ec525': 1,
+    'c7bbee6d-5e13-40f7-ac06-99a6eb583a98': 1,
+    '5e7e8d7d-2f32-4155-840f-e4bb2b7da862': 1,
+    'b61f718e-a066-4d30-bc52-e20c9792be87': 1,
+    '122243ea-0f19-420f-ae93-8a85d8a141c1': 1,
+    '003cd215-8885-43e3-8b2b-a8e6cd33a00c': 1,
+    'f9f2cb88-4175-45ef-8c7c-cd28a465c5fb': 1,
+    'ca4f3c3d-fd9c-4088-ac66-72d18c42765f': 1,
+    'f1404dff-7170-46e0-9d7f-47d4a565433a': 1,
+    '88c2a211-704d-4733-b93c-e04df6275706': 1,
+    '6743c603-049c-45f3-9093-364a0c9e43ba': 1,
+    '725a7b39-4d0c-4ec6-a1d8-b67b0faeee39': 1,
+    'a4885202-6a90-432b-969b-12030acf6d8c': 1,
+    '580c2b9a-00b3-4855-87c0-aa2630cd844c': 1,
+    'a9185307-6a09-4ca7-b327-eb994312b259': 1
   };
+  /* حالة اللينكات: ملف بيتولّد من فحص آلي (workflow link-check.yml) في
+     data/library-link-status.json. مفتاحه اللينك نفسه، عشان يغطي صفوف
+     المكتبة وصفوف الكتالوج مع بعض. الميت = 404/410 (الملف مش موجود خلاص)،
+     والمقفول = 403/مهلة (مش متاح من الشبكة اللي فحصنا منها، مش بالضرورة ميت). */
+  var LINK_STATUS_SRC = [
+    './data/library-link-status.json',
+    'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/main/data/library-link-status.json'
+  ];
+  var LINK_STATUS = {dead: {}, blocked: {}};
+  var MSG_DEAD = 'الملف مش موجود على موقع الوزارة';
+  var MSG_BLOCKED = 'الملف مش متاح من الشبكة دي';
   var TG_CHAT = 'jadwalyplus';
   /* the posting workflow writes data/telegram-posted.json; main first, the
      posting branch until it is merged */
@@ -698,8 +797,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   };
   var KIND_LABEL = {guide:'نموذج استرشادي', exam:'امتحان سنة سابقة', book:'كتاب', summary:'ملخص', assessment:'تقييم'};
 
-  var state = { rows: [], loaded: false, kind: '', grade: '', subject: '', term: '', q: '', system: 'aam', sys2: '', scopeOpen: false, bookScopeOpen: false, shaba: '', bshaba: '', track: '', stage: '', madhhab: '', tGrade: '', tSubject: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', pv: { page:1, pages:0, row:null }, part: '', partNo: 0, chapterNo: 0, cycle: '', lessonNo: 0, stepCfg: null, partMode: '', termYear: false };
+  var state = { rows: [], loaded: false, loadFailed: false, loading: false, kind: '', grade: '', subject: '', term: '', q: '', system: 'aam', sys2: '', scopeOpen: false, bookScopeOpen: false, shaba: '', bshaba: '', track: '', stage: '', madhhab: '', tGrade: '', tSubject: '', tg: {}, booksQ: '', booksGrade: '', booksSubject: '', pv: { page:1, pages:0, row:null }, part: '', partNo: 0, chapterNo: 0, cycle: '', lessonNo: 0, stepCfg: null, partMode: '', termYear: false };
   var tstate = { data: null, teacher: '', channels: null };
+  var summaryMode = false;
 
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
@@ -720,6 +820,18 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   function normAr(s){
     return String(s == null ? '' : s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase();
   }
+  /* مفتاح المادة: نفس المادة بأشكال كتابة مختلفة («الأحياء»/«احياء»/«أحياء»، «الاقتصاد»/«إقتصاد»،
+     «التاريخ»/«تاريخ») لازم تطلع مفتاح واحد، وإلا الطالب يشوف المادة متقسمة على ٢-٣ أزرار.
+     ده طباعة للعرض بس — أسماء الصفوف في الداتابيز زي ما هي. */
+  function subjKey(s){
+    var k = normAr(s).replace(/[^\w\u0600-\u06FF]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!k) return '';
+    return k.split(' ').map(function(w){
+      return (w.length > 3 && w.indexOf('ال') === 0) ? w.slice(2) : w;
+    }).join(' ');
+  }
+  /* صفوف مكتوب في عمود المادة بتاعها «إجابة» بدل اسم المادة — دي نماذج إجابة، مش مادة */
+  function junkSubject(s){ return normAr(s) === 'اجابه'; }
   function shabaOf(subject){
     var s = normAr(subject), out = [];
     Object.keys(SHABA_WORDS).forEach(function(k){
@@ -736,10 +848,36 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     return tags.indexOf(val) >= 0;
   }
   function shabaOk(r){ return shabaOkFor(r, state.shaba); }
+  /* البكالوريا مش مستوى لوحدها في الجدول: الصفوف الثانوية هي اللي بتفرق
+     بين نظام جديد (بكالوريا) وقديم. أولى وتانية ثانوي بقوا بكالوريا،
+     وتالتة ثانوي فضلت للنظام القديم (الثانوية العامة). الكتب والنماذج
+     بتيجي من غير sys2، فبناخد النظام من الصف نفسه عشان الملف مايضيعش. */
+  var SEC_GRADES = {sec1:1, sec2:1, sec3:1};
+  function isSecGrade(g){ return !!SEC_GRADES[String(g || '')]; }
   function rowSystem(r){
     var g = String(r.grade || '');
-    if (/^prep|^primary/.test(g)) return 'bac';
-    return 'old';
+    if (!isSecGrade(g)) return '';
+    var s = String(r.sys2 || '');
+    return s || (g === 'sec3' ? 'old' : 'bac');
+  }
+  function levelKey(r){ return String(r.grade || '') + '|' + rowSystem(r); }
+  /* اسم المستوى زي ما الطالب بيدور بيه: بكالوريا باسمها، وتالتة ثانوي
+     للنظام القديم، وباقي الصفوف زي ما هي. */
+  function levelName(code, sys){
+    var s = String(sys || '');
+    if (code === 'sec1') return s === 'old' ? 'أولى ثانوي (قديم)' : 'أولى بكالوريا';
+    if (code === 'sec2') return s === 'old' ? 'تانية ثانوي (قديم)' : 'تانية بكالوريا';
+    /* البكالوريا المصرية مطبقة على أولى وتانية ثانوي بس، وتالتة ثانوي
+       ثانوية عامة مهما كان فلتر النظام — مفيش «تالتة ثانوي بكالوريا». */
+    if (code === 'sec3') return 'ثالثة ثانوي (الثانوية العامة)';
+    return gradeShort(code);
+  }
+  /* فلتر النظام (جديد/قديم): في العام بيمس الصفوف الثانوية بس، وفي الأزهر
+     بيمس كل صفوفه زي ما كان. */
+  function sys2Matches(r){
+    if (!state.sys2) return true;
+    if (String(r.system) === 'azhar') return String(r.sys2 || '') === state.sys2;
+    return !isSecGrade(r.grade) || rowSystem(r) === state.sys2;
   }
   function tracks(){ return (window.BC && BC.tracks && BC.tracks.length) ? BC.tracks : TRACKS_FALLBACK; }
   function trackLabel(id){
@@ -837,7 +975,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     allRows().forEach(function(r){
       if (r.kind !== state.kind) return;
       if (String(r.system) !== state.system) return;
-      if (state.sys2 && String(r.sys2 || '') !== state.sys2) return;
+      if (!sys2Matches(r)) return;
       if (!r.grade) return;
       seen[r.grade] = 1;
     });
@@ -848,18 +986,20 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     allRows().forEach(function(r){
       if (r.kind !== state.kind) return;
       if (String(r.system) !== state.system) return;
-      if (!r.grade) return;
-      seen[String(r.sys2 || '')] = 1;
+      if (String(r.system) === 'azhar'){
+        if (r.grade) seen[String(r.sys2 || '')] = 1;
+        return;
+      }
+      if (!isSecGrade(r.grade)) return;
+      seen[rowSystem(r)] = 1;
     });
     return seen;
   }
   function stagesFor(sys){ return sys === 'azhar' ? STAGES_AZHAR : STAGES; }
   function gradeShort(code){ return GRADE_SHORT[code] || gradeLabel(code); }
   function gradeDisplay(code){
+    if (isSecGrade(code)) return levelName(code, state.sys2);
     var spelled = {
-      sec1: state.sys2 === 'bac' ? 'أولى ثانوي بكالوريا' : 'أولى ثانوي',
-      sec2: state.sys2 === 'bac' ? 'تانية ثانوي بكالوريا' : 'تانية ثانوي',
-      sec3: 'ثالثة ثانوي (الثانوية العامة)',
       'az-prep1':'أولى إعدادي أزهر','az-prep2':'تانية إعدادي أزهر','az-prep3':'ثالثة إعدادي أزهر',
       'az-sec1':'أولى ثانوي أزهر','az-sec2':'تانية ثانوي أزهر','az-sec3':'ثالثة ثانوي أزهر'
     };
@@ -895,6 +1035,64 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   function arFiles(n){ return arPlural(n, 'ملف واحد', 'ملفين', 'ملفات', 'ملف') || 'لسه فاضي'; }
   function arBooks(n){ return arPlural(n, 'كتاب واحد', 'كتابين', 'كتب', 'كتاب') || 'لسه فاضي'; }
   function fileUrl(r){ return SB + '/storage/v1/object/public/library/' + String(r.storage_path || '').split('/').map(encodeURIComponent).join('/'); }
+  /* الملخص بيتفتح للطالب بس لما يكون له ملف مجمّع حقيقي في الستوراج.
+     الشرط على وجود الملف نفسه (مسار كتاب مجمّع)، مش على النوع لوحده —
+     فأي صف ملخص لسه من غير ملف بيفضل «قريباً» زي ما هو. */
+  var COMPILED_DIR = 'summary/kn2/';
+  /* الملخص بيتفتح لو له ملف حقيقي في الستوراج، أياً كان المجلد اللي هو فيه.
+     القفل القديم كان على kn2 لوحده، فخلّى ١٠٣ ملف (كل الرياضيات وكل الإعدادي)
+     يظهروا «قريباً» والملف نفسه موجود ومتاح. */
+  function compiledFile(r){
+    var p = String((r && r.storage_path) || '').trim();
+    if (!p) return '';
+    return p.indexOf('summary/') === 0 ? p : '';
+  }
+  /* رقم الصفحة اللي الملخص بيبدأ عندها جوه الكتاب المجمّع */
+  function arDigitsToInt(v){
+    var s = String(v == null ? '' : v).replace(/[\u0660-\u0669]/g, function(d){
+      return String(d.charCodeAt(0) - 0x0660);
+    }).replace(/[^0-9]/g, '');
+    var n = parseInt(s, 10);
+    return (n > 0) ? n : 0;
+  }
+  function bookPage(r){
+    if (!r) return 0;
+    var c = r.page;
+    if (c == null) c = r.page_no;
+    if (c == null) c = r.start_page;
+    if (c == null) c = r.pdf_page;
+    var n = arDigitsToInt(c);
+    if (n) return n;
+    /* لو الرقم متسجل في العنوان: «… — صفحة ٢» */
+    var m = String(r.title || '').match(/صفحة\s*([0-9\u0660-\u0669]+)\s*$/);
+    return m ? arDigitsToInt(m[1]) : 0;
+  }
+  function pageHash(r){ var n = bookPage(r); return n ? ('#page=' + n) : ''; }
+  /* الملفات المستضافة: لو الأوبجكت مش موجود، سوبابيز بترجّع 400 بـJSON
+     (أو 404) وده اللي الطالب كان بيشوفه بدل التحميل. بنفحص قبل ما نفتح.
+     لو الفحص نفسه فشل (شبكة/CORS) بنكمّل عادي عشان ما نمنعش تحميل شغال. */
+  var fileState = {};
+  function fileExists(r){
+    if (!r || !r.storage_path) return Promise.resolve(true);
+    if (fileState[r.id] === true) return Promise.resolve(true);
+    return fetch(fileUrl(r), { method: 'HEAD', cache: 'no-store' })
+      .then(function(res){
+        var ok = !(res.status === 400 || res.status === 404 || res.status === 410);
+        if (ok) fileState[r.id] = true;
+        return ok;
+      })
+      .catch(function(){ return true; });
+  }
+  function goDownload(a){
+    var tmp = document.createElement('a');
+    tmp.href = a.getAttribute('href');
+    var dl = a.getAttribute('download');
+    if (dl) tmp.setAttribute('download', dl);
+    tmp.rel = 'noopener';
+    document.body.appendChild(tmp);
+    tmp.click();
+    setTimeout(function(){ if (tmp.parentNode) tmp.parentNode.removeChild(tmp); }, 0);
+  }
   function fileName(r){
     var b = String(r.storage_path || '').split('/').pop();
     return b || (r.kind + '.pdf');
@@ -938,7 +1136,8 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
        بنقرا الصفحات بـlimit/offset لحد ما نوصل للعدد الكلي اللي جاي في Content-Range،
        وبنثبّت الترتيب بـid عشان الصفوف اللي ليها نفس created_at ما تتكررش ولا تضيع. */
     var PAGE = 1000;
-    var SEL = 'id,title,grade,subject,kind,term,exam_year,sys2,source,storage_path,external_url,size_bytes,created_at,assess_type,assess_no,part,chapter,chapter_no,lesson,lesson_no';
+    /* select=* عشان لو اتضاف عمود رقم الصفحة بعدين يوصل من غير ما نسمّيه هنا */
+    var SEL = '*';
     function page(from){
       var url = SB + '/rest/v1/library_files?select=' + SEL + '&order=created_at.desc,id.asc&limit=' + PAGE + '&offset=' + from;
       return fetch(url, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, Prefer: 'count=exact' } })
@@ -976,17 +1175,20 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       });
   }
   function loadTg(){
-    var i = 0;
+    var i = 0, tried = 0, bad = 0;
     function next(){
-      if (i >= TG_RECORD.length) return Promise.resolve({});
+      if (i >= TG_RECORD.length){
+        /* كل روابط المرفوعات فشلت = الجزء ده ناقص فعلًا، مش «مفيش حاجة مرفوعة» */
+        if (tried && bad === tried) return Promise.reject(new Error('tg unavailable'));
+        return Promise.resolve({});
+      }
       var u = TG_RECORD[i++] + '?t=' + Date.now();
-      return fetch(u, { cache: 'no-store' }).then(function(r){
-        if (!r.ok) throw new Error('x');
-        return r.json();
-      }).then(function(j){
-        if (j && j.posted && Object.keys(j.posted).length) return j.posted;
-        return next();
-      }).catch(function(){ return next(); });
+      tried++;
+      return fetch(u, { cache: 'no-store' })
+        .then(function(r){ if (!r.ok) throw new Error('x'); return r.json(); })
+        .then(function(j){ return (j && j.posted && Object.keys(j.posted).length) ? j.posted : null; },
+              function(){ bad++; return null; })
+        .then(function(got){ return got || next(); });
     }
     return next();
   }
@@ -997,9 +1199,39 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     return null;
   }
 
+  /* ---------------- link health ---------------- */
+  function loadLinkStatus(){
+    return fetchJson(LINK_STATUS_SRC).then(function(j){
+      LINK_STATUS.dead = (j && j.dead) || {};
+      LINK_STATUS.blocked = (j && j.blocked) || {};
+      LINK_STATUS.unreachable = (j && j.unreachable_hosts) || [];
+    }).catch(function(){});
+  }
+  function linkState(r){
+    if (!r || r.storage_path) return '';
+    var u = String(r.external_url || '').trim();
+    if (!u) return '';
+    if (LINK_STATUS.dead[u]) return 'dead';
+    if (LINK_STATUS.blocked[u]){
+      /* لو الهوست كله مقفول على شبكة الفحص (زي moe.gov.eg اللي بترجع 403
+         لأي حد برّه مصر) منقدرش نقول للطالب إن الملف مش متاح — بيتهيألنا
+         إنه بيفتح عنده عادي. السطر بيظهر بس للروابط اللي اتقفلت لوحدها. */
+      var host = '';
+      try{ host = new URL(u).hostname || ''; }catch(e){ host = ''; }
+      if (LINK_STATUS.unreachable.indexOf(host) >= 0) return '';
+      return 'blocked';
+    }
+    return '';
+  }
+  function linkCheckedOn(r){
+    var u = String((r && r.external_url) || '').trim();
+    var e = LINK_STATUS.dead[u] || LINK_STATUS.blocked[u];
+    return e && e.checked_at ? String(e.checked_at).slice(0, 10) : '';
+  }
+
   /* ---------------- chooser ---------------- */
   function paintCounts(){
-    if (!state.loaded) return;
+    if (!state.loaded && !window.BC && !window.AAM && !window.AZ && !window.AZX) return;
     var counts = {summary:0, assessment:0, exam:0, guide:0, book:0};
     /* الكارت والليستة لازم يعدّوا نفس الحاجة: كل صف الصفحة بتعرضه
        (صفوف المكتبة + صفوف الكتالوج، بعد شيل المكرر). */
@@ -1009,6 +1241,15 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       el.textContent = counts[k] ? arFiles(counts[k]) : 'لسه فاضي';
       if (!counts[k]) el.style.opacity = '.65';
     });
+    /* كارت الملخصات: سطر «لسه مفيش ملخصات» بيظهر بس لما العدد الفعلي صفر،
+       والكارت بيتقفل لو مفيش ملخصات ويتفتح أول ما ينزل ملف، بدل نص ثابت. */
+    var sumTile = document.querySelector('#typeTiles .type-tile[data-kind="summary"]');
+    if (sumTile){
+      var sumSoon = sumTile.querySelector('.t-soon');
+      var hasSummaries = counts.summary > 0;
+      if (sumSoon) sumSoon.style.display = hasSummaries ? 'none' : '';
+      sumTile.classList.toggle('is-soon', !hasSummaries);
+    }
     /* كتب الوزارة: نفس عدّاد النافذة بالظبط (الكتب اللي ليها ملف فعلًا) */
     var bc = $('bookCount');
     var nBooks = availableBooks().length;
@@ -1040,7 +1281,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   function kindPool(){
     return allRows().filter(function(r){
       if (String(r.system) !== state.system) return false;
-      if (state.sys2 && String(r.sys2) !== state.sys2) return false;
+      if (!sys2Matches(r)) return false;
       if (state.kind && r.kind !== state.kind) return false;
       return true;
     });
@@ -1082,15 +1323,32 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     state.termYear = false;
   }
   function subjectPool(){
-    return gradePool().filter(function(r){ return !state.subject || String(r.subject || '') === state.subject; });
+    if (!state.subject) return gradePool();
+    var want = subjKey(state.subject);
+    return gradePool().filter(function(r){ return subjKey(r.subject) === want; });
   }
 
   function subjects(){
-    var seen = {}, list = [];
+    var groups = {}, order = [];
     gradePool().forEach(function(r){
       var s = String(r.subject || '').trim();
-      if (!s || seen[s]) return;
-      seen[s] = 1; list.push(s);
+      if (!s || junkSubject(s)) return;
+      var k = subjKey(s);
+      if (!k) return;
+      var g = groups[k];
+      if (!g){ g = groups[k] = { variants: {} }; order.push(k); }
+      g.variants[s] = (g.variants[s] || 0) + 1;
+    });
+    /* الاسم المعروض: الأشهر بين أشكال الكتابة، وبنفضّل الشكل اللي فيه «ال»
+       («التاريخ» أحسن من «تاريخ») عشان يبان زي باقي الصفحة. */
+    var list = order.map(function(k){
+      var v = groups[k].variants, best = '', bestN = -1, bestAl = false;
+      Object.keys(v).forEach(function(s){
+        var n = v[s], hasAl = /^ال/.test(s);
+        if (hasAl && !bestAl){ best = s; bestN = n; bestAl = true; return; }
+        if (hasAl === bestAl && n > bestN){ best = s; bestN = n; }
+      });
+      return best;
     });
     list.sort(function(a,b){ return a.localeCompare(b, 'ar'); });
     return list;
@@ -1227,7 +1485,10 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   }
   function scopeLine(){
     var bits = [state.system === 'azhar' ? 'أزهر' : 'عام'];
-    bits.push(state.sys2 ? (SYS2_LABEL[state.sys2] || '') : 'جديد وقديم');
+    /* جديد/قديم مالوش معنى في الابتدائي والإعدادي، فمش بيتكتب هناك */
+    if (state.system === 'azhar' || !state.grade || isSecGrade(state.grade)){
+      bits.push(state.sys2 ? (SYS2_LABEL[state.sys2] || '') : 'جديد وقديم');
+    }
     if (state.stage) bits.push(stageDisplay(state.stage));
     bits.push(state.grade ? gradeDisplay(state.grade) : 'كل الصفوف');
     if (state.track) bits.push(trackLabel(state.track));
@@ -1243,45 +1504,48 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   var CHAPTER_WORDS = ['الأول','التاني','التالت','الرابع','الخامس','السادس','السابع','التامن','التاسع','العاشر','الحادي عشر','الاتناشر'];
   function chapterWord(n){ return CHAPTER_WORDS[n-1] || ('رقم ' + arNum(n)); }
 
-  function showYears(keepSys){
+  function showYears(){
     hideViews();
     $('yearView').classList.remove('hidden');
     resetBranch();
     state.subject = ''; state.term = ''; state.q = ''; state.grade = '';
-    if (!keepSys) state.sys2 = '';
+    state.sys2 = '';
     state.listBack = null;
     $('yearTitle').textContent = 'اختار السنة';
     $('yearSub').textContent = 'السنة الأول، وبعدها المادة.';
+    /* كل مستوى (صف + نظامه) بيتحسب لوحده: البكالوريا بتظهر باسمها،
+       وتالتة ثانوي فضلت للنظام القديم، ومفيش ملف بيتحسب مرتين. */
     var counts = {};
     allRows().forEach(function(r){
       if (r.kind !== state.kind) return;
       if (String(r.system) !== state.system) return;
-      if (state.sys2 && String(r.sys2) !== state.sys2) return;
       if (!r.grade) return;
-      counts[r.grade] = (counts[r.grade] || 0) + 1;
+      var k = levelKey(r);
+      counts[k] = (counts[k] || 0) + 1;
     });
     var html = [];
-    /* النظام (جديد/قديم) كـ chips فوق، ويظهر بس لو الاتنين عندهم ملفات في النوع ده */
-    var seenSys2 = sys2WithRows();
-    var sysOpts = [['', 'جديد وقديم']].concat(SYS2.filter(function(x){ return seenSys2[x[0]]; }));
-    if (sysOpts.length > 2){
-      html.push('<div class="year-sys">' + sysOpts.map(function(x){
-        var on = String(state.sys2 || '') === x[0];
-        return '<button type="button" class="sys-chip' + (on ? ' on' : '') + '" data-ysys2="' + esc(x[0]) + '" aria-pressed="' + on + '">' + esc(x[1]) + '</button>';
-      }).join('') + '</div>');
-    }
     stagesFor(state.system).forEach(function(st){
-      var shown = st[1].filter(function(id){ return counts[id]; });
+      var shown = [];
+      st[1].forEach(function(id){
+        ((id === 'sec3') ? ['old'] : (isSecGrade(id) ? ['bac', 'old'] : [''])).forEach(function(sys){
+          var n = counts[id + '|' + sys];
+          if (n) shown.push({ grade: id, sys: sys, n: n });
+        });
+      });
       if (!shown.length) return;
       html.push('<div class="s-head">' + esc(st[0]) + '</div>');
-      html.push('<div class="year-chips">' + shown.map(function(id){
-        return '<button class="year-chip" type="button" data-year="' + esc(id) + '">'
-          + esc(gradeDisplay(id)) + '<span>' + arFiles(counts[id]) + '</span></button>';
+      html.push('<div class="year-chips">' + shown.map(function(x){
+        return '<button class="year-chip" type="button" data-year="' + esc(x.grade) + '" data-levelsys="' + esc(x.sys) + '">'
+          + esc(levelName(x.grade, x.sys)) + '<span>' + arFiles(x.n) + '</span></button>';
       }).join('') + '</div>');
     });
     $('yearBox').className = 'year-wrap';
-    $('yearBox').innerHTML = html.length ? html.join('')
-      : '<div class="state"><b>مفيش ملفات هنا لسه</b>اختار نوع تاني، أو جرّب بعد شوية.</div>';
+    var empty = state.loadFailed
+      ? '<div class="state"><b>مش قادرين نحمّل المكتبة دلوقتي</b>اتأكد إن النت شغال، وارجع للأنواع وجرّب «جرّب تاني».</div>'
+      : (!state.loaded
+        ? '<div class="state"><b>بنحمّل المكتبة… لحظة</b>السنين هتظهر أول ما البيانات توصل.</div>'
+        : '<div class="state"><b>مفيش ملفات هنا لسه</b>اختار نوع تاني، أو جرّب بعد شوية.</div>');
+    $('yearBox').innerHTML = html.length ? html.join('') : empty;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -1352,8 +1616,127 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       var hasLessonRows = rows.some(function(r){ return String(r.part) === 'lesson'; });
       if (!hasLessonRows) state.partMode = 'full';
       else if (state.partMode !== 'full') state.partMode = 'lesson';
+      showCurriculum();
+      return;
     }
     showPartStep();
+  }
+
+  /* ---------------- شاشة المنهج (الملخصات) ----------------
+     ترتيب الطالب: السنة ← المادة ← الترم ← الفصل ← الدرس. الشاشة دي
+     بتجمع الترم والفصل والدرس في مكان واحد، والدرس اللي ليه ملف واحد
+     بيفتح الملف على طول — عشان يوصل للملف بأقل عدد دوسات. */
+  function curTerms(){
+    var seen = {}, out = [];
+    subjectPool().forEach(function(r){
+      var t = String(r.term || '');
+      if (seen[t]) return;
+      seen[t] = 1; out.push(t);
+    });
+    var order = ['first','second',''];
+    out.sort(function(a,b){ return order.indexOf(a) - order.indexOf(b); });
+    return out;
+  }
+  function curPool(){
+    var rows = subjectPool();
+    if (state.termYear) return rows.filter(function(r){ return String(r.term || '') === ''; });
+    if (state.term) return rows.filter(function(r){ return String(r.term || '') === state.term; });
+    return rows;
+  }
+  function curOpenRow(id){
+    var r = rowById(id);
+    if (!r) return;
+    if (r.kind === 'summary' && !compiledFile(r)){ soonToast('الملخص ده لسه بيتجهّز وهيتاح هنا قريب.'); return; }
+    if (r.storage_path){ openPreview(r.id); return; }
+    if (r.external_url){ window.open(r.external_url, '_blank', 'noopener'); return; }
+    soonToast('الملخص ده لسه بيتجهّز وهيتاح هنا قريب.');
+  }
+  function curLessonItems(rows){
+    var seen = {}, out = [];
+    rows.forEach(function(r){
+      var no = Number(r.lesson_no || 0);
+      var key = no ? 'n' + no : 't' + String(r.lesson || r.title || '');
+      if (!seen[key]){
+        seen[key] = { no: no, name: String(r.lesson || r.title || ''), rows: [] };
+        out.push(seen[key]);
+      }
+      seen[key].rows.push(r);
+    });
+    out.sort(function(a, b){
+      if (a.no && b.no) return a.no - b.no;
+      if (a.no) return -1;
+      if (b.no) return 1;
+      return String(a.name).localeCompare(String(b.name), 'ar');
+    });
+    return out;
+  }
+  function showCurriculum(){
+    hideViews();
+    $('stepView').classList.remove('hidden');
+    paintPartToggle();
+    $('backFromStep').innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>المواد';
+    $('stepTitle').textContent = state.subject || KIND_TITLE[state.kind] || '';
+    $('stepSub').textContent = state.partMode === 'full'
+      ? 'ملفات الفصل والترم كامل.'
+      : 'الترم والفصل والدرس في شاشة واحدة.';
+    var rows = curPool();
+    var html = [];
+    var ts = curTerms();
+    if (ts.length > 1){
+      html.push('<div class="cur-terms">' + ts.map(function(t){
+        var on = (t === '') ? !!state.termYear : (!!state.term && state.term === t && !state.termYear);
+        var n = subjectPool().filter(function(r){ return String(r.term || '') === t; }).length;
+        return '<button class="chip' + (on ? ' on' : '') + '" type="button" data-cterm="' + esc(t) + '">'
+          + esc(termLabel(t) || 'المنهج كامل') + '<span class="cur-n">' + arNum(n) + '</span></button>';
+      }).join('') + '</div>');
+    }
+    if (state.partMode === 'full'){
+      var fulls = rows.filter(function(r){ return String(r.part || '') !== 'lesson'; });
+      if (!fulls.length){
+        html.push('<div class="list-note">مفيش ملف كامل للمادة دي — ارجع لـ«ملخص الدرس لوحده».</div>');
+      } else {
+        html.push('<div class="cur-chap">' + fulls.map(function(r){
+          return '<button class="subject-btn cur-lesson" type="button" data-crow="' + esc(r.id) + '">'
+            + '<span class="s-n">' + esc(displayName(r)) + '</span>'
+            + '<span class="s-c">' + (compiledFile(r) ? arFiles(1) : 'قريباً') + '</span></button>';
+        }).join('') + '</div>');
+      }
+      $('stepBox').className = 'subjects';
+      $('stepBox').innerHTML = html.join('');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    var lessons = rows.filter(function(r){ return String(r.part || '') === 'lesson'; });
+    var chapters = {}, order = [];
+    lessons.forEach(function(r){
+      var n = Number(r.chapter_no || 0);
+      if (!chapters[n]){ chapters[n] = []; order.push(n); }
+      chapters[n].push(r);
+    });
+    order.sort(function(a, b){ return a - b; });
+    order.forEach(function(n){
+      var rs = chapters[n];
+      var items = curLessonItems(rs);
+      var chapN = rs.filter(function(r){ return String(r.part || '') === 'chapter'; }).length;
+      html.push('<div class="cur-chap">'
+        + '<div class="cur-head"><b>' + esc(n ? 'الفصل ' + chapterWord(n) : 'دروس من غير فصل') + '</b>'
+        + (chapN ? '<button class="cur-all" type="button" data-cchap="' + n + '">الفصل كله · ' + arFiles(chapN) + '</button>' : '')
+        + '</div>'
+        + items.map(function(it){
+            var one = it.rows.length === 1 ? it.rows[0] : null;
+            return '<button class="subject-btn cur-lesson" type="button" data-clesson="' + n + '|' + it.no + '|' + esc(it.name) + '"'
+              + (one ? ' data-crow="' + esc(one.id) + '"' : '') + '>'
+              + '<span class="s-n">' + (it.no ? arNum(it.no) + '. ' : '') + esc(it.name || '') + '</span>'
+              + '<span class="s-c">' + arFiles(it.rows.length) + '</span></button>';
+          }).join('')
+        + '</div>');
+    });
+    if (!order.length){
+      html.push('<div class="list-note">المادة دي ملهاش دروس منفصلة — شوف «الفصل/الترم كامل».</div>');
+    }
+    $('stepBox').className = 'subjects';
+    $('stepBox').innerHTML = html.join('');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function showPartStep(){
@@ -1495,15 +1878,19 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     gradePool().forEach(function(r){
       if (r.missing) return;
       var s = String(r.subject || '').trim();
-      if (s) counts[s] = (counts[s] || 0) + 1;
+      var ck = s ? subjKey(s) : '';
+      if (ck) counts[ck] = (counts[ck] || 0) + 1;
     });
     var missingSubjects = {};
-    gradePool().forEach(function(r){ if (r.missing && r.subject) missingSubjects[String(r.subject).trim()] = 1; });
+    gradePool().forEach(function(r){ if (r.missing && r.subject) missingSubjects[subjKey(r.subject)] = 1; });
     box.className = 'subjects';
     box.innerHTML = list.map(function(s){
-      return '<button class="subject-btn" type="button" data-subject="' + esc(s) + '">'
-        + '<span class="s-n">' + esc(s) + '</span>'
-        + '<span class="s-c">' + (counts[s] ? arFiles(counts[s]) : (missingSubjects[s] ? 'مفيش ملف منشور' : 'لسه فاضي')) + '</span>'
+      var sk = subjKey(s);
+      var nS = summaryMode ? allRows().filter(function(r){ return r.kind === 'summary' && subjKey(r.subject) === sk; }).length : (counts[sk] || 0);
+      var soon = (summaryMode && !nS) ? '<span class="s-soon">لسه مفيش ملخصات للمادة دي</span>' : '';
+      return '<button class="subject-btn' + (soon ? ' has-soon' : '') + '" type="button" data-subject="' + esc(s) + '">'
+        + '<span class="s-n">' + esc(s) + soon + '</span>'
+        + '<span class="s-c">' + (nS ? arFiles(nS) : (missingSubjects[sk] ? 'مفيش ملف منشور' : 'لسه فاضي')) + '</span>'
         + '</button>';
     }).join('') + (list.length > 1
       ? '<button class="subject-btn all" type="button" data-subject=""><span class="s-n">كل المواد</span><span class="s-c">' + arFiles(gradePool().length) + '</span></button>'
@@ -1571,14 +1958,15 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   var DOC = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7L18 8v12.5H6.5Z"/><path d="M13 3.5V8h5"/><path d="M9.5 12.5h5M9.5 16h3.5"/></svg>';
 
   function matches(r){
-    if (state.subject && String(r.subject || '') !== state.subject) return false;
+    if (state.subject && subjKey(r.subject) !== subjKey(state.subject)) return false;
     /* بند «المنهج كامل» معناه ملفات السنة كلها بس، مش كل ملفات المادة */
     if (state.termYear){ if (String(r.term || '') !== '') return false; }
     else if (state.term && String(r.term || '') !== state.term) return false;
     if (state.q){
-      var q = state.q.toLowerCase();
-      var hay = (displayName(r) + ' ' + r.title + ' ' + r.subject + ' ' + (r.exam_year || '')).toLowerCase();
-      if (hay.indexOf(q) === -1) return false;
+      /* البحث بـnormAr عشان «احياء» تلاقي «الأحياء» و«الاحياء» */
+      var q = normAr(state.q);
+      var hay = normAr(displayName(r) + ' ' + r.title + ' ' + r.subject + ' ' + (r.exam_year || ''));
+      if (!q || hay.indexOf(q) === -1) return false;
     }
     return true;
   }
@@ -1598,7 +1986,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       var badge = r.system === 'azhar' ? (r.madhhab ? 'فقه ' + r.madhhab : 'نموذج أزهر') : (r.kind === 'book' ? 'كتاب الوزارة' : 'تقييم من الوزارة');
       var act = r.missing
         ? '<span class="btn open" style="opacity:.65;cursor:default">لسه مفيش ملف منشور</span>'
-        : '<a class="btn open" href="' + esc(r.external_url) + '" target="_blank" rel="noopener">' + (r.system === 'azhar' ? 'افتح الملف' : 'افتح على موقع الوزارة') + '</a>';
+        : (linkState(r) === 'dead'
+          ? '<span class="btn is-off">' + esc(MSG_DEAD) + '</span>'
+          : '<a class="btn open" href="' + esc(r.external_url) + '" target="_blank" rel="noopener">' + (r.system === 'azhar' ? 'افتح الملف' : 'افتح على موقع الوزارة') + '</a>');
       return '<article class="card">'
         + '<div class="card-top"><span class="ficon k-' + esc(r.kind) + '" aria-hidden="true">' + DOC + '</span>'
         +   '<div style="min-width:0;flex:1"><span class="badge b-' + esc(r.kind) + '">' + esc(badge) + '</span>'
@@ -1615,8 +2005,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     if (size) meta.push('<li>' + size + '</li>');
     var d = fmtDate(r.created_at);
     if (d) meta.push('<li>' + d + '</li>');
-    /* الملخصات لسه مش متاحة للطلاب — سطر على نمط المدرسين بس مقفول */
-    if (r.kind === 'summary'){
+    /* الملخصات لسه مش متاحة للطلاب — سطر على نمط المدرسين بس مقفول.
+       الصفوف اللي ليها ملف مجمّع فعلي بتترسم كارت عادي بمعاينة وتحميل. */
+    if (r.kind === 'summary' && !compiledFile(r)){
       var subBits = [r.subject, r.chapter].filter(Boolean);
       /* ملف الملخص من غير ترم = ملف السنة كلها، ولازم يبان كده قبل ما يفتح */
       var sTerm = termTxt || 'سنة كاملة';
@@ -1639,10 +2030,14 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       + '<div class="actions">'
       +   '<button class="btn open" type="button" data-preview="' + esc(r.id) + '">معاينة</button>'
       +   (hosted
-          ? '<a class="btn dl" href="' + esc(downloadUrl(r)) + '" download="' + esc(fileName(r)) + '">تحميل</a>'
-          : '<a class="btn dl" href="' + esc(r.external_url || '#') + '" target="_blank" rel="noopener">' + (r.kind === 'assessment' ? 'افتحه على موقع الوزارة' : 'افتح المصدر') + '</a>')
+          ? '<a class="btn dl" data-dl="' + esc(r.id) + '" href="' + esc(downloadUrl(r)) + '" download="' + esc(fileName(r)) + '">تحميل</a>'
+          : (linkState(r) === 'dead'
+             ? '<span class="btn is-off">' + esc(MSG_DEAD) + '</span>'
+             : '<a class="btn dl" href="' + esc(r.external_url || '#') + '" target="_blank" rel="noopener">' + (r.kind === 'assessment' ? 'افتحه على موقع الوزارة' : 'افتح المصدر') + '</a>'))
       +   (tgUrl(r) ? '<a class="btn tg" href="' + esc(tgUrl(r)) + '" target="_blank" rel="noopener">على القناة</a>' : '')
-      + '</div></article>';
+      + '</div>'
+      + (linkState(r) === 'blocked' ? '<div class="act-note">' + esc(MSG_BLOCKED) + '</div>' : '')
+      + '</article>';
   }
 
   function render(){
@@ -1652,11 +2047,11 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     $('fCountRow').classList.toggle('hidden', !rows.length);
     if (!rows.length){
       list.className = '';
-      list.innerHTML = '<div class="state"><b>مفيش ملفات هنا لسه</b>'
-        + (state.kind === 'summary'
-            ? 'ملخصات الدروس هتظهر هنا أول ما ننزّلها، مرتبة مادة ثم ترم ثم درس.'
-            : 'جرّب تغيّر الصف أو المادة، أو ارجع واختار نوع تاني.')
-        + '</div>';
+      list.innerHTML = !state.loaded
+        ? '<div class="state"><b>المكتبة لسه مش محمّلة</b>استنى التحميل يخلص، أو جرّب تحمّلها تاني من فوق.</div>'
+        : (state.kind === 'summary'
+            ? '<div class="list-note">مفيش ملخصات للمادة دي لسه — جرّب مادة أو ترم تاني.</div>'
+            : '<div class="state"><b>مفيش ملفات هنا لسه</b>جرّب تغيّر الصف أو المادة، أو ارجع واختار نوع تاني.</div>');
       return;
     }
     var names = {}, out = [];
@@ -1694,7 +2089,11 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     el.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
-  var PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  /* pdf.js is served from the site itself: a school network that blocks the
+     CDN used to take the whole file preview down. The CDN is only the fallback
+     for a page opened from somewhere else (a saved copy, the preview build). */
+  var PDFJS_BASE = './vendor/pdfjs/';
+  var PDFJS_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
   var pdfjsLoading = null;
 
   /* The library ships PDFs only, so the preview renders the PDF itself in the
@@ -1705,17 +2104,22 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     if (pdfjsLoading) return pdfjsLoading;
     pdfjsLoading = new Promise(function(resolve, reject){
       if (window.pdfjsLib){ resolve(window.pdfjsLib); return; }
-      var s = document.createElement('script');
-      s.src = PDFJS_BASE + 'pdf.min.js';
-      s.async = true;
-      s.onload = function(){
-        try{
-          window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
-          resolve(window.pdfjsLib);
-        }catch(err){ reject(err); }
-      };
-      s.onerror = function(){ reject(new Error('pdfjs')); };
-      document.head.appendChild(s);
+      function inject(base, onFail){
+        var s = document.createElement('script');
+        s.src = base + 'pdf.min.js';
+        s.async = true;
+        s.onload = function(){
+          try{
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.js';
+            resolve(window.pdfjsLib);
+          }catch(err){ reject(err); }
+        };
+        s.onerror = function(){ onFail(); };
+        document.head.appendChild(s);
+      }
+      inject(PDFJS_BASE, function(){
+        inject(PDFJS_CDN, function(){ reject(new Error('pdfjs')); });
+      });
     });
     return pdfjsLoading;
   }
@@ -1822,6 +2226,10 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
           }
           body.appendChild(host);
           pvSetFoot();
+          var goPage = bookPage(row);
+          if (goPage > 1 && goPage <= pv.pages){
+            setTimeout(function(){ if (state.pv.row === want) pvGoTo(goPage); }, 80);
+          }
           if ('IntersectionObserver' in window){
             pv.io = new IntersectionObserver(function(entries){
               for (var e = 0; e < entries.length; e++){
@@ -1839,7 +2247,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       .catch(function(){
         if (state.pv.row !== want) return;
         pvMessage('مش قادرين نعرض الملف ده جوه المكتبة دلوقتي.<br>'
-          + '<a class="pv-alt" href="' + esc(fileUrl(row)) + '" target="_blank" rel="noopener">افتح الملف في نافذة جديدة</a>'
+          + '<a class="pv-alt" href="' + esc(fileUrl(row) + pageHash(row)) + '" target="_blank" rel="noopener">افتح الملف في نافذة جديدة</a>'
           + '<br>أو نزّله من الزرار فوق.');
       });
   }
@@ -1851,22 +2259,44 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     state.pv.row = r;
     $('pvTitle').textContent = displayName(r);
     var dl = $('pvDl');
+    var lk = linkState(r);
     if (r.storage_path){
       dl.href = downloadUrl(r);
       dl.setAttribute('download', fileName(r));
+      dl.setAttribute('data-dl', r.id);
       dl.classList.remove('hidden');
     } else if (r.external_url){
       dl.href = r.external_url;
       dl.removeAttribute('download');
+      dl.removeAttribute('data-dl');
       dl.classList.remove('hidden');
     } else {
       dl.classList.add('hidden');
     }
     openSheet('pvSheet');
-    if (r.storage_path){ pvOpenPdf(r); return; }
+    if (r.storage_path){
+      pvMessage('<div class="pv-spin"></div>');
+      fileExists(r).then(function(ok){
+        if (state.pv.row !== r) return;
+        if (!ok){
+          dl.classList.add('hidden');
+          pvMessage('<b>الملف مش موجود على السيرفر دلوقتي</b><br>جرّب تاني بعد شوية، أو اكتب لنا في مجتمع جدولي بلس ونرفعه من تاني.');
+          return;
+        }
+        pvOpenPdf(r);
+      });
+      return;
+    }
     if (r.external_url){
-      pvMessage('الملف ده محفوظ على موقع الوزارة مش جوه المكتبة، فمعاينته بتفتح هناك.<br>'
-        + '<a class="pv-alt" href="' + esc(r.external_url) + '" target="_blank" rel="noopener">افتح الملف على موقع الوزارة</a>');
+      if (lk === 'dead'){
+        dl.classList.add('hidden');
+        pvMessage('<b>' + esc(MSG_DEAD) + '</b><br>اللينك اللي عندنا بقى مش شغال، يعني الوزارة شالت الملف أو نقلته.'
+          + '<br>جرّب ملف تاني من نفس المادة، أو كلّمنا في المجتمع ونظبطه.');
+        return;
+      }
+      pvMessage('الملف ده محفوظ على موقع الوزارة مش جوه المكتبة، فمعاينته بتفتح هناك.'
+        + (lk === 'blocked' ? '<br><b>' + esc(MSG_BLOCKED) + '</b> — جرّب من شبكة تانية.' : '')
+        + '<br><a class="pv-alt" href="' + esc(r.external_url) + '" target="_blank" rel="noopener">افتح الملف على موقع الوزارة</a>');
       return;
     }
     pvMessage('مفيش نسخة من الملف ده نقدر نعرضها.<br>جرّب تاني بعد شوية.');
@@ -2119,7 +2549,9 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
       });
       var list = bookSubjects().filter(function(s){ return counts[normAr(s)] > 0; });
       if (!list.length && !state.loaded){
-        box.innerHTML = '<div class="empty-books">بنحمّل الكتب… لحظة.</div>';
+        box.innerHTML = state.loadFailed
+          ? '<div class="empty-books">مش قادرين نحمّل الكتب دلوقتي. اتأكد إن النت شغال وجرّب تحدّث الصفحة.</div>'
+          : '<div class="empty-books">بنحمّل الكتب… لحظة.</div>';
         return;
       }
       if (!list.length){
@@ -2188,6 +2620,7 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
   function confirmBook(id){
     var b = rowById(id);
     if (!b) return;
+    if (linkState(b) === 'dead'){ soonToast(MSG_DEAD); return; }
     var mid = tgIdFor(b);
     if (mid){
       window.open('https://t.me/' + TG_CHAT + '/' + mid, '_blank', 'noopener');
@@ -2285,12 +2718,42 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     var b = e.target.closest('[data-year]');
     if (!b) return;
     state.grade = b.getAttribute('data-year');
+    state.sys2 = b.getAttribute('data-levelsys') || '';
     ls(GRADE_KEY, state.grade);
     state.stage = '';
     resetBranch();
     state.subject = ''; state.term = ''; state.q = '';
     buildGradeSelects();
     showSubjects();
+  });
+  $('stepBox').addEventListener('click', function(e){
+    var ct = e.target.closest('[data-cterm]');
+    if (ct){
+      var t = ct.getAttribute('data-cterm');
+      state.term = t; state.termYear = (t === '');
+      resetBranch();
+      showCurriculum();
+      return;
+    }
+    var cr = e.target.closest('[data-crow]');
+    if (cr){ curOpenRow(cr.getAttribute('data-crow')); return; }
+    var cc = e.target.closest('[data-cchap]');
+    if (cc){
+      state.part = 'chapter'; state.chapterNo = Number(cc.getAttribute('data-cchap') || 0);
+      state.partNo = 0; state.lessonNo = 0; state.lessonName = '';
+      showList(); state.listBack = showCurriculum;
+      return;
+    }
+    var cl = e.target.closest('[data-clesson]');
+    if (cl){
+      var parts = cl.getAttribute('data-clesson').split('|');
+      state.part = 'lesson'; state.chapterNo = Number(parts[0] || 0);
+      state.lessonNo = Number(parts[1] || 0);
+      state.lessonName = Number(parts[1] || 0) ? '' : parts.slice(2).join('|');
+      state.partNo = 0;
+      showList(); state.listBack = showCurriculum;
+      return;
+    }
   });
   $('stepBox').addEventListener('click', function(e){
     var b = e.target.closest('[data-step]');
@@ -2419,13 +2882,38 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     soonToastTimer = setTimeout(function(){ el.style.display = 'none'; }, 2600);
   }
 
+  /* التحميل لملف مستضاف: بنتأكد إن الأوبجكت موجود قبل ما نفتح، ولو مش
+     موجود بنعرض رسالة عربية بدل صفحة JSON. */
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[data-dl]') : null;
+    if (!a) return;
+    var r = rowById(a.getAttribute('data-dl'));
+    if (!r || !r.storage_path) return;
+    if (fileState[r.id] === true) return;
+    e.preventDefault();
+    soonToast('بنتأكد من الملف…');
+    fileExists(r).then(function(ok){
+      if (ok){ goDownload(a); return; }
+      soonToast('الملف مش موجود على السيرفر دلوقتي، جرّب تاني بعد شوية.');
+      var sheet = document.getElementById('pvSheet');
+      if (sheet && sheet.classList.contains('open') && state.pv.row === r){
+        var dl = $('pvDl');
+        if (dl) dl.classList.add('hidden');
+        pvMessage('<b>الملف مش موجود على السيرفر دلوقتي</b><br>جرّب تاني بعد شوية، أو اكتب لنا في مجتمع جدولي بلس ونرفعه من تاني.');
+      }
+    });
+  });
+
   [].forEach.call(document.querySelectorAll('#typeTiles .type-tile'), function(t){
     t.addEventListener('click', function(){
-      if (t.classList.contains('is-soon')){ soonToast('قسم الملخصات لسه بيتجهّز وهيتاح هنا قريب.'); return; }
+      if (t.classList.contains('is-soon')){ soonToast('مفيش ملخصات منشورة لسه — هنضيفها أول ما تنزل.'); return; }
       var k = t.getAttribute('data-kind');
       if (!k) return;
+      /* البيانات لسه ما وصلتش وفشل التحميل: بنوريه الرسالة بدل ما نوديه قسم فاضي */
+      if (state.loadFailed){ if (typeof paintLibStatus === 'function') paintLibStatus(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
       if (k === 'teacher'){ state.kind = 'teacher'; showTeachers(); return; }
       state.kind = k;
+      summaryMode = (k === 'summary');
       state.grade = ls(GRADE_KEY) || '';
       if (((state.system === 'azhar') ? 1 : 0) !== (state.grade.indexOf('az-') === 0 ? 1 : 0)) state.grade = '';
       state.shaba = '';
@@ -2453,51 +2941,172 @@ body.dark .tf-src.cdn{background:#1B2647;color:#A9C2FF}
     return fetchJson([
       './data/baccalaureate-2027.json',
       'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/feat/library/data/baccalaureate-2027.json'
-    ]).then(function(j){ window.BC = j; }).catch(function(){ window.BC = null; });
+    ]).then(function(j){ window.BC = j; }).catch(function(err){ window.BC = null; throw err; });
   }
   function loadAzharExams(){
     return fetchJson([
       './data/azhar-exams.json',
       'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/feat/library/data/azhar-exams.json'
-    ]).then(function(j){ window.AZX = j; }).catch(function(){ window.AZX = null; });
+    ]).then(function(j){ window.AZX = j; }).catch(function(err){ window.AZX = null; throw err; });
   }
   function loadAamExams(){
     return fetchJson([
       './data/exams-aam.json',
       'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/feat/library/data/exams-aam.json'
-    ]).then(function(j){ window.AAM = j; }).catch(function(){ window.AAM = null; });
+    ]).then(function(j){ window.AAM = j; }).catch(function(err){ window.AAM = null; throw err; });
   }
   function loadAzhar(){
     return fetchJson([
       './data/azhar-2027.json',
       'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/feat/library/data/azhar-2027.json'
-    ]).then(function(j){ window.AZ = j; }).catch(function(){ window.AZ = null; });
+    ]).then(function(j){ window.AZ = j; }).catch(function(err){ window.AZ = null; throw err; });
   }
+
+  /* ---------------- تحميل المكتبة: كل مصدر لوحده ---------------- */
+  /* المكتبة بتقرا من ستة مصادر. قبل كده كان Promise.all على الستة، والـcatch
+     العام كان بيحوّل أي فشل في أي واحد منهم لشاشة «مفيش نت» ويمسح الليستة كلها
+     مع إن باقي المصادر بتكون وصلت. دلوقتي كل مصدر بيتحمّل ويتمحّن لوحده: اللي
+     يوصل بيتعرض، واللي يفشل بيتخطى، وبس القسم الفاشل بياخد زرار «جرّب تاني». */
+  var LIB_PARTS = [
+    { key: 'rows', label: 'ملفات المكتبة', fn: load },
+    { key: 'tg',   label: 'روابط الملفات المرفوعة', fn: loadTg },
+    { key: 'bc',   label: 'كتالوج البكالوريا', fn: loadCatalogue },
+    { key: 'az',   label: 'كتالوج الأزهر', fn: loadAzhar },
+    { key: 'azx',  label: 'امتحانات الأزهر', fn: loadAzharExams },
+    { key: 'aam',  label: 'امتحانات العام', fn: loadAamExams },
+    { key: 'link', label: 'حالة اللينكات', fn: loadLinkStatus }
+  ];
+  var libPartState = {};   /* key -> {ok:true} أو {ok:false} */
+
+  function libSleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  /* إعادة محاولة تلقائية مرتين بانتظار قصير قبل ما نعتبر المصدر فشل */
+  function libFetchWithRetry(fn){
+    var tries = 0;
+    function once(){
+      tries++;
+      return Promise.resolve().then(fn).catch(function(err){
+        if (tries >= 3) throw err;
+        return libSleep(tries === 1 ? 600 : 1200).then(once);
+      });
+    }
+    return once();
+  }
+  function libFetchPart(part){
+    return libFetchWithRetry(part.fn).then(function(v){
+      libPartState[part.key] = { ok: true };
+      return v;
+    }, function(){
+      libPartState[part.key] = { ok: false };
+      return null;
+    });
+  }
+
+  /* اللي وصل بيتطبق على الصفحة، واللي فشل مبيلمسش حاجة */
+  function libApplyPart(key, value){
+    if (key === 'rows'){
+      state.rows = Array.isArray(value) ? value : [];
+      state.loaded = true;
+    } else if (key === 'tg'){
+      state.tg = value || {};
+    }
+    dbKeyMemo = null;
+    catMemo = null;
+  }
+
+  function libRepaint(){
+    paintCounts();
+    if ($('booksSheet').classList.contains('open')){ paintBookFilters(); paintBookScope(); paintBooks(); }
+    if (!$('chooseView').classList.contains('hidden')){
+      if (state.kind === 'teacher') showTeachers();
+      else if (state.kind) showSubjects();
+      return;
+    }
+    if (!$('listView').classList.contains('hidden') && state.kind) render();
+  }
+
+  /* «محتاج نت» بس لما معظم المصادر فشلت فعلًا. لو الطلبات نجحت وفيه جزء ناقص،
+     رسالة تانية بتقول كده، وكل قسم ناقص بياخد «جرّب تاني» بتاعه لوحده. */
+  function paintLibStatus(){
+    var box = $('libStatus');
+    if (!box) return;
+    var failed = [], okCount = 0, known = 0, i, st;
+    for (i = 0; i < LIB_PARTS.length; i++){
+      st = libPartState[LIB_PARTS[i].key];
+      if (!st) continue;
+      known++;
+      if (st.ok) okCount++; else failed.push(LIB_PARTS[i]);
+    }
+    /* لسه بنحمّل: مبنقولش أي رسالة لحد ما كل المصادر ترد (أو تفشل) */
+    if (known < LIB_PARTS.length || !failed.length){ box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    if (!okCount || failed.length >= 4){
+      box.innerHTML = '<p class="net-note"><span aria-hidden="true">📶</span>'
+        + '<span><b>المكتبة محتاجة نت</b> عشان تفتح. اتأكد إن النت شغال وجرّب تاني.</span></p>'
+        + '<button class="lib-retry" type="button" data-lib-retry="all">جرّب تاني</button>';
+      return;
+    }
+    box.innerHTML = '<p class="net-note"><span aria-hidden="true">⚠️</span>'
+      + '<span><b>جزء من المكتبة مش محمّل</b> باقي المكتبة شغال عادي — جرّب تحمّل الجزء الناقص لوحده.</span></p>'
+      + '<div class="lib-parts">' + failed.map(function(p){
+          return '<div class="lib-part"><span>«' + esc(p.label) + '» مش محمّل</span>'
+            + '<button class="lib-retry" type="button" data-lib-retry="' + esc(p.key) + '">جرّب تاني</button></div>';
+        }).join('') + '</div>';
+  }
+
+  function libRetry(which){
+    var box = $('libStatus');
+    if (box) [].forEach.call(box.querySelectorAll('.lib-retry'), function(b){ b.disabled = true; });
+    var targets = LIB_PARTS.filter(function(p){
+      if (which === 'all') return !libPartState[p.key] || !libPartState[p.key].ok;
+      return p.key === which;
+    });
+    return Promise.all(targets.map(function(p){
+      return libFetchPart(p).then(function(v){ if (libPartState[p.key].ok) libApplyPart(p.key, v); });
+    })).then(function(){
+      paintLibStatus();
+      libRepaint();
+    });
+  }
+
+  function libBoot(){
+    libPartState = {};
+    paintLibStatus();
+    return Promise.all(LIB_PARTS.map(libFetchPart)).then(function(res){
+      LIB_PARTS.forEach(function(p, i){ if (libPartState[p.key].ok) libApplyPart(p.key, res[i]); });
+      paintLibStatus();
+      libRepaint();
+      loadTeachers().then(function(){
+        var el = $('teacherCount');
+        if (el) el.textContent = arNum(allChannelList().length) + ' قناة';
+      }).catch(function(){});
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    var b = t && t.closest ? t.closest('[data-lib-retry]') : null;
+    if (!b) return;
+    e.preventDefault();
+    libRetry(b.getAttribute('data-lib-retry'));
+  });
 
   showChoose();
   $('list').className = 'grid';
   $('list').innerHTML = Array(4).join('<div class="skel"></div>');
 
-  Promise.all([load(), loadTg(), loadCatalogue(), loadAzhar(), loadAzharExams(), loadAamExams()]).then(function(res){
-    state.rows = Array.isArray(res[0]) ? res[0] : [];
-    state.tg = res[1] || {};
-    dbKeyMemo = null;
-    catMemo = null;
-    state.loaded = true;
-    paintCounts();
-    if ($('booksSheet').classList.contains('open')){ paintBookFilters(); paintBookScope(); paintBooks(); }
-    if (state.kind === 'teacher') showTeachers();
-    else if (state.kind) showSubjects();
-    loadTeachers().then(function(d){
-      var el = $('teacherCount');
-      if (el) el.textContent = arNum(allChannelList().length) + ' قناة';
-    }).catch(function(){});
-  }).catch(function(){
-    $('list').className = '';
-    $('list').innerHTML = '<div class="state"><b>مش قادرين نحمّل المكتبة دلوقتي</b>اتأكد إن النت شغال وجرّب تحدّث الصفحة.</div>';
-  });
+  libBoot();
 })();
 
 </script>
+<script src="./i18n.js"></script>
+
+<style id="jw-432-touch-targets">
+/* 4.3.2 — مساحة لمس ٤٤×٤٤. الشكل زي ما هو: الزراير بقت ٤٤ بكسل ارتفاع
+   والروابط اللي جوه سطر ليها مساحة لمس شفافة ٤٤×٤٤ حوالينها. */
+.site-link,.back,.back-chip,.chip{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+.foot a{position:relative;display:inline-block}
+.foot a::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+</style>
 </body>
 </html>
