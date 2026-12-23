@@ -490,6 +490,7 @@ var Q = JSON.parse(document.getElementById('quiz-data').textContent);
   function t() { return S[lang]; }
   function other() { return lang === 'ar' ? 'en' : 'ar'; }
   function pick(o) { return o[lang] || o.ar; }
+  function srcLabel(v) { return lang === 'en' ? v.replace(/^\s*ص\s*/, 'p. ') : v; }
   function correctCount() {
     var c = 0;
     for (var i = 0; i < Q.length; i++) if (ans[i] === Q[i].a) c++;
@@ -610,7 +611,7 @@ var Q = JSON.parse(document.getElementById('quiz-data').textContent);
       '<div class="fb-head"><span class="dot">' + (ok ? '✓' : '✗') + '</span>' + head + '</div>' +
       right +
       '<p>' + pick(q).e + '</p>' +
-      '<span class="src">' + t().src + ' · ' + q.src + '</span>' +
+      '<span class="src">' + t().src + ' · ' + srcLabel(q.src) + '</span>' +
       '</div>';
   }
 
@@ -665,7 +666,7 @@ var Q = JSON.parse(document.getElementById('quiz-data').textContent);
       wrong++;
       var q = Q[i], o = pick(q).o;
       html += '<div class="rev-item">' +
-        '<div class="qn">' + t().revQ.replace('{i}', i + 1) + ' · ' + q.src + '</div>' +
+        '<div class="qn">' + t().revQ.replace('{i}', i + 1) + ' · ' + srcLabel(q.src) + '</div>' +
         '<div class="q">' + q[lang].q + '</div>' +
         '<div class="rev-ans">' +
         '<div class="you"><em>' + t().your + ':</em><span>' + (ans[i] == null ? '—' : L[ans[i]] + ') ' + o[ans[i]]) + '</span></div>' +
