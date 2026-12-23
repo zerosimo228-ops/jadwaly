@@ -1,0 +1,104 @@
+name: نشر نماذج الوزارة كباقات في تيليجرام
+
+# تشغيل يدوي: Actions ← "نشر نماذج الوزارة كباقات في تيليجرام" ← Run workflow.
+# بيجمّع ملفات نفس الصف ونفس المادة في PDF واحد ويبعتهم برسالة واحدة،
+# فالقناة ما تتغرقش. كل ملف بيتسجل في data/telegram-posted.json فمفيش تكرار.
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: 'نوع الملفات'
+        required: true
+        default: 'models'
+        type: choice
+        options:
+          - models
+          - past
+          - all
+      grade:
+        description: 'الصف (كود زي prep2 أو الاسم، أو all للكل)'
+        required: true
+        default: 'all'
+      count:
+        description: 'أقصى عدد بوسطات في التشغيلة (1-20)'
+        required: true
+        default: '6'
+      include_channel_false:
+        description: 'انشر كمان الملفات اللي عليها channel:false في الفهرس'
+        required: true
+        default: false
+        type: boolean
+      dry_run:
+        description: 'تجربة: ينزّل ويدمج بس من غير نشر ومن غير تسجيل'
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-ministry-bundles
+  cancel-in-progress: false
+
+jobs:
+  post:
+    name: نشر الباقات
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: جلب المستودع
+        uses: actions/checkout@v4
+
+      - name: تجهيز بايثون
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: تركيب pypdf
+        run: pip install --quiet pypdf
+
+      - name: آخر سجل من الفرع
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin main
+          git checkout origin/main -- data/telegram-posted.json data/telegram-posts.json data/egypt-study-resources.json
+
+      - name: نشر الباقات
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: '@jadwalyplus'
+          KIND: ${{ inputs.kind }}
+          GRADE: ${{ inputs.grade }}
+          COUNT: ${{ inputs.count }}
+          INCLUDE_CHANNEL_FALSE: ${{ inputs.include_channel_false }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: python3 scripts/telegram_post_ministry_bundles.py
+
+      - name: حفظ السجل
+        if: ${{ always() && inputs.dry_run == false }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp data/telegram-posted.json /tmp/local-record.json
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin main
+            git show origin/main:data/telegram-posted.json > /tmp/remote-record.json 2>/dev/null || echo '{"posted": {}}' > /tmp/remote-record.json
+            git reset --hard origin/main
+            python3 scripts/merge_records.py /tmp/remote-record.json /tmp/local-record.json
+            git add data
+            if git diff --cached --quiet; then
+              echo "مفيش جديد يتسجل."
+              exit 0
+            fi
+            git commit -m "تسجيل باقات نماذج الوزارة اللي اتنشرت في تيليجرام"
+            if git push origin HEAD:main; then
+              echo "السجل اتحفظ (محاولة $attempt)."
+              exit 0
+            fi
+            echo "الدفع فشل (محاولة $attempt)، بجيب آخر نسخة وأدمج وأعيد."
+            sleep 3
+          done
+          echo "مقدرتش أحفظ السجل بعد 3 محاولات، والتشغيلة هتفشل بدل ما تضيّع بيانات."
+          exit 1
