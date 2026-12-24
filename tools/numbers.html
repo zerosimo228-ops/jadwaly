@@ -189,6 +189,12 @@
     return m[c] || "🌐";
   }
 
+  function arUnit(n, one, two, few, many){
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return n + " " + few;
+    return n + " " + many;
+  }
   function ago(iso){
     if(!iso) return "";
     var d = new Date(iso), s = Math.floor((Date.now()-d.getTime())/1000);
@@ -196,9 +202,9 @@
     if (s < 60) return t("now");
     var m = Math.floor(s/60), h = Math.floor(m/60), dd = Math.floor(h/24);
     if (lang==="ar"){
-      if (m<60) return "من " + m + " دقيقة";
-      if (h<24) return "من " + h + " ساعة";
-      return "من " + dd + " يوم";
+      if (m<60) return "من " + arUnit(m, "دقيقة", "دقيقتين", "دقايق", "دقيقة");
+      if (h<24) return "من " + arUnit(h, "ساعة", "ساعتين", "ساعات", "ساعة");
+      return "من " + arUnit(dd, "يوم", "يومين", "أيام", "يوم");
     }
     if (m<60) return m + "m ago";
     if (h<24) return h + "h ago";
@@ -206,12 +212,7 @@
   }
 
   function plural(n){
-    if (lang === "ar"){
-      if (n === 1) return "رسالة واحدة";
-      if (n === 2) return "رسالتين";
-      if (n >= 3 && n <= 10) return n + " رسائل";
-      return n + " رسالة";
-    }
+    if (lang === "ar") return arUnit(n, "رسالة واحدة", "رسالتين", "رسائل", "رسالة");
     return n === 1 ? "1 message" : n + " messages";
   }
 
@@ -318,7 +319,7 @@
     $("list-view").hidden = true;
     $("inbox-view").hidden = false;
     $("ib-number").textContent = n.number;
-    $("ib-country").textContent = flagFor(n.country) + " " + n.country;
+    $("ib-country").textContent = n.country + (n.dial_code ? " · " + n.dial_code : "");
     $("msgs").innerHTML = '<div class="skel"></div><div class="skel"></div>';
     window.scrollTo({top:0});
     poll();
