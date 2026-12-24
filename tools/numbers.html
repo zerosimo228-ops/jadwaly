@@ -225,6 +225,7 @@ function fmtLast(v){
   var m=/^(\d+)([mhd])$/.exec(v);
   if(!m) return v;
   var n=+m[1], u=m[2];
+  if(n===0) return lang==="ar"?"دلوقتي":"now";
   if(lang!=="ar") return n+u;
   if(u==="m") return "من "+arUnit(n,"دقيقة","دقيقتين","دقايق","دقيقة");
   if(u==="h") return "من "+arUnit(n,"ساعة","ساعتين","ساعات","ساعة");
