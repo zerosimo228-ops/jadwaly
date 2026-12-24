@@ -12181,6 +12181,18 @@ html body .support-top-row{gap:var(--jw-gap)!important}
   html body header.topbar .top-actions .global-search{flex:1 1 220px!important;max-width:320px!important}
 }
 </style>
+<style id="jw-touch-44c">
+/* آخر بلوك في الصفحة عشان يكسب أي قاعدة سابقة: مساحات لمس ٤٤px + زر صوت زغلول جوّه الشاشة */
+html body #zgSoundBtn{left:0!important}
+html body #jwTopLang{overflow:visible!important}
+html body #globalSearch{min-height:44px!important}
+html body #jwTopLang button,html body .top-actions>button,html body .top-actions>input,
+html body .support-top-row>button,html body .jw-start-head>button{position:relative}
+html body #jwTopLang button::after,html body .top-actions>button::after,
+html body .support-top-row>button::after,html body .jw-start-head>button::after{
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:max(100%,44px);height:max(100%,44px);background:transparent;pointer-events:auto}
+</style>
 </body>
 <script id="jw-header-tidy-js">
 /* كل أزرار الهيدر على ٤٠ بكسل: ستايلات متأخرة بتحط !important، فالكتابة inline
