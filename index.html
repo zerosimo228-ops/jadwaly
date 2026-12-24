@@ -1775,6 +1775,20 @@ body:has(.modal.show) #zaghloolFloat,
 body:has([id$="Sheet"].show) #zaghloolFloat{visibility:hidden!important;pointer-events:none!important}
 #zgSoundBtn{left:0!important}
 </style>
+<style id="jw-touch-44b">
+/* تكميل: كل أزرار الهيدر والصفوف على كل المقاسات هدفها ٤٤px، وزر صوت زغلول جوّه الشاشة */
+#jwTopLang button,#jwHelpBtn,#topThemeToggle,#desktopAskJadwaly,#supportOpen,#jadwalyCloudOpen,
+#jwStartHide,#heroOpenToday,#pdfPagesClose,.pdf-search,.pv-close,.pdf-close,
+.top-actions button,.support-top-row button,.jw-start-head button{position:relative}
+#jwTopLang button::after,#jwHelpBtn::after,#topThemeToggle::after,#desktopAskJadwaly::after,#supportOpen::after,
+#jadwalyCloudOpen::after,#jwStartHide::after,#heroOpenToday::after,#pdfPagesClose::after,
+.pdf-search::after,.pv-close::after,.pdf-close::after,
+.top-actions button::after,.support-top-row button::after,.jw-start-head button::after{
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:max(100%,44px);height:max(100%,44px);background:transparent;pointer-events:auto}
+#globalSearch,.pdf-search input,input.pdf-search{min-height:44px}
+html body #zgSoundBtn{left:0!important;top:14px!important}
+</style>
 </head>
 <body>
 <div id="welcomeScreen" hidden role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
