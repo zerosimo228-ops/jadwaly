@@ -379,7 +379,11 @@ function badgesFor(n){
   var ids = Object.keys(st.services).filter(function(k){ return st.services[k].c3d > 0; });
   if (!ids.length) return '<span class="b muted">' + t("noMsg") + '</span>';
   if (S.service) ids = ids.filter(function(k){ return k === S.service; });
-  else ids.sort(function(a,b){ return (st.services[b].c24 - st.services[a].c24) || (st.services[b].c3d - st.services[a].c3d); });
+  else {
+    var named = ids.filter(function(k){ return k !== "other"; });
+    if (named.length) ids = named;
+    ids.sort(function(a,b){ return (st.services[b].c24 - st.services[a].c24) || (st.services[b].c3d - st.services[a].c3d); });
+  }
   if (!ids.length) return '<span class="b muted">' + t("noMsg") + '</span>';
   return ids.slice(0,3).map(function(k){
     var s = st.services[k];
