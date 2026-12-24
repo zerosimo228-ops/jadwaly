@@ -142,7 +142,12 @@
       code:"الكود", copy:"نسخ", copied:"تم النسخ", masked:"الكود مقنّع (أقدم من ٣٠ دقيقة)",
       spamBadge:"مشبوهة", spamReason:"مش رسالة خدمة حقيقية", loading:"بيحمّل…",
       err:"مش قادر أجيب البيانات. جرّب تحديث الصفحة.", empty:"مفيش أرقام أونلاين دلوقتي",
-      last:"آخر رسالة", now:"دلوقتي", hidden:"رسالة مشبوهة متشالة"
+      last:"آخر رسالة", now:"دلوقتي", hidden:"رسالة مشبوهة متشالة",
+      egNote:"أرقام مصرية من مصادر بتعرضها علنًا. الصفحة دي مش بتقرأها مباشرة (المصادر مش بتسمح للمتصفح)، فبتفتح الإنبوكس عند المصدر. الأرقام اللي بادئتها 010/011/012/015 أرقام موبايل حقيقية وواتساب بيبعتلها؛ غيرها بادئات مش موبايل.",
+      egNotMobile:"بادئة مش موبايل — متوقع واتساب يرفضها",
+      egBody:"الرقم ده اتعرض على مصدر عام. لو واتساب رفضه، جرّب رقم تاني — ناس تانية بتستخدم نفس الأرقام. الإرسال مش مضمون: واتساب بيرفض الأرقام المستهلكة.",
+      egOtherBody:"الرقم ده ببادئة مش موبايل مصرية (016/018/019). غالبًا رقم VoIP، وواتساب بيرفض النوع ده من الأرقام.",
+      egOpen:"افتح الإنبوكس عند المصدر"
     },
     en: {
       dir:"ltr", title:"Temp numbers", sub:"Verification codes arriving on public numbers",
@@ -155,9 +160,40 @@
       code:"Code", copy:"Copy", copied:"Copied", masked:"Code masked (older than 30 min)",
       spamBadge:"Suspicious", spamReason:"not a real service message", loading:"Loading…",
       err:"Could not load data. Try refreshing.", empty:"No numbers online right now",
-      last:"Last message", now:"just now", hidden:"suspicious message hidden"
+      last:"Last message", now:"just now", hidden:"suspicious message hidden",
+      egNote:"Egyptian numbers published openly by these sources. This page cannot read them directly (no CORS), so it opens the inbox at the source. Numbers starting 010/011/012/015 are real mobile lines and WhatsApp does send to them; the other prefixes are not Egyptian mobile ranges.",
+      egNotMobile:"not a mobile prefix - WhatsApp will likely reject",
+      egBody:"This number is published on a public source. If WhatsApp rejects it, try another - other people use the same numbers. Delivery is not guaranteed.",
+      egOtherBody:"This number uses a prefix that is not an Egyptian mobile range (016/018/019). It is most likely VoIP, and WhatsApp rejects that type.",
+      egOpen:"Open the inbox at the source"
     }
   };
+  // Egypt (+20) numbers verified by hand on 24 Dec 2026. These sources send no CORS
+  // headers, so the browser cannot read them directly; the Worker proxies them later.
+  var EG_NUMBERS = [
+    { number:"+201055502798", net:"Vodafone", src:"tempnumber.live",
+      url:"https://tempnumber.live/messages?n=201055502798",
+      note:{ar:"آخر رسالة واتساب: 13 ساعة", en:"last WhatsApp: 13h ago"}, wa:true },
+    { number:"+201055582986", net:"Vodafone", src:"tempnumber.live",
+      url:"https://tempnumber.live/messages?n=201055582986",
+      note:{ar:"رسائل Google وUber وBlaBlaCar، آخرها ساعة", en:"Google/Uber/BlaBlaCar, last 1h"}, wa:false }
+  ];
+  var EG_OTHER = [
+    { number:"+201605531258", net:"016", src:"receivesmsapp.com", url:"https://receivesmsapp.com/tools/receive-sms-free/egypt/201605531258" },
+    { number:"+201615435745", net:"016", src:"receivesmsapp.com", url:"https://receivesmsapp.com/tools/receive-sms-free/egypt/201615435745" },
+    { number:"+201635600956", net:"016", src:"receivesmsapp.com", url:"https://receivesmsapp.com/tools/receive-sms-free/egypt/201635600956" },
+    { number:"+201804825934", net:"018", src:"receivesmsapp.com", url:"https://receivesmsapp.com/tools/receive-sms-free/egypt/201804825934" },
+    { number:"+201867873475", net:"018", src:"receivesmsapp.com", url:"https://receivesmsapp.com/tools/receive-sms-free/egypt/201867873475" },
+    { number:"+201899062448", net:"018", src:"receivesmsapp.com", url:"https://receivesmsapp.com/tools/receive-sms-free/egypt/201899062448" },
+    { number:"+201949716540", net:"019", src:"receivesmsapp.com", url:"https://receivesmsapp.com/tools/receive-sms-free/egypt/201949716540" },
+    { number:"+201967575366", net:"019", src:"receivesmsapp.com", url:"https://receivesmsapp.com/tools/receive-sms-free/egypt/201967575366" },
+    { number:"+201978804786", net:"019", src:"receivesmsapp.com", url:"https://receivesmsapp.com/tools/receive-sms-free/egypt/201978804786" }
+  ];
+  function egNetwork(num){
+    var p = num.replace("+20","").slice(0,3);
+    return {"010":"Vodafone","011":"Etisalat","012":"Orange","015":"WE"}[p] || p;
+  }
+
   var lang = localStorage.getItem("vn-lang") || "ar";
   var state = {countries:[], country:"", numbers:[], number:null, msgs:[], timer:null, lastSeen:{}};
 
@@ -263,6 +299,7 @@
 
   function loadNumbers(){
     var box = $("numbers-box");
+    if (state.country === "eg") { renderEgypt(); return; }
     box.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
     var q = state.country ? ("?country=" + encodeURIComponent(state.country) + "&limit=60") : "?limit=60";
     return get(API + "/numbers" + q).then(function(d){
@@ -276,7 +313,8 @@
   function renderCountries(){
     var el = $("countries");
     if(!el) return;
-    var html = '<button class="chip ' + (state.country ? "" : "on") + '" data-c="">' + t("all") + '</button>';
+    var html = '<button class="chip ' + (state.country === "eg" ? "on" : "") + '" data-c="eg">🇪🇬 مصر +20</button>';
+    html += '<button class="chip ' + (state.country ? "" : "on") + '" data-c="">' + t("all") + '</button>';
     state.countries.forEach(function(c){
       var slug = c.country_slug || c.country_code || c.country;
       var name = lang==="ar" ? (c.country_ar || c.country) : c.country;
@@ -289,6 +327,67 @@
         renderCountries(); loadNumbers();
       };
     });
+  }
+
+  function renderEgypt(){
+    var box = $("numbers-box");
+    var html = '<div class="card">';
+    EG_NUMBERS.forEach(function(n, i){
+      var net = egNetwork(n.number);
+      html += '<div class="num" data-eg="' + i + '">'
+        + '<div class="flag">🇪🇬</div>'
+        + '<div class="meta"><div class="phone">' + n.number + '</div>'
+        + '<div class="hint"><span class="dot"></span>' + net + ' · ' + n.src + ' · ' + (n.note[lang] || n.note.en) + '</div></div>'
+        + '<div class="go">' + t("open") + '</div>'
+        + '</div>';
+    });
+    html += '</div>';
+    html += '<div class="note">' + t("egNote") + '</div>';
+    if (EG_OTHER.length){
+      html += '<div class="card" style="margin-top:10px">';
+      EG_OTHER.forEach(function(n, i){
+        html += '<div class="num" data-ego="' + i + '">'
+          + '<div class="flag">' + n.net + '</div>'
+          + '<div class="meta"><div class="phone">' + n.number + '</div>'
+          + '<div class="hint">' + n.src + ' · ' + t("egNotMobile") + '</div></div>'
+          + '<div class="go">' + t("open") + '</div>'
+          + '</div>';
+      });
+      html += '</div>';
+    }
+    box.innerHTML = html;
+    Array.prototype.forEach.call(box.querySelectorAll('[data-eg]'), function(el){
+      el.onclick = function(){ openEgypt(EG_NUMBERS[+el.getAttribute("data-eg")]); };
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-ego]'), function(el){
+      el.onclick = function(){ openEgypt(EG_OTHER[+el.getAttribute("data-ego")], true); };
+    });
+  }
+
+  function openEgypt(n, other){
+    var net = egNetwork(n.number);
+    state.number = null;
+    if (state.timer) { clearInterval(state.timer); state.timer = null; }
+    $("list-view").hidden = true;
+    $("inbox-view").hidden = false;
+    $("ib-number").textContent = n.number;
+    $("ib-country").textContent = "🇪🇬 " + net + " · " + n.src;
+    var msg = '<div class="msg">'
+      + '<div class="top"><span class="svc">' + n.src + '</span><span class="time">' + (n.note ? (n.note[lang] || n.note.en) : "") + '</span></div>'
+      + '<div class="txt">' + t(other ? "egOtherBody" : "egBody") + '</div>'
+      + '<div class="code"><b style="font-size:15px">' + n.number + '</b>'
+      + '<button class="copy" data-code="' + n.number + '">' + t("copy") + '</button></div>'
+      + '<div style="margin-top:10px"><a class="copy" style="text-decoration:none;display:inline-block" href="' + n.url + '" target="_blank" rel="noopener">' + t("egOpen") + '</a></div>'
+      + '</div>';
+    $("msgs").innerHTML = msg;
+    Array.prototype.forEach.call($("msgs").querySelectorAll(".copy[data-code]"), function(b){
+      b.onclick = function(){
+        var v = b.getAttribute("data-code");
+        if (navigator.clipboard) navigator.clipboard.writeText(v).then(function(){ b.textContent = t("copied"); }, function(){});
+        setTimeout(function(){ b.textContent = t("copy"); }, 1500);
+      };
+    });
+    window.scrollTo({top:0});
   }
 
   function renderNumbers(){
