@@ -111,6 +111,30 @@
   .cnt b{font-size:11px;font-weight:700;padding:2.5px 8px;border-radius:999px;background:var(--acc-soft);color:var(--acc)}
   .cnt b.zero{background:var(--card2);color:var(--mut);font-weight:500}
 </style>
+<style id="jw-touch-44">
+/* أهداف لمس ٤٤px بشفافية — من غير أي تغيير في الشكل.
+   كل الزيادة بتتحقق بـ::after شفاف فوق العنصر نفسه، فالشكل الظاهر زي ما هو. */
+.jw-lang-btn,.jw3-icon,.jw-tap,#zgSoundBtn,.chip,.lang button,#pdfPagesClose,
+.btn.open,.btn.dl,.pv-close,.pdf-close,.pdf-search,
+label:has(> input[type=checkbox]),label:has(> input[type=radio]),label:has(input[type=checkbox]),label:has(input[type=radio]){position:relative}
+.jw-lang-btn::after,.jw3-icon::after,.jw-tap::after,#zgSoundBtn::after,.chip::after,.lang button::after,#pdfPagesClose::after,
+.btn.open::after,.btn.dl::after,.pv-close::after,.pdf-close::after,.pdf-search::after,
+label:has(> input[type=checkbox])::after,label:has(> input[type=radio])::after,
+label:has(input[type=checkbox])::after,label:has(input[type=radio])::after{
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:max(100%,44px);height:max(100%,44px);background:transparent;pointer-events:auto}
+/* زغلول: مايغطيش أي شيت أو مودال مفتوح، وزر صوته مايتقصّش من الشاشة */
+body:has(.sheet.show) #zaghloolFloat,
+body:has(.modal.show) #zaghloolFloat,
+body:has([id$="Sheet"].show) #zaghloolFloat{visibility:hidden!important;pointer-events:none!important}
+#zgSoundBtn{left:0!important}
+</style>
+<style id="jw-touch-44-all">
+/* صفحة الأرقام: كل زرار هدفه ٤٤px بشفافية (شرائح + عربي/EN + أزرار افتح) */
+button,a.btn{position:relative}
+button::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:max(100%,44px);height:max(44px,100%);background:transparent;pointer-events:auto}
+</style>
 </head>
 <body>
 <div class="wrap">
