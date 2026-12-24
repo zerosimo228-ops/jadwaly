@@ -3,104 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1020">
-<title>أرقام مؤقتة — أكواد التحقق | Temp Numbers</title>
+<meta name="theme-color" content="#7C3AED">
+<title>أرقام مؤقتة — أكواد التحقق | Temp numbers</title>
 <style>
   :root{
-    --bg:#0b1020; --bg2:#111a33; --card:#151f3a; --card2:#1b2748;
-    --line:#26334f; --txt:#eef2ff; --mut:#93a0c0; --acc:#4f8cff; --acc2:#22d3a6;
-    --warn:#f59e0b; --bad:#ef4444; --ok:#22c55e;
-    --r:16px; --shadow:0 10px 30px rgba(0,0,0,.35);
+    --bg:#f6f5fb; --card:#ffffff; --card2:#faf9ff; --line:#e9e6f4; --txt:#1c1930;
+    --mut:#6f6a86; --acc:#7c3aed; --acc-soft:#f1ebff; --ok:#16a34a; --warn:#b45309; --bad:#dc2626;
+    --r:18px; --shadow:0 6px 18px rgba(41,25,90,.07);
   }
-  @media (prefers-color-scheme: light){
-    :root{--bg:#f4f6fb;--bg2:#eaeefb;--card:#ffffff;--card2:#f7f9ff;--line:#e2e8f5;--txt:#111a33;--mut:#5c6b8a;--shadow:0 8px 24px rgba(16,32,64,.08)}
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#141220;--card:#1c1930;--card2:#221e3a;--line:#2e2950;--txt:#f2f0fa;--mut:#a9a3c2;
+          --acc:#a78bfa;--acc-soft:#2a2347;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;
+          --shadow:0 6px 18px rgba(0,0,0,.35)}
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
-  body{
-    background:radial-gradient(1200px 600px at 80% -10%, rgba(79,140,255,.18), transparent 60%), var(--bg);
-    color:var(--txt); font-family:"Segoe UI",Tahoma,system-ui,-apple-system,"Noto Sans Arabic",sans-serif;
-    font-size:15px; line-height:1.5; min-height:100vh;
-  }
-  .wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
-  header.top{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
-  .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
-  .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-size:19px;box-shadow:var(--shadow)}
-  h1{font-size:17px;margin:0;font-weight:700;letter-spacing:.2px}
-  .sub{font-size:12px;color:var(--mut);margin-top:2px}
-  .lang{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
-  .lang button{border:0;background:transparent;color:var(--mut);font:inherit;font-size:12px;padding:5px 10px;border-radius:999px;cursor:pointer}
-  .lang button.on{background:var(--acc);color:#fff}
-  .toolbar{display:flex;gap:8px;align-items:center;margin:0 0 12px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-  .toolbar::-webkit-scrollbar{display:none}
-  .chip{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--mut);font:inherit;font-size:13px;padding:8px 13px;border-radius:999px;cursor:pointer}
+  body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahoma,system-ui,-apple-system,"Noto Sans Arabic",sans-serif;
+       font-size:15px;line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:14px 14px 48px}
+  header{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+  .brand{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
+  .logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#7c3aed,#a78bfa);
+        display:grid;place-items:center;font-size:19px;box-shadow:var(--shadow);flex:0 0 auto}
+  h1{font-size:17px;margin:0;font-weight:700}
+  .sub{font-size:12px;color:var(--mut)}
+  .lang{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex:0 0 auto}
+  .lang button{border:0;background:transparent;color:var(--mut);font:inherit;font-size:12px;padding:5px 11px;border-radius:999px;cursor:pointer}
+  .lang button.on{background:var(--acc);color:#fff;font-weight:600}
+  .sect{font-size:11.5px;font-weight:700;color:var(--mut);letter-spacing:.4px;margin:14px 4px 7px;text-transform:uppercase}
+  .row{display:flex;gap:7px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
+  .row::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--mut);
+        font:inherit;font-size:13px;padding:7px 13px;border-radius:999px;cursor:pointer;flex:0 0 auto}
   .chip.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
-  .ghost{border:1px solid var(--line);background:transparent;color:var(--mut);font:inherit;font-size:13px;padding:8px 12px;border-radius:999px;cursor:pointer}
+  .chip.sm{font-size:12px;padding:6px 11px}
+  .chip.cty{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 12px;line-height:1.25}
+  .chip.cty b{font-size:12.5px;font-weight:700}
+  .chip.cty span{font-size:10.5px;opacity:.85}
+  .chip.cty.on b,.chip.cty.on span{color:#fff}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
-  .num{display:flex;gap:12px;align-items:center;padding:13px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+  .grp{padding:9px 15px;font-size:12px;font-weight:700;color:var(--mut);background:var(--card2);border-bottom:1px solid var(--line)}
+  .num{display:flex;gap:12px;align-items:center;padding:13px 15px;border-bottom:1px solid var(--line);cursor:pointer}
   .num:last-child{border-bottom:0}
   .num:active{background:var(--card2)}
-  .flag{width:38px;height:34px;border-radius:10px;background:var(--card2);display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--mut);flex:0 0 auto;direction:ltr}
-  .num .meta{flex:1;min-width:0}
-  .phone{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;direction:ltr;text-align:start;unicode-bidi:isolate;letter-spacing:.2px}
-  .hint{font-size:12px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(34,197,94,.16);display:inline-block;margin-inline-end:6px;vertical-align:middle}
-  .dot.off{background:var(--mut);box-shadow:none}
-  .go{color:var(--acc);font-size:13px;flex:0 0 auto}
-  .bar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--card2);position:sticky;top:0;z-index:5}
-  .back{border:1px solid var(--line);background:var(--card);color:var(--txt);width:34px;height:34px;border-radius:10px;font-size:16px;cursor:pointer;display:grid;place-items:center;flex:0 0 auto}
+  .flag{width:40px;height:40px;border-radius:12px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;
+        font-size:12px;font-weight:700;flex:0 0 auto;direction:ltr}
+  .meta{flex:1;min-width:0}
+  .line1{display:flex;align-items:center;gap:7px}
+  .phone{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;direction:ltr;unicode-bidi:isolate}
+  .live{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(22,163,74,.12);color:var(--ok)}
+  .live.off{background:var(--card2);color:var(--mut)}
+  .sub2{font-size:12px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+  .b{font-size:11px;font-weight:600;padding:2.5px 8px;border-radius:999px;background:var(--acc-soft);color:var(--acc)}
+  .b.muted{background:var(--card2);color:var(--mut);font-weight:500}
+  .b.hot{background:rgba(22,163,74,.12);color:var(--ok)}
+  .go{color:var(--acc);font-size:12.5px;font-weight:600;flex:0 0 auto}
+  .bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--card2);border-bottom:1px solid var(--line);
+       position:sticky;top:0;z-index:5}
+  .back{border:1px solid var(--line);background:var(--card);color:var(--txt);width:34px;height:34px;border-radius:11px;cursor:pointer;flex:0 0 auto}
   .bar .t{flex:1;min-width:0}
-  .bar .t b{display:block;font-family:ui-monospace,Menlo,monospace;direction:ltr;text-align:start;unicode-bidi:isolate;font-size:14px}
+  .bar .t b{display:block;font-family:ui-monospace,Menlo,monospace;direction:ltr;text-align:start;unicode-bidi:isolate;font-size:14.5px}
   .bar .t span{font-size:11.5px;color:var(--mut)}
-  .live{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:4px 9px;flex:0 0 auto}
-  .live i{width:6px;height:6px;border-radius:50%;background:var(--acc2);animation:pulse 1.6s infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .summary{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
+  .svcsum{font-size:11.5px;background:var(--acc-soft);color:var(--acc);border-radius:10px;padding:5px 9px;font-weight:600}
+  .svcsum small{color:var(--mut);font-weight:500}
   .msgs{padding:10px 12px}
-  .msg{border:1px solid var(--line);background:var(--card2);border-radius:13px;padding:11px 12px;margin-bottom:9px}
-  .msg .top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-  .svc{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(79,140,255,.16);color:var(--acc);border:1px solid rgba(79,140,255,.3)}
-  .svc.none{background:var(--card);color:var(--mut);border-color:var(--line)}
-  .time{font-size:11.5px;color:var(--mut);margin-inline-start:auto;white-space:nowrap}
-  .txt{font-size:13.5px;word-break:break-word}
-  .code{margin-top:9px;display:flex;align-items:center;gap:10px;background:rgba(34,211,166,.1);border:1px dashed rgba(34,211,166,.5);border-radius:11px;padding:9px 11px}
-  .code b{font-family:ui-monospace,Menlo,monospace;font-size:19px;letter-spacing:2px;color:var(--acc2);direction:ltr}
+  .msg{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:11px 12px;margin-bottom:9px}
+  .msg .top{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+  .svc{font-size:11px;font-weight:700;padding:2.5px 8px;border-radius:999px;background:var(--acc-soft);color:var(--acc)}
+  .time{font-size:11px;color:var(--mut);margin-inline-start:auto;white-space:nowrap}
+  .txt{font-size:13px;word-break:break-word}
+  .code{margin-top:8px;display:flex;align-items:center;gap:10px;background:rgba(124,58,237,.08);
+        border:1px dashed rgba(124,58,237,.45);border-radius:11px;padding:8px 10px}
+  .code b{font-family:ui-monospace,Menlo,monospace;font-size:18px;letter-spacing:1.5px;color:var(--acc);direction:ltr}
   .code small{color:var(--mut);font-size:11px}
-  .copy{margin-inline-start:auto;border:0;background:var(--acc2);color:#04231b;font:inherit;font-size:12px;font-weight:700;padding:6px 11px;border-radius:9px;cursor:pointer}
-  .copy.done{background:var(--ok);color:#fff}
-  .masked{margin-top:9px;font-size:12px;color:var(--warn);display:flex;gap:6px;align-items:center}
-  .badge-spam{font-size:11px;color:var(--bad);border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.1);padding:3px 8px;border-radius:999px;font-weight:700}
-  .note{font-size:12px;color:var(--mut);margin:12px 2px}
+  .copy{margin-inline-start:auto;border:0;background:var(--acc);color:#fff;font:inherit;font-size:12px;font-weight:600;
+        padding:6px 12px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-block}
+  .copy.done{background:var(--ok)}
+  .mask{margin-top:7px;font-size:11.5px;color:var(--warn)}
+  .note{font-size:11.5px;color:var(--mut);margin:12px 4px;line-height:1.7}
   .empty{text-align:center;padding:34px 18px;color:var(--mut)}
-  .empty .big{font-size:30px;margin-bottom:8px;opacity:.8}
-  .err{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.35);color:#ffd7d7;border-radius:12px;padding:11px 12px;font-size:13px;margin:10px 0}
-  .skel{height:64px;border-radius:var(--r);background:linear-gradient(90deg,var(--card) 25%,var(--card2) 37%,var(--card) 63%);background-size:400% 100%;animation:sh 1.3s infinite;margin-bottom:9px}
+  .empty .big{font-size:28px;margin-bottom:6px;opacity:.75}
+  .err{background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.3);color:var(--bad);border-radius:12px;padding:10px 12px;font-size:13px;margin:10px 0}
+  .skel{height:78px;border-radius:var(--r);background:linear-gradient(90deg,var(--card) 25%,var(--card2) 37%,var(--card) 63%);
+        background-size:400% 100%;animation:sh 1.3s infinite;margin-bottom:9px}
   @keyframes sh{0%{background-position:100% 0}100%{background-position:-100% 0}}
-  footer{text-align:center;font-size:11.5px;color:var(--mut);margin-top:18px;line-height:1.7}
+  footer{text-align:center;font-size:11px;color:var(--mut);margin-top:20px;line-height:1.8}
   footer a{color:var(--acc);text-decoration:none}
-  .toggle{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin:2px 2px 10px}
-  .toggle input{accent-color:var(--bad);width:16px;height:16px}
-  .spam{opacity:.85;border-color:rgba(239,68,68,.35)}
-  @media(min-width:560px){ body{font-size:15.5px} .wrap{padding:22px 20px 50px} h1{font-size:19px} }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
+  <header>
     <div class="brand">
       <div class="logo">📱</div>
-      <div>
-        <h1 id="t-title">أرقام مؤقتة</h1>
-        <div class="sub" id="t-sub">أكواد التحقق اللي بتوصل على الأرقام العامة</div>
-      </div>
+      <div><h1 id="t-title">أرقام مؤقتة</h1><div class="sub" id="t-sub"></div></div>
     </div>
-    <div class="lang">
-      <button id="btn-ar" class="on">عربي</button>
-      <button id="btn-en">EN</button>
-    </div>
+    <div class="lang"><button id="b-ar" class="on">عربي</button><button id="b-en">EN</button></div>
   </header>
 
   <div id="list-view">
-    <div class="toolbar" id="countries"></div>
+    <div class="sect" id="t-svc">الخدمة</div>
+    <div class="row" id="services"></div>
+    <div class="sect" id="t-country">الدولة</div>
+    <div class="row" id="countries"></div>
+    <div class="sect" id="t-sort">الترتيب</div>
+    <div class="row" id="sorts"></div>
+    <div class="note" id="t-cnote" style="margin-top:10px"></div>
     <div id="numbers-box"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
     <div class="note" id="t-note"></div>
   </div>
@@ -108,395 +118,458 @@
   <div id="inbox-view" hidden>
     <div class="card">
       <div class="bar">
-        <button class="back" id="btn-back">→</button>
-        <div class="t"><b id="ib-number"></b><span id="ib-country"></span></div>
-        <div class="live"><i></i><span id="t-live">بيحدّث كل ٢٠ ثانية</span></div>
+        <button class="back" id="b-back">→</button>
+        <div class="t"><b id="ib-num"></b><span id="ib-meta"></span></div>
+        <span class="live" id="ib-live">•</span>
       </div>
+      <div class="summary" id="ib-sum"></div>
       <div class="msgs" id="msgs"></div>
     </div>
-    <label class="toggle"><input type="checkbox" id="show-spam"><span id="t-spam">إظهار الرسايل المشبوهة (المفروض تتشال)</span></label>
     <div class="note" id="t-ibnote"></div>
   </div>
 
-  <footer>
-    <div id="t-src"></div>
-    <div id="t-warn"></div>
-  </footer>
+  <footer><div id="t-src"></div><div id="t-warn"></div></footer>
 </div>
 
 <script>
 (function(){
-  "use strict";
-  var API = "https://getvirtualphonenumber.com/api/v1";
-  var POLL_MS = 20000;
+"use strict";
+var API = "https://getvirtualphonenumber.com/api/v1";
+var POLL_MS = 20000;
+var CACHE_MS = 5 * 60000;
 
-  var T = {
-    ar: {
-      dir:"rtl", title:"أرقام مؤقتة", sub:"أكواد التحقق اللي بتوصل على الأرقام العامة",
-      live:"بيحدّث كل ٢٠ ثانية", note:"دوس على أي رقم تشوف الإنبوكس بتاعه. الأرقام دي عامة — أي حد يقدر يقرأ الرسايل اللي عليها.",
-      spam:"إظهار الرسايل المشبوهة (المفروض تتشال)",
-      ibnote:"الكود الكامل بيظهر أول ٣٠ دقيقة بس، بعدها بيتقنّع (····٩٥).",
-      src:'المصدر: <a href="https://getvirtualphonenumber.com/api" target="_blank" rel="noopener">getvirtualphonenumber.com</a> — API مجاني و CORS مفتوح',
-      warn:"متستخدمش رقم عام لحساب شخصي مهم: أي حد شايف الإنبوكس يقدر ياخد الكود ويدخل الحساب.",
-      all:"كل الدول", open:"افتح", msg:"رسالة", msgs:"رسائل", none:"مفيش رسايل لسه",
-      code:"الكود", copy:"نسخ", copied:"تم النسخ", masked:"الكود مقنّع (أقدم من ٣٠ دقيقة)",
-      spamBadge:"مشبوهة", spamReason:"مش رسالة خدمة حقيقية", loading:"بيحمّل…",
-      err:"مش قادر أجيب البيانات. جرّب تحديث الصفحة.", empty:"مفيش أرقام أونلاين دلوقتي",
-      last:"آخر رسالة", now:"دلوقتي", hidden:"رسالة مشبوهة متشالة",
-      egNote:"أرقام مصرية من مصادر بتعرضها علنًا. الصفحة دي مش بتقرأها مباشرة (المصادر مش بتسمح للمتصفح)، فبتفتح الإنبوكس عند المصدر. الأرقام اللي بادئتها 010/011/012/015 أرقام موبايل حقيقية وواتساب بيبعتلها؛ غيرها بادئات مش موبايل.",
-      egNotMobile:"بادئة مش موبايل — متوقع واتساب يرفضها",
-      egBody:"الرقم ده اتعرض على مصدر عام. لو واتساب رفضه، جرّب رقم تاني — ناس تانية بتستخدم نفس الأرقام. الإرسال مش مضمون: واتساب بيرفض الأرقام المستهلكة.",
-      egOtherBody:"الرقم ده ببادئة مش موبايل مصرية (016/018/019). غالبًا رقم VoIP، وواتساب بيرفض النوع ده من الأرقام.",
-      egOpen:"افتح الإنبوكس عند المصدر"
-    },
-    en: {
-      dir:"ltr", title:"Temp numbers", sub:"Verification codes arriving on public numbers",
-      live:"Refreshing every 20s", note:"Tap a number to open its inbox. These numbers are public — anyone can read them.",
-      spam:"Show suspicious messages (filtered out)",
-      ibnote:"The full code shows only for the first 30 minutes, then it is masked (····95).",
-      src:'Source: <a href="https://getvirtualphonenumber.com/api" target="_blank" rel="noopener">getvirtualphonenumber.com</a> — free API, CORS open',
-      warn:"Never use a public number for an account you care about: anyone reading the inbox can take it over.",
-      all:"All countries", open:"Open", msg:"message", msgs:"messages", none:"No messages yet",
-      code:"Code", copy:"Copy", copied:"Copied", masked:"Code masked (older than 30 min)",
-      spamBadge:"Suspicious", spamReason:"not a real service message", loading:"Loading…",
-      err:"Could not load data. Try refreshing.", empty:"No numbers online right now",
-      last:"Last message", now:"just now", hidden:"suspicious message hidden",
-      egNote:"Egyptian numbers published openly by these sources. This page cannot read them directly (no CORS), so it opens the inbox at the source. Numbers starting 010/011/012/015 are real mobile lines and WhatsApp does send to them; the other prefixes are not Egyptian mobile ranges.",
-      egNotMobile:"not a mobile prefix - WhatsApp will likely reject",
-      egBody:"This number is published on a public source. If WhatsApp rejects it, try another - other people use the same numbers. Delivery is not guaranteed.",
-      egOtherBody:"This number uses a prefix that is not an Egyptian mobile range (016/018/019). It is most likely VoIP, and WhatsApp rejects that type.",
-      egOpen:"Open the inbox at the source"
-    }
-  };
-  // Egypt (+20) numbers verified by hand on 24 Dec 2026. These sources send no CORS
-  // headers, so the browser cannot read them directly; the Worker proxies them later.
-  var EG_NUMBERS = [
-    { number:"+201055502798", net:"Vodafone", src:"tempnumber.live",
-      url:"https://tempnumber.live/messages?n=201055502798",
-      note:{ar:"آخر رسالة واتساب: 13 ساعة", en:"last WhatsApp: 13h ago"}, wa:true },
-    { number:"+201055582986", net:"Vodafone", src:"tempnumber.live",
-      url:"https://tempnumber.live/messages?n=201055582986",
-      note:{ar:"رسائل Google وUber وBlaBlaCar، آخرها ساعة", en:"Google/Uber/BlaBlaCar, last 1h"}, wa:false }
-  ];
-  var EG_OTHER = [
-    { number:"+201605531258", net:"016", src:"receivesmsapp.com", url:"https://receivesmsapp.com/tools/receive-sms-free/egypt/201605531258" },
-    { number:"+201615435745", net:"016", src:"receivesmsapp.com", url:"https://receivesmsapp.com/tools/receive-sms-free/egypt/201615435745" },
-    { number:"+201635600956", net:"016", src:"receivesmsapp.com", url:"https://receivesmsapp.com/tools/receive-sms-free/egypt/201635600956" },
-    { number:"+201804825934", net:"018", src:"receivesmsapp.com", url:"https://receivesmsapp.com/tools/receive-sms-free/egypt/201804825934" },
-    { number:"+201867873475", net:"018", src:"receivesmsapp.com", url:"https://receivesmsapp.com/tools/receive-sms-free/egypt/201867873475" },
-    { number:"+201899062448", net:"018", src:"receivesmsapp.com", url:"https://receivesmsapp.com/tools/receive-sms-free/egypt/201899062448" },
-    { number:"+201949716540", net:"019", src:"receivesmsapp.com", url:"https://receivesmsapp.com/tools/receive-sms-free/egypt/201949716540" },
-    { number:"+201967575366", net:"019", src:"receivesmsapp.com", url:"https://receivesmsapp.com/tools/receive-sms-free/egypt/201967575366" },
-    { number:"+201978804786", net:"019", src:"receivesmsapp.com", url:"https://receivesmsapp.com/tools/receive-sms-free/egypt/201978804786" }
-  ];
-  function egNetwork(num){
-    var p = num.replace("+20","").slice(0,3);
-    return {"010":"Vodafone","011":"Etisalat","012":"Orange","015":"WE"}[p] || p;
+var T = {
+ ar:{dir:"rtl",title:"أرقام مؤقتة",sub:"أكواد التحقق اللي بتوصل على الأرقام العامة",
+  svc:"الخدمة",country:"الدولة",sort:"الترتيب",allSvc:"كل الخدمات",allC:"كل الدول",
+  byAct:"الأكثر نشاطًا",byCountry:"حسب الدولة",
+  note:"الأرقام دي عامة — أي حد يقدر يقرأ الرسايل اللي عليها. الأعداد جنب كل رقم محسوبة من الرسايل اللي وصلت فعلًا في آخر ٢٤ ساعة و٣ أيام؛ مفيش نسبة نجاح لأن عدد المحاولات مش معروف.",
+  ibnote:"الكود الكامل بيظهر أول ٣٠ دقيقة بس بعدها بيتقنّع.",
+  src:'المصدر: <a href="https://getvirtualphonenumber.com/api" target="_blank" rel="noopener">getvirtualphonenumber.com</a>',
+  warn:"متستخدمش رقم عام لحساب شخصي مهم: أي حد شايف الإنبوكس يقدر ياخد الكود.",
+  open:"افتح",online:"أونلاين",offline:"أوفلاين",last:"آخر رسالة",noMsg:"مفيش رسايل",
+  code:"الكود",copy:"نسخ",copied:"تم",masked:"مقنّع (أقدم من ٣٠ دقيقة)",
+  loading:"بيحمّل…",err:"مش قادر أجيب البيانات.",empty:"مفيش أرقام",
+  sumNone:"مفيش أكواد مسجّلة في آخر ٣ أيام",
+  eg:"مصر +20",egNote:"أرقام مصرية من مصادر بتعرضها علنًا. الصفحة مش بتقرأها مباشرة (المصادر مش بتسمح للمتصفح)، فبتفتح الإنبوكس عند المصدر. البادئات 010/011/012/015 أرقام موبايل حقيقية وواتساب بيبعتلها؛ 016/018/019 بادئات مش موبايل.",
+  egOpen:"افتح الإنبوكس عند المصدر",egOther:"بادئة مش موبايل — متوقع واتساب يرفضها",
+  egBody:"الرقم ده متعرض على مصدر عام. لو واتساب رفضه جرّب رقم تاني — ناس تانية بتستخدم نفس الأرقام.",
+  egBody2:"الرقم ده ببادئة مش موبايل مصرية (016/018/019)، غالبًا VoIP وواتساب بيرفض النوع ده.",
+  in24:"٢٤ س",in3d:"٣ أيام",codes:"أكواد",
+  countryNote:"الأرقام المجانية كلها ضعيفة. اللي بيستقبل واتساب فعلًا في آخر ٣ أيام: أمريكا (٥ أكواد من ٥ أرقام) وكندا (٢ من ٨). تيليجرام: أمريكا ٢ وكندا ٢. باقي الدول صفر. مفيش دولة سحرية — الأرقام دي بيستخدمها كل الناس.",
+  wa:"واتساب",tg:"تيليجرام",nums:"أرقام",statsAt:"محسوب من الإنبوكسات"},
+ en:{dir:"ltr",title:"Temp numbers",sub:"Verification codes arriving on public numbers",
+  svc:"Service",country:"Country",sort:"Sort",allSvc:"All services",allC:"All countries",
+  byAct:"Most active",byCountry:"By country",
+  note:"These numbers are public - anyone can read them. The counts next to each number come from messages that actually arrived in the last 24h and 3 days; no success rate is shown because the number of attempts is unknown.",
+  ibnote:"The full code shows for the first 30 minutes, then it is masked.",
+  src:'Source: <a href="https://getvirtualphonenumber.com/api" target="_blank" rel="noopener">getvirtualphonenumber.com</a>',
+  warn:"Never use a public number for an account you care about: anyone reading the inbox can take the code.",
+  open:"Open",online:"online",offline:"offline",last:"Last",noMsg:"No messages",
+  code:"Code",copy:"Copy",copied:"Copied",masked:"masked (older than 30 min)",
+  loading:"Loading…",err:"Could not load data.",empty:"No numbers",
+  sumNone:"No codes recorded in the last 3 days",
+  eg:"Egypt +20",egNote:"Egyptian numbers published openly by these sources. This page cannot read them directly (no CORS), so it opens the inbox at the source. Prefixes 010/011/012/015 are real mobile lines and WhatsApp does send to them; 016/018/019 are not mobile ranges.",
+  egOpen:"Open the inbox at the source",egOther:"not a mobile prefix - WhatsApp will likely reject",
+  egBody:"This number is published on a public source. If WhatsApp rejects it, try another.",
+  egBody2:"This number uses a non-mobile prefix (016/018/019), most likely VoIP, which WhatsApp rejects.",
+  in24:"24h",in3d:"3d",codes:"codes",
+  countryNote:"Every free source is weak. WhatsApp actually delivered in the last 3 days only for: US (5 codes from 5 numbers) and Canada (2 of 8). Telegram: US 2, Canada 2. Everything else zero. There is no magic country.",
+  wa:"WhatsApp",tg:"Telegram",nums:"numbers",statsAt:"measured from the inboxes"}
+};
+var lang = localStorage.getItem("vn-lang") || "ar";
+function t(k){ return (T[lang] && T[lang][k]) || T.en[k] || k; }
+
+var COUNTRY_STATS = {
+  "United States": {numbers:5, wa24:3, wa3d:5, tg24:0, tg3d:2},
+  "Canada":        {numbers:8, wa24:2, wa3d:2, tg24:0, tg3d:2},
+  "United Kingdom":{numbers:2, wa24:0, wa3d:0, tg24:0, tg3d:0},
+  "Belgium":       {numbers:9, wa24:0, wa3d:0, tg24:0, tg3d:0}
+};
+var STATS_AT = "2026-12-24 11:45 UTC";
+var SERVICES = [
+  {id:"whatsapp", ar:"واتساب", en:"WhatsApp", icon:"🟢", re:/whatsapp/i},
+  {id:"telegram", ar:"تيليجرام", en:"Telegram", icon:"🔵", re:/telegram/i},
+  {id:"instagram", ar:"انستجرام", en:"Instagram", icon:"🟣", re:/instagram/i},
+  {id:"tiktok", ar:"تيك توك", en:"TikTok", icon:"⚫", re:/tiktok|douyin/i},
+  {id:"google", ar:"جوجل", en:"Google", icon:"🔴", re:/google|gmail|youtube|G-[A-Za-z0-9]{5,}/i},
+  {id:"other", ar:"تاني", en:"Other", icon:"⚪", re:/.*/}
+];
+
+var EG = [
+  {n:"+201055502798", net:"Vodafone", src:"tempnumber.live", url:"https://tempnumber.live/messages?n=201055502798", wa:true},
+  {n:"+201055582986", net:"Vodafone", src:"tempnumber.live", url:"https://tempnumber.live/messages?n=201055582986", wa:false}
+];
+var EG_OTHER = ["201605531258","201615435745","201635600956","201804825934","201867873475","201899062448","201949716540","201967575366","201978804786"];
+
+var S = {countries:[], country:"", service:"", sort:"activity", numbers:[], stats:{}, number:null, msgs:[], timer:null};
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+function svcOf(m){
+  var name = (m.service || "") + " " + (m.text || "");
+  for (var i=0;i<SERVICES.length-1;i++){ if (SERVICES[i].re.test(name)) return SERVICES[i].id; }
+  return "other";
+}
+function svcName(id){ var s=SERVICES.filter(function(x){return x.id===id;})[0]; return s ? (lang==="ar"?s.ar:s.en) : id; }
+
+var DECOY=[/was stolen from/i,/stolen from temp/i,/this number was stolen/i,/تم سرقته/,/اتسرق/,
+  /temp-?sms/i,/your number has been (?:posted|shared|published)/i,/do not use this number/i];
+function isDecoy(txt){ if(!txt) return false; for(var i=0;i<DECOY.length;i++) if(DECOY[i].test(txt)) return true;
+  return /(inbox|receive-?sms|sms-?receive)/i.test(txt) && /\b\d{3,}\b|G-[A-Za-z0-9]{5,}/.test(txt); }
+function extractCode(txt){
+  if(!txt) return null;
+  var m = txt.match(/\bG-[A-Za-z0-9]{5,8}\b/); if(m) return m[0];
+  m = txt.match(/\b(\d{3})[ -](\d{3})\b/); if(m) return m[1]+" "+m[2];
+  m = txt.match(/(?:^|\D)(\d{4,8})(?!\d)/); if(m) return m[1];
+  m = txt.match(/\b[A-Z0-9]{5,8}\b/); return (m && /\d/.test(m[0])) ? m[0] : null;
+}
+function isMasked(txt){ return /[·•*]{2,}\s*\d{0,4}/.test(txt||""); }
+function arUnit(n,one,two,few,many){ if(n===1) return one; if(n===2) return two; if(n>=3&&n<=10) return n+" "+few; return n+" "+many; }
+function ago(iso){
+  if(!iso) return "";
+  var s = Math.floor((Date.now()-new Date(iso).getTime())/1000);
+  if (isNaN(s)) return "";
+  if (s < 60) return lang==="ar" ? "دلوقتي" : "now";
+  var m=Math.floor(s/60), h=Math.floor(m/60), d=Math.floor(h/24);
+  if (lang==="ar"){
+    if(m<60) return arUnit(m,"دقيقة","دقيقتين","دقايق","دقيقة");
+    if(h<24) return arUnit(h,"ساعة","ساعتين","ساعات","ساعة");
+    return arUnit(d,"يوم","يومين","أيام","يوم");
   }
+  return m<60 ? m+"m" : h<24 ? h+"h" : d+"d";
+}
+function get(url){ return fetch(url,{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
 
-  var lang = localStorage.getItem("vn-lang") || "ar";
-  var state = {countries:[], country:"", numbers:[], number:null, msgs:[], timer:null, lastSeen:{}};
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = T[lang].dir;
+  $("t-title").textContent = t("title");
+  $("t-sub").textContent = t("sub");
+  $("t-svc").textContent = t("svc");
+  $("t-country").textContent = t("country");
+  $("t-sort").textContent = t("sort");
+  $("t-note").textContent = t("note");
+  $("t-cnote").textContent = t("countryNote");
+  $("t-ibnote").textContent = t("ibnote");
+  $("t-src").innerHTML = t("src");
+  $("t-warn").textContent = t("warn");
+  $("b-ar").classList.toggle("on", lang==="ar");
+  $("b-en").classList.toggle("on", lang==="en");
+  localStorage.setItem("vn-lang", lang);
+  renderServices(); renderCountries(); renderSorts();
+  if (S.number) renderInbox(); else renderList();
+}
 
-  var $ = function(id){ return document.getElementById(id); };
+function renderServices(){
+  var el = $("services"), html = "";
+  html += '<button class="chip ' + (S.service ? "" : "on") + '" data-s="">' + t("allSvc") + '</button>';
+  SERVICES.forEach(function(s){
+    html += '<button class="chip ' + (S.service===s.id ? "on" : "") + '" data-s="' + s.id + '">' + s.icon + " " + (lang==="ar"?s.ar:s.en) + '</button>';
+  });
+  el.innerHTML = html;
+  Array.prototype.forEach.call(el.querySelectorAll(".chip"), function(b){
+    b.onclick = function(){ S.service = b.getAttribute("data-s"); renderServices(); renderList(); };
+  });
+}
 
-  function t(k){ return (T[lang] && T[lang][k]) || T.en[k] || k; }
+function countryBadge(c){
+  var st = COUNTRY_STATS[c.country];
+  if (!st) return '<span>—</span>';
+  return '<span>' + t("wa") + " " + st.wa24 + "/" + t("in24") + " · " + t("tg") + " " + st.tg24 + "/" + t("in24") + '</span>';
+}
+function renderCountries(){
+  var el = $("countries"), html = "";
+  html += '<button class="chip cty ' + (S.country==="eg" ? "on" : "") + '" data-c="eg"><b>🇪🇬 ' + t("eg") + '</b><span>' + t("wa") + ' +20</span></button>';
+  html += '<button class="chip cty ' + (S.country ? "" : "on") + '" data-c=""><b>' + t("allC") + '</b><span>&nbsp;</span></button>';
+  var list = S.countries.slice().sort(function(a,b){
+    var sa = COUNTRY_STATS[a.country] || {wa24:0,tg24:0,wa3d:0};
+    var sb = COUNTRY_STATS[b.country] || {wa24:0,tg24:0,wa3d:0};
+    return (sb.wa24 - sa.wa24) || (sb.wa3d - sa.wa3d) || (sb.tg24 - sa.tg24) || String(a.country).localeCompare(String(b.country));
+  });
+  list.forEach(function(c){
+    var slug = c.country_slug || c.country_code || c.country;
+    html += '<button class="chip cty ' + (S.country===slug ? "on" : "") + '" data-c="' + slug + '">'
+      + '<b>' + (lang==="ar"?(c.country_ar||c.country):c.country) + '</b>' + countryBadge(c) + '</button>';
+  });
+  el.innerHTML = html;
+  Array.prototype.forEach.call(el.querySelectorAll(".chip"), function(b){
+    b.onclick = function(){ S.country = b.getAttribute("data-c"); renderCountries(); loadNumbers(); };
+  });
+}
 
-  function applyLang(){
-    var l = T[lang];
-    document.documentElement.lang = lang;
-    document.documentElement.dir = l.dir;
-    $("t-title").textContent = l.title;
-    $("t-sub").textContent = l.sub;
-    $("t-live").textContent = l.live;
-    $("t-note").textContent = l.note;
-    $("t-spam").textContent = l.spam;
-    $("t-ibnote").textContent = l.ibnote;
-    $("t-src").innerHTML = l.src;
-    $("t-warn").textContent = l.warn;
-    $("btn-ar").classList.toggle("on", lang==="ar");
-    $("btn-en").classList.toggle("on", lang==="en");
-    localStorage.setItem("vn-lang", lang);
+function renderSorts(){
+  var el = $("sorts");
+  el.innerHTML =
+    '<button class="chip sm ' + (S.sort==="activity" ? "on" : "") + '" data-o="activity">' + t("byAct") + '</button>' +
+    '<button class="chip sm ' + (S.sort==="country" ? "on" : "") + '" data-o="country">' + t("byCountry") + '</button>';
+  Array.prototype.forEach.call(el.querySelectorAll(".chip"), function(b){
+    b.onclick = function(){ S.sort = b.getAttribute("data-o"); renderSorts(); renderList(); };
+  });
+}
+
+function loadCountries(){
+  return get(API + "/countries").then(function(d){
+    S.countries = (d.countries || []).filter(function(c){ return (c.sms_total||0) > 0; });
     renderCountries();
-    if (state.number) renderInbox(); else renderNumbers();
-  }
+  }).catch(function(){ S.countries = []; renderCountries(); });
+}
 
-  function flagFor(c){
-    var m = { "United States":"🇺🇸","Canada":"🇨🇦","United Kingdom":"🇬🇧","Belgium":"🇧🇪","Netherlands":"🇳🇱","Germany":"🇩🇪","France":"🇫🇷","Sweden":"🇸🇪","Finland":"🇫🇮","Poland":"🇵🇱","Austria":"🇦🇹","Spain":"🇪🇸","Portugal":"🇵🇹","Denmark":"🇩🇰","Norway":"🇳🇴","Italy":"🇮🇹","Switzerland":"🇨🇭","Ireland":"🇮🇪","Romania":"🇷🇴","Czechia":"🇨🇿","Latvia":"🇱🇻","Lithuania":"🇱🇹","Estonia":"🇪🇪","New Zealand":"🇳🇿","Australia":"🇦🇺","Israel":"🇮🇱","Hong Kong":"🇭🇰","Philippines":"🇵🇭","Sri Lanka":"🇱🇰","Indonesia":"🇮🇩","India":"🇮🇳" };
-    return m[c] || "🌐";
-  }
+function loadNumbers(){
+  var box = $("numbers-box");
+  if (S.country === "eg") { renderEgypt(); return; }
+  box.innerHTML = '<div class="skel"></div><div class="skel"></div>';
+  var q = S.country ? ("?country=" + encodeURIComponent(S.country) + "&limit=60") : "?limit=60";
+  return get(API + "/numbers" + q).then(function(d){
+    S.numbers = (Array.isArray(d) ? d : (d.numbers||[])).filter(function(n){ return n.online !== false; });
+    renderList();
+    hydrate();
+  }).catch(function(){ box.innerHTML = '<div class="err">' + t("err") + '</div>'; });
+}
 
-  function arUnit(n, one, two, few, many){
-    if (n === 1) return one;
-    if (n === 2) return two;
-    if (n >= 3 && n <= 10) return n + " " + few;
-    return n + " " + many;
+// fetch inboxes for the visible numbers (max 12) and compute per-service code counts
+function hydrate(){
+  var todo = S.numbers.slice(0,12).filter(function(n){
+    var c = S.stats[n.number]; return !c || (Date.now()-c.at) > CACHE_MS;
+  });
+  var i = 0;
+  function next(){
+    if (i >= todo.length) { renderList(); return; }
+    var batch = todo.slice(i, i+4); i += 4;
+    Promise.all(batch.map(function(n){
+      return get(API + "/sms?number=" + encodeURIComponent(n.number) + "&limit=40")
+        .then(function(d){
+          var msgs = Array.isArray(d) ? d : (d.messages||[]);
+          S.stats[n.number] = computeStats(msgs);
+        }).catch(function(){ S.stats[n.number] = {at:Date.now(), services:{}, total24:0, total3d:0, last:null}; });
+    })).then(function(){ renderList(); next(); });
   }
-  function ago(iso){
-    if(!iso) return "";
-    var d = new Date(iso), s = Math.floor((Date.now()-d.getTime())/1000);
-    if (isNaN(s)) return "";
-    if (s < 60) return t("now");
-    var m = Math.floor(s/60), h = Math.floor(m/60), dd = Math.floor(h/24);
-    if (lang==="ar"){
-      if (m<60) return "من " + arUnit(m, "دقيقة", "دقيقتين", "دقايق", "دقيقة");
-      if (h<24) return "من " + arUnit(h, "ساعة", "ساعتين", "ساعات", "ساعة");
-      return "من " + arUnit(dd, "يوم", "يومين", "أيام", "يوم");
+  next();
+}
+
+function computeStats(msgs){
+  var now = Date.now(), out = {at:now, services:{}, total24:0, total3d:0, last:null};
+  msgs.forEach(function(m){
+    if (!m.received) return;
+    var age = now - new Date(m.received).getTime();
+    if (age > 3*86400000) return;
+    var id = svcOf(m);
+    var s = out.services[id] || (out.services[id] = {c24:0,c3d:0,last:null,lastCode:null});
+    s.c3d++; out.total3d++;
+    if (age <= 86400000) { s.c24++; out.total24++; }
+    if (!s.last || m.received > s.last) s.last = m.received;
+    var masked = isMasked(m.text);
+    var code = m.code || extractCode(m.text);
+    if (code && !masked && !isDecoy(m.text)) { if(!s.lastCode || m.received > s.lastCode.at) s.lastCode = {code:code, at:m.received, text:m.text, service:m.service||""}; }
+    if (!out.last || m.received > out.last) out.last = m.received;
+  });
+  return out;
+}
+
+function scoreFor(n){
+  var st = S.stats[n.number];
+  if (!st) return -1;
+  if (S.service) { var s = st.services[S.service]; return s ? (s.c24*100 + s.c3d) : 0; }
+  return st.total24*100 + st.total3d;
+}
+
+function badgesFor(n){
+  var st = S.stats[n.number];
+  if (!st) return '<span class="b muted">…</span>';
+  var ids = Object.keys(st.services).filter(function(k){ return st.services[k].c3d > 0; });
+  if (!ids.length) return '<span class="b muted">' + t("noMsg") + '</span>';
+  if (S.service) ids = ids.filter(function(k){ return k === S.service; });
+  else ids.sort(function(a,b){ return (st.services[b].c24 - st.services[a].c24) || (st.services[b].c3d - st.services[a].c3d); });
+  if (!ids.length) return '<span class="b muted">' + t("noMsg") + '</span>';
+  return ids.slice(0,3).map(function(k){
+    var s = st.services[k];
+    return '<span class="b ' + (s.c24>0 ? "hot" : "") + '">' + esc(svcName(k)) + " " + s.c24 + "/" + t("in24") + " · " + s.c3d + "/" + t("in3d") + '</span>';
+  }).join("");
+}
+
+function sortNumbers(list){
+  if (S.sort === "country") {
+    return list.slice().sort(function(a,b){
+      if (a.country === b.country) return scoreFor(b) - scoreFor(a);
+      return String(a.country).localeCompare(String(b.country));
+    });
+  }
+  return list.slice().sort(function(a,b){
+    var d = scoreFor(b) - scoreFor(a);
+    if (d) return d;
+    return String(b.last_sms||"").localeCompare(String(a.last_sms||""));
+  });
+}
+
+function numberRow(n, idx){
+  var st = S.stats[n.number];
+  var sub = (n.last_sms ? t("last") + ": " + ago(n.last_sms) : t("noMsg"));
+  return '<div class="num" data-i="' + idx + '">'
+    + '<div class="flag">' + (n.dial_code || "•") + '</div>'
+    + '<div class="meta">'
+    +   '<div class="line1"><span class="phone">' + esc(n.number) + '</span>'
+    +     '<span class="live ' + (n.online ? "" : "off") + '">' + (n.online ? t("online") : t("offline")) + '</span></div>'
+    +   '<div class="sub2">' + esc(n.country) + " · " + esc(sub) + '</div>'
+    +   '<div class="badges">' + badgesFor(n) + '</div>'
+    + '</div>'
+    + '<div class="go">' + t("open") + '</div>'
+    + '</div>';
+}
+
+function renderList(){
+  var box = $("numbers-box");
+  if (S.country === "eg") { renderEgypt(); return; }
+  if (!S.numbers.length) { box.innerHTML = '<div class="card"><div class="empty"><div class="big">📭</div>' + t("empty") + '</div></div>'; return; }
+  var list = sortNumbers(S.numbers);
+  var html = '<div class="card">', lastCountry = null;
+  list.forEach(function(n, i){
+    if (S.sort === "country" && n.country !== lastCountry) {
+      html += '<div class="grp">' + esc(n.country) + '</div>';
+      lastCountry = n.country;
     }
-    if (m<60) return m + "m ago";
-    if (h<24) return h + "h ago";
-    return dd + "d ago";
-  }
+    html += numberRow(n, S.numbers.indexOf(n));
+  });
+  html += '</div>';
+  box.innerHTML = html;
+  Array.prototype.forEach.call(box.querySelectorAll(".num"), function(el){
+    el.onclick = function(){ openNumber(S.numbers[+el.getAttribute("data-i")]); };
+  });
+}
 
-  function plural(n){
-    if (lang === "ar") return arUnit(n, "رسالة واحدة", "رسالتين", "رسائل", "رسالة");
-    return n === 1 ? "1 message" : n + " messages";
-  }
-
-  // ---- spam / decoy filtering -------------------------------------------------
-  var DECOY = [
-    /was stolen from/i, /stolen from temp/i, /this number was stolen/i,
-    /تم سرقته/, /اتسرق/, /هذا الرقم مسروق/,
-    /temp-?sms/i, /temp ?sms\./i,
-    /your number has been (?:posted|shared|published)/i,
-    /do not use this number/i
-  ];
-  function isDecoy(text, service){
-    if(!text) return false;
-    for (var i=0;i<DECOY.length;i++){ if (DECOY[i].test(text)) return true; }
-    // A message that names another inbox/service and carries a code is a classic decoy.
-    if (/(inbox|inboxen|receive-sms|receivesms|sms-?receive)/i.test(text) && /\b\d{3,}\b|G-[A-Za-z0-9]{5,}/.test(text)) return true;
-    return false;
-  }
-  function extractCode(text){
-    if(!text) return null;
-    var m = text.match(/\bG-[A-Za-z0-9]{5,8}\b/);        // Google style
-    if (m) return m[0];
-    m = text.match(/\b(\d{3})[ -](\d{3})\b/);            // 123 456
-    if (m) return m[1] + " " + m[2];
-    m = text.match(/(?<!\d)(\d{4,8})(?!\d)/);            // 4-8 digits
-    if (m) return m[1];
-    m = text.match(/\b[A-Z0-9]{5,8}\b/);                  // fallback token
-    if (m && /\d/.test(m[0])) return m[0];
-    return null;
-  }
-  function isMasked(text){ return /(?:[·•*•]{2,}|\u00b7{2,})\s*\d{0,4}/.test(text||""); }
-
-  // ---- data -------------------------------------------------------------------
-  function get(url){
-    return fetch(url, {cache:"no-store"}).then(function(r){
-      if(!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
-    });
-  }
-
-  function loadCountries(){
-    return get(API + "/countries").then(function(d){
-      var cs = (d.countries || []).filter(function(c){ return (c.sms_total||0) > 0 || true; });
-      state.countries = cs;
-      renderCountries();
-    }).catch(function(){ state.countries = []; renderCountries(); });
-  }
-
-  function loadNumbers(){
-    var box = $("numbers-box");
-    if (state.country === "eg") { renderEgypt(); return; }
-    box.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
-    var q = state.country ? ("?country=" + encodeURIComponent(state.country) + "&limit=60") : "?limit=60";
-    return get(API + "/numbers" + q).then(function(d){
-      state.numbers = (Array.isArray(d) ? d : (d.numbers||[])).filter(function(n){ return n.online !== false; });
-      renderNumbers();
-    }).catch(function(e){
-      box.innerHTML = '<div class="err">' + t("err") + '</div>';
-    });
-  }
-
-  function renderCountries(){
-    var el = $("countries");
-    if(!el) return;
-    var html = '<button class="chip ' + (state.country === "eg" ? "on" : "") + '" data-c="eg">🇪🇬 مصر +20</button>';
-    html += '<button class="chip ' + (state.country ? "" : "on") + '" data-c="">' + t("all") + '</button>';
-    state.countries.forEach(function(c){
-      var slug = c.country_slug || c.country_code || c.country;
-      var name = lang==="ar" ? (c.country_ar || c.country) : c.country;
-      html += '<button class="chip ' + (state.country===slug ? "on" : "") + '" data-c="' + slug + '">' + flagFor(c.country) + " " + name + '</button>';
-    });
-    el.innerHTML = html;
-    Array.prototype.forEach.call(el.querySelectorAll(".chip"), function(b){
-      b.onclick = function(){
-        state.country = b.getAttribute("data-c");
-        renderCountries(); loadNumbers();
-      };
-    });
-  }
-
-  function renderEgypt(){
-    var box = $("numbers-box");
-    var html = '<div class="card">';
-    EG_NUMBERS.forEach(function(n, i){
-      var net = egNetwork(n.number);
-      html += '<div class="num" data-eg="' + i + '">'
-        + '<div class="flag">🇪🇬</div>'
-        + '<div class="meta"><div class="phone">' + n.number + '</div>'
-        + '<div class="hint"><span class="dot"></span>' + net + ' · ' + n.src + ' · ' + (n.note[lang] || n.note.en) + '</div></div>'
-        + '<div class="go">' + t("open") + '</div>'
-        + '</div>';
+function renderEgypt(){
+  var box = $("numbers-box");
+  var html = '<div class="card">';
+  EG.forEach(function(e, i){
+    html += '<div class="num" data-eg="' + i + '">'
+      + '<div class="flag">EG</div>'
+      + '<div class="meta"><div class="line1"><span class="phone">' + e.n + '</span>'
+      + '<span class="live">' + e.net + '</span></div>'
+      + '<div class="sub2">' + e.src + '</div>'
+      + '<div class="badges">' + (e.wa ? '<span class="b hot">' + esc(svcName("whatsapp")) + '</span>' : '<span class="b muted">—</span>') + '</div></div>'
+      + '<div class="go">' + t("open") + '</div></div>';
+  });
+  html += '</div>';
+  html += '<div class="note">' + t("egNote") + '</div>';
+  if (EG_OTHER.length){
+    html += '<div class="card" style="margin-top:10px"><div class="grp">' + t("egOther") + '</div>';
+    EG_OTHER.forEach(function(n, i){
+      html += '<div class="num" data-ego="' + i + '"><div class="flag">EG</div>'
+        + '<div class="meta"><div class="line1"><span class="phone">+' + n + '</span></div>'
+        + '<div class="sub2">receivesmsapp.com</div></div>'
+        + '<div class="go">' + t("open") + '</div></div>';
     });
     html += '</div>';
-    html += '<div class="note">' + t("egNote") + '</div>';
-    if (EG_OTHER.length){
-      html += '<div class="card" style="margin-top:10px">';
-      EG_OTHER.forEach(function(n, i){
-        html += '<div class="num" data-ego="' + i + '">'
-          + '<div class="flag">' + n.net + '</div>'
-          + '<div class="meta"><div class="phone">' + n.number + '</div>'
-          + '<div class="hint">' + n.src + ' · ' + t("egNotMobile") + '</div></div>'
-          + '<div class="go">' + t("open") + '</div>'
-          + '</div>';
-      });
-      html += '</div>';
+  }
+  box.innerHTML = html;
+  Array.prototype.forEach.call(box.querySelectorAll("[data-eg]"), function(el){
+    el.onclick = function(){ openEgypt(EG[+el.getAttribute("data-eg")], false); };
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-ego]"), function(el){
+    el.onclick = function(){ openEgypt({n:"+"+EG_OTHER[+el.getAttribute("data-ego")], net:"016/018/019", src:"receivesmsapp.com",
+      url:"https://receivesmsapp.com/tools/receive-sms-free/egypt/" + EG_OTHER[+el.getAttribute("data-ego")]}, true); };
+  });
+}
+
+function openEgypt(e, other){
+  if (S.timer) { clearInterval(S.timer); S.timer = null; }
+  S.number = null;
+  $("list-view").hidden = true; $("inbox-view").hidden = false;
+  $("ib-num").textContent = e.n;
+  $("ib-meta").textContent = "🇪🇬 " + e.net + " · " + e.src;
+  $("ib-live").textContent = e.net;
+  $("ib-sum").innerHTML = '<span class="svcsum">' + esc(other ? t("egOther") : t("eg")) + '</span>';
+  $("msgs").innerHTML = '<div class="msg"><div class="txt">' + t(other ? "egBody2" : "egBody") + '</div>'
+    + '<div class="code"><b style="font-size:15px">' + esc(e.n) + '</b><button class="copy" data-code="' + esc(e.n) + '">' + t("copy") + '</button></div>'
+    + '<div style="margin-top:10px"><a class="copy" href="' + e.url + '" target="_blank" rel="noopener">' + t("egOpen") + '</a></div></div>';
+  bindCopy($("msgs"));
+  window.scrollTo({top:0});
+}
+
+function openNumber(n){
+  S.number = n; S.msgs = [];
+  $("list-view").hidden = true; $("inbox-view").hidden = false;
+  $("ib-num").textContent = n.number;
+  $("ib-meta").textContent = n.country + (n.dial_code ? " · " + n.dial_code : "");
+  $("ib-live").textContent = n.online ? t("online") : t("offline");
+  $("ib-live").className = "live " + (n.online ? "" : "off");
+  $("ib-sum").innerHTML = "";
+  $("msgs").innerHTML = '<div class="skel"></div>';
+  window.scrollTo({top:0});
+  poll();
+  if (S.timer) clearInterval(S.timer);
+  S.timer = setInterval(poll, POLL_MS);
+}
+
+function closeNumber(){
+  if (S.timer) { clearInterval(S.timer); S.timer = null; }
+  S.number = null;
+  $("inbox-view").hidden = true; $("list-view").hidden = false;
+  renderList();
+}
+
+function poll(){
+  if (!S.number) return;
+  get(API + "/sms?number=" + encodeURIComponent(S.number.number) + "&limit=40").then(function(d){
+    var arr = Array.isArray(d) ? d : (d.messages||[]);
+    S.msgs = arr.map(function(m){
+      return {service:m.service, text:m.text, received:m.received, svc:svcOf(m),
+              code:m.code || extractCode(m.text), spam:isDecoy(m.text), masked:isMasked(m.text)};
+    });
+    S.stats[S.number.number] = computeStats(arr);
+    renderInbox();
+  }).catch(function(){ if(!S.msgs.length) $("msgs").innerHTML = '<div class="err">' + t("err") + '</div>'; });
+}
+
+function renderInbox(){
+  var el = $("msgs");
+  var vis = S.msgs.filter(function(m){ return !m.spam; });
+  // summary: services with codes in the last 3 days
+  var bySvc = {}, order = [];
+  vis.forEach(function(m){
+    if (!m.code || m.masked) return;
+    var k = m.svc;
+    if (!bySvc[k]) { bySvc[k] = m; order.push(k); }
+  });
+  $("ib-sum").innerHTML = order.length
+    ? order.map(function(k){
+        var m = bySvc[k];
+        return '<span class="svcsum">' + esc(svcName(k)) + ': ' + esc(m.code) + ' <small>· ' + esc(ago(m.received)) + '</small></span>';
+      }).join("")
+    : '<span class="svcsum"><small>' + t("sumNone") + '</small></span>';
+
+  if (!vis.length){ el.innerHTML = '<div class="empty"><div class="big">🕐</div>' + t("noMsg") + '</div>'; return; }
+  el.innerHTML = vis.map(function(m){
+    var html = '<div class="msg"><div class="top"><span class="svc">' + esc(m.service || svcName(m.svc)) + '</span>'
+      + '<span class="time">' + esc(ago(m.received)) + '</span></div>'
+      + '<div class="txt">' + esc(m.text || "") + '</div>';
+    if (m.code && !m.masked){
+      html += '<div class="code"><small>' + t("code") + '</small><b>' + esc(m.code) + '</b>'
+        + '<button class="copy" data-code="' + esc(m.code) + '">' + t("copy") + '</button></div>';
+    } else if (m.masked){
+      html += '<div class="mask">⚠️ ' + t("masked") + '</div>';
     }
-    box.innerHTML = html;
-    Array.prototype.forEach.call(box.querySelectorAll('[data-eg]'), function(el){
-      el.onclick = function(){ openEgypt(EG_NUMBERS[+el.getAttribute("data-eg")]); };
-    });
-    Array.prototype.forEach.call(box.querySelectorAll('[data-ego]'), function(el){
-      el.onclick = function(){ openEgypt(EG_OTHER[+el.getAttribute("data-ego")], true); };
-    });
-  }
+    return html + '</div>';
+  }).join("");
+  bindCopy(el);
+}
 
-  function openEgypt(n, other){
-    var net = egNetwork(n.number);
-    state.number = null;
-    if (state.timer) { clearInterval(state.timer); state.timer = null; }
-    $("list-view").hidden = true;
-    $("inbox-view").hidden = false;
-    $("ib-number").textContent = n.number;
-    $("ib-country").textContent = "🇪🇬 " + net + " · " + n.src;
-    var msg = '<div class="msg">'
-      + '<div class="top"><span class="svc">' + n.src + '</span><span class="time">' + (n.note ? (n.note[lang] || n.note.en) : "") + '</span></div>'
-      + '<div class="txt">' + t(other ? "egOtherBody" : "egBody") + '</div>'
-      + '<div class="code"><b style="font-size:15px">' + n.number + '</b>'
-      + '<button class="copy" data-code="' + n.number + '">' + t("copy") + '</button></div>'
-      + '<div style="margin-top:10px"><a class="copy" style="text-decoration:none;display:inline-block" href="' + n.url + '" target="_blank" rel="noopener">' + t("egOpen") + '</a></div>'
-      + '</div>';
-    $("msgs").innerHTML = msg;
-    Array.prototype.forEach.call($("msgs").querySelectorAll(".copy[data-code]"), function(b){
-      b.onclick = function(){
-        var v = b.getAttribute("data-code");
-        if (navigator.clipboard) navigator.clipboard.writeText(v).then(function(){ b.textContent = t("copied"); }, function(){});
-        setTimeout(function(){ b.textContent = t("copy"); }, 1500);
-      };
-    });
-    window.scrollTo({top:0});
-  }
+function bindCopy(root){
+  Array.prototype.forEach.call(root.querySelectorAll(".copy[data-code]"), function(b){
+    b.onclick = function(){
+      var v = b.getAttribute("data-code");
+      var done = function(){ b.classList.add("done"); b.textContent = t("copied"); setTimeout(function(){ b.classList.remove("done"); b.textContent = t("copy"); }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, done);
+      else { var ta=document.createElement("textarea"); ta.value=v; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(e){} document.body.removeChild(ta); done(); }
+    };
+  });
+}
 
-  function renderNumbers(){
-    var box = $("numbers-box");
-    if(!state.numbers.length){
-      box.innerHTML = '<div class="card"><div class="empty"><div class="big">📭</div>' + t("empty") + '</div></div>';
-      return;
-    }
-    var html = '<div class="card">';
-    state.numbers.forEach(function(n, i){
-      html += '<div class="num" data-i="' + i + '">'
-        + '<div class="flag">' + (n.dial_code || flagFor(n.country)) + '</div>'
-        + '<div class="meta"><div class="phone">' + n.number + '</div>'
-        + '<div class="hint"><span class="dot ' + (n.online ? "" : "off") + '"></span>' + (n.last_sms ? (t("last") + ": " + ago(n.last_sms)) : t("none")) + ' · ' + plural(n.sms_total||0) + '</div></div>'
-        + '<div class="go">' + t("open") + '</div>'
-        + '</div>';
-    });
-    html += '</div>';
-    box.innerHTML = html;
-    Array.prototype.forEach.call(box.querySelectorAll(".num"), function(el){
-      el.onclick = function(){ openInbox(state.numbers[+el.getAttribute("data-i")]); };
-    });
-  }
+$("b-ar").onclick = function(){ lang="ar"; applyLang(); };
+$("b-en").onclick = function(){ lang="en"; applyLang(); };
+$("b-back").onclick = closeNumber;
 
-  function openInbox(n){
-    state.number = n;
-    state.msgs = [];
-    $("list-view").hidden = true;
-    $("inbox-view").hidden = false;
-    $("ib-number").textContent = n.number;
-    $("ib-country").textContent = n.country + (n.dial_code ? " · " + n.dial_code : "");
-    $("msgs").innerHTML = '<div class="skel"></div><div class="skel"></div>';
-    window.scrollTo({top:0});
-    poll();
-    if (state.timer) clearInterval(state.timer);
-    state.timer = setInterval(poll, POLL_MS);
-  }
-
-  function closeInbox(){
-    if (state.timer) clearInterval(state.timer);
-    state.timer = null; state.number = null;
-    $("inbox-view").hidden = true;
-    $("list-view").hidden = false;
-    loadNumbers();
-  }
-
-  function poll(){
-    if(!state.number) return;
-    var num = state.number.number;
-    get(API + "/sms?number=" + encodeURIComponent(num) + "&limit=40").then(function(d){
-      var arr = Array.isArray(d) ? d : (d.messages || []);
-      state.msgs = arr.map(function(m){
-        var spam = isDecoy(m.text, m.service);
-        return {service:m.service, text:m.text, received:m.received, code:m.code || extractCode(m.text), spam:spam};
-      });
-      renderInbox();
-    }).catch(function(){
-      if(!state.msgs.length) $("msgs").innerHTML = '<div class="err">' + t("err") + '</div>';
-    });
-  }
-
-  function renderInbox(){
-    var showSpam = $("show-spam").checked;
-    var list = state.msgs.filter(function(m){ return showSpam || !m.spam; });
-    var el = $("msgs");
-    if(!list.length){
-      el.innerHTML = '<div class="empty"><div class="big">🕐</div>' + (state.msgs.length ? state.msgs.length + " " + t("hidden") : t("none")) + '</div>';
-      return;
-    }
-    var html = "";
-    list.forEach(function(m){
-      var svc = m.service || "";
-      var masked = isMasked(m.text);
-      html += '<div class="msg ' + (m.spam ? "spam" : "") + '">'
-        + '<div class="top">'
-        + '<span class="svc ' + (svc ? "" : "none") + '">' + (svc || "SMS") + '</span>'
-        + (m.spam ? '<span class="badge-spam">' + t("spamBadge") + '</span>' : '')
-        + '<span class="time">' + ago(m.received) + '</span></div>'
-        + '<div class="txt">' + escapeHtml(m.text || "") + '</div>';
-      if (m.code && !masked){
-        html += '<div class="code"><small>' + t("code") + '</small><b>' + escapeHtml(m.code) + '</b>'
-          + '<button class="copy" data-code="' + escapeHtml(m.code) + '">' + t("copy") + '</button></div>';
-      } else if (masked) {
-        html += '<div class="masked">⚠️ ' + t("masked") + '</div>';
-      }
-      html += '</div>';
-    });
-    el.innerHTML = html;
-    Array.prototype.forEach.call(el.querySelectorAll(".copy"), function(b){
-      b.onclick = function(){
-        var v = b.getAttribute("data-code");
-        var done = function(){ b.classList.add("done"); b.textContent = t("copied"); setTimeout(function(){ b.classList.remove("done"); b.textContent = t("copy"); }, 1600); };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, done);
-        else { var ta=document.createElement("textarea"); ta.value=v; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(e){} document.body.removeChild(ta); done(); }
-      };
-    });
-  }
-
-  function escapeHtml(s){
-    return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; });
-  }
-
-  $("btn-ar").onclick = function(){ lang="ar"; applyLang(); };
-  $("btn-en").onclick = function(){ lang="en"; applyLang(); };
-  $("btn-back").onclick = closeInbox;
-  $("show-spam").onchange = renderInbox;
-
-  applyLang();
-  loadCountries().then(loadNumbers);
+applyLang();
+loadCountries().then(loadNumbers);
 })();
 </script>
 </body>
