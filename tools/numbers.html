@@ -219,6 +219,17 @@ function renderCountries(){
   el.innerHTML=html;
   Array.prototype.forEach.call(el.querySelectorAll(".chip"),function(b){b.onclick=function(){S.country=b.getAttribute("data-c");renderAll();};});
 }
+function arUnit(n,one,two,few,many){if(n===1)return one;if(n===2)return two;if(n>=3&&n<=10)return n+" "+few;return n+" "+many;}
+function fmtLast(v){
+  if(!v) return "";
+  var m=/^(\d+)([mhd])$/.exec(v);
+  if(!m) return v;
+  var n=+m[1], u=m[2];
+  if(lang!=="ar") return n+u;
+  if(u==="m") return "من "+arUnit(n,"دقيقة","دقيقتين","دقايق","دقيقة");
+  if(u==="h") return "من "+arUnit(n,"ساعة","ساعتين","ساعات","ساعة");
+  return "من "+arUnit(n,"يوم","يومين","أيام","يوم");
+}
 function rowCard(r,i){
   var tags='';
   if(r.t==="mobile") tags+='<span class="tag ok">'+t("mobile")+'</span>';
@@ -234,7 +245,7 @@ function rowCard(r,i){
   return '<div class="rowcard" data-i="'+i+'">'
     +'<div class="rc-l">'+esc(r.d||"•")+'</div>'
     +'<div class="rc-m"><div class="rc-1"><span class="phone">'+esc(r.n)+'</span>'+tags+'</div>'
-    +'<div class="rc-2">'+esc(r.c)+(r.net?" · "+esc(r.net):"")+' · '+esc(r.src)+(r.last?' · '+t("last")+' '+esc(r.last):"")+'</div>'
+    +'<div class="rc-2">'+esc(r.c)+(r.net?" · "+esc(r.net):"")+' · '+esc(r.src)+(r.last?' · '+t("last")+' '+esc(fmtLast(r.last)):"")+'</div>'
     +'<div class="cnt">'+cnt+'</div></div>'
     +'<div class="go">'+t("open")+'</div></div>';
 }
