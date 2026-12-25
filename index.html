@@ -13153,6 +13153,7 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
       html+='</div></div>';
 
       var n=pool().length;
+      if(st.size && st.size>n) st.size=0;   /* لو الاختيار أقل من العدد المطلوب، نرجّع «الكل» */
       html+='<div class="jwe-step"><span class="jwe-steplbl">٥. عدد الأسئلة</span><div class="jwe-chips">';
       var sizes=[5,10,20,0];
       for(i=0;i<sizes.length;i++){
