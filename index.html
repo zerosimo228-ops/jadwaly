@@ -10222,7 +10222,7 @@ function jwCtx(ds){
     if(dragging||popping)return;
     /* اسلام ٢٥ ديسمبر: زغلول مبيتمش مع السكرول خالص. أي إعادة رسم بتحصل والسكرول شغال
        بترجّعه لمكانه الحالي بدل ما تحسب مكان جديد — الحساب ده كان بيحرّكه مع كل سكرول. */
-    if(lastDraw && !wandering && Date.now()-(window.__zgScrollTs||0)<1200){
+    if(lastDraw && Date.now()-(window.__zgScrollTs||0)<1200){
       if(b.dataset.edgepeek){ edgePeekPlace(); return; }
       put(lastDraw.x,lastDraw.y,false); placeSpeech(); return;
     }
@@ -10270,7 +10270,8 @@ function jwCtx(ds){
        ("لو غطي منا اقدر اسحبه")، والمكان اللي بيوصله بيفضل مكانه لحد ما هو يسحبه. */
     if(!peeked && !p.dock && !userPinned && !dragging && !wandering && !window.__zgScrollTs && Date.now()-lastScrollAt>180){
       var fit=fitToClearSpace(d.x,d.y);
-      if(fit){ d.x=fit.x; d.y=fit.y; }
+      /* المكان اللي بيتحسب هنا هو اللي بيتحفظ كمان، عشان مفيش رسم بعد كده يرجّعه لمكان قديم */
+      if(fit){ d.x=fit.x; d.y=fit.y; save(d.x,d.y,null,edgeArm); }
       z=box();
     }
     b.classList.remove('jw-mascot-no-space');
