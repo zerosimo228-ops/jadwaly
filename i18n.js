@@ -192,6 +192,37 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   DICT["الفصل السادس"] = "Chapter 6";
 
 
+
+  /* «إنشاء امتحان»: اختيار المرحلة والمادة والفصل والدرس، وامتحان على الجزء ده */
+  DICT["إنشاء امتحان"] = "Create an exam";
+  DICT["📝 إنشاء امتحان"] = "📝 Create an exam";
+  DICT["امتحان على الجزء اللي تختاره"] = "An exam on the part you pick";
+  DICT["اعمل امتحان"] = "Make an exam";
+  DICT["اختار الجزء اللي عايز تمتحن فيه"] = "Pick the part you want to be tested on";
+  DICT["١. المرحلة"] = "1. Stage";
+  DICT["٢. المادة"] = "2. Subject";
+  DICT["٣. الجزء"] = "3. Part";
+  DICT["٤. المستوى"] = "4. Level";
+  DICT["٥. عدد الأسئلة"] = "5. Number of questions";
+  DICT["الدرس"] = "Lesson";
+  DICT["كل الدروس"] = "All lessons";
+  DICT["المادة كلها"] = "The whole subject";
+  DICT["المستوى: الكل"] = "Level: all";
+  DICT["الكل"] = "All";
+  DICT["امتحان تاني"] = "Another exam";
+  DICT["غيّر الاختيار"] = "Change the selection";
+  DICT["خلصت الامتحان"] = "You finished the exam";
+  DICT["شوف النتيجة"] = "See the result";
+  DICT["السؤال اللي بعده"] = "Next question";
+  DICT["بنجهّز الأسئلة…"] = "Preparing the questions…";
+  DICT["مش عارف أحمّل بنك الأسئلة دلوقتي. جرّب تاني بعد شوية."] = "I can't load the question bank right now. Try again in a bit.";
+  DICT["مفيش أسئلة في الاختيار ده"] = "No questions in this selection";
+  DICT["اختار المرحلة والمادة، ولو فيه فصول متصنّلة تختار الفصل والدرس كمان — ويطلعلك امتحان على الجزء ده."] = "Pick the stage and subject; where chapters are tagged you can pick the chapter and lesson too, and get an exam on that part.";
+  DICT["البنك متصنّف بالمادة والمستوى بس — مفيش فصول ولا دروس للمادة دي، فمش هينفع امتحان على فصل معيّن. الامتحان هنا على المادة كلها."] = "The bank is tagged by subject and level only — there are no chapters or lessons for this subject, so a chapter exam isn't possible. The exam here covers the whole subject.";
+  DICT["تمام، والباقي راح لـ«غلطاتي» وترجع له تاني."] = "Good — the rest went to «My mistakes» and you can come back to it.";
+  DICT["خد وقتك في اللي فاتك، وهو محفوظ في «غلطاتي»."] = "Take your time with what you missed; it is saved in «My mistakes».";
+  DICT["كلهم صح، عاش 👏"] = "All correct, well done 👏";
+
   /* «غلطاتي»: الشاشة اللي بتجمع أسئلة الطالب اللي غلط فيها وامتحان عليها */
   DICT["غلطاتي"] = "My mistakes";
   DICT["🧩 غلطاتي"] = "🧩 My mistakes";
@@ -247,6 +278,7 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     [/^(\d+)\s+غلطات$/, function (m) { return m[1] + ' mistakes'; }],
     [/^(\d+)\s+غلطة$/, function (m) { return m[1] + ' mistake' + (m[1] === '1' ? '' : 's'); }],
     [/^(\d+)\s+أسئلة$/, function (m) { return m[1] + ' questions'; }],
+    [/^متاح في الاختيار ده:\s*(.+)$/, function (m) { return 'Available here: ' + m[1]; }],
     [/^إجابتك:\s*(.+)$/, function (m) { return 'Your answer: ' + m[1]; }],
     [/^الإجابة الصح:\s*(.+)$/, function (m) { return 'Correct answer: ' + m[1]; }],
     [/^آخر غلطة:\s*(.+)$/, function (m) { return 'Last mistake: ' + m[1]; }],
