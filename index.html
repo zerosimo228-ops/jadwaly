@@ -1673,6 +1673,10 @@ body.dark #jwDayQModal .jw-dayq-done b{color:#eef0ff}
 #jwMistakesModal .jwm-qbtn .jwm-arrow{flex:0 0 auto;color:#9aa0c0;font-size:12px;margin-top:2px}
 #jwMistakesModal .jwm-badge{flex:0 0 auto;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:#fff2e8;color:#a4552a;margin-top:1px}
 #jwMistakesModal .jwm-badge.good{background:#eefaf2;color:#1f7a4d}
+#jwMistakesModal .jwm-knowrow{padding:0 12px 10px;display:flex}
+#jwMistakesModal .jwm-know{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid #d9d4ff;background:#fff;color:#4a3fb0;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+#jwMistakesModal .jwm-item.open .jwm-know{background:#f2f1fb}
+body.dark #jwMistakesModal .jwm-know{background:#242a48;border-color:#3a3f63;color:#d6d3ff}
 #jwMistakesModal .jwm-detail{display:none;padding:0 12px 12px;border-top:1px dashed var(--line,#ececf5)}
 #jwMistakesModal .jwm-item.open .jwm-detail{display:block}
 #jwMistakesModal .jwm-ans{font-size:12.5px;line-height:1.8;border-radius:10px;padding:8px 10px;margin:8px 0 0;font-weight:700}
@@ -12063,7 +12067,10 @@ function jwCtx(ds){
     card.innerHTML='<div class="jwm-head"><span class="jwm-title">🧩 غلطاتي</span>'+
       (chip?'<span class="jwm-chip '+cls+'">'+esc(chip)+'</span>':'')+
       '</div>'+ line +
-      '<div class="jwm-row"><button class="primary" type="button" id="jwMistakesHomeBtn">افتح غلطاتي</button></div>';
+      '<div class="jwm-row"><button class="primary" type="button" id="jwMistakesHomeBtn">مراجعة الغلطات</button>'+
+        (st.open?'<button class="secondary" type="button" id="jwMistakesExamBtn">امتحن فيهم</button>':'')+'</div>';
+    var eb=$('jwMistakesExamBtn');
+    if(eb) eb.addEventListener('click',function(){ open(); view='list'; paint(); setTimeout(function(){ var ex=document.querySelector('#jwMistakesModal .jwm-exam'); if(ex&&ex.scrollIntoView) ex.scrollIntoView({block:'center'}) },60); });
     var b=$('jwMistakesHomeBtn');
     if(b) b.addEventListener('click',open);
   }
@@ -12149,7 +12156,7 @@ function jwCtx(ds){
     var body=$('jwMistakesBody');
     if(!body) return;
     var t=$('jwMistakesTitle');
-    if(t) t.textContent='غلطاتك المحفوظة';
+    if(t) t.textContent=(view==='exam'||view==='done')?'امتحان على غلطاتك':'مراجعة الغلطات';
     if(view==='exam' && exam) paintExam(body);
     else if(view==='done' && exam) paintDone(body);
     else paintList(body);
@@ -12179,9 +12186,7 @@ function jwCtx(ds){
       '<span class="jwm-stat warn"><b>'+st.open+'</b> مفتوحة</span>'+
       '<span class="jwm-stat good"><b>'+st.fixed+'</b> اتظبطت</span>'+
       '</div>'+
-      '<div class="jwm-exam"><b>امتحان على غلطاتي</b>'+
-      '<p>'+(pool.length?'اختار عدد الأسئلة، وهنختار من غلطاتك اللي لسه مفتوحة.':'مفيش غلطات مفتوحة — امتحان جديد لما تغلط في سؤال تاني.')+'</p>'+
-      '<div class="jwm-exam-btns">'+sizes+'</div></div>';
+      '<p class="jwm-note" style="margin:0 0 10px">دوس «اعرف الإجابة» تحت أي غلطة تشوف الإجابة الصح وليه هي صح — ولو مش عايز، عادي، كمّل عادي.</p>';
 
     st.subjects.forEach(function(s){
       var rows=all.filter(function(x){ return String(x.s||'—')===s.name });
@@ -12200,6 +12205,8 @@ function jwCtx(ds){
             (x.f?'<span class="jwm-badge good">اتظبط</span>':'<span class="jwm-badge">'+esc('×'+(Number(x.n)||1))+'</span>')+
             '<span class="jwm-arrow">'+(openIt?'▴':'▾')+'</span>'+
           '</button>'+
+          '<div class="jwm-knowrow"><button type="button" class="jwm-know" data-toggle="'+esc(x.id)+'">'+
+            (openIt?'اخفي الإجابة':'اعرف الإجابة')+'</button></div>'+
           '<div class="jwm-detail">'+
             (mine?'<p class="jwm-ans mine">إجابتك: '+esc(mine)+'</p>':'')+
             (right?'<p class="jwm-ans right">الإجابة الصح: '+esc(right)+'</p>':'')+
@@ -12209,6 +12216,11 @@ function jwCtx(ds){
           '</div></div>';
       });
     });
+    /* تحت الغلطات خالص: زرار «امتحن فيهم» */
+    html+='<div class="jwm-exam" style="margin:16px 0 2px"><b>امتحن فيهم</b>'+
+      '<p>'+(pool.length?'امتحان على الغلطات اللي فوق بس — اختار عدد الأسئلة.':'مفيش غلطات مفتوحة — امتحان جديد لما تغلط في سؤال تاني.')+'</p>'+
+      '<div class="jwm-exam-btns">'+sizes+'</div></div>';
+
     body.innerHTML=html;
 
     Array.prototype.forEach.call(body.querySelectorAll('[data-toggle]'),function(b){
@@ -12221,6 +12233,8 @@ function jwCtx(ds){
         b.setAttribute('aria-expanded',openIt?'true':'false');
         var ar=b.querySelector('.jwm-arrow');
         if(ar) ar.textContent=openIt?'▴':'▾';
+        var kn=row?row.querySelector('.jwm-know'):null;
+        if(kn) kn.textContent=openIt?'اخفي الإجابة':'اعرف الإجابة';
       });
     });
     Array.prototype.forEach.call(body.querySelectorAll('[data-fix]'),function(b){
@@ -12959,9 +12973,11 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
   function load(){
     if(loading) return loading;
     function j(u){ return fetch(u,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).catch(function(){ return null }) }
-    loading=Promise.all([j('data/bank.json'),j('data/bank-tagged-pilot.json')]).then(function(a){
-      bank=a[0]||null;
-      packs=(a[1]&&a[1].questions)?[a[1]]:[];
+    /* بنك مستقل للامتحانات: data/exam-bank.json — مش نفس ملف «أسئلة اليوم».
+       جواه نفس شكل البنك القديم (s/u/l/q) + packs للفصول المتصنّلة. */
+    loading=j('data/exam-bank.json').then(function(a){
+      bank=a||null;
+      packs=(a&&a.packs&&a.packs.length)?a.packs:[];
       return true;
     });
     return loading;

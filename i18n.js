@@ -224,6 +224,12 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   DICT["كلهم صح، عاش 👏"] = "All correct, well done 👏";
 
   /* «غلطاتي»: الشاشة اللي بتجمع أسئلة الطالب اللي غلط فيها وامتحان عليها */
+  DICT["مراجعة الغلطات"] = "Review my mistakes";
+  DICT["امتحن فيهم"] = "Sit an exam on them";
+  DICT["اعرف الإجابة"] = "Show the answer";
+  DICT["اخفي الإجابة"] = "Hide the answer";
+  DICT["دوس «اعرف الإجابة» تحت أي غلطة تشوف الإجابة الصح وليه هي صح — ولو مش عايز، عادي، كمّل عادي."] = "Tap «Show the answer» under any mistake to see the right answer and why it is right — or skip it, up to you.";
+  DICT["امتحان على غلطاتك"] = "An exam on your mistakes";
   DICT["غلطاتي"] = "My mistakes";
   DICT["🧩 غلطاتي"] = "🧩 My mistakes";
   DICT["غلطاتك المحفوظة"] = "Your saved mistakes";

@@ -39,6 +39,7 @@ vendor/pdfjs/
 # --- data the pages fetch ----------------------------------------------
 data/qbank.json
 data/bank.json
+data/exam-bank.json
 data/bank-tagged-pilot.json
 data/dayq.b64.txt
 data/azhar-2027.json
