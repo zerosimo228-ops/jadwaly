@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-24T04:52:42Z",
+ "generated_at": "2026-12-25T11:27:43Z",
  "school_year": "2026/2027",
  "policy": "قايمة الجديد بس: كل ملف مش موجود في library_files ولا في فهرس الوزارة ولا في سجل تيليجرام. الإضافة بتتم بموافقة من لوحة الإدارة.",
  "counts": {
-  "total": 8,
+  "total": 10,
   "by_kind": {
    "book": 4,
    "assessment": 0,
    "guide": 0,
    "exam": 0,
-   "summary": 4
+   "summary": 6
   }
  },
  "sources": [
@@ -210,7 +210,7 @@
    "name": "مستر فوزي الصعيدي",
    "url": "https://t.me/s/fawzi_elsaedi",
    "status": "ok",
-   "found": 1
+   "found": 2
   },
   {
    "id": "tg:frechawy",
@@ -350,7 +350,7 @@
    "name": "معًا نتعلم - الثالث الثانوي",
    "url": "https://t.me/s/togetherwelearn2",
    "status": "ok",
-   "found": 0
+   "found": 1
   },
   {
    "id": "tg:togtherwelcomprep3",
@@ -456,6 +456,25 @@
    "status": "new"
   },
   {
+   "title": "استرشادي يناير 2027م.pdf",
+   "kind": "summary",
+   "grade": "sec2",
+   "subject": "فلسفة، علم نفس",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/fawzi_elsaedi/1936",
+   "source": "مستر فوزي الصعيدي (قناة تلجرام)",
+   "source_page": "https://t.me/fawzi_elsaedi",
+   "source_kind": "teacher",
+   "published_at": "2026-12-24T17:26:01+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "474147ba2da4",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2026-12-25",
+   "first_seen": "2026-12-25",
+   "status": "new"
+  },
+  {
    "title": "geography-economic-development-quiz-b11e117e (1).html",
    "kind": "summary",
    "grade": "sec2",
@@ -491,6 +510,25 @@
    "grade_label": "الثاني الثانوي",
    "found_at": "2026-12-24",
    "first_seen": "2026-12-24",
+   "status": "new"
+  },
+  {
+   "title": "أدب ونصوص ٣. ث  ٢٤ ١٢  ٢٠٢٦ م.pdf",
+   "kind": "summary",
+   "grade": "sec2",
+   "subject": "مناهج الأزهر الشرعية",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/togetherwelearn2/4387",
+   "source": "معًا نتعلم - الثالث الثانوي (قناة تلجرام)",
+   "source_page": "https://t.me/togetherwelearn2",
+   "source_kind": "teacher",
+   "published_at": "2026-12-24T12:07:55+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "bbd021297a7e",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2026-12-25",
+   "first_seen": "2026-12-25",
    "status": "new"
   }
  ]
