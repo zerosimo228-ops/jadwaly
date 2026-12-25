@@ -10250,7 +10250,8 @@ function jwCtx(ds){
     if(!p.dock) d.x=Math.min(Math.max(d.x,4),Math.max(4,ceEdge().r-z.w-4));
     else if(wantPeek) d.x=Math.min(Math.max(d.x,INSET),Math.max(INSET,ceEdge().r-PEEKW-INSET));
     /* ممنوع يقف على زرار أو توغل أو إنبت: أقرب مكان فاضي منهم */
-    if(!peeked&&p.dock!=='left'&&p.dock!=='right'){
+    /* نفس القاعدة: بعد أول سكرول مفيش زحلقة من على زرار — مكانه بيفضل زي ما هو */
+    if(!peeked&&p.dock!=='left'&&p.dock!=='right'&&!window.__zgScrollTs){
       var ctr=controlRects();
       if(hitsControl(d.x,d.y,z.w,z.h,ctr)){
         var best=null,steps=[0,-14,-28,-42,-56,-70,-84,-98,-112,14,28,42];
