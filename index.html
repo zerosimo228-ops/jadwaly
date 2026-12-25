@@ -10220,6 +10220,12 @@ function jwCtx(ds){
   }
   function draw(){
     if(dragging||popping)return;
+    /* اسلام ٢٥ ديسمبر: زغلول مبيتمش مع السكرول خالص. أي إعادة رسم بتحصل والسكرول شغال
+       بترجّعه لمكانه الحالي بدل ما تحسب مكان جديد — الحساب ده كان بيحرّكه مع كل سكرول. */
+    if(lastDraw && !wandering && Date.now()-(window.__zgScrollTs||0)<1200){
+      if(b.dataset.edgepeek){ edgePeekPlace(); return; }
+      put(lastDraw.x,lastDraw.y,false); placeSpeech(); return;
+    }
     if(!b.dataset.edgepeek && saved && (saved.dock==='left'||saved.dock==='right')){ edgePeekSet(saved.dock); edgePeekPlace(); return; }
     if(b.dataset.edgepeek){ edgePeekPlace(); return; }
     var p=saved?{x:saved.x,y:saved.y,dock:null}:{x:Math.max(8,vRight()-box().w+2),y:Math.max(8,navTop()-box().h-14),dock:null};
@@ -10482,7 +10488,8 @@ function jwCtx(ds){
   function watchWidth(){var w=vw();if(w!==lastCW){lastCW=w;queueDraw();}}
   setInterval(watchWidth,700);
   if(window.ResizeObserver){try{new ResizeObserver(watchWidth).observe(document.documentElement)}catch(e){}}
-  document.addEventListener('scroll',queueDraw,{capture:true,passive:true});
+  /* السكرول مش سبب لإعادة حساب مكانه — بس بيفضّل الحركة التلقائية */
+  document.addEventListener('scroll',function(){ if(wandering) stopWander(); },{capture:true,passive:true});
   if(window.MutationObserver){new MutationObserver(function(rows){if(rows.some(function(r){return r.type==='childList'?r.target.closest&&r.target.closest('.tab.active'):r.target.matches&&r.target.matches('.tab')}))queueDraw()}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});}
   document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.mobile-nav button,.nav button,[data-tab]')){ setTimeout(draw,120); setTimeout(draw,700); } },true);
 

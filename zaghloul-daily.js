@@ -1345,33 +1345,21 @@
   }
 
   function pinMascot() {
-    var b = mascotEl();
-    if (!b) return;
-    if (pinTop == null) captureAnchor();
-    if (pinTop == null) return;
-    if (b.classList.contains('dragging') || downOnHim) return;
-    pinning = true;
-    b.style.setProperty('inset', pinTop + 'px auto auto ' + pinLeft + 'px', 'important');
-    /* no glide while the page moves: he is either where he stands or nowhere */
-    b.style.setProperty('transition', 'none', 'important');
-    clearTimeout(pinTimer);
-    pinTimer = setTimeout(function () { pinning = false; try { b.style.removeProperty('transition'); } catch (e) { } }, 600);
-    /* the app writes his place on scroll too; answer it a couple of times */
-    setTimeout(function () { if (pinning && !b.classList.contains('dragging')) b.style.setProperty('inset', pinTop + 'px auto auto ' + pinLeft + 'px', 'important'); }, 120);
-    setTimeout(function () { if (pinning && !b.classList.contains('dragging')) b.style.setProperty('inset', pinTop + 'px auto auto ' + pinLeft + 'px', 'important'); }, 380);
+    /* Islam 25 Dec: nothing to pin any more. index.html used to re-place him on
+       every scroll and this file answered by writing the anchor back, so he
+       jittered between two spots. The mascot's own script now keeps him still,
+       so this file must not write his position at all. */
   }
   /* The app re-writes his inset on scroll and sometimes a beat later, so watch
      the style attribute too: while a scroll is running, any change that moves
      him goes straight back to the place he was in when the scroll started. */
   function hookScroll() {
     try {
-      window.addEventListener('scroll', function () { pinMascot(); if (soundBtn) voicePlace(); }, { passive: true });
+      /* only the sound button follows a scroll; the mascot's place is not ours to set */
+      window.addEventListener('scroll', function () { if (soundBtn) voicePlace(); }, { passive: true });
       setTimeout(captureAnchor, 1500);
       setTimeout(captureAnchor, 4000);
       hookDown();
-      /* no capture on resize: a mobile scroll fires resize when the URL bar hides */
-      document.addEventListener('scroll', pinMascot, { passive: true, capture: true });
-      window.addEventListener('touchmove', function () { if (!pinning) pinMascot(); }, { passive: true });
     } catch (e) { }
   }
 
