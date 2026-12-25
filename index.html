@@ -10266,7 +10266,9 @@ function jwCtx(ds){
     }
     /* عند السكون: مكانه لازم يكون فاضي من النص والأزرار (إلا لو هو اللي سحبه بنفسه) */
     var noTextRoom=false;
-    if(!peeked && !p.dock && !userPinned && !dragging && !wandering && Date.now()-lastScrollAt>180){
+    /* اسلام ٢٥ ديسمبر: بعد أول سكرول مفيش زحلقة تلقائية خالص. هو بيقبل إنه يغطي محتوى
+       ("لو غطي منا اقدر اسحبه")، والمكان اللي بيوصله بيفضل مكانه لحد ما هو يسحبه. */
+    if(!peeked && !p.dock && !userPinned && !dragging && !wandering && !window.__zgScrollTs && Date.now()-lastScrollAt>180){
       var fit=fitToClearSpace(d.x,d.y);
       if(fit){ d.x=fit.x; d.y=fit.y; }
       z=box();
@@ -10618,8 +10620,8 @@ function jwCtx(ds){
   window.__zgRefit=function(){
     try{
       if(dragging) return false;
-      /* اسلام ٢٥ ديسمبر: مفيش إعادة تثبيت وهو بيعمل سكرول — دي كانت بتزحلقه لمكان تاني */
-      if(lastDraw && Date.now()-(window.__zgScrollTs||0)<1200) return false;
+      /* اسلام ٢٥ ديسمبر: مفيش إعادة تثبيت بعد ما الطالب يعمل سكرول — دي كانت بتزحلقه لمكان تاني */
+      if(window.__zgScrollTs) return false;
       if((b.dataset.mode||'').indexOf('dock')===0) return false;
       var c=cur(), f=fitToClearSpace(c.x,c.y);
       if(!f) return false;
