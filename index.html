@@ -1635,6 +1635,104 @@ body.dark #jwDayQModal .jw-dayq-done b{color:#eef0ff}
 @media(max-width:420px){#jwDayQModal .jw-dayq-q{font-size:15px}#jwDayQModal .jw-dayq-dlg{border-radius:20px;padding:14px 13px 16px}}
 
 </style>
+<style id="jw-mistakes-css">
+/* ===== «غلطاتي»: كارت في الرئيسية + شاشة الغلطات وامتحان عليها ===== */
+#jwMistakes{margin:0 0 14px;border:1px solid var(--line,#ececf5);border-radius:18px;background:var(--card,#fff);padding:14px 14px 13px;box-shadow:0 6px 18px rgba(20,30,80,.06)}
+#jwMistakes[hidden]{display:none!important}
+#jwMistakes .jwm-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#jwMistakes .jwm-title{font-weight:800;font-size:14px;color:var(--text,#202342)}
+#jwMistakes .jwm-chip{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#fff2e8;color:#a4552a;white-space:nowrap}
+#jwMistakes .jwm-chip.zero{background:#eefaf2;color:#1f7a4d}
+#jwMistakes .jwm-line{font-size:11.5px;line-height:1.85;color:var(--muted,#777b98);margin:7px 0 0}
+#jwMistakes .jwm-row{margin-top:11px;display:flex;gap:8px}
+#jwMistakes .jwm-row .primary{flex:1}
+
+#jwMistakesModal{position:fixed;inset:0;z-index:382;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(11,15,30,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font-family:inherit}
+#jwMistakesModal[hidden]{display:none!important}
+#jwMistakesModal .jwm-dlg{width:100%;max-width:540px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--card,#fff);border-radius:22px;padding:16px 16px 18px;box-shadow:0 30px 70px -30px rgba(10,15,40,.75)}
+#jwMistakesModal .jwm-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+#jwMistakesModal .jwm-kicker{display:block;font-size:11px;font-weight:800;color:#6b5fd6}
+#jwMistakesModal .jwm-ttl{display:block;font-size:15px;font-weight:800;color:var(--text,#202342);margin-top:3px}
+#jwMistakesModal .jwm-x{width:44px;height:44px;border-radius:13px;border:1px solid var(--line,#ececf5);background:#f6f7ff;color:#5b5f80;font-size:17px;line-height:1;display:grid;place-items:center;flex:0 0 auto;font-family:inherit;cursor:pointer}
+#jwMistakesModal .jwm-stats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+#jwMistakesModal .jwm-stat{font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:999px;background:#f2f1fb;color:#4a3fb0}
+#jwMistakesModal .jwm-stat.warn{background:#fff2e8;color:#a4552a}
+#jwMistakesModal .jwm-stat.good{background:#eefaf2;color:#1f7a4d}
+#jwMistakesModal .jwm-exam{border:1px solid var(--line,#ececf5);border-radius:16px;background:rgba(108,99,255,.07);padding:12px;margin:0 0 14px}
+#jwMistakesModal .jwm-exam b{display:block;font-size:13px;color:var(--text,#202342);margin-bottom:4px}
+#jwMistakesModal .jwm-exam p{font-size:11.5px;line-height:1.8;color:var(--muted,#777b98);margin:0 0 9px}
+#jwMistakesModal .jwm-exam-btns{display:flex;gap:8px;flex-wrap:wrap}
+#jwMistakesModal .jwm-exam-btns button{flex:1 1 30%;min-height:44px;border:1px solid #d9d4ff;background:#fff;color:#4a3fb0;border-radius:12px;font:inherit;font-size:12.5px;font-weight:800;padding:8px 10px;cursor:pointer}
+#jwMistakesModal .jwm-exam-btns button:disabled{opacity:.45;cursor:default}
+#jwMistakesModal .jwm-subj{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:800;color:var(--text,#202342);margin:14px 0 7px}
+#jwMistakesModal .jwm-subj span{font-size:11px;font-weight:700;color:var(--muted,#777b98)}
+#jwMistakesModal .jwm-item{border:1px solid var(--line,#ececf5);border-radius:14px;margin:0 0 8px;background:#fff;overflow:hidden}
+#jwMistakesModal .jwm-qbtn{display:flex;width:100%;min-height:44px;align-items:flex-start;gap:8px;text-align:start;padding:11px 12px;background:transparent;border:0;font:inherit;color:var(--text,#202342);font-weight:700;font-size:13px;line-height:1.7;cursor:pointer}
+#jwMistakesModal .jwm-qbtn .jwm-qt{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#jwMistakesModal .jwm-item.open .jwm-qt{-webkit-line-clamp:unset;overflow:visible;display:block}
+#jwMistakesModal .jwm-qbtn .jwm-arrow{flex:0 0 auto;color:#9aa0c0;font-size:12px;margin-top:2px}
+#jwMistakesModal .jwm-badge{flex:0 0 auto;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:#fff2e8;color:#a4552a;margin-top:1px}
+#jwMistakesModal .jwm-badge.good{background:#eefaf2;color:#1f7a4d}
+#jwMistakesModal .jwm-detail{display:none;padding:0 12px 12px;border-top:1px dashed var(--line,#ececf5)}
+#jwMistakesModal .jwm-item.open .jwm-detail{display:block}
+#jwMistakesModal .jwm-ans{font-size:12.5px;line-height:1.8;border-radius:10px;padding:8px 10px;margin:8px 0 0;font-weight:700}
+#jwMistakesModal .jwm-ans.mine{background:#fdeef0;color:#a3243b}
+#jwMistakesModal .jwm-ans.right{background:#eefaf2;color:#1f7a4d}
+#jwMistakesModal .jwm-exp{font-size:12.5px;line-height:1.9;color:#4c5170;background:#f6f7fc;border-radius:11px;padding:9px 11px;margin-top:8px}
+#jwMistakesModal .jwm-when{font-size:11px;color:var(--muted,#777b98);margin-top:8px}
+#jwMistakesModal .jwm-fixbtn{margin-top:9px;min-height:44px;width:100%;border:1px solid #d9d4ff;background:#fff;color:#4a3fb0;border-radius:12px;font:inherit;font-weight:800;font-size:12.5px;cursor:pointer}
+#jwMistakesModal .jwm-prog{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:#5A608A;margin-bottom:6px}
+#jwMistakesModal .jwm-rscore{color:#1f7a4d;font-weight:800}
+#jwMistakesModal .jwm-bar{height:6px;border-radius:99px;background:#eeeef8;overflow:hidden;margin-bottom:12px}
+#jwMistakesModal .jwm-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#6C63FF,#8b5cf6);transition:width .25s ease}
+#jwMistakesModal .jwm-tag{display:inline-block;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#eef0ff;color:#4a3fb0;margin:0 0 7px}
+#jwMistakesModal .jwm-qq{font-size:15.5px;line-height:1.95;font-weight:700;color:var(--text,#202342);margin:2px 0 12px}
+#jwMistakesModal .jwm-opts{display:grid;gap:8px}
+#jwMistakesModal .jwm-opt{text-align:start;border:1px solid #e6e6f2;background:#fbfbff;border-radius:13px;min-height:44px;padding:11px 13px;font-size:13.5px;font-weight:700;color:#2b2e4f;line-height:1.7;font-family:inherit;cursor:pointer}
+#jwMistakesModal .jwm-opt[dir=ltr]{text-align:left}
+#jwMistakesModal .jwm-opt.ok{background:#eefaf2;border-color:#cdebd9;color:#1f7a4d}
+#jwMistakesModal .jwm-opt.no{background:#fdeef0;border-color:#f6d3d8;color:#a3243b}
+#jwMistakesModal .jwm-opt[disabled]{cursor:default;opacity:1}
+#jwMistakesModal .jwm-fb{margin-top:11px;font-size:12.5px;font-weight:800;border-radius:11px;padding:8px 11px}
+#jwMistakesModal .jwm-fb.ok{background:#eefaf2;color:#1f7a4d}
+#jwMistakesModal .jwm-fb.no{background:#fdeef0;color:#a3243b}
+#jwMistakesModal .jwm-row{display:flex;gap:8px;margin-top:12px}
+#jwMistakesModal .jwm-row .primary{flex:1;min-height:44px}
+#jwMistakesModal .jwm-row .secondary{min-height:44px}
+#jwMistakesModal .jwm-done{text-align:center;padding:2px 0 0}
+#jwMistakesModal .jwm-done b{display:block;font-size:16px;color:var(--text,#202342);margin-bottom:6px}
+#jwMistakesModal .jwm-done .jwm-score{font-size:22px;font-weight:800;color:#1f7a4d;margin:0 0 8px}
+#jwMistakesModal .jwm-note{font-size:12px;line-height:1.9;color:var(--muted,#777b98);margin:0 0 10px}
+#jwMistakesModal .jwm-empty{text-align:center;padding:8px 4px 4px}
+#jwMistakesModal .jwm-empty .jwm-big{font-size:30px;line-height:1.4;margin-bottom:6px}
+#jwMistakesModal .jwm-empty b{display:block;font-size:15px;color:var(--text,#202342);margin-bottom:6px}
+#jwMistakesModal .jwm-link{background:none;border:0;padding:0;color:#5b4fd0;font-weight:800;font-size:12px;text-decoration:underline;font-family:inherit;cursor:pointer}
+body.dark #jwMistakes{background:#1b1f36;border-color:#31365a}
+body.dark #jwMistakes .jwm-title{color:#eef0ff}
+body.dark #jwMistakes .jwm-chip{background:#3a2b1e;color:#f0c9a6}
+body.dark #jwMistakes .jwm-chip.zero{background:#173a2a;color:#9fe6bd}
+body.dark #jwMistakesModal .jwm-dlg{background:#1b1f36;border:1px solid #31365a}
+body.dark #jwMistakesModal .jwm-ttl,body.dark #jwMistakesModal .jwm-qq,body.dark #jwMistakesModal .jwm-subj,body.dark #jwMistakesModal .jwm-qbtn,body.dark #jwMistakesModal .jwm-exam b,body.dark #jwMistakesModal .jwm-done b,body.dark #jwMistakesModal .jwm-empty b{color:#eef0ff}
+body.dark #jwMistakesModal .jwm-item{background:#1f2440;border-color:#31365a}
+body.dark #jwMistakesModal .jwm-opt{background:#242a48;border-color:#31365a;color:#dcdef2}
+body.dark #jwMistakesModal .jwm-opt.ok{background:#173a2a;border-color:#2c5c45;color:#9fe6bd}
+body.dark #jwMistakesModal .jwm-opt.no{background:#3a1d24;border-color:#5c2c36;color:#f0a9b6}
+body.dark #jwMistakesModal .jwm-exp{background:#242a48;color:#c7cbe4}
+body.dark #jwMistakesModal .jwm-bar{background:#2b2f52}
+body.dark #jwMistakesModal .jwm-x{background:#242a48;border-color:#31365a;color:#c9c6ff}
+body.dark #jwMistakesModal .jwm-tag{background:#2b2f52;color:#c9c6ff}
+body.dark #jwMistakesModal .jwm-stat{background:#2b2f52;color:#c9c6ff}
+body.dark #jwMistakesModal .jwm-stat.warn{background:#3a2b1e;color:#f0c9a6}
+body.dark #jwMistakesModal .jwm-stat.good{background:#173a2a;color:#9fe6bd}
+body.dark #jwMistakesModal .jwm-badge{background:#3a2b1e;color:#f0c9a6}
+body.dark #jwMistakesModal .jwm-badge.good{background:#173a2a;color:#9fe6bd}
+body.dark #jwMistakesModal .jwm-exam{background:#232a4a;border-color:#31365a}
+body.dark #jwMistakesModal .jwm-exam-btns button,body.dark #jwMistakesModal .jwm-fixbtn{background:#242a48;border-color:#3a3f63;color:#d6d3ff}
+body.dark #jwMistakesModal .jwm-ans.mine{background:#3a1d24;color:#f0a9b6}
+body.dark #jwMistakesModal .jwm-ans.right{background:#173a2a;color:#9fe6bd}
+body.dark #jwMistakesModal .jwm-link{color:#c9bfff}
+@media(max-width:420px){#jwMistakesModal .jwm-dlg{padding:14px 13px 16px;border-radius:20px}#jwMistakesModal .jwm-qq{font-size:15px}}
+</style>
 <style>
 .jw-start{background:#fff;border:1px solid #E6E4F5;border-radius:18px;padding:14px 16px 16px;margin:0 0 14px;box-shadow:0 10px 26px -22px rgba(47,59,214,.55)}
 .jw-start[hidden]{display:none!important}
@@ -5330,6 +5428,7 @@ $z('reloadAppBtn')?.addEventListener('click',()=>location.reload());
         '<div class="jw3-sheet-head"><strong>كل الأقسام</strong><button type="button" id="jw3Close" aria-label="إغلاق">✕</button></div>'+
         '<div class="jw3-group"><span>المتابعة</span><div class="jw3-grid">'+
           item('study','بطاقات المراجعة','data-tab="cards"')+
+          item('help','غلطاتي','data-jw-proxy="jwMistakesOpenBtn"')+
           item('planner','مواقيت الصلاة','data-tab="prayer"')+
           item('subjects','خطة المواد','data-tab="subjects"')+
           item('grades','درجاتي','data-tab="grades"')+
@@ -6109,7 +6208,8 @@ function jwCtx(ds){
   // is not "data on the phone" and must not block an old account's import.
   var DATA_KEYS = ['jadwaly_lessons', 'jadwaly_exams', 'jadwaly_exam_date', 'jadwaly_subjects',
     'jadwaly_grades', 'jadwaly_tasks', 'jadwaly_cards', 'jadwaly_track',
-    'jadwaly_plan_start_date', 'jadwaly_plan_period', 'jadwaly_print_date_plans'];
+    'jadwaly_plan_start_date', 'jadwaly_plan_period', 'jadwaly_print_date_plans',
+    'jadwaly_mistakes_v1'];
   // Keys that belong to the device, not to a student's account.
   var DEVICE_KEYS = [
     'jadwaly_srv_now',
@@ -10820,6 +10920,7 @@ function jwCtx(ds){
     s.ans=s.ans||[]; s.ans[idx]={ok:ok,pick:k};
     s.i=idx+1;
     save(s);
+    try{ if(window.jwMistakesRecord) window.jwMistakesRecord({src:'ladder', it:it, bank:b, pick:k, ok:ok}) }catch(e){}
     addPoints(b.levels[it[2]], ok);
     if(s.i>=(s.items||[]).length){
       try{
@@ -11518,6 +11619,8 @@ function jwCtx(ds){
     p.ans=p.ans||[];
     p.ans[idx]={k:k, ok:ok};
     savePlan();
+    /* الغلطة بتتحفظ في «غلطاتي» قبل ما جلسة اليوم تتبني من الأول بكرة */
+    try{ if(window.jwMistakesRecord) window.jwMistakesRecord({src:'dayq', it:it, bank:bank, pick:k, ok:ok}) }catch(e){}
     try{ window.jwQuizAward && window.jwQuizAward(bank.levels[it[2]], ok) }catch(e){}
     Array.prototype.forEach.call(body.querySelectorAll('.jw-dayq-opt'),function(b){
       var bk=Number(b.getAttribute('data-k'));
@@ -11768,6 +11871,481 @@ function jwCtx(ds){
     setTimeout(function(){ try{ window.jwQuizRefresh() }catch(e){} },900);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+</script>
+<script id="jw-mistakes-js">
+/* ================= «غلطاتي» =================
+   الطالب بيغلط في أسئلة «أسئلة اليوم»، والغلطة كانت بتضيع لأن جلسة اليوم بتتبني
+   من الأول كل يوم. هنا الغلطة بتتحفظ لوحدها في مفتاح دايم (jadwaly_mistakes_v1)
+   على شكل قايمة عناصر ليها id وupdatedAt، فبتتزامن مع الحساب بنفس منطق الدمج
+   العنصري اللي في التطبيق (مش blob كامل)، وبتفضل على الموبايل والكمبيوتر.
+   وشاشة «غلطاتي» بتعرض الغلطات مقسّمة بالمادة، وتعمل منها امتحان، والسؤال اللي
+   الطالب يجاوبه صح بيتعلّم «اتظبط» وبيطلع من الامتحانات اللي بعدها. */
+(function(){
+  'use strict';
+
+  /* jw-mistakes-core:start */
+  /* الجزء ده مش بيلمس الـDOM خالص: بيشتغل على أي تخزين بيتسلّمه
+     (localStorage في الصفحة، وتخزين محاكى في الاختبار). */
+  function jwMistakesCore(deps){
+    var KEY='jadwaly_mistakes_v1', MAX=600;
+    var rd=deps.read, wr=deps.write;
+    var now=deps.now||function(){ return Date.now() };
+
+    function h32(str){ var h=5381,i; str=String(str==null?'':str); for(i=0;i<str.length;i++) h=((h*33)^str.charCodeAt(i))>>>0; return h.toString(36) }
+
+    function list(){
+      var v=rd(KEY,[]), out=[], i, x;
+      if(!Array.isArray(v)) return out;
+      for(i=0;i<v.length;i++){ x=v[i]; if(x && typeof x==='object' && x.id) out.push(x) }
+      return out;
+    }
+
+    function save(v){
+      if(v.length>MAX){
+        v=v.slice().sort(function(a,b){ return (Number(a.updatedAt)||0)-(Number(b.updatedAt)||0) });
+        v=v.slice(v.length-MAX);
+      }
+      wr(KEY,v);
+      try{ if(deps.changed) deps.changed() }catch(e){}
+    }
+
+    /* بنحوّل سؤال البنك لغلطة محفوظة: النص والاختيارات والإجابة الصح والشرح
+       والمادة والصف والمستوى، عشان الشاشة تعرض الغلطة كاملة من غير ما تحتاج البنك. */
+    function norm(src,it,bank){
+      if(!it || !bank) return null;
+      var text=String(it[3]==null?'':it[3]);
+      if(!text) return null;
+      var opts=[];
+      if(Array.isArray(it[4])) opts=it[4].map(function(o){ return String(o==null?'':o) });
+      var c=Number(it[5]);
+      if(!(c>=0)) return null;
+      var sub='', st='', yr='', lv='';
+      sub=(bank.subjects && bank.subjects[it[1]]) || '';
+      lv=(bank.levels && bank.levels[it[2]]) || '';
+      if(src==='dayq'){
+        var y=(bank.years && bank.years[it[0]]) || [];
+        yr=y[0]||''; st=y[1]||'';
+      }else{
+        st=(bank.stages && bank.stages[it[0]]) || '';
+      }
+      return {src:String(src||'dayq'), q:text, o:opts, c:c, x:String(it[6]==null?'':it[6]), s:String(sub||''), st:String(st||''), yr:String(yr||''), l:String(lv||'')};
+    }
+
+    function idOf(n){ return String(n.src||'q').charAt(0)+h32([n.src,n.s,n.q,n.c].join('|')) }
+
+    function find(all,id){ for(var i=0;i<all.length;i++){ if(all[i] && all[i].id===id) return all[i] } return null }
+
+    /* غلطة جديدة بتتضاف، ونفس السؤال لو اتغلط فيه تاني بيتحدّث (مش بيتكرر).
+       والإجابة الصح على سؤال موجود بتعلّمه «اتظبط». */
+    function record(src,it,bank,pick,ok){
+      var n=norm(src,it,bank);
+      if(!n) return null;
+      var id=idOf(n), all=list(), cur=find(all,id), t=now();
+      var chosen=Number(pick); if(!(chosen>=0)) chosen=0;
+      if(!cur){
+        if(ok) return null;
+        cur={id:id, src:n.src, q:n.q, o:n.o, c:n.c, x:n.x, s:n.s, st:n.st, yr:n.yr, l:n.l, p:chosen, n:1, w:t, f:0, updatedAt:t};
+        all.push(cur);
+      }else if(ok){
+        if(cur.f) return cur;
+        cur.f=1; cur.updatedAt=t;
+      }else{
+        cur.p=chosen;
+        cur.n=(Number(cur.n)||0)+1;
+        cur.w=t;
+        cur.f=0;
+        cur.updatedAt=t;
+        cur.q=n.q; cur.o=n.o; cur.c=n.c; cur.x=n.x; cur.s=n.s; cur.st=n.st; cur.yr=n.yr; cur.l=n.l;
+      }
+      save(all);
+      return cur;
+    }
+
+    /* إجابة داخل امتحان الغلطات: صح = «اتظبط»، غلط = ترجع مفتوحة وتزيد عدّادها. */
+    function mark(id,ok,pick){
+      var all=list(), cur=find(all,id);
+      if(!cur) return null;
+      var t=now(), chosen=Number(pick); if(!(chosen>=0)) chosen=0;
+      if(ok){ cur.f=1 }
+      else { cur.p=chosen; cur.n=(Number(cur.n)||0)+1; cur.w=t; cur.f=0 }
+      cur.updatedAt=t;
+      save(all);
+      return cur;
+    }
+
+    function get(id){ return find(list(),id) }
+
+    function stats(){
+      var all=list(), fixed=0, map={}, order=[], i, k;
+      for(i=0;i<all.length;i++){
+        if(all[i].f) fixed++;
+        k=String(all[i].s||'—');
+        if(!map[k]){ map[k]={name:k, total:0, open:0}; order.push(k) }
+        map[k].total++;
+        if(!all[i].f) map[k].open++;
+      }
+      order.sort(function(a,b){ return (map[b].open-map[a].open) || (map[b].total-map[a].total) });
+      return {total:all.length, open:all.length-fixed, fixed:fixed, subjects:order.map(function(k){ return map[k] })};
+    }
+
+    /* أسئلة الامتحان: المفتوحة بس، واللي اتغلط فيها أكتر الأول، وبعدها الأقدم. */
+    function examPool(){
+      var open=list().filter(function(x){ return !x.f });
+      open.sort(function(a,b){
+        var d=(Number(b.n)||0)-(Number(a.n)||0);
+        if(d) return d;
+        return (Number(a.w)||0)-(Number(b.w)||0);
+      });
+      return open;
+    }
+
+    return {KEY:KEY, list:list, record:record, mark:mark, get:get, stats:stats, examPool:examPool};
+  }
+  /* jw-mistakes-core:end */
+
+  var core=jwMistakesCore({
+    read:function(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)); return v==null?d:v }catch(e){ return d } },
+    write:function(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} },
+    now:function(){ return Date.now() },
+    /* أي تعديل بيروح للحساب فورًا لو الطالب مسجّل دخول */
+    changed:function(){ try{ if(window.jadwalyCloudScheduleSave) window.jadwalyCloudScheduleSave() }catch(e){} }
+  });
+  window.jwMistakesCore=core;
+
+  function $(id){ return document.getElementById(id) }
+  function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] }) }
+  function isLatin(t){ t=String(t||''); return /[A-Za-z]/.test(t) && !/[\u0600-\u06FF]/.test(t) }
+  function dirOf(t){ return isLatin(t)?' dir="ltr" style="text-align:left"':' dir="auto"' }
+  function fmtDay(ms){
+    var d=new Date(Number(ms)||0);
+    if(isNaN(d.getTime())) return '';
+    try{ return d.toLocaleDateString('ar-EG',{day:'numeric',month:'long'}) }catch(e){ return '' }
+  }
+  /* عدد بالمصري: غلطة واحدة / غلطتين / ٣ غلطات / ١١ غلطة */
+  function count(n,one,two,few,many){
+    n=Number(n)||0;
+    if(n===1) return one;
+    if(n===2) return two;
+    if(n>=3 && n<=10) return n+' '+few;
+    return n+' '+many;
+  }
+
+  var card=null, back=null, view='list', exam=null, lastScroll=0, openIds={};
+
+  /* ------------------------------------------------------ كارت الرئيسية --- */
+
+  function subjectLine(st){
+    return st.subjects.filter(function(s){ return s.open>0 }).slice(0,3).map(function(s){
+      return '<span>'+esc(s.name)+'</span> '+s.open;
+    }).join(' · ');
+  }
+
+  function renderCard(){
+    if(!card) return;
+    var st=core.stats(), chip='', line='', cls='';
+    if(!st.total){
+      chip='فاضية';
+      cls='zero';
+      line='<p class="jwm-line">أول ما تغلط في سؤال في «أسئلة اليوم» هيظهر هنا، وتقدر تعمل عليه امتحان.</p>';
+    }else if(!st.open){
+      chip='اتظبطت';
+      cls='zero';
+      line='<p class="jwm-line">كل غلطاتك اتظبطت ✓ — راجعهم وقت ما تحب.</p>';
+    }else{
+      chip=count(st.open,'غلطة واحدة','غلطتين','غلطات','غلطة');
+      /* المواد وسطر «امتحان على غلطاتك» في تاجين منفصلين: الأول بيانات الطالب،
+         والتاني جملة ثابتة بتترجم لوحدها في الواجهة الإنجليزية */
+      line='<p class="jwm-line" dir="auto">'+subjectLine(st)+'</p>'+
+        '<p class="jwm-line">امتحان على غلطاتك يثبّتها.</p>';
+    }
+    card.innerHTML='<div class="jwm-head"><span class="jwm-title">🧩 غلطاتي</span>'+
+      (chip?'<span class="jwm-chip '+cls+'">'+esc(chip)+'</span>':'')+
+      '</div>'+ line +
+      '<div class="jwm-row"><button class="primary" type="button" id="jwMistakesHomeBtn">افتح غلطاتي</button></div>';
+    var b=$('jwMistakesHomeBtn');
+    if(b) b.addEventListener('click',open);
+  }
+
+  function orderCard(){
+    var dq=$('jwDayQ');
+    if(!card || !dq || !card.parentNode) return;
+    if(dq.parentNode===card.parentNode && card.previousSibling!==dq) dq.parentNode.insertBefore(card, dq.nextSibling);
+  }
+
+  /* الكارت بيتحط تحت كارت «أسئلة اليوم» في الرئيسية. الرئيسية بتتبني من جديد
+     بعد الدخول وأول ما البيانات توصل، فبنعيد التأكد إنه مكانه من غير ما نلمس
+     محتواه (لو بنيناه كل شوية، الضغط على الزرار بيضيع). */
+  function mountCard(){
+    var home=$('home');
+    if(!home) return;
+    if(card && document.body.contains(card)){ orderCard(); return }
+    card=document.createElement('div');
+    card.id='jwMistakes';
+    var after=$('jwDayQ') || $('jwLadder') || null;
+    if(after && after.parentNode) after.parentNode.insertBefore(card, after.nextSibling);
+    else home.insertBefore(card, home.firstChild);
+    renderCard();
+  }
+
+  /* -------------------------------------------------------------- الشاشة --- */
+
+  function ensureModal(){
+    if(back) return back;
+    back=document.createElement('div');
+    back.id='jwMistakesModal';
+    back.hidden=true;
+    back.innerHTML='<div class="jwm-dlg" role="dialog" aria-modal="true" aria-label="غلطاتي">'+
+      '<div class="jwm-top"><div><span class="jwm-kicker">غلطاتي</span><b class="jwm-ttl" id="jwMistakesTitle"></b></div>'+
+      '<button type="button" class="jwm-x" id="jwMistakesClose" aria-label="إغلاق">×</button></div>'+
+      '<div id="jwMistakesBody"></div></div>';
+    document.body.appendChild(back);
+    back.addEventListener('click',function(e){ if(e.target===back) close() });
+    $('jwMistakesClose').addEventListener('click',close);
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape' && back && !back.hidden) close() });
+    return back;
+  }
+
+  function open(){
+    ensureModal();
+    lastScroll=window.pageYOffset||document.documentElement.scrollTop||0;
+    back.hidden=false;
+    document.documentElement.style.overflow='hidden';
+    document.body.style.overflow='hidden';
+    view='list';
+    exam=null;
+    paint();
+    try{ window.scrollTo(0,lastScroll) }catch(e){}
+  }
+
+  function close(){
+    if(!back) return;
+    back.hidden=true;
+    document.documentElement.style.overflow='';
+    document.body.style.overflow='';
+    exam=null;
+    view='list';
+    window.scrollTo(0,lastScroll);
+    renderCard();
+  }
+
+  function refresh(){
+    renderCard();
+    if(back && !back.hidden && view==='list') paint();
+  }
+
+  window.jwMistakesOpen=open;
+  /* الغلطات بتيجي من محرك الأسئلة بعد كل إجابة */
+  window.jwMistakesRecord=function(p){
+    if(!p) return null;
+    var r=null;
+    try{ r=core.record(p.src,p.it,p.bank,p.pick,p.ok) }catch(e){ r=null }
+    refresh();
+    return r;
+  };
+
+  function paint(){
+    var body=$('jwMistakesBody');
+    if(!body) return;
+    var t=$('jwMistakesTitle');
+    if(t) t.textContent='غلطاتك المحفوظة';
+    if(view==='exam' && exam) paintExam(body);
+    else if(view==='done' && exam) paintDone(body);
+    else paintList(body);
+  }
+
+  function paintList(body){
+    var st=core.stats(), all=core.list();
+    if(!all.length){
+      body.innerHTML='<div class="jwm-empty"><div class="jwm-big">🧩</div><b>لسه مفيش غلطات</b>'+
+        '<p class="jwm-note">أول ما تغلط في سؤال في «أسئلة اليوم» هيظهر هنا لوحده، وتقدر تعمل عليه امتحان.</p>'+
+        '<div class="jwm-row"><button type="button" class="primary" id="jwMistakesGoDayq">روح لأسئلة اليوم</button></div></div>';
+      var go=$('jwMistakesGoDayq');
+      if(go) go.addEventListener('click',function(){
+        close();
+        try{ if(window.jadwalyDayQ && window.jadwalyDayQ.open) window.jadwalyDayQ.open() }catch(e){}
+      });
+      return;
+    }
+    var pool=core.examPool();
+    /* أزرار الحجم: 5 و10 بس لو عندك أكتر منهم، وغير كده زرار واحد بعدد غلطاتك */
+    var sizes=[5,10].filter(function(n){ return pool.length>n }).map(function(n){
+      return '<button type="button" data-size="'+n+'">'+n+' أسئلة</button>';
+    });
+    sizes.push('<button type="button" data-size="all">'+((sizes.length?'الكل':pool.length+' أسئلة'))+'</button>');
+    sizes=sizes.join('');
+    var html='<div class="jwm-stats">'+
+      '<span class="jwm-stat warn"><b>'+st.open+'</b> مفتوحة</span>'+
+      '<span class="jwm-stat good"><b>'+st.fixed+'</b> اتظبطت</span>'+
+      '</div>'+
+      '<div class="jwm-exam"><b>امتحان على غلطاتي</b>'+
+      '<p>'+(pool.length?'اختار عدد الأسئلة، وهنختار من غلطاتك اللي لسه مفتوحة.':'مفيش غلطات مفتوحة — امتحان جديد لما تغلط في سؤال تاني.')+'</p>'+
+      '<div class="jwm-exam-btns">'+sizes+'</div></div>';
+
+    st.subjects.forEach(function(s){
+      var rows=all.filter(function(x){ return String(x.s||'—')===s.name });
+      rows.sort(function(a,b){
+        if(!!a.f!==!!b.f) return a.f?1:-1;
+        return (Number(b.w)||0)-(Number(a.w)||0);
+      });
+      html+='<div class="jwm-subj">'+esc(s.name)+'<span>'+esc(count(s.total,'غلطة واحدة','غلطتين','غلطات','غلطة'))+'</span></div>';
+      rows.forEach(function(x){
+        var openIt=!!openIds[x.id];
+        var mine=(x.o && x.o[x.p]!=null)?String(x.o[x.p]):'';
+        var right=(x.o && x.o[x.c]!=null)?String(x.o[x.c]):'';
+        html+='<div class="jwm-item'+(openIt?' open':'')+'" data-id="'+esc(x.id)+'">'+
+          '<button type="button" class="jwm-qbtn" data-toggle="'+esc(x.id)+'" aria-expanded="'+(openIt?'true':'false')+'">'+
+            '<span class="jwm-qt"'+dirOf(x.q)+'>'+esc(x.q)+'</span>'+
+            (x.f?'<span class="jwm-badge good">اتظبط</span>':'<span class="jwm-badge">'+esc('×'+(Number(x.n)||1))+'</span>')+
+            '<span class="jwm-arrow">'+(openIt?'▴':'▾')+'</span>'+
+          '</button>'+
+          '<div class="jwm-detail">'+
+            (mine?'<p class="jwm-ans mine">إجابتك: '+esc(mine)+'</p>':'')+
+            (right?'<p class="jwm-ans right">الإجابة الصح: '+esc(right)+'</p>':'')+
+            (x.x?'<p class="jwm-exp"'+dirOf(x.x)+'>'+esc(x.x)+'</p>':'')+
+            '<p class="jwm-when">آخر غلطة: '+esc(fmtDay(x.w))+'</p>'+
+            (x.f?'':'<button type="button" class="jwm-fixbtn" data-fix="'+esc(x.id)+'">علّمها اتظبطت</button>')+
+          '</div></div>';
+      });
+    });
+    body.innerHTML=html;
+
+    Array.prototype.forEach.call(body.querySelectorAll('[data-toggle]'),function(b){
+      b.addEventListener('click',function(){
+        var id=b.getAttribute('data-toggle');
+        var row=b.closest('.jwm-item');
+        var openIt=!openIds[id];
+        openIds[id]=openIt;
+        if(row) row.classList.toggle('open',openIt);
+        b.setAttribute('aria-expanded',openIt?'true':'false');
+        var ar=b.querySelector('.jwm-arrow');
+        if(ar) ar.textContent=openIt?'▴':'▾';
+      });
+    });
+    Array.prototype.forEach.call(body.querySelectorAll('[data-fix]'),function(b){
+      b.addEventListener('click',function(){
+        core.mark(b.getAttribute('data-fix'),true,0);
+        paint();
+        renderCard();
+      });
+    });
+    Array.prototype.forEach.call(body.querySelectorAll('[data-size]'),function(b){
+      b.addEventListener('click',function(){
+        if(b.disabled) return;
+        startExam(b.getAttribute('data-size'));
+      });
+    });
+  }
+
+  function startExam(size){
+    var pool=core.examPool();
+    if(!pool.length) return;
+    var n=(size==='all')?pool.length:Math.min(Number(size)||5,pool.length);
+    exam={items:pool.slice(0,n), i:0, ans:[], right:0, fixed:0, size:size};
+    view='exam';
+    paint();
+  }
+
+  function paintExam(body){
+    var it=exam.items[exam.i];
+    if(!it){ view='done'; paint(); return }
+    var total=exam.items.length, idx=exam.i;
+    var latin=isLatin(it.q);
+    body.innerHTML='<div class="jwm-prog"><span>السؤال <b>'+(idx+1)+'</b> / '+total+'</span>'+
+      '<span class="jwm-rscore"><b>'+exam.right+'</b> صح</span></div>'+
+      '<div class="jwm-bar"><i style="width:'+Math.round((idx/total)*100)+'%"></i></div>'+
+      '<div><span class="jwm-tag"><span>'+esc(it.s||'')+'</span>'+(it.l?' · <span>'+esc(it.l)+'</span>':'')+'</span></div>'+
+      '<div class="jwm-qq" dir="'+(latin?'ltr':'auto')+'">'+esc(it.q)+'</div>'+
+      '<div class="jwm-opts">'+it.o.map(function(o,k){
+        return '<button type="button" class="jwm-opt" data-k="'+k+'" dir="'+(isLatin(o)?'ltr':'auto')+'">'+esc(o)+'</button>';
+      }).join('')+'</div>'+
+      '<div class="jwm-fb" hidden></div>'+
+      '<div class="jwm-exp" hidden></div>'+
+      '<div class="jwm-row"><button type="button" class="primary" id="jwMistakesNext" hidden>السؤال اللي بعده</button></div>';
+    Array.prototype.forEach.call(body.querySelectorAll('.jwm-opt'),function(b){
+      b.addEventListener('click',function(){ answerExam(Number(b.getAttribute('data-k'))) });
+    });
+    $('jwMistakesNext').addEventListener('click',nextExam);
+  }
+
+  function answerExam(k){
+    var it=exam.items[exam.i];
+    if(!it) return;
+    var body=$('jwMistakesBody');
+    var ok=(k===Number(it.c));
+    exam.ans[exam.i]={k:k, ok:ok};
+    if(ok){ exam.right++; exam.fixed++ }
+    core.mark(it.id, ok, k);
+    renderCard();
+    Array.prototype.forEach.call(body.querySelectorAll('.jwm-opt'),function(b){
+      var bk=Number(b.getAttribute('data-k'));
+      b.disabled=true;
+      if(bk===Number(it.c)) b.className='jwm-opt ok';
+      else if(bk===k) b.className='jwm-opt no';
+    });
+    var fb=body.querySelector('.jwm-fb');
+    fb.hidden=false;
+    fb.className='jwm-fb '+(ok?'ok':'no');
+    fb.textContent=ok?'صح ✓':'الإجابة الصح اتعلّمت بالأخضر';
+    var ex=body.querySelector('.jwm-exp');
+    if(it.x){ ex.hidden=false; ex.textContent=it.x; ex.setAttribute('dir',isLatin(it.x)?'ltr':'auto') }
+    body.querySelector('.jwm-bar i').style.width=Math.round(((exam.i+1)/exam.items.length)*100)+'%';
+    body.querySelector('.jwm-rscore').innerHTML='<b>'+exam.right+'</b> صح';
+    var nx=$('jwMistakesNext');
+    nx.hidden=false;
+    nx.textContent=(exam.i+1>=exam.items.length)?'شوف النتيجة':'السؤال اللي بعده';
+    try{ window.jadwalyMascot && window.jadwalyMascot.react && window.jadwalyMascot.react(ok?'right':'wrong'); }catch(e){}
+  }
+
+  function nextExam(){
+    if(!exam) return;
+    exam.i++;
+    if(exam.i>=exam.items.length){ view='done'; paint(); return }
+    paint();
+  }
+
+  function paintDone(body){
+    var total=exam.items.length, right=exam.right;
+    var msg=(right===total)?'كلهم صح، عاش 👏'
+      :(right>=Math.round(total*0.6)?'تمام، والباقي هيرجع لك في امتحان تاني.'
+      :'خد وقتك في اللي فاتك، وارجع لهم تاني.');
+    body.innerHTML='<div class="jwm-done"><b>خلصت امتحان غلطاتك</b>'+
+      '<p class="jwm-score">'+right+' من '+total+' صح</p>'+
+      '<p class="jwm-note">اتظبط '+exam.fixed+' من '+total+' — والباقي لسه في غلطاتك.</p>'+
+      '<p class="jwm-note">'+esc(msg)+'</p>'+
+      '<div class="jwm-row"><button type="button" class="primary" id="jwMistakesAgain">امتحان تاني</button></div>'+
+      '<div class="jwm-row"><button type="button" class="secondary" id="jwMistakesBack">رجّعني لغلطاتي</button></div></div>';
+    var again=$('jwMistakesAgain');
+    if(again) again.addEventListener('click',function(){
+      var pool=core.examPool();
+      if(!pool.length){ view='list'; paint(); return }
+      startExam(exam.size);
+    });
+    var b=$('jwMistakesBack');
+    if(b) b.addEventListener('click',function(){ view='list'; exam=null; paint() });
+  }
+
+  /* ------------------------------------------------------------ التشغيل --- */
+
+  function proxyButton(){
+    if($('jwMistakesOpenBtn')) return;
+    var b=document.createElement('button');
+    b.type='button';
+    b.id='jwMistakesOpenBtn';
+    b.hidden=true;
+    b.setAttribute('aria-hidden','true');
+    b.addEventListener('click',open);
+    document.body.appendChild(b);
+  }
+
+  function boot(){
+    try{ proxyButton() }catch(e){}
+    try{ mountCard() }catch(e){}
+    [150,450,1100,2200,4000].forEach(function(t){ setTimeout(function(){ try{ mountCard() }catch(e){} },t) });
+    window.setInterval(function(){ try{ mountCard() }catch(e){} },4000);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  window.addEventListener('load',function(){ try{ mountCard() }catch(e){} });
 })();
 </script>
 <script src="./i18n.js"></script>
