@@ -12968,8 +12968,10 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
   }
 
   /* أسئلة البنك الكبير في شكل موحّد */
+  /* مفاتيح البنك مختصرة: s = المراحل، u = المواد، l = المستويات، q = الأسئلة */
+  function B(){ return {stages:(bank&&(bank.s||bank.stages))||[], subjects:(bank&&(bank.u||bank.subjects))||[], levels:(bank&&(bank.l||bank.levels))||[]} }
   function flat(){
-    var out=[], q=(bank&&bank.q)||[], i, x;
+    var out=[], q=(bank&&bank.q)||[], b=B(), i, x;
     for(i=0;i<q.length;i++){
       x=q[i];
       if(!x||!x[3]||!x[4]||!x[4].length) continue;
@@ -12978,9 +12980,9 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
         o:x[4].map(function(v){ return String(v==null?'':v) }),
         c:Number(x[5]),
         x:String(x[6]==null?'':x[6]),
-        st:(bank.stages&&bank.stages[x[0]])||'',
-        s:(bank.subjects&&bank.subjects[x[1]])||'',
-        l:(bank.levels&&bank.levels[x[2]])||'',
+        st:b.stages[x[0]]||'',
+        s:b.subjects[x[1]]||'',
+        l:b.levels[x[2]]||'',
         raw:x
       });
     }
@@ -13207,7 +13209,8 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
     try{
       if(!window.jwMistakesRecord) return;
       if(it.raw){
-        window.jwMistakesRecord({src:'bank', it:it.raw, bank:{subjects:bank.subjects,levels:bank.levels,stages:bank.stages}, pick:pick, ok:ok});
+        var bb=B();
+        window.jwMistakesRecord({src:'bank', it:it.raw, bank:{subjects:bb.subjects,levels:bb.levels,stages:bb.stages}, pick:pick, ok:ok});
       }else{
         /* سؤال من باكج مُصنّل: بنحوّله لصف البنك بنفس الترتيب (مرحلة، مادة، مستوى، نص، اختيارات، صح، شرح) */
         var b={subjects:[it.s],levels:['سهل','متوسط','صعب'],stages:[it.st]};
