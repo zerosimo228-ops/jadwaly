@@ -12967,7 +12967,11 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
 
   var bank=null, packs=[], loading=null;
   var back=null, card=null, view='pick', exam=null;
-  var st={stage:'',subj:'',level:'',pack:-1,lesson:-1,size:10};
+  var st={stage:'',subj:'',level:'',pack:-1,lesson:-1,size:10,year:'',system:'',track:''};
+  function years(){ return (bank&&bank.years)||[] }
+  function systems(){ return (bank&&bank.systems)||[] }
+  function trackName(k){ return (bank&&bank.trackNames&&bank.trackNames[k])||k }
+  function yearObj(k){ var y=years(); for(var i=0;i<y.length;i++) if(y[i].key===k) return y[i]; return null }
 
   /* ------------------------------------------------------------ التحميل --- */
   function load(){
@@ -13012,9 +13016,21 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
     for(i=0;i<a.length;i++){ if(a[i].st && !seen[a[i].st]){ seen[a[i].st]=1; out.push(a[i].st) } }
     return out;
   }
+  function trackWords(){
+    var w=(bank&&bank.trackWords)||{};
+    return (st.track&&w[st.track])?w[st.track]:null;
+  }
   function subjectsOf(stage){
-    var seen={}, out=[], a=allFlat(), i;
-    for(i=0;i<a.length;i++){ if(a[i].st===stage && !seen[a[i].s]){ seen[a[i].s]=1; out.push(a[i].s) } }
+    var seen={}, out=[], a=allFlat(), i, tw=trackWords();
+    for(i=0;i<a.length;i++){
+      if(a[i].st!==stage||seen[a[i].s]) continue;
+      if(tw){
+        var hit=false;
+        for(var j=0;j<tw.length;j++){ if(nm(a[i].s).indexOf(nm(tw[j]))>-1||nm(tw[j]).indexOf(nm(a[i].s))>-1){ hit=true; break } }
+        if(!hit) continue;
+      }
+      seen[a[i].s]=1; out.push(a[i].s);
+    }
     return out;
   }
   function countOf(stage,subj,level){
@@ -13031,8 +13047,16 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
   function nm(v){ return String(v==null?'':v).replace(/\s+/g,'').replace(/^ال/,'') }
   function packFor(stage,subj){
     for(var i=0;i<packs.length;i++){
-      var t=packs[i].taxonomy||{}, g=t.grade||{}, su=t.subject||{};
-      if(nm(g.stage)===nm(stage) && nm(su.name)===nm(subj)) return i;
+      var t=packs[i].taxonomy||{}, g=t.grade||{}, su=t.subject||{}, sy=t.system||{};
+      if(nm(g.stage)!==nm(stage) || nm(su.name)!==nm(subj)) continue;
+      if(st.year && g.key && g.key!==st.year) continue;
+      if(st.system && sy.key && sy.key!==st.system) continue;
+      if(st.track && t.tracks && t.tracks.length){
+        var ok=false;
+        for(var j=0;j<t.tracks.length;j++) if(t.tracks[j].key===st.track) ok=true;
+        if(!ok) continue;
+      }
+      return i;
     }
     return -1;
   }
@@ -13080,7 +13104,10 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
   }
   function pathText(){
     var p=[];
-    if(st.stage) p.push(st.stage);
+    if(st.year){ var yo2=yearObj(st.year); p.push((yo2&&yo2.name)||st.year) }
+    if(st.system){ p.push(st.system==='azhar'?'أزهر':'عام') }
+    if(st.track){ p.push(trackName(st.track)) }
+    if(st.stage && !st.year) p.push(st.stage);
     if(st.subj) p.push(st.subj);
     if(st.pack>=0){
       var t=packs[st.pack].taxonomy||{};
@@ -13102,6 +13129,52 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
 
   function renderPick(body){
     var html='<p class="jwe-path">'+(pathText()||'اختار الجزء اللي عايز تمتحن فيه')+'</p>';
+
+    /* ٠. الثانوي: السنة ← أزهر/عام ← الشعبة */
+    var ys=years();
+    if(ys.length){
+      html+='<div class="jwe-step"><span class="jwe-steplbl">السنة</span><div class="jwe-chips">';
+      for(i=0;i<ys.length;i++){
+        var ylab=ys[i].name, ycnt=0;
+        for(var pi2=0;pi2<packs.length;pi2++){
+          var pg=(packs[pi2].taxonomy||{}).grade||{};
+          if(pg.key===ys[i].key) ycnt+=packs[pi2].questions.length;
+        }
+        html+=chip(ylab,ycnt||null,(st.year===ys[i].key),'data-year="'+esc(ys[i].key)+'"');
+      }
+      html+='</div></div>';
+
+      if(st.year){
+        html+='<div class="jwe-step"><span class="jwe-steplbl">النظام</span><div class="jwe-chips">';
+        var sys=systems();
+        for(i=0;i<sys.length;i++){
+          html+=chip(sys[i].name,null,(st.system===sys[i].key),'data-system="'+esc(sys[i].key)+'"');
+        }
+        html+='</div>';
+        if(st.system==='azhar'){
+          html+='<p class="jwe-note">مفيش ولا سؤال متصنّف <b>أزهر</b> في البنك لحد دلوقتي — الشجرة موجودة، والأسئلة لسه.</p>';
+        }
+        html+='</div>';
+      }
+
+      if(st.year&&st.system){
+        var yo=yearObj(st.year), tr=(yo&&yo.tracks)||[];
+        html+='<div class="jwe-step"><span class="jwe-steplbl">الشعبة</span><div class="jwe-chips">';
+        if(!tr.length){
+          html+='<p class="jwe-note">السنة دي مفيش فيها شعب في المنهج الحالي (نفس نموذج المكتبة: الشعب لثانية بكالوريا وتالتة ثانوي بس).</p>';
+        }else{
+          for(i=0;i<tr.length;i++){
+            var tcnt=0;
+            for(var pj=0;pj<packs.length;pj++){
+              var tt=(packs[pj].taxonomy||{}).tracks||[];
+              for(var k2=0;k2<tt.length;k2++) if(tt[k2].key===tr[i]) tcnt+=packs[pj].questions.length;
+            }
+            html+=chip(trackName(tr[i]),tcnt||null,(st.track===tr[i]),'data-track="'+esc(tr[i])+'"');
+          }
+        }
+        html+='</div></div>';
+      }
+    }
 
     /* ١. المرحلة */
     var sg=stages(), i, on;
@@ -13166,9 +13239,31 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
     }
     body.innerHTML=html;
 
+    Array.prototype.forEach.call(body.querySelectorAll('[data-year]'),function(b){
+      b.addEventListener('click',function(){
+        st.year=b.getAttribute('data-year'); st.system=''; st.track='';
+        st.stage='ثانوي'; st.subj=''; st.pack=-1; st.lesson=-1; st.level='';
+        renderPick(body);
+      });
+    });
+    Array.prototype.forEach.call(body.querySelectorAll('[data-system]'),function(b){
+      b.addEventListener('click',function(){
+        st.system=b.getAttribute('data-system'); st.track='';
+        st.subj=''; st.pack=-1; st.lesson=-1; st.level='';
+        renderPick(body);
+      });
+    });
+    Array.prototype.forEach.call(body.querySelectorAll('[data-track]'),function(b){
+      b.addEventListener('click',function(){
+        st.track=b.getAttribute('data-track');
+        st.subj=''; st.pack=-1; st.lesson=-1; st.level='';
+        renderPick(body);
+      });
+    });
     Array.prototype.forEach.call(body.querySelectorAll('[data-stage]'),function(b){
       b.addEventListener('click',function(){
         st.stage=b.getAttribute('data-stage'); st.subj=''; st.pack=-1; st.lesson=-1; st.level='';
+        st.year=''; st.system=''; st.track='';
         renderPick(body);
       });
     });
