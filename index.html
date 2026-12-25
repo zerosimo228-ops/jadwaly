@@ -10618,6 +10618,8 @@ function jwCtx(ds){
   window.__zgRefit=function(){
     try{
       if(dragging) return false;
+      /* اسلام ٢٥ ديسمبر: مفيش إعادة تثبيت وهو بيعمل سكرول — دي كانت بتزحلقه لمكان تاني */
+      if(lastDraw && Date.now()-(window.__zgScrollTs||0)<1200) return false;
       if((b.dataset.mode||'').indexOf('dock')===0) return false;
       var c=cur(), f=fitToClearSpace(c.x,c.y);
       if(!f) return false;
