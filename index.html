@@ -13010,11 +13010,13 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
     }
     return n;
   }
-  /* باكج مُصنّل بيخص المرحلة والمادة دي؟ */
+  /* اسم المادة في الباكج المُصنّل مكتوب «الفيزياء» وفي البنك «فيزياء» — بنقارن
+     بعد شيل «ال» والمسافات، مش بالنص الحرفي. */
+  function nm(v){ return String(v==null?'':v).replace(/\s+/g,'').replace(/^ال/,'') }
   function packFor(stage,subj){
     for(var i=0;i<packs.length;i++){
       var t=packs[i].taxonomy||{}, g=t.grade||{}, su=t.subject||{};
-      if(String(g.stage||'')===String(stage) && String(su.name||'')===String(subj)) return i;
+      if(nm(g.stage)===nm(stage) && nm(su.name)===nm(subj)) return i;
     }
     return -1;
   }
@@ -13038,8 +13040,8 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
         o:(x.options||[]).map(function(v){ return String(v==null?'':v) }),
         c:Number(x.answer),
         x:String(x.explain==null?'':x.explain),
-        st:String(((p.taxonomy||{}).grade||{}).stage||''),
-        s:String(((p.taxonomy||{}).subject||{}).name||''),
+        st:String(st.stage||((p.taxonomy||{}).grade||{}).stage||''),
+        s:String(st.subj||((p.taxonomy||{}).subject||{}).name||''),
         l:LVNAME[x.level]||'',
         tagged:{lesson:Number(x.lesson)||0}
       });
