@@ -13176,19 +13176,21 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
       }
     }
 
-    /* ١. المرحلة */
+    /* ١. المرحلة — بتختفي لما الطالب يختار سنة، عشان الشجرة تبقى خط واحد */
     var sg=stages(), i, on;
-    html+='<div class="jwe-step"><span class="jwe-steplbl">١. المرحلة</span><div class="jwe-chips">';
-    for(i=0;i<sg.length;i++){
-      on=(sg[i]===st.stage);
-      html+=chip(sg[i],null,on,'data-stage="'+esc(sg[i])+'"');
+    if(!st.year){
+      html+='<div class="jwe-step"><span class="jwe-steplbl">المرحلة</span><div class="jwe-chips">';
+      for(i=0;i<sg.length;i++){
+        on=(sg[i]===st.stage);
+        html+=chip(sg[i],null,on,'data-stage="'+esc(sg[i])+'"');
+      }
+      html+='</div></div>';
     }
-    html+='</div></div>';
 
     /* ٢. المادة */
     if(st.stage){
       var sb=subjectsOf(st.stage);
-      html+='<div class="jwe-step"><span class="jwe-steplbl">٢. المادة</span><div class="jwe-chips">';
+      html+='<div class="jwe-step"><span class="jwe-steplbl">المادة</span><div class="jwe-chips">';
       for(i=0;i<sb.length;i++){
         on=(sb[i]===st.subj);
         html+=chip(sb[i],countOf(st.stage,sb[i],''),on,'data-subj="'+esc(sb[i])+'"');
@@ -13199,7 +13201,7 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
     /* ٣. الجزء */
     if(st.stage&&st.subj){
       var pi=packFor(st.stage,st.subj);
-      html+='<div class="jwe-step"><span class="jwe-steplbl">٣. الجزء</span>';
+      html+='<div class="jwe-step"><span class="jwe-steplbl">الجزء</span>';
       if(pi>=0){
         var t=packs[pi].taxonomy||{}, ch=(t.chapter||{});
         html+='<div class="jwe-chips">'+
@@ -13221,13 +13223,13 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
 
       /* ٤. المستوى + العدد */
       var lv=['','سهل','متوسط','صعب'], LN=['المستوى: الكل','سهل','متوسط','صعب'];
-      html+='<div class="jwe-step"><span class="jwe-steplbl">٤. المستوى</span><div class="jwe-chips">';
+      html+='<div class="jwe-step"><span class="jwe-steplbl">المستوى</span><div class="jwe-chips">';
       for(i=0;i<lv.length;i++) html+=chip(LN[i],null,(st.level===lv[i]),'data-level="'+esc(lv[i])+'"');
       html+='</div></div>';
 
       var n=pool().length;
       if(st.size && st.size>n) st.size=0;   /* لو الاختيار أقل من العدد المطلوب، نرجّع «الكل» */
-      html+='<div class="jwe-step"><span class="jwe-steplbl">٥. عدد الأسئلة</span><div class="jwe-chips">';
+      html+='<div class="jwe-step"><span class="jwe-steplbl">عدد الأسئلة</span><div class="jwe-chips">';
       var sizes=[5,10,20,0];
       for(i=0;i<sizes.length;i++){
         var sz=sizes[i], lbl=sz?sz+' أسئلة':'الكل', dis=(sz&&sz>n);
