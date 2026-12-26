@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-25T11:27:43Z",
+ "generated_at": "2026-12-26T10:55:02Z",
  "school_year": "2026/2027",
  "policy": "قايمة الجديد بس: كل ملف مش موجود في library_files ولا في فهرس الوزارة ولا في سجل تيليجرام. الإضافة بتتم بموافقة من لوحة الإدارة.",
  "counts": {
-  "total": 10,
+  "total": 12,
   "by_kind": {
    "book": 4,
    "assessment": 0,
    "guide": 0,
    "exam": 0,
-   "summary": 6
+   "summary": 8
   }
  },
  "sources": [
@@ -434,6 +434,44 @@
    "grade_label": "الثاني الثانوي",
    "found_at": "2026-12-24",
    "first_seen": "2026-12-24",
+   "status": "new"
+  },
+  {
+   "title": "اجابات_اسئلة_التقيمات_كاملة_ا_فوزي_الصعيدي.pdf",
+   "kind": "summary",
+   "grade": "sec2",
+   "subject": "فلسفة، علم نفس",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/fawzi_elsaedi/1958",
+   "source": "مستر فوزي الصعيدي (قناة تلجرام)",
+   "source_page": "https://t.me/fawzi_elsaedi",
+   "source_kind": "teacher",
+   "published_at": "2026-12-25T18:32:50+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "2c60c6dca0e5",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2026-12-26",
+   "first_seen": "2026-12-26",
+   "status": "new"
+  },
+  {
+   "title": "التقيمات في شكل اختبارات بدون حل.pdf",
+   "kind": "summary",
+   "grade": "sec2",
+   "subject": "فلسفة، علم نفس",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/fawzi_elsaedi/1960",
+   "source": "مستر فوزي الصعيدي (قناة تلجرام)",
+   "source_page": "https://t.me/fawzi_elsaedi",
+   "source_kind": "teacher",
+   "published_at": "2026-12-25T19:03:06+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "488cbc1348c3",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2026-12-26",
+   "first_seen": "2026-12-26",
    "status": "new"
   },
   {
