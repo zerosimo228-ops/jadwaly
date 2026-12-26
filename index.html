@@ -13020,20 +13020,45 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
     var w=(bank&&bank.trackWords)||{};
     return (st.track&&w[st.track])?w[st.track]:null;
   }
+  /* المواد: الأول اللي ليها باكدجات متصنّلة (لأنها بتعرف شعبها بنفسها)،
+     وبعدها مواد بنك المادة العامة مفلترة بكلمات الشعبة. */
   function subjectsOf(stage){
-    var seen={}, out=[], a=allFlat(), i, tw=trackWords();
+    var out=[], seen={}, i, j, tw=trackWords();
+    function add(name){ var k=nm(name); if(!name||seen[k]) return; seen[k]=1; out.push(name) }
+    function coversPack(k){ /* مادة البنك العام اللي ليها باكدج بنفس الاسم تتشال */
+      for(var x=0;x<out.length;x++){ var o=nm(out[x]); if(o.indexOf(k)===0||k.indexOf(o)===0) return true }
+      return false;
+    }
+    for(i=0;i<packs.length;i++){
+      var t=packs[i].taxonomy||{}, g=t.grade||{}, su=t.subject||{}, sy=t.system||{};
+      if(nm(g.stage)!==nm(stage)) continue;
+      if(st.year && g.key && g.key!==st.year) continue;
+      if(st.system && sy.key && sy.key!==st.system) continue;
+      if(st.track && t.tracks && t.tracks.length){
+        var ok=false;
+        for(j=0;j<t.tracks.length;j++) if(t.tracks[j].key===st.track) ok=true;
+        if(!ok) continue;
+      }
+      add(su.name||'');
+    }
+    var a=allFlat();
     for(i=0;i<a.length;i++){
-      if(a[i].st!==stage||seen[a[i].s]) continue;
-      if(tw){
+      if(a[i].st!==stage) continue;
+      var name=a[i].s;
+      if(seen[nm(name)]) continue;
+      if(st.track && tw){
         var hit=false;
-        for(var j=0;j<tw.length;j++){ if(nm(a[i].s).indexOf(nm(tw[j]))>-1||nm(tw[j]).indexOf(nm(a[i].s))>-1){ hit=true; break } }
+        for(j=0;j<tw.length;j++){ if(nm(name).indexOf(nm(tw[j]))>-1||nm(tw[j]).indexOf(nm(name))>-1){ hit=true; break } }
         if(!hit) continue;
       }
-      seen[a[i].s]=1; out.push(a[i].s);
+      if(coversPack(nm(name))) continue;
+      add(name);
     }
     return out;
   }
   function countOf(stage,subj,level){
+    var pl=packsFor(stage,subj), n0=0, k;
+    if(pl.length){ for(k=0;k<pl.length;k++) n0+=packQuestions(pl[k],0,level).length; return n0 }
     var a=allFlat(), n=0, i;
     for(i=0;i<a.length;i++){
       if(a[i].st!==stage||a[i].s!==subj) continue;
@@ -13096,6 +13121,12 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
   function pool(){
     if(st.pack>=0){
       return packQuestions(st.pack, st.lesson>0?st.lesson:0, st.level);
+    }
+    var pls=packsFor(st.stage,st.subj);
+    if(pls.length){
+      var all=[], z;
+      for(z=0;z<pls.length;z++) all=all.concat(packQuestions(pls[z],0,st.level));
+      return all;
     }
     var a=allFlat(), out=[], i;
     for(i=0;i<a.length;i++){
