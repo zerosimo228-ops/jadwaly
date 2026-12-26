@@ -13210,7 +13210,8 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
         html+='<div class="jwe-chips">';
         for(i=0;i<plist.length;i++){
           var pp=packs[plist[i]], tt=pp.taxonomy||{}, cc=(tt.chapter||{});
-          html+=chip('الفصل '+(cc.no||(i+1))+': '+(cc.name||''),pp.questions.length,(st.pack===plist[i]),'data-pack="'+plist[i]+'"');
+          var trm=(tt.term&&tt.term.no)?('ت'+tt.term.no+' · '):'';
+          html+=chip(trm+'الفصل '+(cc.no||(i+1))+': '+(cc.name||''),pp.questions.length,(st.pack===plist[i]),'data-pack="'+plist[i]+'"');
         }
         html+=chip('المادة كلها',null,(st.pack<0),'data-pack="-1"')+
           '</div>';
