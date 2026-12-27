@@ -2077,7 +2077,7 @@ html body #zgSoundBtn{left:0!important;top:14px!important}
   </section>
 
   <section id="exams" class="tab">
-    <div class="page-intro"><div><span class="intro-kicker">الاستعداد للامتحانات</span><h2>سجّل الامتحان قبل ما يفاجئك</h2><p>أدخل المادة والتاريخ، ثم أنشئ مهام مراجعة تساعدك توزّع الاستعداد على الأيام المتاحة.</p></div><span class="intro-icon">📝</span></div>
+    <div class="page-intro"><div><span class="intro-kicker">الامتحانات</span><h2>امتحن نفسك في أي جزء</h2><p>اختار «إنشاء امتحان» تجيب أسئلة من فصل أو درس معيّن، أو «غلطاتي» تمتحن على الأسئلة اللي غلطت فيها.</p></div><span class="intro-icon">📝</span></div>
     <div class="panel" id="customExamPanel"><div class="panel-head"><div><h2>خصّص موعد امتحانك ⏳</h2><p>أضف موعد الميدتيرم أو نهاية العام أو موعدًا مخصصًا، وسيظهر أقرب موعد في الرئيسية.</p></div></div><form id="customExamForm" class="form-grid"><div class="field"><label for="customExamType">نوع الامتحان</label><select id="customExamType"><option>امتحان الميدتيرم</option><option>امتحانات نهاية العام</option><option>موعد امتحان مخصص</option></select></div><div class="field"><label for="customExamTitle">اسم الموعد</label><input id="customExamTitle" maxlength="60" placeholder="مثلاً: امتحان الفيزياء"></div><div class="field"><label for="customExamDate">التاريخ</label><input id="customExamDate" type="date" required></div><div class="field"><label for="customExamTime">الساعة</label><input id="customExamTime" type="time" value="09:00" required></div><div class="full"><button class="primary" type="submit">＋ حفظ الموعد</button></div></form><div id="customExamList" class="list" style="margin-top:14px"></div></div>
     <div class="panel"><div class="panel-head"><div><h2>الامتحانات والمراجعة 📝</h2><p>سجّل امتحاناتك وتابع الأيام المتبقية، وأنشئ مهام مراجعة مقترحة قبل كل امتحان.</p></div></div>
       <form id="examForm" class="form-grid"><div class="field"><label for="examSubject">المادة</label><input id="examSubject" maxlength="50" required placeholder="اسم المادة"></div><div class="field"><label for="examName">اسم الامتحان</label><input id="examName" maxlength="70" placeholder="امتحان شامل / شهري"></div><div class="field"><label for="examWhen">تاريخ الامتحان</label><input id="examWhen" type="date" required></div><div class="field"><label for="examNotes">ملاحظات</label><input id="examNotes" maxlength="120" placeholder="اختياري"></div><div class="full"><button class="primary" type="submit">＋ إضافة امتحان</button></div></form>
@@ -12926,17 +12926,17 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
 
   /* «سجّل موعد امتحان» القديم: يتطوى تحت الاختيارين */
   function collapseOld() {
-    var first = $('customExamPanel');
-    if (!first || $('jwExOldWrap')) return;
-    var next = first.nextElementSibling;
+    var exams = $('exams');
+    if (!exams || $('jwExOldWrap')) return;
+    var panels = [].slice.call(exams.querySelectorAll(':scope > .panel'));
+    if (!panels.length) return;
     var d = document.createElement('details');
     d.id = 'jwExOldWrap'; d.className = 'jw-xold';
     var sm = document.createElement('summary');
-    sm.textContent = 'سجّل موعد امتحان في التقويم (اختياري)';
+    sm.textContent = 'سجّل موعد امتحان في التقويم وتابعه (اختياري)';
     d.appendChild(sm);
-    first.parentNode.insertBefore(d, first);
-    d.appendChild(first);
-    if (next && next.classList && next.classList.contains('panel')) d.appendChild(next);
+    exams.insertBefore(d, panels[0]);
+    panels.forEach(function (p) { d.appendChild(p) });
   }
 
   /* كارت واحد في الرئيسية يدخل على التاب */
