@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T10:55:02Z",
+ "generated_at": "2026-12-27T11:04:22Z",
  "school_year": "2026/2027",
  "policy": "قايمة الجديد بس: كل ملف مش موجود في library_files ولا في فهرس الوزارة ولا في سجل تيليجرام. الإضافة بتتم بموافقة من لوحة الإدارة.",
  "counts": {
@@ -350,14 +350,14 @@
    "name": "معًا نتعلم - الثالث الثانوي",
    "url": "https://t.me/s/togetherwelearn2",
    "status": "ok",
-   "found": 1
+   "found": 0
   },
   {
    "id": "tg:togtherwelcomprep3",
    "name": "معًا نتعلم - الثاني الثانوي",
    "url": "https://t.me/s/togtherwelcomprep3",
    "status": "ok",
-   "found": 2
+   "found": 0
   }
  ],
  "items": [
