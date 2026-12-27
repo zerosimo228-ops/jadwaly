@@ -31,7 +31,6 @@ zaghlool-character.png
 og-cover.png
 
 # --- directories the pages load from -----------------------------------
-assets/
 preview/
 icons/
 fonts/
