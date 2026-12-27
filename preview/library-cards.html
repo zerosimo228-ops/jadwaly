@@ -463,6 +463,9 @@ html body #zgSoundBtn{left:0!important;top:14px!important}
 @media(min-width:780px){
   #list{max-width:860px;margin-inline:auto}
 }
+@media(max-width:520px){
+  .lrow-main b{-webkit-line-clamp:3}
+}
 @media(max-width:400px){
   .lrow-btn{gap:9px;padding:10px 11px}
 }
@@ -2052,11 +2055,12 @@ html body #zgSoundBtn{left:0!important;top:14px!important}
         ? (r.madhhab ? 'فقه ' + r.madhhab : 'نموذج أزهر')
         : (r.kind === 'book' ? 'كتاب الوزارة' : 'تقييم من الوزارة');
     } else {
-      if (r.subject) bits.push(r.subject);
-      if (r.chapter) bits.push(r.chapter);
+      /* الاسم نفسه بيحمل المادة والسنة غالبًا — منكررهاش تحت */
+      if (r.subject && name.indexOf(r.subject) === -1) bits.push(r.subject);
+      if (r.chapter && name.indexOf(r.chapter) === -1) bits.push(r.chapter);
       if (termTxt) bits.push(termTxt);
       else if (kind === 'summary') bits.push('سنة كاملة');
-      if (r.exam_year) bits.push('سنة ' + arNum(r.exam_year));
+      if (r.exam_year && name.indexOf(arNum(r.exam_year)) === -1) bits.push('سنة ' + arNum(r.exam_year));
       var size = fmtSize(r.size_bytes);
       if (size) bits.push(size);
       badgeTxt = ROW_LABEL[kind] || KIND_LABEL[kind] || kind;
