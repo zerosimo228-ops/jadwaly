@@ -12319,31 +12319,7 @@ function jwCtx(ds){
     paint();
   }
 
-  /* نتيجة الامتحان بتتحفظ في «درجاتي» مرة واحدة */
-  function saveGrade(){
-    if(!exam || exam.saved) return;
-    exam.saved=true;
-    try{
-      var g=JSON.parse(localStorage.getItem('jadwaly_grades')||'[]');
-      if(!Array.isArray(g)) g=[];
-      var t=exam.items.length, r=exam.right, d=new Date();
-      var pad=function(x){ return ('0'+x).slice(-2) };
-      g.push({
-        id:'x'+d.getTime().toString(36)+Math.random().toString(36).slice(2,6),
-        subject: exam.subject || st.subj || 'امتحان',
-        name: exam.title || 'امتحان من البنك',
-        score: r, max: t,
-        date: d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),
-        src: 'exam-builder'
-      });
-      localStorage.setItem('jadwaly_grades', JSON.stringify(g));
-      /* الشاشة اللي في الذاكرة بتتحدّث كمان عشان «درجاتي» تعرضها من غير reload */
-      try{ if(typeof grades!=='undefined' && grades && grades.push){ grades.push(g[g.length-1]) } }catch(e){}
-    }catch(e){}
-  }
-  function paintDone(body){
-    var total=exam.items.length, right=exam.right;
-    saveGrade();
+
     var msg=(right===total)?'كلهم صح، عاش 👏'
       :(right>=Math.round(total*0.6)?'تمام، والباقي هيرجع لك في امتحان تاني.'
       :'خد وقتك في اللي فاتك، وارجع لهم تاني.');
@@ -13616,8 +13592,30 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
     try{ window.jadwalyMascot && window.jadwalyMascot.react && window.jadwalyMascot.react(ok?'right':'wrong'); }catch(e){}
   }
 
+  /* نتيجة الامتحان بتتحفظ في «درجاتي» مرة واحدة */
+  function saveGrade(){
+    if(!exam || exam.saved) return;
+    exam.saved=true;
+    try{
+      var g=JSON.parse(localStorage.getItem('jadwaly_grades')||'[]');
+      if(!Array.isArray(g)) g=[];
+      var t=exam.items.length, r=exam.right, d=new Date();
+      var pad=function(x){ return ('0'+x).slice(-2) };
+      g.push({
+        id:'x'+d.getTime().toString(36)+Math.random().toString(36).slice(2,6),
+        subject: exam.subject || st.subj || 'امتحان',
+        name: exam.title || 'امتحان من البنك',
+        score: r, max: t,
+        date: d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),
+        src: 'exam-builder'
+      });
+      localStorage.setItem('jadwaly_grades', JSON.stringify(g));
+      try{ if(typeof grades!=='undefined' && grades && grades.push){ grades.push(g[g.length-1]) } }catch(e){}
+    }catch(e){}
+  }
   function paintDone(body){
     var total=exam.items.length, right=exam.right;
+    saveGrade();
     var msg=(right===total)?'كلهم صح، عاش 👏'
       :(right>=Math.round(total*0.6)?'تمام، والباقي راح لـ«غلطاتي» وترجع له تاني.'
       :'خد وقتك في اللي فاتك، وهو محفوظ في «غلطاتي».');
