@@ -15410,6 +15410,137 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
 })();
 </script>
 
+
+<script id="jw-exam-history-js">
+/* سجل امتحانات الباني: كل امتحان بيتحفظ بأسئلته الغلط، و«غلطاتي» بتعرض
+   «امتحاناتي» فوق، والطالب يفتح أي امتحان يشوف سؤاله وإجابته والإجابة الصح
+   والشرح. وكمان أضعف جزء بيتحسب لكل امتحان. */
+(function () {
+  'use strict';
+  var KEY = 'jadwaly_exam_log_v1', MAX = 60;
+  function rd() { try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : [] } catch (e) { return [] } }
+  function wr(v) { try { localStorage.setItem(KEY, JSON.stringify(v)) } catch (e) {} }
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
+  var AR = ['أ', 'ب', 'ج', 'د'];
+  function letter(k) { k = Number(k); return k >= 0 && k < 4 ? AR[k] : '—' }
+
+  function add(e) {
+    if (!e || !e.id) return;
+    var l = rd().filter(function (x) { return x && x.id !== e.id });
+    l.unshift(e);
+    wr(l.slice(0, MAX));
+    try { document.dispatchEvent(new CustomEvent('jadwaly:exam-logged')) } catch (err) {}
+  }
+  function list() { return rd() }
+
+  var CSS =
+    '#jwExLog{position:fixed;inset:0;z-index:2147483003;background:#0f1222cc;display:none;align-items:center;justify-content:center;padding:14px}' +
+    '#jwExLog.show{display:flex}' +
+    '#jwExLog .jx{width:min(560px,100%);max-height:86vh;overflow:auto;background:var(--card,#fff);border-radius:18px;padding:16px;font-family:Tajawal,Tahoma,Arial,sans-serif}' +
+    '#jwExLog h3{margin:0 0 4px;font-size:16px}' +
+    '#jwExLog .jx-sub{font-size:11.5px;color:var(--muted,#6b7080);margin:0 0 12px}' +
+    '#jwExLog .jx-row{border:1px solid var(--line,#e6e4f5);border-radius:14px;padding:11px;margin-bottom:10px}' +
+    '#jwExLog .jx-q{font-size:12.5px;font-weight:800;line-height:1.8;margin-bottom:6px}' +
+    '#jwExLog .jx-o{font-size:11.5px;line-height:1.8;padding:3px 8px;border-radius:9px;margin-bottom:3px}' +
+    '#jwExLog .jx-o.bad{background:#fdecef;color:#a3243b}' +
+    '#jwExLog .jx-o.good{background:#e9f7ef;color:#1f7a4d}' +
+    '#jwExLog .jx-x{font-size:11px;color:#4c5070;background:var(--surface-2,#f7f6fd);border-radius:9px;padding:7px 9px;margin-top:6px;line-height:1.8}' +
+    '#jwExLog .jx-tag{font-size:10.5px;font-weight:800;color:#6b5fd6}' +
+    '#jwExLog .jx-close{width:100%;margin-top:6px;border:0;border-radius:12px;padding:11px;font:800 13px Tajawal,Tahoma,Arial,sans-serif;background:var(--brand,#5a45bd);color:#fff;cursor:pointer}' +
+    '#jwExLog .jx-list button{display:block;width:100%;text-align:right;border:1px solid var(--line,#e6e4f5);background:var(--card,#fff);border-radius:12px;padding:10px 12px;margin-bottom:8px;font:inherit;cursor:pointer}' +
+    '#jwExLog .jx-list b{display:block;font-size:12.5px}' +
+    '#jwExLog .jx-list small{font-size:11px;color:var(--muted,#6b7080)}' +
+    '#jwMistakesExams{border:1px solid var(--line,#e6e4f5);border-radius:14px;padding:10px 11px;margin:0 0 12px;background:var(--surface-2,#faf9ff)}' +
+    '#jwMistakesExams b.jme-t{display:block;font-size:12.5px;margin-bottom:7px}' +
+    '#jwMistakesExams button{display:block;width:100%;text-align:right;border:1px solid var(--line,#e6e4f5);background:#fff;border-radius:11px;padding:8px 10px;margin-bottom:6px;font:inherit;font-size:12px;cursor:pointer}' +
+    '#jwMistakesExams button span{display:block;font-size:10.5px;color:var(--muted,#6b7080);margin-top:2px}';
+
+  function css() {
+    if (document.getElementById('jw-exlog-css')) return;
+    var st = document.createElement('style'); st.id = 'jw-exlog-css'; st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  function overlay() {
+    css();
+    var host = document.getElementById('jwExLog');
+    if (!host) { host = document.createElement('div'); host.id = 'jwExLog'; document.body.appendChild(host) }
+    return host;
+  }
+
+  function close() { var h = document.getElementById('jwExLog'); if (h) h.classList.remove('show') }
+
+  function showList() {
+    var host = overlay(), l = list();
+    host.innerHTML = '<div class="jx" role="dialog" aria-modal="true" aria-label="امتحاناتي">' +
+      '<h3>امتحاناتي</h3><p class="jx-sub">كل امتحان عملته من بنك الأسئلة، وافتح أي واحد تشوف غلطاته.</p>' +
+      '<div class="jx-list">' + (l.length ? l.map(function (e) {
+        return '<button type="button" data-ex="' + esc(e.id) + '"><b>' + esc(e.title || 'امتحان') + ' · ' + esc(e.subject || '') + '</b>' +
+          '<small>' + esc(e.date || '') + ' · ' + e.right + ' من ' + e.total + ' صح · ' + (e.wrong || []).length + ' غلطة</small></button>';
+      }).join('') : '<p class="jx-sub">لسه معملتش امتحان من البنك. اعمل واحد من «إنشاء امتحان».</p>') + '</div>' +
+      '<button type="button" class="jx-close" id="jxClose">إغلاق</button></div>';
+    host.classList.add('show');
+    host.querySelector('#jxClose').addEventListener('click', close);
+    Array.prototype.forEach.call(host.querySelectorAll('[data-ex]'), function (b) {
+      b.addEventListener('click', function () { showExam(b.getAttribute('data-ex')) });
+    });
+  }
+
+  function showExam(id) {
+    var e = null, l = list();
+    for (var i = 0; i < l.length; i++) if (l[i].id === id) e = l[i];
+    if (!e) return;
+    var host = overlay(), wrong = e.wrong || [];
+    var body = wrong.length ? wrong.map(function (w) {
+      var opts = (w.o || []).map(function (v, k) {
+        var cls = Number(k) === Number(w.c) ? ' good' : (Number(k) === Number(w.p) ? ' bad' : '');
+        return '<div class="jx-o' + cls + '">' + letter(k) + ') ' + esc(v) + '</div>';
+      }).join('');
+      return '<div class="jx-row"><div class="jx-q">' + esc(w.q) + '</div>' + opts +
+        '<div class="jx-x"><b>إجابتك:</b> ' + letter(w.p) + (w.p >= 0 && w.o && w.o[w.p] ? ' — ' + esc(w.o[w.p]) : '') +
+        '<br><b>الصح:</b> ' + letter(w.c) + (w.o && w.o[w.c] ? ' — ' + esc(w.o[w.c]) : '') +
+        (w.x ? '<br><b>الشرح:</b> ' + esc(w.x) : '') + '</div></div>';
+    }).join('') : '<p class="jx-sub">الامتحان ده كله صح — مفيش غلطات 👌</p>';
+    host.innerHTML = '<div class="jx" role="dialog" aria-modal="true" aria-label="غلطات الامتحان">' +
+      '<h3>' + esc(e.title || 'امتحان') + '</h3>' +
+      '<p class="jx-sub">' + esc(e.subject || '') + ' · ' + esc(e.date || '') + ' · ' + e.right + ' من ' + e.total + ' صح</p>' +
+      '<span class="jx-tag">' + wrong.length + ' سؤال غلط</span>' + body +
+      '<button type="button" class="jx-close" id="jxClose">إغلاق</button></div>';
+    host.classList.add('show');
+    host.querySelector('#jxClose').addEventListener('click', close);
+  }
+
+  /* قسم «امتحاناتي» فوق شاشة غلطاتي */
+  function injectIntoMistakes() {
+    var box = document.getElementById('jwMistakesTitle');
+    if (!box) return;
+    var dlg = box.closest ? box.closest('.jwm-dlg') : null;
+    if (!dlg || dlg.querySelector('#jwMistakesExams')) return;
+    var l = list();
+    if (!l.length) return;
+    css();
+    var sec = document.createElement('div');
+    sec.id = 'jwMistakesExams';
+    sec.innerHTML = '<b class="jme-t">امتحاناتي (' + l.length + ')</b>' + l.slice(0, 6).map(function (e) {
+      return '<button type="button" data-ex="' + esc(e.id) + '">' + esc(e.title || 'امتحان') +
+        '<span>' + esc(e.date || '') + ' · ' + (e.wrong || []).length + ' غلطة</span></button>';
+    }).join('');
+    var anchor = dlg.querySelector('.jwm-list') || dlg.querySelector('.jwm-body') || dlg.lastElementChild;
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor);
+    else dlg.appendChild(sec);
+    Array.prototype.forEach.call(sec.querySelectorAll('[data-ex]'), function (b) {
+      b.addEventListener('click', function () { showExam(b.getAttribute('data-ex')) });
+    });
+  }
+
+  var mo = new MutationObserver(function () { injectIntoMistakes() });
+  try { mo.observe(document.body, { childList: true, subtree: true }) } catch (e) {}
+  document.addEventListener('jadwaly:exam-logged', function () { setTimeout(injectIntoMistakes, 300) });
+
+  window.jwExamHistory = { add: add, list: list, open: showList, openExam: showExam, inject: injectIntoMistakes };
+})();
+</script>
+
 <div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة</div>
 </body>
 <script id="jw-header-tidy-js">
@@ -15510,6 +15641,9 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
 #jwExamModal .jwe-note b{color:#4a3fb0}
 #jwExamModal .jwe-path{font-size:12px;font-weight:800;color:#4a3fb0;margin:0 0 10px;line-height:1.7}
 #jwExamModal .jwe-go{width:100%;min-height:46px;margin-top:4px}
+#jwExamModal .jwe-weak{margin:10px 0 4px;border:1px solid #e6e4f5;border-radius:12px;padding:10px 12px;background:#faf9ff}
+#jwExamModal .jwe-weak b{display:block;font-size:12px;margin-bottom:5px;color:#4a3fb0}
+#jwExamModal .jwe-weak span{display:block;font-size:11.5px;line-height:1.9;color:#333}
 #jwExamModal .jwe-prog{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800;color:var(--muted,#777b98)}
 #jwExamModal .jwe-prog b{color:var(--text,#202342)}
 #jwExamModal .jwe-rscore b{color:#1f7a4d}
@@ -15730,6 +15864,9 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
       x=p.questions[i];
       if(lesson && Number(x.lesson)!==Number(lesson)) continue;
       if(level && LVNAME[x.level]!==level) continue;
+      var lsn='';
+      var _ls=(p.taxonomy||{}).lessons||[];
+      for(var li=0;li<_ls.length;li++){ if(Number(_ls[li].no)===Number(x.lesson)) lsn=_ls[li].name }
       out.push({
         q:String(x.q||''),
         o:(x.options||[]).map(function(v){ return String(v==null?'':v) }),
@@ -15738,6 +15875,7 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
         st:String(st.stage||((p.taxonomy||{}).grade||{}).stage||''),
         s:String(st.subj||((p.taxonomy||{}).subject||{}).name||''),
         l:LVNAME[x.level]||'',
+        lessonName:lsn,
         tagged:{lesson:Number(x.lesson)||0}
       });
     }
@@ -16096,6 +16234,7 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
     if(!it) return;
     var body=$('jweBody');
     var ok=(k===Number(it.c));
+    exam.picks=exam.picks||[]; exam.picks[exam.i]=k;
     if(ok) exam.right++;
     recordMistake(it,k,ok);
     Array.prototype.forEach.call(body.querySelectorAll('.jwe-opt'),function(b){
@@ -16137,7 +16276,34 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
       });
       localStorage.setItem('jadwaly_grades', JSON.stringify(g));
       try{ if(typeof grades!=='undefined' && grades && grades.push){ grades.push(g[g.length-1]) } }catch(e){}
+      /* سجل الامتحان: الأسئلة اللي غلط فيها عشان «غلطاتي» تقسّمها بالامتحان */
+      if(window.jwExamHistory && exam.items){
+        var wrong=[], picks=exam.picks||[];
+        for(var i=0;i<exam.items.length;i++){
+          var it=exam.items[i];
+          if(Number(picks[i])===Number(it.c)) continue;
+          wrong.push({q:it.q, o:it.o, c:it.c, p:(picks[i]==null?-1:picks[i]), x:it.x, l:it.l, ln:(it.lessonName||'')});
+        }
+        window.jwExamHistory.add({
+          id:g[g.length-1].id, title:exam.title||'امتحان', subject:exam.subject||'',
+          date:g[g.length-1].date, total:exam.items.length, right:exam.right, wrong:wrong
+        });
+      }
     }catch(e){}
+  }
+  /* تحليل النتيجة: أضعف جزء + اللي يراجعه */
+  function analyse(){
+    var items=exam.items||[], picks=exam.picks||[], by={}, order=[], i;
+    for(i=0;i<items.length;i++){
+      var it=items[i], key=String(it.lessonName||it.tagged&&it.tagged.lesson||'الجزء ده');
+      if(!by[key]){ by[key]={name:key,total:0,wrong:0}; order.push(key) }
+      by[key].total++;
+      if(Number(picks[i])!==Number(it.c)) by[key].wrong++;
+    }
+    order.sort(function(a,b){ return by[b].wrong-by[a].wrong });
+    var weak=[];
+    for(i=0;i<order.length;i++){ if(by[order[i]].wrong>0 && weak.length<2) weak.push(by[order[i]]) }
+    return weak;
   }
   function paintDone(body){
     var total=exam.items.length, right=exam.right;
@@ -16148,6 +16314,12 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
     body.innerHTML='<div class="jwe-done"><b>خلصت الامتحان</b>'+
       '<p class="jwe-score">'+right+' من '+total+' صح</p>'+
       '<p class="jwe-note2">'+esc(msg)+'</p>'+
+      (function(){
+        var w=analyse();
+        if(!w.length) return '<p class="jwe-note2">مفيش جزء ضعيف في الامتحان ده — كمّل كده 👌</p>';
+        return '<div class="jwe-weak"><b>راجع إيه قبل الامتحان الجاي</b>'+
+          w.map(function(x){ return '<span>'+esc(x.name)+' — غلطت في '+x.wrong+' من '+x.total+'</span>' }).join('')+'</div>';
+      })()+
       '<div class="jwe-row"><button type="button" class="primary" id="jweAgain">امتحان تاني</button></div>'+
       '<div class="jwe-row"><button type="button" class="secondary" id="jweBackPick">غيّر الاختيار</button></div></div>';
     $('jweAgain').addEventListener('click',function(){ startExam() });
