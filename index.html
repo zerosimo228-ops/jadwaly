@@ -12944,6 +12944,121 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
 })();
 </script>
 
+
+<script id="jw-exam-paper-js">
+/* ورقة امتحان للطباعة: A4، أسئلة مرقّمة و٤ اختيارات، خانة الاسم، وختم وتوقيع
+   جدولي بلس في الآخر + ورقة إجابة الطالب يعلّم فيها. الطباعة من المتصفح
+   (Ctrl/Cmd+P أو «حفظ كـPDF») بتطلع ورقة نضيفة لأن كل حاجة A4 حقيقية. */
+(function () {
+  'use strict';
+  var AR = ['أ', 'ب', 'ج', 'د'];
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
+  function today() { var d = new Date(); return d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear() }
+
+  var CSS =
+    '#jwPaper{position:fixed;inset:0;z-index:2147483002;background:#eef0f6;overflow:auto;display:none}' +
+    '#jwPaper.show{display:block}' +
+    '#jwPaper .jwp-bar{position:sticky;top:0;z-index:3;display:flex;gap:8px;justify-content:center;padding:10px;background:#fff;border-bottom:1px solid #e3e4ee;font-family:Tajawal,Tahoma,Arial,sans-serif}' +
+    '#jwPaper .jwp-bar button{border:0;border-radius:12px;padding:11px 18px;font:800 13px Tajawal,Tahoma,Arial,sans-serif;cursor:pointer}' +
+    '#jwPaper .jwp-bar .go{background:#5a45bd;color:#fff}' +
+    '#jwPaper .jwp-bar .x{background:#f0eff8;color:#3c3f5c}' +
+    '#jwPaper .jwp-page{width:210mm;min-height:297mm;margin:14px auto;background:#fff;box-sizing:border-box;padding:14mm 13mm;font-family:Tajawal,Tahoma,Arial,sans-serif;color:#12131c;box-shadow:0 10px 30px -22px #000}' +
+    '#jwPaper .jwp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:2px solid #1d1f33;padding-bottom:8px;margin-bottom:12px}' +
+    '#jwPaper .jwp-brand{font-size:13px;font-weight:800;color:#5a45bd;letter-spacing:.3px}' +
+    '#jwPaper .jwp-brand small{display:block;font-size:9.5px;color:#6b6f8c;font-weight:700;letter-spacing:0}' +
+    '#jwPaper .jwp-h{font-size:16px;font-weight:800;margin:0;text-align:center;line-height:1.6}' +
+    '#jwPaper .jwp-sub{font-size:10.5px;color:#4c5070;text-align:center;margin:2px 0 0}' +
+    '#jwPaper .jwp-fields{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;font-weight:700;color:#2a2d44;margin:0 0 14px}' +
+    '#jwPaper .jwp-fields span{flex:1 1 40%;border-bottom:1px dotted #9aa0bb;padding-bottom:3px;min-width:120px}' +
+    '#jwPaper .jwp-q{margin:0 0 11px;page-break-inside:avoid;font-size:11.5px;line-height:1.85}' +
+    '#jwPaper .jwp-qn{font-weight:800;color:#5a45bd;margin-inline-end:4px}' +
+    '#jwPaper .jwp-qt{font-weight:700}' +
+    '#jwPaper .jwp-opts{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;margin-top:3px}' +
+    '#jwPaper .jwp-opt{font-size:11px;color:#22243a}' +
+    '#jwPaper .jwp-opt b{color:#6b6f8c;font-weight:800;margin-inline-end:3px}' +
+    '#jwPaper .jwp-foot{margin-top:16px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #d9dbe8;padding-top:10px;page-break-inside:avoid}' +
+    '#jwPaper .jwp-foot .who{font-size:10px;color:#4c5070;line-height:1.8}' +
+    '#jwPaper .jwp-foot .who b{display:block;font-size:11.5px;color:#1d1f33}' +
+    '#jwPaper .jwp-stamp img{width:23mm;opacity:.92}' +
+    '#jwPaper .jwp-sign{text-align:center}' +
+    '#jwPaper .jwp-sign img{width:30mm;display:block}' +
+    '#jwPaper .jwp-sign span{font-size:9px;color:#6b6f8c}' +
+    '#jwPaper .jwp-ans{font-size:11px}' +
+    '#jwPaper .jwp-ans table{width:100%;border-collapse:collapse;margin-top:8px}' +
+    '#jwPaper .jwp-ans th,#jwPaper .jwp-ans td{border:1px solid #cfd2e2;padding:5px 4px;text-align:center;font-size:10.5px}' +
+    '#jwPaper .jwp-ans th{background:#f4f3fb;font-weight:800}' +
+    '#jwPaper .jwp-ans .bub{display:inline-block;width:11px;height:11px;border:1px solid #9aa0bb;border-radius:50%}' +
+    '@media print{@page{size:A4;margin:12mm}' +
+      'body>*:not(#jwPaper){display:none!important}' +
+      '#jwPaper{position:static;background:#fff;overflow:visible}' +
+      '#jwPaper .jwp-bar{display:none!important}' +
+      '#jwPaper .jwp-page{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;page-break-after:always}' +
+      '#jwPaper .jwp-page:last-child{page-break-after:auto}}';
+
+  function css() {
+    if (document.getElementById('jw-paper-css')) return;
+    var st = document.createElement('style'); st.id = 'jw-paper-css'; st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  function qHtml(it, i) {
+    var opts = (it.o || []).slice(0, 4).map(function (v, k) {
+      return '<div class="jwp-opt"><b>' + AR[k] + ')</b>' + esc(v) + '</div>';
+    }).join('');
+    return '<div class="jwp-q"><span class="jwp-qn">' + (i + 1) + '.</span><span class="jwp-qt">' + esc(it.q) + '</span>' +
+      '<div class="jwp-opts">' + opts + '</div></div>';
+  }
+
+  function answerSheet(items) {
+    var rows = items.map(function (it, i) {
+      return '<tr><td>' + (i + 1) + '</td><td>' + AR.map(function (a) { return '<span class="bub"></span>&nbsp;' + a + '&nbsp;&nbsp;' }).join('') + '</td></tr>';
+    }).join('');
+    return '<section class="jwp-page jwp-ans">' +
+      '<div class="jwp-head"><div class="jwp-brand">جدولي بلس<small>ورقة إجابة</small></div>' +
+      '<h1 class="jwp-h">ورقة إجابة الطالب</h1><div style="width:40px"></div></div>' +
+      '<div class="jwp-fields"><span>الاسم: </span><span>الفصل: </span><span>التاريخ: ' + today() + '</span></div>' +
+      '<p class="jwp-sub" style="text-align:right;font-size:10.5px">علّم على الاختيار الصح لكل سؤال. لو غيّرت إجابتك، اكتب الاختيار الجديد جنب الرقم.</p>' +
+      '<table><thead><tr><th style="width:34px">السؤال</th><th>الاختيار (علّم واحد بس)</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '</section>';
+  }
+
+  function build(data) {
+    css();
+    var host = document.getElementById('jwPaper');
+    if (!host) {
+      host = document.createElement('div'); host.id = 'jwPaper'; host.setAttribute('dir', 'rtl');
+      document.body.appendChild(host);
+    }
+    var items = data.items || [];
+    var qs = items.map(qHtml).join('');
+    var head = '<div class="jwp-head">' +
+      '<div class="jwp-brand">جدولي بلس<small>jadwaly · منصّة المذاكرة</small></div>' +
+      '<div><h1 class="jwp-h">امتحان ' + esc(data.subject || '') + '</h1>' +
+      '<p class="jwp-sub">' + esc(data.title || '') + ' · ' + items.length + ' سؤال</p></div>' +
+      '<div style="width:34px"></div></div>' +
+      '<div class="jwp-fields"><span>الاسم: </span><span>الفصل: </span>' +
+      '<span>التاريخ: ' + today() + '</span><span>الدرجة: ......... / ' + items.length + '</span></div>';
+    var foot = '<div class="jwp-foot"><div class="who"><b>جدولي بلس</b>ورقة امتحان مولّدة من بنك الأسئلة · ' +
+      esc(data.stage || '') + ' · ' + esc(data.subject || '') + '</div>' +
+      '<div style="display:flex;align-items:flex-end;gap:14px">' +
+      '<div class="jwp-sign"><img src="assets/jw-sign.png" alt=""><span>التوقيع</span></div>' +
+      '<div class="jwp-stamp"><img src="assets/jw-stamp.png" alt="ختم جدولي بلس"></div>' +
+      '</div></div>';
+    host.innerHTML = '<div class="jwp-bar"><button type="button" class="go" id="jwpPrint">نزّل / اطبع PDF</button>' +
+      '<button type="button" class="x" id="jwpClose">إغلاق</button></div>' +
+      '<section class="jwp-page">' + head + qs + foot + '</section>' + answerSheet(items);
+    host.classList.add('show');
+    document.documentElement.style.overflow = 'hidden';
+    document.getElementById('jwpPrint').addEventListener('click', function () { window.print() });
+    document.getElementById('jwpClose').addEventListener('click', function () {
+      host.classList.remove('show'); document.documentElement.style.overflow = '';
+    });
+  }
+
+  window.jwExamPaper = build;
+})();
+</script>
+
 </body>
 <script id="jw-header-tidy-js">
 /* كل أزرار الهيدر على ٤٠ بكسل: ستايلات متأخرة بتحط !important، فالكتابة inline
@@ -13436,6 +13551,7 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
         if(wideLbl) html+='<div class="jwe-chips" style="margin-top:8px"><button type="button" class="jwe-chip" id="jweWiden">'+wideLbl+'</button></div>';
       }else{
         html+='<button type="button" class="primary jwe-go" id="jweGo">ابدأ الامتحان ('+Math.min(st.size||avail,avail)+' سؤال)</button>';
+        html+='<button type="button" class="secondary jwe-go" id="jwePaper" style="margin-top:8px">نزّل ورقة الامتحان (PDF)</button>';
       }
     }
     body.innerHTML=html;
@@ -13517,6 +13633,13 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
     });
     var go=$('jweGo');
     if(go) go.addEventListener('click',startExam);
+    var pp=$('jwePaper');
+    if(pp) pp.addEventListener('click',function(){
+      var items=buildItems();
+      if(!items.length) return;
+      if(!window.jwExamPaper){ alert('مش قادر أجهّز الورقة دلوقتي.'); return }
+      window.jwExamPaper({subject:st.subj, title:paperTitle(), items:items, level:st.level, stage:st.stage});
+    });
     var wd=$('jweWiden');
     if(wd) wd.addEventListener('click',function(){
       if(st.lesson>0) st.lesson=-1;
@@ -13530,7 +13653,7 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
     for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t }
     return a;
   }
-  function startExam(){
+  function buildItems(){
     var need=st.size||0;
     var p=pool().slice();
     /* المستوى المختار مش كفاية؟ نكمّل من المستويات التانية، الأقرب للمستوى المختار الأول */
@@ -13547,8 +13670,18 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
       for(i=0;i<extra.length && p.length<need;i++) p.push(extra[i].it);
     }
     var n=need?Math.min(need,p.length):p.length;
-    if(n<5) return;   /* مفيش امتحان أقل من ٥ أسئلة */
-    p=shuffle(p).slice(0,n);
+    if(n<5) return [];   /* مفيش امتحان أقل من ٥ أسئلة */
+    return shuffle(p).slice(0,n);
+  }
+  function paperTitle(){
+    if(st.pack<0) return 'المادة كلها';
+    var tx=packs[st.pack]&&packs[st.pack].taxonomy||{}, out=tx.chapter&&tx.chapter.name?tx.chapter.name:'المادة كلها';
+    if(st.lesson>0){ var ls=tx.lessons||[]; for(var i=0;i<ls.length;i++){ if(Number(ls[i].no)===Number(st.lesson)) out=out+' — '+ls[i].name } }
+    return out;
+  }
+  function startExam(){
+    var p=buildItems();
+    if(!p.length) return;
     var ttl='المادة كلها';
     if(st.pack>=0){ var tx=packs[st.pack]&&packs[st.pack].taxonomy||{}; if(tx.chapter&&tx.chapter.name) ttl=tx.chapter.name }
     exam={items:p, i:0, right:0, size:st.size, subject:st.subj, title:ttl};
