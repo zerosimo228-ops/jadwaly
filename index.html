@@ -13579,6 +13579,13 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
       (count!=null?' <small>'+count+'</small>':'')+'</button>';
   }
 
+  /* اسم الجزء: لو الاسم نفسه بيقول «الوحدة الأولى» أو «الفصل الثاني» أو «التمهيدي»،
+     مش بنحط قدامه «الفصل N:» تاني — بنسيب الاسم زي ما هو. */
+  function partLabel(name,no){
+    var n=String(name||'').trim();
+    if(/^(ال)?(وحدة|فصل|باب)\s/.test(n) || /^التمهيدي/.test(n) || /^مدخل/.test(n)) return n;
+    return 'الفصل '+no+': '+n;
+  }
   function renderPick(body){
     var html='<p class="jwe-path">'+(pathText()||'اختار الجزء اللي عايز تمتحن فيه')+'</p>';
 
@@ -13660,7 +13667,7 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
         for(i=0;i<plist.length;i++){
           var pp=packs[plist[i]], tt=pp.taxonomy||{}, cc=(tt.chapter||{});
           var trm=(tt.term&&tt.term.no)?('ت'+tt.term.no+' · '):'';
-          html+=chip(trm+'الفصل '+(cc.no||(i+1))+': '+(cc.name||''),pp.questions.length,(st.pack===plist[i]),'data-pack="'+plist[i]+'"');
+          html+=chip(trm+partLabel(cc.name,(cc.no||(i+1))),pp.questions.length,(st.pack===plist[i]),'data-pack="'+plist[i]+'"');
         }
         html+=chip('المادة كلها',null,(st.pack<0),'data-pack="-1"')+
           '</div>';
