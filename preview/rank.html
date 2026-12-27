@@ -14653,7 +14653,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   function paint(data) {
     var body = document.getElementById('jwRankBody');
     if (!body) return;
-    var rows = data.rows || [], st = data.stage || stageKey(), signed = !!sess();
+    var rows = data.rows || [], st = data.stage || stageKey(), signed = !!sess() || !!window.__jwRankDemo;
     var out = '';
     out += '<div class="rk-top"><div><b class="rk-title">تصنيف ' + esc(st) + '</b>' +
       '<span class="rk-sub">بيتحدّث مرة واحدة كل يوم · ١٢ بالليل</span></div>' +
@@ -14698,9 +14698,10 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
     var names=['يوسف','مريم','سلمى','عبدالرحمن','ملك','أنس','حبيبة','زياد','نور','كريم'];
     var pts=[312,287,264,233,211,198,176,155,140,121];
     var rows=names.map(function(n,i){ return {pos:i+1,name:n,points:pts[i],is_me:(i===5)} });
+    window.__jwRankDemo=1;
     var t=new Date();
     var day=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);
-    return {rows:rows, me:{points:198,live_pos:6,total:37,snap_pos:6,day:day}, stage:stageKey()};
+    return {rows:rows, me:{points:198,live_pos:6,total:37,snap_pos:6,day:day}, stage:'ثانوي · الثالثة'};
   }
 
   function render() {
