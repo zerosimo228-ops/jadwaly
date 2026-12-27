@@ -12635,7 +12635,8 @@ function jwCtx(ds){
     paint();
   }
 
-
+  function paintDone(body){
+    var total=exam.items.length, right=exam.right;
     var msg=(right===total)?'كلهم صح، عاش 👏'
       :(right>=Math.round(total*0.6)?'تمام، والباقي هيرجع لك في امتحان تاني.'
       :'خد وقتك في اللي فاتك، وارجع لهم تاني.');
