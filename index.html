@@ -12319,8 +12319,31 @@ function jwCtx(ds){
     paint();
   }
 
+  /* نتيجة الامتحان بتتحفظ في «درجاتي» مرة واحدة */
+  function saveGrade(){
+    if(!exam || exam.saved) return;
+    exam.saved=true;
+    try{
+      var g=JSON.parse(localStorage.getItem('jadwaly_grades')||'[]');
+      if(!Array.isArray(g)) g=[];
+      var t=exam.items.length, r=exam.right, d=new Date();
+      var pad=function(x){ return ('0'+x).slice(-2) };
+      g.push({
+        id:'x'+d.getTime().toString(36)+Math.random().toString(36).slice(2,6),
+        subject: exam.subject || st.subj || 'امتحان',
+        name: exam.title || 'امتحان من البنك',
+        score: r, max: t,
+        date: d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),
+        src: 'exam-builder'
+      });
+      localStorage.setItem('jadwaly_grades', JSON.stringify(g));
+      /* الشاشة اللي في الذاكرة بتتحدّث كمان عشان «درجاتي» تعرضها من غير reload */
+      try{ if(typeof grades!=='undefined' && grades && grades.push){ grades.push(g[g.length-1]) } }catch(e){}
+    }catch(e){}
+  }
   function paintDone(body){
     var total=exam.items.length, right=exam.right;
+    saveGrade();
     var msg=(right===total)?'كلهم صح، عاش 👏'
       :(right>=Math.round(total*0.6)?'تمام، والباقي هيرجع لك في امتحان تاني.'
       :'خد وقتك في اللي فاتك، وارجع لهم تاني.');
@@ -12824,6 +12847,127 @@ html body #jwStudyMore{position:relative;min-height:44px!important}
 html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   width:max(100%,44px);height:max(100%,44px);background:transparent;pointer-events:auto}
 </style>
+
+<script id="jw-exams-tab-js">
+/* تاب «الامتحانات»: مدخل واحد وفيه اختيارين جانب بعض — «إنشاء امتحان» و«غلطاتي».
+   الكروت القديمة اللي كانت في الرئيسية بتتخفي وتتنقل هنا، فمبقاش فيه مدخلين.
+   و«سجّل موعد امتحان» القديم اتحوّل لخانة اختيارية مطوية تحت. */
+(function () {
+  'use strict';
+  var CSS =
+    '#exams .jw-xchoice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}' +
+    '#exams .jw-xcard{display:grid;justify-items:center;gap:3px;padding:15px 10px 13px;border:1px solid var(--line,#e6e4f5);border-radius:16px;background:var(--card,#fff);cursor:pointer;font-family:inherit;text-align:center;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}' +
+    '#exams .jw-xcard:active{transform:scale(.985)}' +
+    '#exams .jw-xcard b{font-size:13.5px;font-weight:800}' +
+    '#exams .jw-xcard small{font-size:10.5px;color:var(--muted,#6b7080);line-height:1.5}' +
+    '#exams .jw-xico{font-size:22px;line-height:1.2}' +
+    '#exams .jw-xcard.on{border-color:var(--brand,#5a45bd);background:var(--brand-soft,#f4f1ff);box-shadow:0 8px 20px -18px #5a45bd}' +
+    '#exams .jw-xold{margin:6px 0 18px;border:1px solid var(--line,#e6e4f5);border-radius:14px;padding:10px 12px;background:var(--surface-2,#faf9ff)}' +
+    '#exams .jw-xold>summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--muted,#6b7080)}' +
+    '#exams .jw-xold[open]>summary{margin-bottom:8px}' +
+    '#exams .jw-xold .panel{margin:10px 0 0;box-shadow:none;background:transparent;border:0;padding:0}' +
+    '#jwExHidden{display:none!important}' +
+    '#jwExamsHome .jw-eh-row{display:flex;align-items:center;gap:12px}' +
+    '#jwExamsHome .jw-eh-ico{width:44px;height:44px;border-radius:14px;background:var(--brand-soft,#f0edff);display:grid;place-items:center;font-size:21px;flex:0 0 44px}' +
+    '#jwExamsHome h2{margin:0 0 3px;font-size:16px}' +
+    '#jwExamsHome p{margin:0;font-size:12px;color:var(--muted,#6b7080);line-height:1.7}' +
+    '#jwExamsHome button{margin-top:12px;width:100%;border:0;border-radius:12px;padding:11px;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer;background:var(--brand,#5a45bd);color:#fff}' +
+    'body.dark #exams .jw-xcard,body.dark #jwExamsHome{background:var(--card,#1b1f36)}' +
+    'body.dark #exams .jw-xold{background:#191d30}';
+
+  function css() {
+    if (document.getElementById('jw-exams-css')) return;
+    var st = document.createElement('style'); st.id = 'jw-exams-css'; st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+  function $(id) { return document.getElementById(id) }
+
+  function buildChoices() {
+    var exams = $('exams');
+    if (!exams || $('jwExamChoices')) return;
+    var bar = document.createElement('div');
+    bar.id = 'jwExamChoices'; bar.className = 'jw-xchoice';
+    bar.innerHTML =
+      '<button type="button" class="jw-xcard" id="jwXCreate"><span class="jw-xico">📝</span><b>إنشاء امتحان</b><small>من سنة ومادة وفصل ودرس</small></button>' +
+      '<button type="button" class="jw-xcard" id="jwXMistakes"><span class="jw-xico">🧩</span><b>غلطاتي</b><small>امتحان على اللي غلطت فيه</small></button>';
+    var intro = exams.querySelector('.page-intro');
+    if (intro && intro.parentNode === exams) exams.insertBefore(bar, intro.nextSibling);
+    else exams.insertBefore(bar, exams.firstChild);
+
+    var hidden = document.createElement('div'); hidden.id = 'jwExHidden';
+    exams.appendChild(hidden);
+
+    $('jwXCreate').addEventListener('click', function () {
+      mark('jwXCreate');
+      if (window.jwExamOpen) { window.jwExamOpen(); return }
+      var b = $('jwExamOpenBtn') || $('jwExamHomeBtn'); if (b) b.click();
+    });
+    $('jwXMistakes').addEventListener('click', function () {
+      mark('jwXMistakes');
+      var b = $('jwMistakesOpenBtn'); if (b) { b.click(); return }
+      if (window.jwMistakesOpen) window.jwMistakesOpen();
+    });
+  }
+  function mark(id) {
+    ['jwXCreate', 'jwXMistakes'].forEach(function (x) {
+      var e = $(x); if (e) e.classList.toggle('on', x === id);
+    });
+  }
+
+  /* الكروت القديمة بتتنقل جوه التاب (مخفية) عشان تختفي من الرئيسية */
+  function grab() {
+    var hidden = $('jwExHidden');
+    if (!hidden) return;
+    ['jwExamCard', 'jwMistakes'].forEach(function (id) {
+      var e = $(id);
+      if (e && e.parentNode !== hidden) hidden.appendChild(e);
+    });
+  }
+
+  /* «سجّل موعد امتحان» القديم: يتطوى تحت الاختيارين */
+  function collapseOld() {
+    var first = $('customExamPanel');
+    if (!first || $('jwExOldWrap')) return;
+    var next = first.nextElementSibling;
+    var d = document.createElement('details');
+    d.id = 'jwExOldWrap'; d.className = 'jw-xold';
+    var sm = document.createElement('summary');
+    sm.textContent = 'سجّل موعد امتحان في التقويم (اختياري)';
+    d.appendChild(sm);
+    first.parentNode.insertBefore(d, first);
+    d.appendChild(first);
+    if (next && next.classList && next.classList.contains('panel')) d.appendChild(next);
+  }
+
+  /* كارت واحد في الرئيسية يدخل على التاب */
+  function homeCard() {
+    if ($('jwExamsHome')) return;
+    var home = $('home');
+    if (!home) return;
+    var card = document.createElement('section');
+    card.id = 'jwExamsHome'; card.className = 'panel';
+    card.innerHTML = '<div class="jw-eh-row"><span class="jw-eh-ico">📝</span><div><h2>الامتحانات</h2>' +
+      '<p>اعمل امتحان من أي فصل أو درس في المنهج، أو امتحان على الأسئلة اللي غلطت فيها.</p></div></div>' +
+      '<button type="button" id="jwExamsHomeGo">افتح الامتحانات</button>';
+    var anchor = home.querySelector('.panel, .stats, .page-intro');
+    if (anchor && anchor.parentNode === home) home.insertBefore(card, anchor);
+    else home.insertBefore(card, home.firstChild);
+    $('jwExamsHomeGo').addEventListener('click', function () {
+      if (window.openTab) window.openTab('exams');
+      else { var b = document.querySelector('[data-tab="exams"]'); if (b) b.click() }
+    });
+  }
+
+  function init() {
+    css(); buildChoices(); collapseOld(); homeCard(); grab();
+    var mo = new MutationObserver(function () { grab() });
+    try { mo.observe(document.body, { childList: true, subtree: true }) } catch (e) {}
+    setTimeout(grab, 800); setTimeout(grab, 2500); setTimeout(grab, 5000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+
 </body>
 <script id="jw-header-tidy-js">
 /* كل أزرار الهيدر على ٤٠ بكسل: ستايلات متأخرة بتحط !important، فالكتابة inline
@@ -12974,17 +13118,39 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
   function yearObj(k){ var y=years(); for(var i=0;i<y.length;i++) if(y[i].key===k) return y[i]; return null }
 
   /* ------------------------------------------------------------ التحميل --- */
+  /* البنك مقسّم: data/exam-bank/index.json فيه العناوين والأعداد بس (صغير)،
+     وكل مادة في ملف لوحدها بيتحمّل أول ما الطالب يختارها. */
+  var IDX={packs:[],subjects:[],flat:[]}, loadedSubj={}, loadingSubj={};
+  function jget(u){ return fetch(u,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).catch(function(){ return null }) }
   function load(){
     if(loading) return loading;
-    function j(u){ return fetch(u,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).catch(function(){ return null }) }
-    /* بنك مستقل للامتحانات: data/exam-bank.json — مش نفس ملف «أسئلة اليوم».
-       جواه نفس شكل البنك القديم (s/u/l/q) + packs للفصول المتصنّلة. */
-    loading=j('data/exam-bank.json').then(function(a){
-      bank=a||null;
-      packs=(a&&a.packs&&a.packs.length)?a.packs:[];
+    loading=jget('data/exam-bank/index.json').then(function(a){
+      if(!a) { bank=null; return false }
+      bank=a; IDX={packs:a.packs||[],subjects:a.subjects||[],flat:[]};
+      packs=[]; FLAT=null;
       return true;
     });
     return loading;
+  }
+  function subjMeta(name){
+    var k=nm(name);
+    for(var i=0;i<IDX.subjects.length;i++){ if(nm(IDX.subjects[i].name)===k) return IDX.subjects[i] }
+    return null;
+  }
+  function ensureSubj(name){
+    var m=subjMeta(name);
+    if(!m) return Promise.resolve(false);
+    var k=nm(name);
+    if(loadedSubj[k]) return Promise.resolve(true);
+    if(loadingSubj[k]) return loadingSubj[k];
+    loadingSubj[k]=jget('data/exam-bank/'+m.file).then(function(d){
+      if(!d){ delete loadingSubj[k]; return false }
+      if(d.packs&&d.packs.length){ packs=packs.concat(d.packs) }
+      if(d.q&&d.q.length){ if(!bank) bank={}; bank.q=(bank.q||[]).concat(d.q); FLAT=null }
+      loadedSubj[k]=true; delete loadingSubj[k];
+      return true;
+    });
+    return loadingSubj[k];
   }
 
   /* أسئلة البنك الكبير في شكل موحّد */
@@ -13012,7 +13178,9 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
   function allFlat(){ if(!FLAT) FLAT=flat(); return FLAT }
 
   function stages(){  /* المراحل اللي فيها أسئلة فعلًا */
-    var seen={}, out=[], a=allFlat(), i;
+    var seen={}, out=[], i;
+    for(i=0;i<IDX.subjects.length;i++){ var sg=IDX.subjects[i].stage; if(sg&&!seen[sg]){ seen[sg]=1; out.push(sg) } }
+    var a=allFlat();
     for(i=0;i<a.length;i++){ if(a[i].st && !seen[a[i].st]){ seen[a[i].st]=1; out.push(a[i].st) } }
     return out;
   }
@@ -13025,12 +13193,13 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
   function subjectsOf(stage){
     var out=[], seen={}, i, j, tw=trackWords();
     function add(name){ var k=nm(name); if(!name||seen[k]) return; seen[k]=1; out.push(name) }
-    function coversPack(k){ /* مادة البنك العام اللي ليها باكدج بنفس الاسم تتشال */
+    function coversPack(k){
       for(var x=0;x<out.length;x++){ var o=nm(out[x]); if(o.indexOf(k)===0||k.indexOf(o)===0) return true }
       return false;
     }
-    for(i=0;i<packs.length;i++){
-      var t=packs[i].taxonomy||{}, g=t.grade||{}, su=t.subject||{}, sy=t.system||{};
+    /* المواد من فهرس البنك: الباكجات المتصنّلة الأول، وبعدها مواد البنك العام */
+    for(i=0;i<IDX.packs.length;i++){
+      var t=IDX.packs[i].taxonomy||{}, g=t.grade||{}, su=t.subject||{}, sy=t.system||{};
       if(nm(g.stage)!==nm(stage)) continue;
       if(st.year && g.key && g.key!==st.year) continue;
       if(st.system && sy.key && sy.key!==st.system) continue;
@@ -13041,10 +13210,11 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
       }
       add(su.name||'');
     }
-    var a=allFlat();
-    for(i=0;i<a.length;i++){
-      if(a[i].st!==stage) continue;
-      var name=a[i].s;
+    for(i=0;i<IDX.subjects.length;i++){
+      var m=IDX.subjects[i];
+      if(m.packs) continue;
+      if(nm(m.stage)!==nm(stage)) continue;
+      var name=m.name;
       if(seen[nm(name)]) continue;
       if(st.track && tw){
         var hit=false;
@@ -13057,6 +13227,10 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
     return out;
   }
   function countOf(stage,subj,level){
+    if(!loadedSubj[nm(subj)]){
+      var m0=subjMeta(subj);
+      if(m0) return m0.count||0;
+    }
     var pl=packsFor(stage,subj), n0=0, k;
     if(pl.length){ for(k=0;k<pl.length;k++) n0+=packQuestions(pl[k],0,level).length; return n0 }
     var a=allFlat(), n=0, i;
@@ -13310,9 +13484,18 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
     Array.prototype.forEach.call(body.querySelectorAll('[data-subj]'),function(b){
       b.addEventListener('click',function(){
         st.subj=b.getAttribute('data-subj'); st.pack=-1; st.lesson=-1; st.level='';
-        var pi=packFor(st.stage,st.subj);
-        if(pi<0) st.pack=-1;
-        renderPick(body);
+        if(loadedSubj[nm(st.subj)]){
+          var pi=packFor(st.stage,st.subj);
+          if(pi<0) st.pack=-1;
+          renderPick(body);
+          return;
+        }
+        body.innerHTML='<p class="jwe-note">بنجهّز أسئلة '+esc(st.subj)+'…</p>';
+        ensureSubj(st.subj).then(function(){
+          var pi=packFor(st.stage,st.subj);
+          if(pi<0) st.pack=-1;
+          renderPick(body);
+        });
       });
     });
     Array.prototype.forEach.call(body.querySelectorAll('[data-pack]'),function(b){
@@ -13359,7 +13542,9 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
     if(!p.length) return;
     var n=st.size?Math.min(st.size,p.length):p.length;
     p=shuffle(p).slice(0,n);
-    exam={items:p, i:0, right:0, size:st.size};
+    var ttl=st.subj||'امتحان';
+    if(st.pack>=0){ var tx=packs[st.pack]&&packs[st.pack].taxonomy||{}; if(tx.chapter&&tx.chapter.name) ttl=ttl+' · '+tx.chapter.name }else{ ttl=ttl+' · المادة كلها' }
+    exam={items:p, i:0, right:0, size:st.size, subject:st.subj, title:ttl};
     view='exam';
     paint();
   }
@@ -13491,9 +13676,8 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
   /* ---------------------------------------------------- كارت الرئيسية --- */
   function renderCard(){
     if(!card) return;
-    var n=allFlat().length, tp=0;
-    for(var k=0;k<packs.length;k++) tp+=(packs[k].questions||[]).length;
-    var chipTxt=n?(n+' سؤال جاهز'+(tp?' + '+tp+' متصنّل فصل/درس':'')):'بيتحمّل';
+    var tt=(bank&&bank.totals)||{}, n=tt.questions||0, tp=tt.flat||0;
+    var chipTxt=n?(n+' سؤال جاهز'+(tp?' + '+tp+' في البنك العام':'')):'بيتحمّل';
     card.innerHTML='<div class="jwe-head"><span class="jwe-title">📝 إنشاء امتحان</span>'+
       '<span class="jwe-chip">'+chipTxt+'</span></div>'+
       '<p class="jwe-line">اختار المرحلة والمادة، ولو فيه فصول متصنّلة تختار الفصل والدرس كمان — ويطلعلك امتحان على الجزء ده.</p>'+
@@ -13527,7 +13711,9 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
 
   function boot(){
     proxyButton();
-    load().then(function(){ ensureCard(); renderCard() }).catch(function(){ ensureCard() });
+    /* الكارت مش بيحمّل البنك: الأعداد بتتقرا من الفهرس، والأسئلة بتتحمّل وقت الفتح */
+    ensureCard(); renderCard();
+    load().then(function(){ renderCard() }).catch(function(){});
   }
 
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
