@@ -15345,12 +15345,14 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
     '#jwPaper .jwp-ans th{background:#f4f3fb;font-weight:800}' +
     '#jwPaper .jwp-ans .bub{display:inline-block;width:11px;height:11px;border:1px solid #9aa0bb;border-radius:50%}' +
     '@media screen and (max-width:820px){#jwPaper .jwp-page{width:100%;min-height:0;margin:8px 0;padding:16px 14px;box-shadow:none;border-radius:0}}' +
-    '@media print{@page{size:A4;margin:12mm}' +
+    '@media print{@page{size:A4;margin:10mm}' +
       'body>*:not(#jwPaper){display:none!important}' +
       '#jwPaper{position:static;background:#fff;overflow:visible}' +
       '#jwPaper .jwp-bar{display:none!important}' +
       '#jwPaper .jwp-page{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;page-break-after:always}' +
-      '#jwPaper .jwp-page:last-child{page-break-after:auto}}';
+      '#jwPaper .jwp-page:last-child{page-break-after:auto}' +
+      '#jwPaper .jwp-q{margin:0 0 8px;font-size:11px;line-height:1.7}' +
+      '#jwPaper .jwp-foot{margin-top:10px;padding-top:8px}}';
 
   function css() {
     if (document.getElementById('jw-paper-css')) return;
