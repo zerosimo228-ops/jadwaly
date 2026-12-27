@@ -15831,7 +15831,7 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
   }
   /* اسم المادة في الباكج المُصنّل مكتوب «الفيزياء» وفي البنك «فيزياء» — بنقارن
      بعد شيل «ال» والمسافات، مش بالنص الحرفي. */
-  function nm(v){ return String(v==null?'':v).replace(/\s+/g,'').replace(/^ال/,'') }
+  function nm(v){ return String(v==null?'':v).replace(/\s+/g,'').replace(/ال/g,'') }
   /* كل الباكجات اللي بتخص المرحلة/المادة/السنة/النظام/الشعبة دي — مش أول واحد بس */
   function packsFor(stage,subj){
     var out=[];
