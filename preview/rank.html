@@ -14694,8 +14694,18 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
       .then(function () { return true }).catch(function () { return false });
   }
 
+  function demoData(){
+    var names=['يوسف','مريم','سلمى','عبدالرحمن','ملك','أنس','حبيبة','زياد','نور','كريم'];
+    var pts=[312,287,264,233,211,198,176,155,140,121];
+    var rows=names.map(function(n,i){ return {pos:i+1,name:n,points:pts[i],is_me:(i===5)} });
+    var t=new Date();
+    var day=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);
+    return {rows:rows, me:{points:198,live_pos:6,total:37,snap_pos:6,day:day}, stage:stageKey()};
+  }
+
   function render() {
     ensureCss();
+    if(/[?&]demo=1/.test(location.search)){ paint(demoData()); return; }
     var body = document.getElementById('jwRankBody');
     if (busy) return;
     busy = true;
