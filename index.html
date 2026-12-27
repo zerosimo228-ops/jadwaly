@@ -13518,8 +13518,8 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
     if(!p.length) return;
     var n=st.size?Math.min(st.size,p.length):p.length;
     p=shuffle(p).slice(0,n);
-    var ttl=st.subj||'امتحان';
-    if(st.pack>=0){ var tx=packs[st.pack]&&packs[st.pack].taxonomy||{}; if(tx.chapter&&tx.chapter.name) ttl=ttl+' · '+tx.chapter.name }else{ ttl=ttl+' · المادة كلها' }
+    var ttl='المادة كلها';
+    if(st.pack>=0){ var tx=packs[st.pack]&&packs[st.pack].taxonomy||{}; if(tx.chapter&&tx.chapter.name) ttl=tx.chapter.name }
     exam={items:p, i:0, right:0, size:st.size, subject:st.subj, title:ttl};
     view='exam';
     paint();
