@@ -13213,11 +13213,21 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
   /* البنك مقسّم: data/exam-bank/index.json فيه العناوين والأعداد بس (صغير)،
      وكل مادة في ملف لوحدها بيتحمّل أول ما الطالب يختارها. */
   var IDX={packs:[],subjects:[],flat:[]}, loadedSubj={}, loadingSubj={};
+  /* البنك من نفس الموقع الأول (data/exam-bank/)، وjsDelivr احتياطي لو الموقع وقع.
+     ولو الاتنين فشلوا بنقول للطالب بوضوح ونديله زرار «حاول تاني». */
+  var BANK_BASE='data/exam-bank/';
+  var BANK_FALLBACK='https://cdn.jsdelivr.net/gh/zerosimo228-ops/jadwaly@main/data/exam-bank/';
   function jget(u){ return fetch(u,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).catch(function(){ return null }) }
+  function jbank(file){
+    return jget(BANK_BASE+file).then(function(d){
+      if(d) return d;
+      return jget(BANK_FALLBACK+file);
+    });
+  }
   function load(){
     if(loading) return loading;
-    loading=jget('data/exam-bank/index.json').then(function(a){
-      if(!a) { bank=null; return false }
+    loading=jbank('index.json').then(function(a){
+      if(!a){ bank=null; loading=null; throw new Error('BANK_UNAVAILABLE') }
       bank=a; IDX={packs:a.packs||[],subjects:a.subjects||[],flat:[]};
       packs=[]; FLAT=null;
       return true;
@@ -13235,7 +13245,7 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
     var k=nm(name);
     if(loadedSubj[k]) return Promise.resolve(true);
     if(loadingSubj[k]) return loadingSubj[k];
-    loadingSubj[k]=jget('data/exam-bank/'+m.file).then(function(d){
+    loadingSubj[k]=jbank(m.file).then(function(d){
       if(!d){ delete loadingSubj[k]; return false }
       if(d.packs&&d.packs.length){ packs=packs.concat(d.packs) }
       if(d.q&&d.q.length){ if(!bank) bank={}; bank.q=(bank.q||[]).concat(d.q); FLAT=null }
@@ -13827,7 +13837,10 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
     var body=$('jweBody');
     body.innerHTML='<p class="jwe-note">بنجهّز الأسئلة…</p>';
     load().then(function(){ paint() }).catch(function(){
-      body.innerHTML='<p class="jwe-note">مش عارف أحمّل بنك الأسئلة دلوقتي. جرّب تاني بعد شوية.</p>';
+      body.innerHTML='<div class="jwe-note" style="text-align:center;padding:14px 4px">⚠️ <b>تعذّر تحميل بنك الأسئلة.</b><br>اتأكد إن النت شغال وجرّب تاني.</div>'+
+        '<button type="button" class="primary jwe-go" id="jweRetry">حاول تاني</button>';
+      var rb=$('jweRetry');
+      if(rb) rb.addEventListener('click',function(){ body.innerHTML='<p class="jwe-note">بنجهّز الأسئلة…</p>'; open() });
     });
   }
   function close(){
