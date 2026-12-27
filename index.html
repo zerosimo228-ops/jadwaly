@@ -13453,6 +13453,8 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
       var m=IDX.subjects[i];
       if(m.packs) continue;
       if(nm(m.stage)!==nm(stage)) continue;
+      /* البنك العام القديم مفيش فيه أزهر — فمبنعرضهوش لطالب أزهر */
+      if(st.system==='azhar') continue;
       var name=m.name;
       if(seen[nm(name)]) continue;
       if(st.track && tw){
