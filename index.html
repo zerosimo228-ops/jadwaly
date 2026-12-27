@@ -1820,6 +1820,7 @@ html body #zgSoundBtn{left:0!important;top:14px!important}
     <div class="nav-label">النتائج والمتابعة</div>
     <button data-tab="exams"><span class="ico">📝</span>الامتحانات</button>
     <button data-tab="grades"><span class="ico">📊</span>درجاتي</button>
+    <button data-tab="rank"><span class="ico">🏆</span>التصنيف</button>
     <button data-tab="calendar"><span class="ico">📅</span>التقويم</button>
     <div class="nav-label">أدوات إضافية</div>
     <button data-tab="tools"><span class="ico">🧰</span>الأدوات والنسخ الاحتياطي</button>
@@ -1980,6 +1981,11 @@ html body #zgSoundBtn{left:0!important;top:14px!important}
     <div class="panel"><div class="panel-head"><div><h2>الامتحانات والمراجعة 📝</h2><p>سجّل امتحاناتك وتابع الأيام المتبقية، وأنشئ مهام مراجعة مقترحة قبل كل امتحان.</p></div></div>
       <form id="examForm" class="form-grid"><div class="field"><label for="examSubject">المادة</label><input id="examSubject" maxlength="50" required placeholder="اسم المادة"></div><div class="field"><label for="examName">اسم الامتحان</label><input id="examName" maxlength="70" placeholder="امتحان شامل / شهري"></div><div class="field"><label for="examWhen">تاريخ الامتحان</label><input id="examWhen" type="date" required></div><div class="field"><label for="examNotes">ملاحظات</label><input id="examNotes" maxlength="120" placeholder="اختياري"></div><div class="full"><button class="primary" type="submit">＋ إضافة امتحان</button></div></form>
     </div><div class="panel"><div class="panel-head"><div><h2>امتحاناتي القادمة والسابقة</h2></div></div><div id="examList" class="list"></div></div>
+  </section>
+
+  <section id="rank" class="tab">
+    <div class="page-intro"><div><span class="intro-kicker">التصنيف</span><h2>أعلى ١٠ طلاب بالنقاط</h2><p>الترتيب بيتجمّد كل يوم الساعة ١٢ بالليل. لو عدّيت حد النهارده، بتظهر فوقه بكرة — مش على طول.</p></div><div class="intro-icon">🏆</div></div>
+    <div class="panel" id="jwRankPanel"><div id="jwRankBody" aria-live="polite"><p style="font-size:12px;color:var(--muted,#6b7080);margin:0">جارٍ التحميل…</p></div></div>
   </section>
   <section id="grades" class="tab">
     <div class="page-intro"><div><span class="intro-kicker">متابعة المستوى</span><h2>افهم نتيجتك وتطورك</h2><p>سجّل الدرجة والنهاية العظمى وتاريخ الاختبار؛ وسيحسب الموقع النسبة ويعرض سجلّك.</p></div><span class="intro-icon">📊</span></div>
@@ -2818,7 +2824,7 @@ function checkReminders(){if(!reminderSettings.enabled||!notificationAvailable()
 updateNotificationStatus();if(!window.Capacitor)initServiceWorker();setInterval(checkReminders,30000);
 
 // Search through real records and open the matching section.
-const tabTitles={cards:'بطاقات المراجعة',prayer:'مواقيت الصلاة',download:'تحميل التطبيق',home:'أهلاً بيك 👋',lessons:'دروسك كلها',study:'مهام مذاكرتك',planner:'منظّم يومك الذكي',printStudioPage:'طباعة الجداول',subjects:'خطة المواد',tools:'النسخ الاحتياطي',exams:'الامتحانات',grades:'درجاتي',calendar:'التقويم الشهري',notes:'دفتر الملاحظات',helpGuide:'شرح استخدام الموقع',settings:'الإعدادات'};
+const tabTitles={rank:'التصنيف',cards:'بطاقات المراجعة',prayer:'مواقيت الصلاة',download:'تحميل التطبيق',home:'أهلاً بيك 👋',lessons:'دروسك كلها',study:'مهام مذاكرتك',planner:'منظّم يومك الذكي',printStudioPage:'طباعة الجداول',subjects:'خطة المواد',tools:'النسخ الاحتياطي',exams:'الامتحانات',grades:'درجاتي',calendar:'التقويم الشهري',notes:'دفتر الملاحظات',helpGuide:'شرح استخدام الموقع',settings:'الإعدادات'};
 function openTab(name){
  if(!tabTitles[name]||!$(name))return;
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===name));
@@ -2831,6 +2837,7 @@ function openTab(name){
  const moreMenu=$('mobileMoreMenu');
  if(moreMenu){moreMenu.classList.remove('show');moreMenu.setAttribute('aria-hidden','true');}
  if(moreButton)moreButton.setAttribute('aria-expanded','false');
+ if(name==='rank'&&window.jwRankRender){try{jwRankRender()}catch(e){}}
  if(name==='exams')renderExams();if(name==='grades')renderGrades();if(name==='notes')renderNotes();if(name==='calendar')renderCalendar();if(name==='home'){renderFullProgress();window.renderAchievements?.()}if(name==='settings')updateNotificationStatus();
  window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -5301,13 +5308,14 @@ $z('reloadAppBtn')?.addEventListener('click',()=>location.reload());
     book:'<path d="M12 6.6C10.4 5 8.4 4.4 4.5 4.4v13.1c3.9 0 5.9.6 7.5 2.1 1.6-1.5 3.6-2.1 7.5-2.1V4.4c-3.9 0-5.9.6-7.5 2.2z"/><path d="M12 6.6v13"/>',
     ask:'<path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16H9l-4.5 4z"/><path d="M9 9.5h6M9 12.5h4"/>',
     heart:'<path d="M12 20s-7.5-4.6-7.5-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 3C19.5 15.4 12 20 12 20z"/>',
+    rank:'<path d="M8 4.5h8v4.5a4 4 0 0 1-8 0z"/><path d="M8 5.8H5.6a2.4 2.4 0 0 0 2.4 4.6"/><path d="M16 5.8h2.4a2.4 2.4 0 0 1-2.4 4.6"/><path d="M12 13.2v3"/><path d="M8.8 20h6.4"/><path d="M10.2 16.2h3.6V20h-3.6z"/>',
     help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9"/><path d="M12 16.9v.1"/>'
   };
   function build(){
     var nav=doc.querySelector('.mobile-nav');
     if(!nav||nav.dataset.jw3==='1') return;
     nav.dataset.jw3='1';
-    var tabs=[['home','الرئيسية','home'],['lessons','دروسي','lessons'],['planner','يومي','planner'],['study','المهام','study'],['exams','الامتحانات','exams']];
+    var tabs=[['home','الرئيسية','home'],['lessons','دروسي','lessons'],['planner','يومي','planner'],['study','المهام','study'],['exams','امتحانات','exams'],['rank','التصنيف','rank']];
     nav.innerHTML=tabs.map(function(t){
       return '<button type="button" data-tab="'+t[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+IC[t[2]]+'</svg>'+t[1]+'</button>';
     }).join('');
@@ -5333,6 +5341,7 @@ $z('reloadAppBtn')?.addEventListener('click',()=>location.reload());
           item('planner','مواقيت الصلاة','data-tab="prayer"')+
           item('subjects','خطة المواد','data-tab="subjects"')+
           item('grades','درجاتي','data-tab="grades"')+
+          item('rank','التصنيف','data-tab="rank"')+
           item('calendar','التقويم','data-tab="calendar"')+
           item('notes','الملاحظات','data-tab="notes"')+
         '</div></div>'+
@@ -6362,6 +6371,8 @@ function jwCtx(ds){
 
   /* v4.3: in-app account deletion. Calls the delete_my_account RPC as the signed-in user,
      then wipes this device so nothing is left behind. */
+  window.jwOpenAuthSheet = function () { try { openSheet('auth'); } catch (e) {} };
+
   window.jwDeleteMyAccount = async function () {
     var s = session();
     if (!s || !s.access_token) { alert('سجّل دخول الأول عشان تقدر تحذف حسابك.'); return; }
@@ -10893,21 +10904,42 @@ function jwCtx(ds){
       ladderDays: arr(LD).length,
       streakDays: consecutiveDays(),
       correct: num(xp.correct),
-      total: num(xp.total)
+      total: num(xp.total),
+      subjects: arr('jadwaly_subjects').length,
+      cards: arr('jadwaly_cards').length,
+      tasks: arr('jadwaly_tasks').length,
+      plans: arr('jadwaly_print_date_plans').length,
+      grades5: arr('jadwaly_grades').length,
+      exams5: arr('jadwaly_exams').length,
+      lessons25: arr('jadwaly_lessons').length
     };
   }
   /* الشرط بيرجّع {ok, need} عشان المودال يقول محتاج إيه */
   var LIST=[
     {id:'first-lesson', n:'أول درس', d:'تسجّل أول حصة في جدولك', need:'سجّل درس واحد', ok:function(v){return v.lessons>=1}},
+    {id:'first-subject', n:'أول مادة', d:'تضيف أول مادة لخطتك', need:'ضيف مادة واحدة', ok:function(v){return v.subjects>=1}},
     {id:'first-exam', n:'أول امتحان', d:'تسجّل أول امتحان وتاريخه', need:'سجّل امتحان واحد', ok:function(v){return v.exams>=1}},
     {id:'first-grade', n:'أول درجة', d:'تسجّل أول درجة في «درجاتي»', need:'سجّل درجة واحدة', ok:function(v){return v.grades>=1}},
+    {id:'first-card', n:'أول بطاقة', d:'تعمل أول بطاقة مراجعة', need:'اعمل بطاقة واحدة', ok:function(v){return v.cards>=1}},
+    {id:'first-task', n:'أول مهمة', d:'تكتب أول مهمة في مهام المذاكرة', need:'ضيف مهمة واحدة', ok:function(v){return v.tasks>=1}},
+    {id:'first-plan', n:'أول جدول مطبوع', d:'تطبع جدولك من استوديو الطباعة', need:'اطبع جدول واحد', ok:function(v){return v.plans>=1}},
     {id:'ladder-1', n:'سلسلة كاملة', d:'تخلّص سلسلة أسئلة اليوم الأربعة', need:'كمّل سلسلة يوم واحد', ok:function(v){return v.ladderDays>=1}},
     {id:'ladder-3', n:'ثلاثة أيام ورا بعض', d:'تخلّص سلسلة اليوم في ٣ أيام متتابعة', need:'٣ سلاسل في أيام متتابعة (عندك '+consecutiveDays()+')', ok:function(v){return v.streakDays>=3}},
     {id:'ladder-7', n:'أسبوع كامل', d:'تخلّص سلسلة اليوم ٧ أيام متتابعة', need:'٧ سلاسل في أيام متتابعة (عندك '+consecutiveDays()+')', ok:function(v){return v.streakDays>=7}},
+    {id:'ladder-14', n:'أسبوعين مش متقطعين', d:'١٤ يوم ورا بعض من غير ما تفوّت سلسلة', need:'١٤ يوم متتابع (عندك '+consecutiveDays()+')', ok:function(v){return v.streakDays>=14}},
+    {id:'ladder-30', n:'شهر كامل', d:'٣٠ يوم ورا بعض من غير انقطاع', need:'٣٠ يوم متتابع (عندك '+consecutiveDays()+')', ok:function(v){return v.streakDays>=30}},
     {id:'correct-20', n:'٢٠ إجابة صح', d:'تجاوب ٢٠ سؤال صح في السلاسل', need:'٢٠ إجابة صح', ok:function(v){return v.correct>=20}},
     {id:'correct-100', n:'١٠٠ إجابة صح', d:'تجاوب ١٠٠ سؤال صح في السلاسل', need:'١٠٠ إجابة صح', ok:function(v){return v.correct>=100}},
+    {id:'correct-250', n:'٢٥٠ إجابة صح', d:'تجاوب ٢٥٠ سؤال صح في السلاسل', need:'٢٥٠ إجابة صح', ok:function(v){return v.correct>=250}},
+    {id:'correct-500', n:'٥٠٠ إجابة صح', d:'تجاوب ٥٠٠ سؤال صح في السلاسل', need:'٥٠٠ إجابة صح', ok:function(v){return v.correct>=500}},
     {id:'level-up', n:'أول ترقية', d:'توصل مستوى «متعلم» في نقاطك', need:'٤٠ نقطة', ok:function(v){return v.total>=40}},
-    {id:'level-pro', n:'متمرس', d:'توصل مستوى «متمرس» في نقاطك', need:'١٢٠ نقطة', ok:function(v){return v.total>=120}}
+    {id:'level-pro', n:'متمرس', d:'توصل مستوى «متمرس» في نقاطك', need:'١٢٠ نقطة', ok:function(v){return v.total>=120}},
+    {id:'level-adv', n:'متقدم', d:'توصل مستوى «متقدم» في نقاطك', need:'٢٦٠ نقطة', ok:function(v){return v.total>=260}},
+    {id:'level-master', n:'متمكن', d:'توصل أعلى مستوى في نقاطك', need:'٤٨٠ نقطة', ok:function(v){return v.total>=480}},
+    {id:'lessons-10', n:'١٠ دروس', d:'جدولك فيه ١٠ حصص', need:'١٠ دروس', ok:function(v){return v.lessons>=10}},
+    {id:'lessons-25', n:'٢٥ درس', d:'جدولك فيه ٢٥ حصة', need:'٢٥ درس', ok:function(v){return v.lessons>=25}},
+    {id:'exams-5', n:'٥ امتحانات', d:'سجّلت ٥ امتحانات وتواريخها', need:'٥ امتحانات', ok:function(v){return v.exams>=5}},
+    {id:'grades-5', n:'٥ درجات', d:'سجّلت ٥ درجات وتابعت مستواك', need:'٥ درجات', ok:function(v){return v.grades>=5}}
   ];
   function earned(){
     var v=data(), out={}, n=0;
@@ -12231,6 +12263,198 @@ html body #jwStudyMore{position:relative;min-height:44px!important}
 html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   width:max(100%,44px);height:max(100%,44px);background:transparent;pointer-events:auto}
 </style>
+
+<script id="jw-rank-js">
+/* التصنيف: أعلى ١٠ طلاب في نفس السنة.
+ * النقاط بتترفع للسيرفر (lb_submit) والترتيب بيتقري من snapshot يومي بيتقفل
+ * أول ما حد يفتح الصفحة بعد منتصف الليل بتوقيت القاهرة (lb_board)، فترتيب
+ * النهارده ثابت لحد بكرة. مفيش إيميل ولا رقم بيتخزن أو بيتعرض — الاسم بس. */
+(function () {
+  'use strict';
+  var SB = 'https://yepvyqctkdgwovjsiely.supabase.co';
+  var KEY = 'sb_publishable_pzpqGxg4IvftFdb4YvQwDw_8nwqftE4';
+  var SESS = 'jadwaly_sb_session', PROFILE = 'jadwaly_profile', XP = 'jadwaly_xp_v1';
+  var busy = false;
+
+  function rd(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v } catch (e) { return d } }
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
+  function sess() { var s = rd(SESS, null); return (s && s.access_token) ? s : null }
+  function profile() { return rd(PROFILE, {}) || {} }
+  function stageKey() {
+    var p = profile(), st = String(p.stage || '').trim(), yr = String(p.year || '').trim();
+    if (!st) st = 'ثانوي';
+    return yr ? (st + ' · ' + yr) : st;
+  }
+  function myName() {
+    var n = String(profile().name || '').trim();
+    if (!n) return 'طالب';
+    n = n.split(/\s+/).slice(0, 2).join(' ');
+    return n.slice(0, 24);
+  }
+  function myPoints() { var x = rd(XP, {}) || {}; return Math.max(0, Math.round(Number(x.total) || 0)) }
+  function initials(n) { var p = String(n || '').trim().split(/\s+/); return (p[0] || 'ط').slice(0, 1) }
+  function fmtDay(d) {
+    var p = d ? String(d).split('-') : null;
+    if (p && p.length === 3) return (+p[2]) + '/' + (+p[1]);
+    var t = new Date(); return t.getDate() + '/' + (t.getMonth() + 1);
+  }
+  function rpc(fn, body) {
+    var s = sess();
+    return fetch(SB + '/rest/v1/rpc/' + fn, {
+      method: 'POST', cache: 'no-store',
+      headers: { apikey: KEY, 'Content-Type': 'application/json', Authorization: 'Bearer ' + (s ? s.access_token : KEY) },
+      body: JSON.stringify(body || {})
+    }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json() });
+  }
+
+  var CSS =
+    '#rank .rk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}' +
+    '#rank .rk-title{display:block;font-size:15px;font-weight:800}' +
+    '#rank .rk-sub{display:block;font-size:11.5px;color:var(--muted,#6b7080);margin-top:2px}' +
+    '#rank .rk-day{font-size:11.5px;font-weight:800;color:var(--brand,#5a45bd);background:var(--brand-soft,#efeaff);padding:4px 10px;border-radius:999px;white-space:nowrap}' +
+    '#rank .rk-podium{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:8px;align-items:end;margin:6px 0 18px}' +
+    '#rank .rk-pod{position:relative;display:grid;justify-items:center;gap:4px;padding:15px 6px 12px;border:1px solid var(--line,#e6e4f5);border-radius:16px;background:var(--card,#fff);text-align:center;min-width:0}' +
+    '#rank .rk-pod.p1{border-color:#efd08a;background:linear-gradient(180deg,#fff9ea,#fffdf8);padding:20px 6px 15px;box-shadow:0 12px 26px -20px #b8860b}' +
+    '#rank .rk-pod.p2{border-color:#dfe3ee;background:linear-gradient(180deg,#f7f8fc,#fff)}' +
+    '#rank .rk-pod.p3{border-color:#e7d2c1;background:linear-gradient(180deg,#fdf6f1,#fff)}' +
+    '#rank .rk-medal{position:absolute;top:-10px;font-size:10.5px;font-weight:900;width:22px;height:22px;border-radius:999px;display:grid;place-items:center;color:#fff;background:#a8aec0;box-shadow:0 3px 8px -3px #0006}' +
+    '#rank .p1 .rk-medal{background:#e2a92e;width:24px;height:24px;font-size:11.5px}' +
+    '#rank .p2 .rk-medal{background:#9aa3b8}' +
+    '#rank .p3 .rk-medal{background:#c2825a}' +
+    '#rank .rk-av{width:42px;height:42px;border-radius:999px;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(140deg,#6b57c9,#9a7cf0)}' +
+    '#rank .p1 .rk-av{width:54px;height:54px;font-size:19px;background:linear-gradient(140deg,#e0a41f,#f3cd6b);color:#3a2b00}' +
+    '#rank .rk-av.sm{width:29px;height:29px;font-size:12px}' +
+    '#rank .rk-nm{font-size:12px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '#rank .rk-pt{font-size:11px;color:var(--muted,#6b7080);font-weight:700}' +
+    '#rank .rk-you{position:absolute;bottom:-9px;font-size:9.5px;font-weight:800;background:var(--brand,#5a45bd);color:#fff;padding:2px 8px;border-radius:999px}' +
+    '#rank .rk-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:7px}' +
+    '#rank .rk-list li{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--line,#e6e4f5);border-radius:12px;background:var(--card,#fff)}' +
+    '#rank .rk-list li.me{border-color:#c9b8ff;background:var(--brand-soft,#f5f1ff)}' +
+    '#rank .rk-pos{width:18px;text-align:center;font-weight:900;font-size:12px;color:var(--muted,#8a8fa8)}' +
+    '#rank .rk-list li b{flex:1;min-width:0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '#rank .rk-empty{display:grid;justify-items:center;gap:6px;text-align:center;padding:20px 10px 24px}' +
+    '#rank .rk-empty span{font-size:30px}' +
+    '#rank .rk-empty b{font-size:13.5px}' +
+    '#rank .rk-empty p{margin:0;font-size:11.5px;color:var(--muted,#6b7080);line-height:1.75;max-width:34ch}' +
+    '#rank .rk-me{margin-top:6px;border:1px dashed var(--line,#d8d5ea);border-radius:14px;padding:12px;background:var(--surface-2,#faf9ff)}' +
+    '#rank .rk-me b{display:block;font-size:13px;margin-bottom:4px}' +
+    '#rank .rk-me p{margin:0;font-size:11.5px;line-height:1.75;color:var(--muted,#6b7080)}' +
+    '#rank .rk-me button{margin-top:10px;width:100%;border:0;border-radius:12px;padding:11px;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer;background:var(--brand,#5a45bd);color:#fff}' +
+    '#rank .rk-note{margin:12px 0 0;font-size:11px;color:var(--muted,#6b7080);line-height:1.75;text-align:center}' +
+    'body.dark #rank .rk-pod.p1{background:linear-gradient(180deg,#2b2415,#1e1b26);border-color:#6b5a2a}' +
+    'body.dark #rank .rk-pod.p2,body.dark #rank .rk-pod.p3{background:var(--card,#1b1f36)}' +
+    'body.dark #rank .rk-list li{background:var(--card,#1b1f36)}' +
+    'body.dark #rank .rk-me{background:#191d30}';
+
+  function ensureCss() {
+    if (document.getElementById('jw-rank-css')) return;
+    var st = document.createElement('style'); st.id = 'jw-rank-css'; st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  function pod(r, cls) {
+    return '<div class="rk-pod ' + cls + '">' +
+      '<span class="rk-medal">' + (r ? r.pos : '-') + '</span>' +
+      '<span class="rk-av">' + (r ? esc(initials(r.name)) : '?') + '</span>' +
+      '<b class="rk-nm">' + (r ? esc(r.name) : '—') + '</b>' +
+      '<span class="rk-pt">' + (r ? r.points : 0) + ' نقطة</span>' +
+      (r && r.is_me ? '<span class="rk-you">انت</span>' : '') +
+      '</div>';
+  }
+
+  function meCard(me, signed) {
+    if (!signed) {
+      return '<div class="rk-me"><b>انت مش مسجل دخول</b><p>نقاطك محفوظة على الجهاز ده بس، فمش بتتحسب في التصنيف. سجّل حسابك عشان تنافس أصحابك في سنتك.</p>' +
+        '<button type="button" id="jwRankSignup">سجّل أو ادخل</button></div>';
+    }
+    if (!me) {
+      return '<div class="rk-me"><b>نقاطك لسه مش محسوبة</b><p>افتح الصفحة تاني بعد شوية، أو جاوب سلسلة أسئلة النهارده — النقاط بتترفع مع كل إجابة.</p></div>';
+    }
+    if (me.snap_pos) {
+      return '<div class="rk-me"><b>انت #' + me.snap_pos + ' في تصنيف ' + esc(stageKey()) + ' النهارده</b>' +
+        '<p>' + me.points + ' نقطة. الترتيب ده ثابت لحد ١٢ بالليل، وبعدها بيتحسب من جديد.</p></div>';
+    }
+    return '<div class="rk-me"><b>ترتيبك الحالي #' + (me.live_pos || '-') + ' من ' + (me.total || 0) + '</b>' +
+      '<p>' + me.points + ' نقطة. مش في العشرة الكبار النهارده — لو عدّيت حد، هتظهر فوقه بكرة بعد ١٢ بالليل.</p></div>';
+  }
+
+  function paint(data) {
+    var body = document.getElementById('jwRankBody');
+    if (!body) return;
+    var rows = data.rows || [], st = data.stage || stageKey(), signed = !!sess();
+    var out = '';
+    out += '<div class="rk-top"><div><b class="rk-title">تصنيف ' + esc(st) + '</b>' +
+      '<span class="rk-sub">بيتحدّث مرة واحدة كل يوم · ١٢ بالليل</span></div>' +
+      '<span class="rk-day">' + esc(fmtDay(data.day)) + '</span></div>';
+    if (rows.length) {
+      out += '<div class="rk-podium">' + pod(rows[1] || null, 'p2') + pod(rows[0], 'p1') + pod(rows[2] || null, 'p3') + '</div>';
+      if (rows.length > 3) {
+        out += '<ol class="rk-list">' + rows.slice(3).map(function (r) {
+          return '<li' + (r.is_me ? ' class="me"' : '') + '><span class="rk-pos">' + r.pos + '</span>' +
+            '<span class="rk-av sm">' + esc(initials(r.name)) + '</span><b>' + esc(r.name) + '</b>' +
+            '<span class="rk-pt">' + r.points + '</span></li>';
+        }).join('') + '</ol>';
+      }
+    } else {
+      out += '<div class="rk-empty"><span>🏅</span><b>لسه محدش في التصنيف النهارده</b>' +
+        '<p>أول ما طلبة سنتك يجمعوا نقاط، هيظهروا هنا. خليك أول واحد.</p></div>';
+    }
+    out += meCard(data.me, signed);
+    out += '<p class="rk-note">الترتيب بيتجمّد كل يوم ١٢ بالليل، فاللي بيجمّع نقاط بعد كده بيتحسب تاني يوم. النقاط من سلاسل أسئلة اليوم.</p>';
+    body.innerHTML = out;
+    var btn = document.getElementById('jwRankSignup');
+    if (btn) btn.addEventListener('click', function () {
+      if (window.jwOpenAuthSheet) window.jwOpenAuthSheet();
+      else { var t = document.querySelector('[data-tab="settings"]'); if (t) t.click(); }
+    });
+  }
+
+  function fail(msg) {
+    var body = document.getElementById('jwRankBody');
+    if (!body) return;
+    body.innerHTML = '<div class="rk-empty"><span>⚠️</span><b>مقدرناش نجيب التصنيف</b><p>' + esc(msg) +
+      '</p><p style="margin-top:8px">اتأكد إن النت شغال وجرّب تفتح الصفحة تاني.</p></div>' + meCard(null, !!sess());
+  }
+
+  function submit() {
+    if (!sess()) return Promise.resolve(false);
+    return rpc('lb_submit', { p_name: myName(), p_stage: stageKey(), p_points: myPoints() })
+      .then(function () { return true }).catch(function () { return false });
+  }
+
+  function render() {
+    ensureCss();
+    var body = document.getElementById('jwRankBody');
+    if (busy) return;
+    busy = true;
+    var st = stageKey();
+    submit().then(function () {
+      return rpc('lb_board', { p_stage: st });
+    }).then(function (rows) {
+      var meP = sess() ? rpc('lb_me', { p_stage: st }).catch(function () { return null }) : Promise.resolve(null);
+      return meP.then(function (meRes) {
+        var me = (meRes && meRes[0]) ? meRes[0] : null;
+        var day = me && me.day ? me.day : null;
+        busy = false;
+        paint({ rows: rows || [], me: me, stage: st, day: day });
+      });
+    }).catch(function (e) {
+      busy = false;
+      fail('الخدمة مش بترد دلوقتي' + (e && e.message ? ' (' + e.message + ')' : '') + '.');
+    });
+  }
+
+  window.jwRankRender = render;
+  window.jwRankSubmit = submit;
+
+  function boot() {
+    ensureCss();
+    if (sess()) setTimeout(function () { submit() }, 5000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+
 </body>
 <script id="jw-header-tidy-js">
 /* كل أزرار الهيدر على ٤٠ بكسل: ستايلات متأخرة بتحط !important، فالكتابة inline
