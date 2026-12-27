@@ -15335,6 +15335,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
     '#jwPaper .jwp-foot .who{font-size:10px;color:#4c5070;line-height:1.8}' +
     '#jwPaper .jwp-foot .who b{display:block;font-size:11.5px;color:#1d1f33}' +
     '#jwPaper .jwp-stamp img{width:23mm;opacity:.92}' +
+    '#jwPaper .jwp-stamp svg{width:23mm;height:23mm;display:block;opacity:.95}' +
     '#jwPaper .jwp-sign{text-align:center}' +
     '#jwPaper .jwp-sign img{width:30mm;display:block}' +
     '#jwPaper .jwp-sign span{font-size:9px;color:#6b6f8c}' +
@@ -15380,6 +15381,9 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
 
   function build(data) {
     css();
+    var SEAL = window.jwExamSeal || null;
+    var sealSign = (SEAL && SEAL.sign) || SIGN;
+    var sealMark = (SEAL && SEAL.svg) ? SEAL.svg() : ('<img src="' + STAMP + '" alt="ختم جدولي بلس">');
     var host = document.getElementById('jwPaper');
     if (!host) {
       host = document.createElement('div'); host.id = 'jwPaper'; host.setAttribute('dir', 'rtl');
@@ -15397,8 +15401,8 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
     var foot = '<div class="jwp-foot"><div class="who"><b>جدولي بلس</b>ورقة امتحان مولّدة من بنك الأسئلة · ' +
       esc(data.stage || '') + ' · ' + esc(data.subject || '') + '</div>' +
       '<div style="display:flex;align-items:flex-end;gap:14px">' +
-      '<div class="jwp-sign"><img src="' + SIGN + '" alt=""><span>التوقيع</span></div>' +
-      '<div class="jwp-stamp"><img src="' + STAMP + '" alt="ختم جدولي بلس"></div>' +
+      '<div class="jwp-sign"><img src="' + sealSign + '" alt=""><span>التوقيع</span></div>' +
+      '<div class="jwp-stamp">' + sealMark + '</div>' +
       '</div></div>';
     host.innerHTML = '<div class="jwp-bar"><button type="button" class="go" id="jwpPrint">نزّل / اطبع PDF</button>' +
       '<button type="button" class="x" id="jwpClose">إغلاق</button></div>' +
@@ -16294,6 +16298,7 @@ body.jwe-paper-open #zgSoundBtn{display:none!important}
       '</g>'+
     '</svg>';
   }
+  window.jwExamSeal = { sign: SEAL_SIGN, svg: sealSvg };
   function brandImg(which){
     var b=window.jwExamBrand||{};
     return (which==='stamp'?b.stamp:b.sign)||'';
