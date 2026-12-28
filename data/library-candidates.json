@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-27T11:04:22Z",
+ "generated_at": "2026-12-28T12:57:43Z",
  "school_year": "2026/2027",
  "policy": "قايمة الجديد بس: كل ملف مش موجود في library_files ولا في فهرس الوزارة ولا في سجل تيليجرام. الإضافة بتتم بموافقة من لوحة الإدارة.",
  "counts": {
-  "total": 12,
+  "total": 19,
   "by_kind": {
    "book": 4,
    "assessment": 0,
    "guide": 0,
-   "exam": 0,
-   "summary": 8
+   "exam": 2,
+   "summary": 13
   }
  },
  "sources": [
@@ -252,7 +252,7 @@
    "name": "معًا نتعلم - الأول الثانوي",
    "url": "https://t.me/s/learn_togetherprep2",
    "status": "ok",
-   "found": 0
+   "found": 1
   },
   {
    "id": "tg:magfullmarkg3",
@@ -301,7 +301,7 @@
    "name": "مستر هندسة",
    "url": "https://t.me/s/mrhandsa0",
    "status": "ok",
-   "found": 0
+   "found": 1
   },
   {
    "id": "tg:mrlotfyzahran",
@@ -350,14 +350,14 @@
    "name": "معًا نتعلم - الثالث الثانوي",
    "url": "https://t.me/s/togetherwelearn2",
    "status": "ok",
-   "found": 0
+   "found": 1
   },
   {
    "id": "tg:togtherwelcomprep3",
    "name": "معًا نتعلم - الثاني الثانوي",
    "url": "https://t.me/s/togtherwelcomprep3",
    "status": "ok",
-   "found": 0
+   "found": 2
   }
  ],
  "items": [
@@ -418,6 +418,63 @@
    "status": "new"
   },
   {
+   "title": "امتحانات_الفلسفة_السابقة_بالاجابة.pdf",
+   "kind": "exam",
+   "grade": "sec1",
+   "subject": "مناهج الأزهر الشرعية",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/learn_togetherprep2/5651",
+   "source": "معًا نتعلم - الأول الثانوي (قناة تلجرام)",
+   "source_page": "https://t.me/learn_togetherprep2",
+   "source_kind": "teacher",
+   "published_at": "2026-12-27T19:06:37+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "4addee67e806",
+   "grade_label": "الأول الثانوي",
+   "found_at": "2026-12-28",
+   "first_seen": "2026-12-28",
+   "status": "new"
+  },
+  {
+   "title": "ح12 وظـائــف الحــدود السياسيـة.pdf",
+   "kind": "exam",
+   "grade": "sec2",
+   "subject": "مناهج الأزهر الشرعية",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/togetherwelearn2/4459",
+   "source": "معًا نتعلم - الثالث الثانوي (قناة تلجرام)",
+   "source_page": "https://t.me/togetherwelearn2",
+   "source_kind": "teacher",
+   "published_at": "2026-12-27T20:09:12+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "b6a9835112ef",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2026-12-28",
+   "first_seen": "2026-12-28",
+   "status": "new"
+  },
+  {
+   "title": "البحتة 2 ث مستر هندسة.pdf",
+   "kind": "summary",
+   "grade": "sec1",
+   "subject": "رياضيات",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/mrhandsa0/1092",
+   "source": "مستر هندسة (قناة تلجرام)",
+   "source_page": "https://t.me/mrhandsa0",
+   "source_kind": "teacher",
+   "published_at": "2026-12-27T12:42:36+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "b8040abc31e1",
+   "grade_label": "الأول الثانوي",
+   "found_at": "2026-12-28",
+   "first_seen": "2026-12-28",
+   "status": "new"
+  },
+  {
    "title": "الثامنة تكاثر.pdf",
    "kind": "summary",
    "grade": "sec2",
@@ -434,6 +491,44 @@
    "grade_label": "الثاني الثانوي",
    "found_at": "2026-12-24",
    "first_seen": "2026-12-24",
+   "status": "new"
+  },
+  {
+   "title": "نسخة_الوحدة_الرابعة_كومبيوتر_بدون_امثلة.pdf",
+   "kind": "summary",
+   "grade": "sec2",
+   "subject": "فلسفة، علم نفس",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/fawzi_elsaedi/1980",
+   "source": "مستر فوزي الصعيدي (قناة تلجرام)",
+   "source_page": "https://t.me/fawzi_elsaedi",
+   "source_kind": "teacher",
+   "published_at": "2026-12-27T18:13:11+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "b386ba0060f9",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2026-12-28",
+   "first_seen": "2026-12-28",
+   "status": "new"
+  },
+  {
+   "title": "DOC-20261228-WA0003.pdf",
+   "kind": "summary",
+   "grade": "sec2",
+   "subject": "فلسفة، علم نفس",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/fawzi_elsaedi/1998",
+   "source": "مستر فوزي الصعيدي (قناة تلجرام)",
+   "source_page": "https://t.me/fawzi_elsaedi",
+   "source_kind": "teacher",
+   "published_at": "2026-12-28T11:50:58+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "4a680be1c182",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2026-12-28",
+   "first_seen": "2026-12-28",
    "status": "new"
   },
   {
@@ -510,6 +605,44 @@
    "grade_label": "الثاني الثانوي",
    "found_at": "2026-12-25",
    "first_seen": "2026-12-25",
+   "status": "new"
+  },
+  {
+   "title": "Revision for second year secondary stage.pdf",
+   "kind": "summary",
+   "grade": "sec2",
+   "subject": "مناهج الأزهر الشرعية",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/togtherwelcomprep3/4658",
+   "source": "معًا نتعلم - الثاني الثانوي (قناة تلجرام)",
+   "source_page": "https://t.me/togtherwelcomprep3",
+   "source_kind": "teacher",
+   "published_at": "2026-12-27T17:44:53+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "6db4362f5a79",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2026-12-28",
+   "first_seen": "2026-12-28",
+   "status": "new"
+  },
+  {
+   "title": "Revision First Term Part 2.pptx",
+   "kind": "summary",
+   "grade": "sec2",
+   "subject": "مناهج الأزهر الشرعية",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/togtherwelcomprep3/4659",
+   "source": "معًا نتعلم - الثاني الثانوي (قناة تلجرام)",
+   "source_page": "https://t.me/togtherwelcomprep3",
+   "source_kind": "teacher",
+   "published_at": "2026-12-27T18:29:29+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "28bdf5ded812",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2026-12-28",
+   "first_seen": "2026-12-28",
    "status": "new"
   },
   {
