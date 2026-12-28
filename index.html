@@ -3590,6 +3590,10 @@ function showPdfPages(pages){
   var FN = 'https://yepvyqctkdgwovjsiely.supabase.co/functions/v1/ask-ai';
   var SESS = 'jadwaly_sb_session';
 
+  // سؤال منهج؟ (شرح/تعريف/إعراب/مقارنة...) ومش سؤال عن التطبيق نفسه
+  var CURR = /(اشرح|فسّر|فسر|وضّح|وضح|عرّف|عرف|الفرق بين|قارن|علّل|علل|اذكر|احسب|حلّ|مثال|امثلة|أمثلة|أنواع|انواع|قاعدة|قواعد|إعراب|اعراب|تعريف|منهج)/;
+  var APPW = /(ازاي|إزاي|اضيف|أضيف|احذف|أحذف|نسخة|نسخ|احتياطي|جدول|جدولي|مهمة|مهام|امتحان|امتحانات|درجة|درجات|ملاحظة|ملاحظات|بطاقات|مراجعة|التطبيق|الموقع|حساب|تسجيل|دخول|اعدادات|إعدادات|وضع ليلي|طباعة|اطبع|مزامنة|بياناتي)/;
+
   function sess() {
     try {
       var raw = localStorage.getItem(SESS);
@@ -3599,16 +3603,7 @@ function showPdfPages(pages){
     } catch (e) { return null; }
   }
 
-  // سؤال منهج؟ (شرح/تعريف/إعراب/مقارنة...) ومش سؤال عن التطبيق نفسه
-  var CURR = /(اشرح|اشرحلي|فسّر|فسر|وضّح|وضح|عرّف|عرف|الفرق بين|قارن|علّل|علل|اذكر|احسب|حلّ|حل المسألة|مثال|امثلة|أمثلة|أنواع|انواع|قاعدة|قواعد|إعراب|اعراب|تعريف|منهج)/;
-  var APPW = /(ازاي|إزاي|اضيف|أضيف|احذف|أحذف|نسخة|نسخ|احتياطي|جدول|جدولي|مهمة|مهام|امتحان|امتحانات|درجة|درجات|ملاحظة|ملاحظات|بطاقات|مراجعة|التطبيق|الموقع|حساب|تسجيل|دخول|اعدادات|إعدادات|وضع ليلي|طباعة|اطبع|مزامنة|بياناتي)/;
-  window.JadwalyBotLLM.shouldAnswer = function (q) {
-    var t = String(q || '');
-    if (t.length < 8) return false;
-    return CURR.test(t) && !APPW.test(t);
-  };
-
-  window.JadwalyBotLLM = function (opts) {
+  function ask(opts) {
     var s = sess();
     if (!s) return null;                       // مش مسجل دخول: نسيب الرد المحلي
     var q = ((opts && opts.question) || '').trim();
@@ -3636,7 +3631,15 @@ function showPdfPages(pages){
       if (d && d.message) return d.message;
       return null;
     }).catch(function () { return null; });
+  }
+
+  ask.shouldAnswer = function (q) {
+    var t = String(q || '');
+    if (t.length < 8) return false;
+    return CURR.test(t) && !APPW.test(t);
   };
+
+  window.JadwalyBotLLM = ask;
 })();
 </script>
 <script id="jw-bot2">
