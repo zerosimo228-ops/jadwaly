@@ -2274,7 +2274,7 @@ html body #zgSoundBtn{left:0!important;top:14px!important}
 
 
 
-<section id="jadwalyHelpBox" aria-label="مساعد استخدام جدولي بلس" aria-live="polite"><header class="jh-head"><b>🤖 مساعد جدولي</b><button id="jadwalyHelpClose" type="button">✕</button></header><div class="jh-messages" id="jadwalyHelpMessages"><div class="jh-msg">أهلًا بيك! أنا اسأل جدولي. اسألني عن أي درس في المنهج (وهشرحه لك خطوة بخطوة)، أو عن أي ميزة في الموقع، أو عن يومك ومهامك وامتحاناتك.</div><div class="jh-quick" aria-label="أسئلة سريعة"><button type="button" data-jh-q="إزاي أضيف درس؟">إضافة درس</button><button type="button" data-jh-q="إزاي أطبع جدول؟">طباعة جدول</button><button type="button" data-jh-q="إزاي أنقل بياناتي لجهاز تاني؟">النسخ الاحتياطي</button><button type="button" data-jh-q="إزاي أتواصل مع المطور؟">المطوّر</button></div></div><div class="jh-privacy" style="font:10.5px/1.45 Tahoma,Arial,sans-serif;color:#777b98;padding:3px 10px 1px;text-align:center;direction:rtl">متبعتش بيانات شخصية (اسم/تليفون/عنوان) — سؤالك بيتبعت لجوجل.</div>
+<section id="jadwalyHelpBox" aria-label="مساعد استخدام جدولي بلس" aria-live="polite"><header class="jh-head"><b>🤖 مساعد جدولي</b><button id="jadwalyHelpClose" type="button">✕</button></header><div class="jh-messages" id="jadwalyHelpMessages"><div class="jh-msg">أهلًا بيك! أنا اسأل جدولي. اسألني عن أي درس في المنهج (وهشرحه لك خطوة بخطوة)، أو عن أي ميزة في الموقع، أو عن يومك ومهامك وامتحاناتك.</div><div class="jh-quick" aria-label="أسئلة سريعة"><button type="button" data-jh-q="إزاي أضيف درس؟">إضافة درس</button><button type="button" data-jh-q="إزاي أطبع جدول؟">طباعة جدول</button><button type="button" data-jh-q="إزاي أنقل بياناتي لجهاز تاني؟">النسخ الاحتياطي</button><button type="button" data-jh-q="إزاي أتواصل مع المطور؟">المطوّر</button></div></div>
 <form class="jh-input" id="jadwalyHelpForm"><input id="jadwalyHelpInput" autocomplete="off" maxlength="300" placeholder="اكتب سؤالك هنا..."><button type="submit">إرسال</button></form></section>
 
 
@@ -4474,7 +4474,7 @@ body.dark .jw2-chip[data-act^="done"],.dark .jw2-chip[data-act^="done"]{backgrou
 
     const head = box.querySelector('.jh-head');
     if (head) {
-      head.innerHTML = '<div class="jw2-who"><span class="jw2-avatar" aria-hidden="true">ج</span><div><b>مساعد جدولي</b><small>مساعدك في المنهج والتطبيق</small></div></div><button id="jadwalyHelpClose" type="button" aria-label="إغلاق المساعد">✕</button>';
+      head.innerHTML = '<div class="jw2-who"><span class="jw2-avatar" aria-hidden="true">ج</span><div><b>مساعد جدولي</b><small>مساعدك في المنهج والتطبيق</small><small style="display:block;color:#8a7bd8;font-size:10.5px;line-height:1.5">متبعتش بيانات شخصية (اسم/تليفون/عنوان) — سؤالك بيتبعت لجوجل.</small></div></div><button id="jadwalyHelpClose" type="button" aria-label="إغلاق المساعد">✕</button>';
     }
     if (input) input.setAttribute('placeholder', 'اسألني عن يومك أو امتحاناتك...');
 
