@@ -3626,12 +3626,14 @@ function showPdfPages(pages){
         if (typeof d.limit === 'number' && typeof d.used === 'number' && (d.limit - d.used) <= 3) {
           t += '\n\n(فاضل ' + (d.limit - d.used) + ' سؤال النهاردة)';
         }
-        return t + '\n\n🤖 إجابة من المساعد الذكي — راجعها مع كتابك.';
+        return { text: t + '\n\n🤖 إجابة من المساعد الذكي — راجعها مع كتابك.', chips: TIP };
       }
-      if (d && d.message) return d.message;
+      if (d && d.message) return { text: d.message, chips: TIP };
       return null;
     }).catch(function () { return null; });
   }
+
+  var TIP = [{ t: '📚 المكتبة', act: 'go:./library.html' }, { t: 'الامتحانات', act: 'nav:exams' }, { t: 'سؤال تاني', q: 'عايز أذاكر الدرس ده' }];
 
   ask.shouldAnswer = function (q) {
     var t = String(q || '');
@@ -4471,7 +4473,7 @@ body.dark .jw2-chip[data-act^="done"],.dark .jw2-chip[data-act^="done"]{backgrou
 
     const head = box.querySelector('.jh-head');
     if (head) {
-      head.innerHTML = '<div class="jw2-who"><span class="jw2-avatar" aria-hidden="true">ج</span><div><b>مساعد جدولي</b><small>بيقرا بياناتك من جهازك · من غير إنترنت</small></div></div><button id="jadwalyHelpClose" type="button" aria-label="إغلاق المساعد">✕</button>';
+      head.innerHTML = '<div class="jw2-who"><span class="jw2-avatar" aria-hidden="true">ج</span><div><b>مساعد جدولي</b><small>مساعدك في المنهج والتطبيق</small></div></div><button id="jadwalyHelpClose" type="button" aria-label="إغلاق المساعد">✕</button>';
     }
     if (input) input.setAttribute('placeholder', 'اسألني عن يومك أو امتحاناتك...');
 
@@ -4540,7 +4542,7 @@ body.dark .jw2-chip[data-act^="done"],.dark .jw2-chip[data-act^="done"]{backgrou
           const finish = v => {
             if (settled) return;
             settled = true;
-            done(typeof v === 'string' && v.trim() ? { text: v.trim(), chips: a.chips } : a);
+            done(v && typeof v === 'object' && v.text ? { text: String(v.text).trim(), chips: v.chips || a.chips } : (typeof v === 'string' && v.trim() ? { text: v.trim(), chips: a.chips } : a));
           };
           const timer = setTimeout(() => finish(a), 9000);
           Promise.resolve()
@@ -4567,6 +4569,11 @@ body.dark .jw2-chip[data-act^="done"],.dark .jw2-chip[data-act^="done"]{backgrou
       const kind = i < 0 ? code : code.slice(0, i);
       const val = i < 0 ? '' : code.slice(i + 1);
       if (btn) btn.disabled = true;
+
+      if (kind === 'go') {
+        try { location.href = val; } catch (e) {}
+        return;
+      }
 
       if (kind === 'nav') {
         const label = NAV[val] || val;
