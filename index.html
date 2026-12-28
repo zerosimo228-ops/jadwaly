@@ -4421,8 +4421,6 @@ function showPdfPages(pages){
   /* ============================== 5. الواجهة ============================== */
   const CSS = `
 #jadwalyHelpBox{width:min(384px,calc(100vw - 22px))!important;height:min(560px,78vh)!important}
-/* الشات مفتوح: نخفي زغلول وزر صوته عشان ميتغطّاش على الإجابة */
-body.jh-open #zaghloolFloat,body.jh-open #zgSoundBtn{display:none!important}
 .jw2-who{display:flex;align-items:center;gap:9px;min-width:0}
 .jw2-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#ffffff22;display:grid;place-items:center;font-weight:800;font-size:14px}
 .jw2-who b{display:block;font-size:13.5px;line-height:1.25}
@@ -12369,5 +12367,6 @@ html body .jw-daypager button::after{z-index:2}
 /* القوائم المنسدلة: ٤٤ بكسل ارتفاع (كانت ٤٢) */
 html body #timerMinutes,html body #restMinutes{min-height:44px!important}
 </style>
+<style id="jw-askai-css">body.jh-open #zaghloolFloat,body.jh-open #zgSoundBtn,body.jh-open #zaghloolFloat *{display:none!important}</style>
 </body>
 </html>
