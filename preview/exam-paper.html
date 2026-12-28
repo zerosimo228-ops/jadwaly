@@ -1891,6 +1891,10 @@ body:has([id$="Sheet"].show) #zaghloolFloat{visibility:hidden!important;pointer-
 #globalSearch,.pdf-search input,input.pdf-search{min-height:44px}
 html body #zgSoundBtn{left:0!important;top:14px!important}
 </style>
+<style id="jw-exam-clean">
+/* شاشة الامتحان نضيفة: مفيش فقاعة زغلول ولا توست الصوت فوق الورقة */
+body.jwe-paper-open #zgBubble,body.jwe-paper-open #zgVoice,body.jwe-paper-open #zgVoiceBtn,body.jwe-paper-open #zgSoundBtn{display:none!important}
+</style>
 </head>
 <body>
 <div id="welcomeScreen" hidden role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
