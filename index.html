@@ -3599,6 +3599,15 @@ function showPdfPages(pages){
     } catch (e) { return null; }
   }
 
+  // سؤال منهج؟ (شرح/تعريف/إعراب/مقارنة...) ومش سؤال عن التطبيق نفسه
+  var CURR = /(اشرح|اشرحلي|فسّر|فسر|وضّح|وضح|عرّف|عرف|الفرق بين|قارن|علّل|علل|اذكر|احسب|حلّ|حل المسألة|مثال|امثلة|أمثلة|أنواع|انواع|قاعدة|قواعد|إعراب|اعراب|تعريف|منهج)/;
+  var APPW = /(ازاي|إزاي|اضيف|أضيف|احذف|أحذف|نسخة|نسخ|احتياطي|جدول|جدولي|مهمة|مهام|امتحان|امتحانات|درجة|درجات|ملاحظة|ملاحظات|بطاقات|مراجعة|التطبيق|الموقع|حساب|تسجيل|دخول|اعدادات|إعدادات|وضع ليلي|طباعة|اطبع|مزامنة|بياناتي)/;
+  window.JadwalyBotLLM.shouldAnswer = function (q) {
+    var t = String(q || '');
+    if (t.length < 8) return false;
+    return CURR.test(t) && !APPW.test(t);
+  };
+
   window.JadwalyBotLLM = function (opts) {
     var s = sess();
     if (!s) return null;                       // مش مسجل دخول: نسيب الرد المحلي
@@ -4523,7 +4532,7 @@ body.dark .jw2-chip[data-act^="done"],.dark .jw2-chip[data-act^="done"]{backgrou
     const resolve = q => new Promise(done => {
       setTimeout(() => {
         const a = respond(q);
-        if ((a.__intent === 'unknown' || a.__intent === 'outside') && typeof window.JadwalyBotLLM === 'function') {
+        if ((a.__intent === 'unknown' || a.__intent === 'outside' || (typeof window.JadwalyBotLLM === 'function' && window.JadwalyBotLLM.shouldAnswer && window.JadwalyBotLLM.shouldAnswer(q))) && typeof window.JadwalyBotLLM === 'function') {
           let settled = false;
           const finish = v => {
             if (settled) return;
