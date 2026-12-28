@@ -2274,7 +2274,7 @@ html body #zgSoundBtn{left:0!important;top:14px!important}
 
 
 
-<section id="jadwalyHelpBox" aria-label="مساعد استخدام جدولي بلس" aria-live="polite"><header class="jh-head"><b>🤖 مساعد جدولي</b><button id="jadwalyHelpClose" type="button">✕</button></header><div class="jh-messages" id="jadwalyHelpMessages"><div class="jh-msg">أهلًا بيك! أنا اسأل جدولي. اسألني عن أي كلمة أو ميزة، وهشرحلك معناها وأهميتها وطريقة استخدامها. تقدر كمان تسأل سؤال متابعة.</div><div class="jh-quick" aria-label="أسئلة سريعة"><button type="button" data-jh-q="إزاي أضيف درس؟">إضافة درس</button><button type="button" data-jh-q="إزاي أطبع جدول؟">طباعة جدول</button><button type="button" data-jh-q="إزاي أنقل بياناتي لجهاز تاني؟">النسخ الاحتياطي</button><button type="button" data-jh-q="إزاي أتواصل مع المطور؟">المطوّر</button></div></div><form class="jh-input" id="jadwalyHelpForm"><input id="jadwalyHelpInput" autocomplete="off" maxlength="300" placeholder="اكتب سؤالك هنا..."><button type="submit">إرسال</button></form></section>
+<section id="jadwalyHelpBox" aria-label="مساعد استخدام جدولي بلس" aria-live="polite"><header class="jh-head"><b>🤖 مساعد جدولي</b><button id="jadwalyHelpClose" type="button">✕</button></header><div class="jh-messages" id="jadwalyHelpMessages"><div class="jh-msg">أهلًا بيك! أنا اسأل جدولي. اسألني عن أي درس في المنهج (وهشرحه لك خطوة بخطوة)، أو عن أي ميزة في الموقع، أو عن يومك ومهامك وامتحاناتك.</div><div class="jh-quick" aria-label="أسئلة سريعة"><button type="button" data-jh-q="إزاي أضيف درس؟">إضافة درس</button><button type="button" data-jh-q="إزاي أطبع جدول؟">طباعة جدول</button><button type="button" data-jh-q="إزاي أنقل بياناتي لجهاز تاني؟">النسخ الاحتياطي</button><button type="button" data-jh-q="إزاي أتواصل مع المطور؟">المطوّر</button></div></div><form class="jh-input" id="jadwalyHelpForm"><input id="jadwalyHelpInput" autocomplete="off" maxlength="300" placeholder="اكتب سؤالك هنا..."><button type="submit">إرسال</button></form></section>
 
 
 <script id="jw-safe-storage">
@@ -3583,6 +3583,53 @@ function showPdfPages(pages){
  }));
 })();
 </script>
+<script id="jw-askai">
+/* «اسأل جدولي» — المساعد الذكي. المفتاح على السيرفر بس (Edge Function)،
+   والموقع بيبعت سؤاله + توكن جلسته، ومفيش أي مفتاح في الصفحة. */
+(function () {
+  var FN = 'https://yepvyqctkdgwovjsiely.supabase.co/functions/v1/ask-ai';
+  var SESS = 'jadwaly_sb_session';
+
+  function sess() {
+    try {
+      var raw = localStorage.getItem(SESS);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      return (s && s.access_token) ? s : null;
+    } catch (e) { return null; }
+  }
+
+  window.JadwalyBotLLM = function (opts) {
+    var s = sess();
+    if (!s) return null;                       // مش مسجل دخول: نسيب الرد المحلي
+    var q = ((opts && opts.question) || '').trim();
+    if (q.length < 2) return null;
+    var c = (opts && opts.context) || {};
+    var ctx = {};
+    var subs = (c.subjects || []).filter(Boolean);
+    for (var i = 0; i < subs.length; i++) {
+      if (subs[i] && q.indexOf(subs[i]) >= 0) { ctx.subject = subs[i]; break; }
+    }
+    return fetch(FN, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + s.access_token },
+      body: JSON.stringify({ q: q, ctx: ctx })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; });
+    }).then(function (d) {
+      if (d && d.answer) {
+        var t = d.answer;
+        if (typeof d.limit === 'number' && typeof d.used === 'number' && (d.limit - d.used) <= 3) {
+          t += '\n\n(فاضل ' + (d.limit - d.used) + ' سؤال النهاردة)';
+        }
+        return t + '\n\n🤖 إجابة من المساعد الذكي — راجعها مع كتابك.';
+      }
+      if (d && d.message) return d.message;
+      return null;
+    }).catch(function () { return null; });
+  };
+})();
+</script>
 <script id="jw-bot2">
 /*!
  * جدولي بلس · «اسأل جدولي» 2.0
@@ -4190,13 +4237,13 @@ function showPdfPages(pages){
 
   /* ---- المساعدة ---- */
   B.help = () => ({
-    text: 'أقدر أجاوبك من بياناتك في التطبيق على:\n• يومك: دروسك ومهامك ووقتك الفاضي\n• الدروس: ميعاد أي مادة، وحصصها في الأسبوع\n• الامتحانات: أقرب امتحان وفاضل كام يوم\n• الدرجات: متوسطك وأضعف مادة\n• المهام: اللي عليك والمتأخر، وأبدأ بإيه\n• خطة مذاكرة: 3 أيام على مقاس أوقاتك\n• الملاحظات: أي حاجة كتبتها\nوكمان أشرح أي ميزة في الموقع خطوة بخطوة.',
+    text: 'أقدر أجاوبك من بياناتك في التطبيق على:\n• يومك: دروسك ومهامك ووقتك الفاضي\n• الدروس: ميعاد أي مادة، وحصصها في الأسبوع\n• الامتحانات: أقرب امتحان وفاضل كام يوم\n• الدرجات: متوسطك وأضعف مادة\n• المهام: اللي عليك والمتأخر، وأبدأ بإيه\n• خطة مذاكرة: 3 أيام على مقاس أوقاتك\n• الملاحظات: أي حاجة كتبتها\nوكمان أشرح أي ميزة في الموقع خطوة بخطوة.\nولو سألتني عن درس أو مسألة في المنهج، هشرحها لك بالتفصيل (المساعد الذكي).',
     chips: [chip('يومي النهارده', 'عندي ايه النهارده؟'), chip('امتحاناتي', 'امتحاناتي امتى؟'), chip('خطة مذاكرة', 'ازاي أنظم مذاكرتي؟'), chip('دليل الموقع', 'شرح استخدام الموقع')],
   });
 
   /* ---- بره نطاق التطبيق (بحث على النت، معلومات عامة) ---- */
   B.outside = () => ({
-    text: 'مش بشتغل على الإنترنت، ومش هخترع إجابة من غير مصدر.\nأنا مساعد جوه جدولي بلس: بجاوب من بياناتك اللي انت مسجلها هنا (دروسك، مهامك، امتحاناتك، درجاتك، ملاحظاتك)، ومن شرح أقسام الموقع.\nلو عايز تدور على حاجة على النت، افتح المتصفح أو استخدم مربع البحث في التطبيق لو بتدور على حاجة جواه.',
+    text: 'أقدر أشرحلك الدروس وأجاوب على أسئلة المنهج، بس محتاج تكون مسجل دخول الأول.\nسجّل من زر «دخول أو حساب» فوق، وبعدها اسألني عن أي درس أو مسألة وهشرحها لك خطوة بخطوة.\nولو سؤالك عن حاجة جوه التطبيق (يومك، دروسك، امتحاناتك، درجاتك) أقدر أجاوبك فيها من غير إنترنت.',
     chips: [chip('بتعرف تجاوب على ايه؟', 'بتعرف تجاوب على ايه؟'), chip('يومي النهارده', 'عندي ايه النهارده؟')],
   });
 
@@ -4333,7 +4380,7 @@ function showPdfPages(pages){
       if (a) return a;
     }
 
-    if (RE.outside.test(n)) return B.outside();
+    if (RE.outside.test(n)) { const o = B.outside(); o.__intent = 'outside'; return o; }
 
     let best = null;
     KB.forEach(k => { const s = scoreKB(n, k); if (!best || s > best.s) best = { k, s }; });
@@ -4476,7 +4523,7 @@ body.dark .jw2-chip[data-act^="done"],.dark .jw2-chip[data-act^="done"]{backgrou
     const resolve = q => new Promise(done => {
       setTimeout(() => {
         const a = respond(q);
-        if (a.__intent === 'unknown' && typeof window.JadwalyBotLLM === 'function') {
+        if ((a.__intent === 'unknown' || a.__intent === 'outside') && typeof window.JadwalyBotLLM === 'function') {
           let settled = false;
           const finish = v => {
             if (settled) return;
