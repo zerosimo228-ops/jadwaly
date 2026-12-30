@@ -155,8 +155,12 @@
 
     <div class="card">
       <h3 class="sub">ولّد أكواد</h3>
-      <label class="ar" for="cFeature">الميزة</label>
-      <select id="cFeature"></select>
+      <label class="ar">الميزة</label>
+      <div id="cFeatMode" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">
+        <button type="button" class="mini ar on" data-mode="full">بريميوم كامل (كل حاجة)</button>
+        <button type="button" class="mini ar" data-mode="pick">ميزات محددة</button>
+      </div>
+      <div id="cFeatPick" class="hidden" style="margin:0 0 10px"></div>
       <div class="row3" style="margin-top:10px">
         <div><label class="ar" for="cPlan">الخطة</label>
           <select id="cPlan">
@@ -184,6 +188,7 @@
     <div class="card hidden" id="cBatch"></div>
 
     <h3 class="sub">كل الأكواد</h3>
+    <div id="cFeatFilters" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px"></div>
     <div id="cFilters" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">
       <button type="button" class="mini ar on" data-bucket="all">الكل</button>
       <button type="button" class="mini ar" data-bucket="in_bank">في البنك</button>
@@ -773,6 +778,13 @@
     { id: 'gold_badge',      label: 'بادج ذهبي' }
   ];
 
+  var featMode = 'full';    // full = بريميوم كامل، pick = ميزات محددة
+  function pickedFeatures() {
+    if (featMode !== 'pick') return [];
+    return Array.prototype.slice.call(document.querySelectorAll('#cFeatPick input[type=checkbox]'))
+      .filter(function (c) { return c.checked; })
+      .map(function (c) { return c.value; });
+  }
   var CHUNK = 500;          // كل نداء بياخد ٥٠٠ كود (السيرفر بيقبل لحد ٥٠٠٠)
   var COPY_CAP = 5000;      // أقصى عدد في «نسخ الكل»
   var RENDER_CAP = 500;     // أقصى عدد صفوف تترسم في الدفعة
@@ -1039,10 +1051,56 @@
       });
     });
   }
+  var filterFeature = 'all';
+  function renderFeatureFilters(all) {
+    var box = $('cFeatFilters');
+    if (!box) return;
+    var counts = {}, order = [];
+    all.forEach(function (r) {
+      var f = String(r.feature || '');
+      if (!counts[f]) { counts[f] = 0; order.push(f); }
+      counts[f]++;
+    });
+    var html = '<button type="button" class="mini ar' + (filterFeature === 'all' ? ' on' : '') + '" data-feat="all">كل الميزات</button>';
+    order.sort().forEach(function (f) {
+      html += '<button type="button" class="mini ar' + (filterFeature === f ? ' on' : '') + '" data-feat="' + esc(f) + '">' +
+        esc(featureLabel(f)) + ' (' + fmtNum(counts[f]) + ')</button>';
+    });
+    box.innerHTML = html;
+    Array.prototype.forEach.call(box.querySelectorAll('[data-feat]'), function (b) {
+      b.addEventListener('click', function () {
+        filterFeature = b.getAttribute('data-feat');
+        renderList(cacheAll);
+      });
+    });
+  }
+  function bucketCounts(all) {
+    var c = { all: all.length, in_bank: 0, returned: 0, paused: 0 };
+    all.forEach(function (r) {
+      var b = String(r.bucket || '');
+      if (c[b] !== undefined) c[b]++;
+    });
+    return c;
+  }
+  function renderBucketChips(all) {
+    var c = bucketCounts(all);
+    Array.prototype.forEach.call(document.querySelectorAll('#cFilters [data-bucket]'), function (b) {
+      var k = b.getAttribute('data-bucket');
+      var label = b.getAttribute('data-label');
+      if (!label) { label = b.textContent.replace(/\s*\(.*\)$/, ''); b.setAttribute('data-label', label); }
+      b.textContent = label + ' (' + fmtNum(c[k] || 0) + ')';
+    });
+  }
   function renderList(all) {
     var box = $('cList');
-    var rows = filterBucket === 'all' ? all : all.filter(function (r) { return String(r.bucket || '') === filterBucket; });
     cacheAll = all;
+    renderFeatureFilters(all);
+    renderBucketChips(all);
+    var rows = all.filter(function (r) {
+      var okB = filterBucket === 'all' || String(r.bucket || '') === filterBucket;
+      var okF = filterFeature === 'all' || String(r.feature || '') === filterFeature;
+      return okB && okF;
+    });
     cache = rows; shown = Math.min(PAGE, rows.length);
     renderState(all);
     if (!all.length) {
@@ -1053,9 +1111,29 @@
       box.innerHTML = '<div class="empty ar">مفيش أكواد في الفلتر ده.</div>';
       return;
     }
+    var body;
+    if (filterFeature === 'all') {
+      var groups = {}, gorder = [];
+      rows.forEach(function (r) {
+        var f = String(r.feature || '');
+        if (!groups[f]) { groups[f] = []; gorder.push(f); }
+        groups[f].push(r);
+      });
+      var left = shown;
+      body = gorder.map(function (f) {
+        if (left <= 0) return '';
+        var g = groups[f].slice(0, left);
+        left -= g.length;
+        return '<div class="listbar" style="margin-top:12px"><span class="ar" style="font-weight:900">' +
+          esc(featureLabel(f)) + ' · ' + fmtNum(groups[f].length) + ' كود</span></div>' +
+          g.map(rowHtml).join('');
+      }).join('');
+    } else {
+      body = rows.slice(0, shown).map(rowHtml).join('');
+    }
     box.innerHTML = '<div class="listbar"><button type="button" class="mini ar" id="cCopyLoaded">نسخ الكل</button>' +
       '<span class="dim ar">محمّل ' + rows.length + ' كود من السيرفر</span></div>' +
-      rows.slice(0, shown).map(rowHtml).join('') +
+      body +
       '<div id="cMoreWrap">' + (shown < rows.length
         ? '<button type="button" class="out ar" id="cMore">حمّل المزيد (' + (rows.length - shown) + ')</button>'
         : '') +
@@ -1245,8 +1323,20 @@
 
   /* ---------- التهيئة ---------- */
   function init() {
-    var sel = $('cFeature');
-    sel.innerHTML = FEATURES.map(function (f) { return '<option value="' + f.id + '">' + f.label + '</option>'; }).join('');
+    $('cFeatPick').innerHTML = FEATURES.map(function (f) {
+      return '<label class="ar" style="display:flex;align-items:center;gap:8px;padding:7px 0;font-size:13px;cursor:pointer">' +
+        '<input type="checkbox" value="' + f.id + '" style="width:18px;height:18px;margin:0;flex:0 0 auto">' +
+        '<span>' + f.label + '</span></label>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('#cFeatMode [data-mode]'), function (b) {
+      b.addEventListener('click', function () {
+        featMode = b.getAttribute('data-mode');
+        Array.prototype.forEach.call(document.querySelectorAll('#cFeatMode [data-mode]'), function (x) {
+          x.classList.toggle('on', x === b);
+        });
+        $('cFeatPick').classList.toggle('hidden', featMode !== 'pick');
+      });
+    });
 
     $('cGen').addEventListener('click', function () {
       hideMsg();
@@ -1259,18 +1349,36 @@
       var btn = $('cGen');
       btn.disabled = true;
       var box = $('cBatch');
-      generate({ feature: sel.value, days: days, maxUses: maxUses, count: count, note: note || null }, box)
-        .then(function (res) {
-          btn.disabled = false;
-          if (res.state === 'error') {
-            renderBatch(res.codes, count);
-            showMsg(errText(res.error), 'bad');
-          } else {
-            renderBatch(res.codes, count);
-            if (res.state === 'cancelled') showMsg('اتلغى بعد ' + res.codes.length + ' كود.', 'bad');
-          }
-          return refresh();
+      var feats = pickedFeatures();
+      if (featMode === 'pick' && !feats.length) {
+        btn.disabled = false;
+        showMsg('اختار ميزة واحدة على الأقل، أو ارجع لـ«بريميوم كامل».', 'bad');
+        return;
+      }
+      var jobs = feats.length ? feats : ['premium'];
+      var all = [], totalWanted = count * jobs.length, failed = null;
+      var chain = Promise.resolve();
+      jobs.forEach(function (fid) {
+        chain = chain.then(function () {
+          if (failed) return null;
+          var n = noteWithPlan($('cNote').value, days);
+          if (feats.length) n = featureLabel(fid) + ' · ' + n;
+          return generate({ feature: fid, days: days, maxUses: maxUses, count: count, note: n }, box)
+            .then(function (res) {
+              all = all.concat(res.codes || []);
+              if (res.state === 'error') failed = res.error;
+              return null;
+            });
         });
+      });
+      chain.then(function () {
+        btn.disabled = false;
+        renderBatch(all, totalWanted);
+        if (failed) showMsg(errText(failed), 'bad');
+        else showMsg('اتعمل ' + fmtNum(all.length) + ' كود' +
+          (feats.length > 1 ? (' على ' + fmtNum(feats.length) + ' ميزات') : '') + '.', '');
+        return refresh();
+      });
     });
 
     $('cPlan').addEventListener('change', function () {
@@ -1329,7 +1437,13 @@
     var box = $('cBatch');
     var btns = [$('cGen'), $('cBulk'), $('cBulkMore')];
     btns.forEach(function (b) { if (b) b.disabled = true; });
-    generate({ action: 'bulk', chunk: 5000, count: n, feature: $('cFeature').value, days: days, maxUses: maxUses, note: note || null }, box)
+    var feats = pickedFeatures();
+    if (featMode === 'pick' && feats.length !== 1) {
+      btns.forEach(function (b) { if (b) b.disabled = false; });
+      showMsg('بنك الأكواد بيتعمل على ميزة واحدة — اختار ميزة واحدة بالظبط أو «بريميوم كامل».', 'bad');
+      return;
+    }
+    generate({ action: 'bulk', chunk: 5000, count: n, feature: feats.length ? feats[0] : 'premium', days: days, maxUses: maxUses, note: note || null }, box)
       .then(function (res) {
         btns.forEach(function (b) { if (b) b.disabled = false; });
         if (res.state === 'error') {
