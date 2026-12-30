@@ -940,6 +940,7 @@
     var s = statusOf(r);
     var stopBtn = s.key === 'on' ? '<button type="button" class="mini danger ar" data-stop="' + r.code + '">وقف</button>' : '';
     var bk = bucketLabel(r.bucket);
+    if (bk === s.label) bk = '';
     var note = r.note ? ' · ' + r.note : '';
     return '<div class="lrow"><div class="top">' +
       '<span class="cd">' + r.code + '</span>' +
