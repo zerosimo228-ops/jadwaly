@@ -2479,6 +2479,7 @@ body.jw-owner #rank li.me b::after{content:" ✦";color:#c9a24a;font-size:11px}
       <button class="jp-cta" id="jwPremStart" type="button">ابدأ ٧ أيام مجانًا</button>
       <div class="jp-cta-note" id="jwPremNote" role="status" aria-live="polite"></div>
       <div class="jp-owned">✦ مفتوح ليك — حساب المالك</div>
+      <div class="jp-owned" id="jwPremGift"></div>
       <div class="jp-under">بدون التزام · تقدر تلغي في أي وقت</div>
     </div>
   </div>
@@ -15054,7 +15055,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
 })();
 </script>
 
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b15 · 30/12 19:41</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b16 · 30/12 19:45</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
@@ -17113,41 +17114,170 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
 </body>
 </html>
 
+<style id="jw-prem-gift">
+body.jw-prem-open #premium #jwPremStart{display:none}
+body.jw-prem-open #premium #jwPremGift{display:block}
+</style>
 <script id="jw-prem-js">
 (function(){
+  'use strict';
   /* ===== حالة البريميوم =====
-     كل حالة الاشتراك بتتخزن في localStorage تحت المفتاح jadwaly_premium،
-     وflag المالك اسمه owner جواه. لما نظام الأكواد يتحوّل للسيرفر،
-     OWNER_CODE ده لازم يتشال من الكلاينت ويبقى التحقق على السيرفر. */
+     الكود بيتفعّل على السيرفر (lb_code_redeem) والاشتراك بيتقرأ من
+     lb_entitlements_my. بنخزّن آخر نتيجة محليًا للعرض السريع بس. */
   var PREM_KEY = 'jadwaly_premium';
   // REMOVE FROM CLIENT when premium codes are validated on the server.
   var OWNER_CODE = 'ZICO-OWNER-2026';
-  function state(){ try{ return JSON.parse(localStorage.getItem(PREM_KEY)||'{}')||{} }catch(e){ return {} } }
-  function save(st){ try{ localStorage.setItem(PREM_KEY, JSON.stringify(st)) }catch(e){} }
-  window.jwPremState = state;
-  window.jwIsOwner = function(){ return !!state().owner };
-  function paint(){ try{ document.body.classList.toggle('jw-owner', !!state().owner) }catch(e){} }
-  window.jwPaintOwner = paint;
+  var SB = 'https://yepvyqctkdgwovjsiely.supabase.co';
+  var SB_KEY = 'sb_publishable_pzpqGxg4IvftFdb4YvQwDw_8nwqftE4';
+  var SESS_KEY = 'jadwaly_sb_session';
+
   function el(i){return document.getElementById(i)}
   function note(id,t){var n=el(id); if(n) n.textContent=t;}
+  function state(){ try{ return JSON.parse(localStorage.getItem(PREM_KEY)||'{}')||{} }catch(e){ return {} } }
+  function save(st){ try{ localStorage.setItem(PREM_KEY, JSON.stringify(st)) }catch(e){} }
+
+  function sess(){
+    try{ var s=JSON.parse(localStorage.getItem(SESS_KEY)||'null'); return (s&&s.access_token)?s:null }catch(e){ return null }
+  }
+  function saveSess(s){ try{ localStorage.setItem(SESS_KEY, JSON.stringify(s)) }catch(e){} }
+
+  /* توكن الجلسة — بيتجدد لو خلص وقته */
+  function token(){
+    var s=sess(); if(!s) return Promise.resolve('');
+    var now=Math.floor(Date.now()/1000);
+    if(!s.expires_at || (s.expires_at-90)>now) return Promise.resolve(s.access_token);
+    if(!s.refresh_token) return Promise.resolve('');
+    return fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',cache:'no-store',
+      headers:{'Content-Type':'application/json','apikey':SB_KEY},
+      body:JSON.stringify({refresh_token:s.refresh_token})})
+      .then(function(r){ return r.ok?r.json():null })
+      .then(function(d){
+        if(!d||!d.access_token) return '';
+        s.access_token=d.access_token;
+        if(d.refresh_token) s.refresh_token=d.refresh_token;
+        s.expires_at=Math.floor(Date.now()/1000)+(d.expires_in||3600);
+        saveSess(s);
+        return s.access_token;
+      })
+      .catch(function(){ return '' });
+  }
+
+  function rpc(fn,body){
+    return token().then(function(t){
+      if(!t) throw new Error('no_session');
+      return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',cache:'no-store',
+        headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+t},
+        body:JSON.stringify(body||{})});
+    }).then(function(r){
+      return r.text().then(function(tx){
+        var d=null; try{ d=JSON.parse(tx) }catch(e){}
+        if(!r.ok) throw new Error((d&&d.message)?d.message:('rpc_'+r.status));
+        return d;
+      });
+    });
+  }
+
+  function fmtDate(iso){
+    var d=new Date(iso||'');
+    if(isNaN(d.getTime())) return '';
+    try{ return d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}) }catch(e){ return d.toISOString().slice(0,10) }
+  }
+  function rowsOf(d){
+    if(Array.isArray(d)) return d;
+    if(d&&Array.isArray(d.entitlements)) return d.entitlements;
+    if(d&&Array.isArray(d.rows)) return d.rows;
+    if(d&&typeof d==='object'&&(d.feature||d.expires_at||d.until||d.valid_until)) return [d];
+    return [];
+  }
+  function untilOf(rows){
+    var best='';
+    rows.forEach(function(r){
+      var u=r.expires_at||r.until||r.expiry||r.valid_until||'';
+      if(u && (!best || new Date(u)>new Date(best))) best=u;
+    });
+    return best;
+  }
+
+  function openNow(){
+    var st=state();
+    return !!st.owner || !!(st.giftUntil && new Date(st.giftUntil).getTime()>Date.now());
+  }
+  function paint(){
+    var st=state();
+    try{
+      document.body.classList.toggle('jw-owner', !!st.owner);
+      document.body.classList.toggle('jw-prem-open', openNow());
+    }catch(e){}
+    var g=el('jwPremGift');
+    if(g) g.textContent = st.giftUntil ? ('✦ بريميوم مفعّل على حسابك — مفتوح لحد ' + fmtDate(st.giftUntil)) : '';
+  }
+  window.jwPremState = state;
+  window.jwIsOwner = function(){ return !!state().owner };
+  window.jwPaintOwner = paint;
+  window.jwPremiumOpen = openNow;
+
+  function syncEntitlements(){
+    if(!sess()) return Promise.resolve(null);
+    return rpc('lb_entitlements_my',{}).then(function(d){
+      var rows=rowsOf(d), until=untilOf(rows), st=state();
+      if(until){
+        st.giftUntil=until;
+        st.features=rows.map(function(r){return r.feature}).filter(Boolean);
+      } else if(!st.owner){
+        st.giftUntil='';
+      }
+      save(st); paint();
+      return rows;
+    }).catch(function(){ return null });
+  }
+  window.jwSyncEntitlements = syncEntitlements;
+
   var b=el('jwPremStart');
   if(b) b.addEventListener('click',function(){
     note('jwPremNote','البريميوم لسه بيتجهّز — مش متاح للاشتراك دلوقتي. أول ما يفتح هتلاقيه هنا.');
   });
+
   var r=el('jwPremRedeem');
   if(r) r.addEventListener('click',function(){
-    var v=(el('jwPremCode')&&el('jwPremCode').value||'').trim().toUpperCase();
+    var inp=el('jwPremCode');
+    var v=(inp&&inp.value||'').trim().toUpperCase();
     if(!v){ note('jwPremNote2','اكتب الكود الأول.'); return; }
+
+    /* كود المالك: محلي على الجهاز زي ما كان */
     if(v===OWNER_CODE){
       var st=state();
       st.owner=true; st.plan='owner'; st.code=OWNER_CODE; st.since=st.since||new Date().toISOString();
       save(st); paint();
+      if(inp) inp.value='';
       note('jwPremNote2','الكود اتفعّل — البريميوم مفتوح على حسابك للأبد ✦');
       return;
     }
-    note('jwPremNote2','الكود مش صح. راجع الكود وجرب تاني.');
+
+    if(!sess()){ note('jwPremNote2','سجّل دخول الأول — الكود بيتحسب على حسابك.'); return; }
+
+    var old=r.textContent;
+    r.disabled=true; r.textContent='بنتحقق…';
+    note('jwPremNote2','');
+    rpc('lb_code_redeem',{p_code:v}).then(function(d){
+      var msg=(d&&d.message)?String(d.message):'';
+      var ok=(!d||d.ok===undefined)?true:d.ok!==false;
+      if(!ok){ note('jwPremNote2', msg || 'الكود مش مظبوط.'); return null; }
+      note('jwPremNote2', msg || 'تم.');
+      if(inp) inp.value='';
+      return syncEntitlements().then(function(){
+        var s2=state();
+        if(s2.giftUntil) note('jwPremNote2', (msg?msg+' ':'') + '— مفتوح لحد ' + fmtDate(s2.giftUntil));
+      });
+    }).catch(function(e){
+      var m=(e&&e.message)||'';
+      note('jwPremNote2', (m && m!=='no_session') ? m : 'مش قادر أوصل للسيرفر. جرّب تاني.');
+    }).then(function(){
+      r.disabled=false; r.textContent=old;
+    });
   });
+
   paint();
+  if(sess()) syncEntitlements();
   if(/^#premium$/.test(location.hash)) setTimeout(function(){ try{ openTab('premium'); }catch(e){} },80);
 })();
 </script>
