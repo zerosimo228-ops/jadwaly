@@ -1593,8 +1593,7 @@
             '<div class="meta">اتخصصت خلاص ومش هترجع للبنك.</div></div>';
           var ca = $('cIssueCopyAll');
           if (ca) ca.addEventListener('click', function () {
-            copyText(codes.join('
-')).then(function () { flash(ca, 'اتنسخوا ✓'); }, function () { flash(ca, 'فشل'); });
+            copyText(codes.join(String.fromCharCode(10))).then(function () { flash(ca, 'اتنسخوا ✓'); }, function () { flash(ca, 'فشل'); });
           });
           Array.prototype.forEach.call(box.querySelectorAll('[data-copy]'), function (b2) {
             b2.addEventListener('click', function () {
