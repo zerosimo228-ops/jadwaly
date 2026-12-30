@@ -132,33 +132,34 @@
   <section id="board" class="hidden"></section>
 
   <section id="codes" class="hidden">
-  <h2 class="sect">أكواد الهدايا <b id="codesState" class="state on">—</b></h2>
-  <div class="warn hidden" id="codesDemo">وضع المعاينة: مفيش مفتاح إداري متظبط، فالأكواد دي محلية على المتصفح ومش حقيقية. أول ما `CODES_API.adminKey` يتظبط، النداءات هتروح للسيرفر.</div>
+    <h2 class="sect">أكواد الهدايا <b id="codesState" class="state on">—</b></h2>
 
-  <div class="sum">
-    <div class="card"><span class="num" id="cSumActive">0</span><span class="lbl">أكواد شغالة</span></div>
-    <div class="card"><span class="num" id="cSumUses">0</span><span class="lbl">إجمالي الاستخدامات</span></div>
-    <div class="card"><span class="num" id="cSumDone">0</span><span class="lbl">أكواد خلصت</span></div>
-  </div>
-
-  <div class="card">
-    <h3 class="sub">ولّد أكواد</h3>
-    <label class="ar" for="cFeature">الميزة</label>
-    <select id="cFeature"></select>
-    <div class="row3" style="margin-top:10px">
-      <div><label class="ar" for="cDays">عدد الأيام</label><input id="cDays" type="number" min="1" max="3650" value="30"></div>
-      <div><label class="ar" for="cMax">أقصى عدد مستخدمين</label><input id="cMax" type="number" min="1" max="10000" value="1"></div>
-      <div><label class="ar" for="cCount">عدد الأكواد</label><input id="cCount" type="number" min="1" max="100" value="1"></div>
+    <div class="sum">
+      <div class="card"><span class="num" id="cSumActive">0</span><span class="lbl">أكواد شغالة</span></div>
+      <div class="card"><span class="num" id="cSumUses">0</span><span class="lbl">إجمالي الاستخدامات</span></div>
+      <div class="card"><span class="num" id="cSumDone">0</span><span class="lbl">أكواد خلصت</span></div>
     </div>
-    <button id="cGen" type="button" class="ar">ولّد كود</button>
-    <div class="msg hidden" id="cMsg"></div>
-  </div>
 
-  <div class="card hidden" id="cBatch"></div>
+    <div class="card">
+      <h3 class="sub">ولّد أكواد</h3>
+      <label class="ar" for="cFeature">الميزة</label>
+      <select id="cFeature"></select>
+      <div class="row3" style="margin-top:10px">
+        <div><label class="ar" for="cDays">عدد الأيام</label><input id="cDays" type="number" min="1" max="3650" value="30"></div>
+        <div><label class="ar" for="cMax">أقصى عدد مستخدمين</label><input id="cMax" type="number" min="1" max="10000" value="1"></div>
+        <div><label class="ar" for="cCount">عدد الأكواد</label><input id="cCount" type="number" min="1" max="100" value="1"></div>
+      </div>
+      <label class="ar" for="cNote" style="margin-top:10px">ملاحظة (اختياري)</label>
+      <input id="cNote" type="text" maxlength="80" placeholder="مثال: جروب الواتساب" style="letter-spacing:0;font-size:14px;direction:rtl;text-align:right">
+      <button id="cGen" type="button" class="ar">ولّد كود</button>
+      <div class="msg hidden" id="cMsg"></div>
+    </div>
 
-  <h3 class="sub">كل الأكواد</h3>
-  <div id="cList"></div>
-</section>
+    <div class="card hidden" id="cBatch"></div>
+
+    <h3 class="sub">كل الأكواد</h3>
+    <div id="cList"></div>
+  </section>
 
 </div>
 
@@ -706,14 +707,13 @@
   if (window.__novaCodes) return; window.__novaCodes = 1;
 
   /* ===================== مكان واحد للنداءات =====================
-     غيّر adminKey هنا بس لما الإمضاء تيجي، والباقي كله هيشتغل من نفسه.
-     الشكل المتوقع: POST CODES_API.url  body {action, ...}  header Authorization: Bearer <adminKey>
-     action: 'create' {feature, days, maxUses, count} | 'list' {} | 'stop' {code}
-     الرد المتوقع: {codes:[{code, feature, days, maxUses, used, createdAt, stopped}]}
+     مفيش أي مفتاح في الصفحة. النداء بيتبعت بتوكن المستخدم المسجّل،
+     والسيرفر بيرفض أي حد مش في lb_admins.
      ============================================================= */
-  var CODES_API = {
-    url: 'https://yepvyqctkdgwovjsiely.supabase.co/functions/v1/jadwaly-stats/codes',
-    adminKey: ''            // ← المفتاح الإداري (constant واحدة)
+  var RPC = {
+    create: 'lb_code_create',
+    list:   'lb_code_list',
+    status: 'lb_code_set_status'
   };
 
   /* الميزات: زوّد سطر هنا وخلاص، الـdropdown بيتبني منها */
@@ -729,7 +729,6 @@
   ];
 
   var MAX_BATCH = 100;
-  var LS = 'nova_codes_demo_v1';
   var $ = function (id) { return document.getElementById(id); };
 
   function featureLabel(id) {
@@ -737,71 +736,80 @@
     return id || '—';
   }
 
-  /* ---------- التخزين المحلي لوضع المعاينة ---------- */
-  function demoRead() {
-    try { return JSON.parse(localStorage.getItem(LS) || '[]') || []; } catch (e) { return []; }
+  /* ---------- التوكن: من صفحة نوفا نفسها ---------- */
+  function auth() { return window.__novaAuth || null; }
+  function needToken() {
+    var a = auth();
+    if (!a) return Promise.reject(new Error('auth_missing'));
+    var t = a.token();
+    if (t) return Promise.resolve(t);
+    return a.renew().then(function (nt) {
+      if (!nt) throw new Error('not_signed_in');
+      return nt;
+    });
   }
-  function demoWrite(rows) {
-    try { localStorage.setItem(LS, JSON.stringify(rows)); } catch (e) {}
-  }
-  var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  function block(n) {
-    var s = '';
-    for (var i = 0; i < n; i++) s += ALPHA.charAt(Math.floor(Math.random() * ALPHA.length));
-    return s;
-  }
-  function newCode() { return 'JDW-' + block(4) + '-' + block(4); }
 
   /* ---------- الدالة الوحيدة للنداءات ---------- */
   function novaCodesApi(action, payload) {
     payload = payload || {};
-    if (!CODES_API.adminKey) return demoApi(action, payload);
-    var body = Object.assign({ action: action }, payload);
-    return fetch(CODES_API.url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + CODES_API.adminKey },
-      body: JSON.stringify(body)
+    var fn = RPC[action];
+    if (!fn) return Promise.reject(new Error('bad_action'));
+    return needToken().then(function (t) {
+      var a = auth();
+      return fetch(a.sb + '/rest/v1/rpc/' + fn, {
+        method: 'POST',
+        cache: 'no-store',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': a.key,
+          'Authorization': 'Bearer ' + t
+        },
+        body: JSON.stringify(payload)
+      });
     }).then(function (r) {
-      if (!r.ok) throw new Error('codes_' + r.status);
+      if (r.status === 401 || r.status === 403) throw new Error('not_admin');
+      if (!r.ok) return r.text().then(function (tx) { throw new Error('rpc_' + r.status + (tx ? ': ' + tx.slice(0, 120) : '')); });
       return r.json();
-    }).then(function (d) { return { codes: (d && d.codes) || [] }; });
+    }).then(function (d) {
+      return { codes: normalize(d) };
+    });
   }
-  function demoApi(action, payload) {
-    var rows = demoRead();
-    if (action === 'create') {
-      var n = Math.max(1, Math.min(MAX_BATCH, Number(payload.count) || 1));
-      var made = [];
-      for (var i = 0; i < n; i++) {
-        var row = {
-          code: newCode(),
-          feature: payload.feature,
-          days: Number(payload.days) || 30,
-          maxUses: Number(payload.maxUses) || 1,
-          used: 0,
-          createdAt: new Date().toISOString(),
-          stopped: false
-        };
-        rows.unshift(row); made.push(row);
-      }
-      demoWrite(rows);
-      return Promise.resolve({ codes: made });
+
+  /* ---------- تطبيع الرد ---------- */
+  function pick(o, names, dflt) {
+    for (var i = 0; i < names.length; i++) {
+      if (o && o[names[i]] !== undefined && o[names[i]] !== null) return o[names[i]];
     }
-    if (action === 'stop') {
-      rows.forEach(function (r) { if (r.code === payload.code) r.stopped = true; });
-      demoWrite(rows);
-      return Promise.resolve({ codes: rows });
-    }
-    return Promise.resolve({ codes: rows });
+    return dflt;
+  }
+  function normalize(d) {
+    var rows = [];
+    if (Array.isArray(d)) rows = d;
+    else if (d && Array.isArray(d.codes)) rows = d.codes;
+    else if (d && Array.isArray(d.rows)) rows = d.rows;
+    else if (d && typeof d === 'object') rows = [d];
+    return rows.map(function (r) {
+      if (typeof r === 'string') return { code: r };
+      return {
+        code: pick(r, ['code', 'p_code', 'lb_code'], ''),
+        feature: pick(r, ['feature', 'p_feature'], ''),
+        days: Number(pick(r, ['days', 'p_days', 'duration_days'], 0)),
+        maxUses: Number(pick(r, ['max_users', 'maxUses', 'p_max_users'], 0)),
+        used: Number(pick(r, ['used_count', 'used', 'p_used_count'], 0)),
+        createdAt: pick(r, ['created_at', 'createdAt', 'p_created_at'], ''),
+        status: String(pick(r, ['status', 'p_status'], 'active')),
+        note: pick(r, ['note', 'p_note'], '')
+      };
+    }).filter(function (r) { return r.code; });
   }
 
   /* ---------- حالة الكود ---------- */
   function statusOf(r) {
-    if (r.stopped) return { key: 'off', label: 'متوقف' };
-    var used = Number(r.used || 0), max = Number(r.maxUses || 1);
-    var created = Date.parse(r.createdAt || '') || 0;
-    var expires = created + (Number(r.days || 0) * 86400000);
-    if (used >= max) return { key: 'done', label: 'خلص' };
-    if (expires && Date.now() > expires) return { key: 'done', label: 'خلص' };
+    var st = String(r.status || 'active').toLowerCase();
+    if (st === 'paused' || st === 'stopped' || st === 'disabled') return { key: 'off', label: 'متوقف' };
+    var used = Number(r.used || 0), max = Number(r.maxUses || 0);
+    if (max && used >= max) return { key: 'done', label: 'خلص' };
+    if (st === 'expired' || st === 'done' || st === 'used_up') return { key: 'done', label: 'خلص' };
     return { key: 'on', label: 'شغال' };
   }
   function fmtDate(iso) {
@@ -888,6 +896,7 @@
       var stopBtn = s.key === 'on'
         ? '<button type="button" class="mini danger ar" data-stop="' + r.code + '">وقف</button>'
         : '';
+      var note = r.note ? ' · ' + r.note : '';
       return '<div class="lrow">' +
         '<div class="top">' +
           '<span class="cd">' + r.code + '</span>' +
@@ -896,7 +905,7 @@
           stopBtn +
         '</div>' +
         '<div class="meta">' + featureLabel(r.feature) + ' · ' + Number(r.days || 0) + ' يوم · ' +
-          'اتستخدم ' + Number(r.used || 0) + ' من ' + Number(r.maxUses || 0) + ' · ' + fmtDate(r.createdAt) + '</div>' +
+          'اتستخدم ' + Number(r.used || 0) + ' من ' + Number(r.maxUses || 0) + ' · ' + fmtDate(r.createdAt) + note + '</div>' +
       '</div>';
     }).join('');
 
@@ -910,11 +919,18 @@
         var code = b.getAttribute('data-stop');
         if (!window.confirm('توقف الكود ' + code + '؟')) return;
         b.disabled = true;
-        novaCodesApi('stop', { code: code }).then(function () { return refresh(); }).catch(function () {
-          b.disabled = false; showMsg('مش عارف أوقف الكود دلوقتي.', 'bad');
-        });
+        novaCodesApi('status', { p_code: code, p_status: 'paused', p_admin_key: null })
+          .then(function () { return refresh(); })
+          .catch(function (e) { b.disabled = false; showMsg(errText(e), 'bad'); });
       });
     });
+  }
+
+  function errText(e) {
+    var m = (e && e.message) || 'خطأ';
+    if (m === 'not_signed_in' || m === 'auth_missing') return 'لازم تسجل دخول الأول.';
+    if (m === 'not_admin') return 'الحساب ده مش في lb_admins.';
+    return 'الطلب فشل: ' + m;
   }
 
   function showMsg(t, tone) {
@@ -927,13 +943,13 @@
 
   var cache = [];
   function refresh() {
-    return novaCodesApi('list', {}).then(function (d) {
+    return novaCodesApi('list', { p_admin_key: null, p_limit: 200 }).then(function (d) {
       cache = d.codes || [];
       renderSummary(cache);
       renderList(cache);
       return cache;
-    }).catch(function () {
-      $('cList').innerHTML = '<div class="empty ar">مش قادر أجيب الأكواد من السيرفر دلوقتي.</div>';
+    }).catch(function (e) {
+      $('cList').innerHTML = '<div class="empty ar">' + errText(e) + '</div>';
     });
   }
 
@@ -943,7 +959,6 @@
     sel.innerHTML = FEATURES.map(function (f) {
       return '<option value="' + f.id + '">' + f.label + '</option>';
     }).join('');
-    if (!CODES_API.adminKey) $('codesDemo').classList.remove('hidden');
 
     $('cGen').addEventListener('click', function () {
       hideMsg();
@@ -951,21 +966,28 @@
       var days = Math.max(1, Math.min(3650, Number($('cDays').value) || 0));
       var maxUses = Math.max(1, Math.min(10000, Number($('cMax').value) || 0));
       var count = Math.max(1, Math.min(MAX_BATCH, Number($('cCount').value) || 0));
+      var note = ($('cNote').value || '').trim();
       $('cDays').value = days; $('cMax').value = maxUses; $('cCount').value = count;
       var btn = $('cGen');
       btn.disabled = true;
-      novaCodesApi('create', { feature: feature, days: days, maxUses: maxUses, count: count })
-        .then(function (d) {
-          btn.disabled = false;
-          var codes = (d && d.codes) || [];
-          if (!codes.length) { showMsg('السيرفر رجّع صفر أكواد.', 'bad'); return; }
-          renderBatch(codes);
-          return refresh();
-        })
-        .catch(function (e) {
-          btn.disabled = false;
-          showMsg('التوليد فشل: ' + (e && e.message ? e.message : 'خطأ'), 'bad');
-        });
+      novaCodesApi('create', {
+        p_feature: feature,
+        p_days: days,
+        p_max_users: maxUses,
+        p_count: count,
+        p_kind: 'gift',
+        p_note: note || null,
+        p_admin_key: null
+      }).then(function (d) {
+        btn.disabled = false;
+        var codes = (d && d.codes) || [];
+        if (!codes.length) { showMsg('السيرفر رجّع صفر أكواد.', 'bad'); return; }
+        renderBatch(codes);
+        return refresh();
+      }).catch(function (e) {
+        btn.disabled = false;
+        showMsg(errText(e), 'bad');
+      });
     });
 
     refresh();
@@ -982,19 +1004,15 @@
       }
     }
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      var board = $('board');
-      if (board && window.MutationObserver) {
-        new MutationObserver(revealIfSignedIn).observe(board, { attributes: true, attributeFilter: ['class'] });
-      }
-      revealIfSignedIn();
-    });
-  } else {
-    var b2 = $('board');
-    if (b2 && window.MutationObserver) new MutationObserver(revealIfSignedIn).observe(b2, { attributes: true, attributeFilter: ['class'] });
+  function boot() {
+    var b = $('board');
+    if (b && window.MutationObserver) {
+      new MutationObserver(revealIfSignedIn).observe(b, { attributes: true, attributeFilter: ['class'] });
+    }
     revealIfSignedIn();
   }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 </script>
 
