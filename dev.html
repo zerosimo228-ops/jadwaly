@@ -889,6 +889,7 @@
         createdAt: pick(r, ['created_at', 'createdAt'], ''),
         status: String(pick(r, ['status', 'p_status'], 'active')),
         bucket: String(pick(r, ['bucket'], '')),
+        features: Array.isArray(r.features) ? r.features : (r.features && typeof r.features === 'object' ? Object.keys(r.features) : []),
         note: pick(r, ['note', 'p_note'], '')
       };
     }).filter(function (r) { return r.code; });
@@ -1050,6 +1051,13 @@
 
   /* ---------- الليستة الرئيسية (صفحات محلية) ---------- */
   var cache = [], cacheAll = [], shown = 0, filterBucket = 'all';
+  function featureChips(r) {
+    var list = (r.features && r.features.length) ? r.features : (r.feature ? [r.feature] : []);
+    if (!list.length) return '';
+    return list.map(function (f) {
+      return '<span class="st">' + esc(catLabel(f)) + '</span>';
+    }).join('');
+  }
   function rowHtml(r) {
     var s = statusOf(r);
     var stopBtn = s.key === 'on' ? '<button type="button" class="mini danger ar" data-stop="' + r.code + '">وقف</button>' : '';
@@ -1060,6 +1068,7 @@
       '<span class="cd">' + r.code + '</span>' +
       '<span class="st ' + s.key + '">' + s.label + '</span>' +
       '<span class="st">' + planLabel(r.days) + '</span>' +
+      featureChips(r) +
       (bk ? '<span class="st">' + bk + '</span>' : '') +
       '<button type="button" class="mini ar" data-copy="' + r.code + '">نسخ</button>' + stopBtn +
       '</div><div class="meta">' + featureLabel(r.feature) + ' · ' + Number(r.days || 0) + ' يوم · ' +
@@ -1235,7 +1244,9 @@
     if (bk === label || bk === 'اتستخدم') bk = '';
     var users = Array.isArray(r.last_users) ? r.last_users : [];
     var lines = [];
-    lines.push('الميزة: ' + esc(featureLabel(r.feature)) + ' · ' + fmtNum(r.days) + ' يوم');
+    var feats = (Array.isArray(r.features) && r.features.length) ? r.features : (r.feature ? [r.feature] : []);
+    lines.push('الميزة: ' + (feats.length ? feats.map(function (f) { return esc(catLabel(f)); }).join(' + ') : '—') +
+      ' · ' + fmtNum(r.days) + ' يوم');
     lines.push('المستخدمين: ' + fmtNum(used) + (max ? (' من ' + fmtNum(max)) : '') + (rem ? (' — فاضي ' + fmtNum(rem)) : ''));
     if (r.created_at || r.last_offered_at) {
       lines.push('اتولد: ' + (r.created_at ? fmtDate(r.created_at) : '—') +
