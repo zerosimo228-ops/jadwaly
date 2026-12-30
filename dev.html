@@ -135,9 +135,9 @@
     <h2 class="sect">أكواد الهدايا <b id="codesState" class="state on">—</b></h2>
 
     <div class="sum">
-      <div class="card"><span class="num" id="cSumActive">0</span><span class="lbl">أكواد شغالة</span></div>
-      <div class="card"><span class="num" id="cSumUses">0</span><span class="lbl">إجمالي الاستخدامات</span></div>
-      <div class="card"><span class="num" id="cSumDone">0</span><span class="lbl">أكواد خلصت</span></div>
+      <div class="card"><span class="num" id="cSumBank">—</span><span class="lbl">في البنك</span></div>
+      <div class="card"><span class="num" id="cSumReturned">—</span><span class="lbl">رجعت للبنك</span></div>
+      <div class="card"><span class="num" id="cSumUsed">—</span><span class="lbl">مرات الاستخدام</span></div>
     </div>
 
     <div class="card">
@@ -152,9 +152,10 @@
       <label class="ar" for="cNote" style="margin-top:10px">ملاحظة (اختياري)</label>
       <input id="cNote" type="text" maxlength="80" placeholder="مثال: جروب الواتساب" style="letter-spacing:0;font-size:14px;direction:rtl;text-align:right">
       <button id="cGen" type="button" class="ar">ولّد كود</button>
-      <div class="bankline"><span id="cBank">البنك: —</span>
+      <div class="bankline"><span id="cBank">في البنك دلوقتي: —</span>
         <button id="cBulk" type="button" class="mini ar">ولّد بنك ١٠٠ ألف</button>
         <button id="cBulkMore" type="button" class="mini ar">زوّد ١٠٠ ألف</button>
+        <button id="cReoffer" type="button" class="mini ar">رجّع اللي عدّى ٢٤ ساعة للبنك</button>
       </div>
       <div class="msg hidden" id="cMsg"></div>
     </div>
@@ -162,6 +163,12 @@
     <div class="card hidden" id="cBatch"></div>
 
     <h3 class="sub">كل الأكواد</h3>
+    <div id="cFilters" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">
+      <button type="button" class="mini ar on" data-bucket="all">الكل</button>
+      <button type="button" class="mini ar" data-bucket="in_bank">في البنك</button>
+      <button type="button" class="mini ar" data-bucket="returned">رجعت للبنك</button>
+      <button type="button" class="mini ar" data-bucket="paused">متوقف</button>
+    </div>
     <div id="cList"></div>
   </section>
 
@@ -694,6 +701,7 @@
   #codes .codebox:last-child{border-bottom:0}
   #codes .cd{font-family:var(--mono);font-size:16px;letter-spacing:.12em;direction:ltr;color:var(--green);word-break:break-all}
   #codes .mini{width:auto;min-height:36px;margin:0;padding:0 12px;font-size:12px;font-family:var(--sans)}
+  #codes .mini.on{background:var(--green);color:#04120a;border-color:var(--green)}
   #codes .big{font-family:var(--mono);font-size:clamp(20px,7vw,30px);letter-spacing:.14em;direction:ltr;color:var(--green);word-break:break-all;line-height:1.3}
   #codes .lrow{border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 10px;background:var(--panel)}
   #codes .lrow .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -722,7 +730,7 @@
      مفيش أي مفتاح في الصفحة. النداء بيتبعت بتوكن الجلسة بتاع نوفا،
      والسيرفر بيرفض أي حد مش في lb_admins.
      ============================================================= */
-  var RPC = { create: 'lb_code_create', list: 'lb_code_list', status: 'lb_code_set_status', bulk: 'lb_code_bulk' };
+  var RPC = { create: 'lb_code_create', list: 'lb_code_list', status: 'lb_code_set_status', bulk: 'lb_code_bulk', stats: 'lb_code_stats', reoffer: 'lb_code_reoffer' };
 
   /* الميزات: زوّد سطر هنا وخلاص، الـdropdown بيتبني منها */
   var FEATURES = [
@@ -779,7 +787,9 @@
       return {
         codes: normalize(d),
         created: (d && (d.created !== undefined ? d.created : (d.count !== undefined ? d.count : null))),
-        ok: !(d && d.ok === false)
+        ms: (d && typeof d.ms === 'number') ? d.ms : null,
+        ok: !(d && d.ok === false),
+        raw: d
       };
     });
   }
@@ -794,6 +804,7 @@
     if (Array.isArray(d)) rows = d;
     else if (d && Array.isArray(d.codes)) rows = d.codes;
     else if (d && Array.isArray(d.rows)) rows = d.rows;
+    else if (d && Array.isArray(d.sample)) rows = d.sample;
     else if (d && typeof d === 'object' && (d.code || d.p_code)) rows = [d];
     return rows.map(function (r) {
       if (typeof r === 'string') return { code: r, status: 'active' };
@@ -805,6 +816,7 @@
         used: Number(pick(r, ['used_count', 'used'], 0)),
         createdAt: pick(r, ['created_at', 'createdAt'], ''),
         status: String(pick(r, ['status', 'p_status'], 'active')),
+        bucket: String(pick(r, ['bucket'], '')),
         note: pick(r, ['note', 'p_note'], '')
       };
     }).filter(function (r) { return r.code; });
@@ -853,19 +865,31 @@
   }
 
   /* ---------- الملخص ---------- */
-  function renderSummary(rows) {
-    var act = 0, uses = 0, done = 0;
-    rows.forEach(function (r) {
-      var s = statusOf(r);
-      uses += Number(r.used || 0);
-      if (s.key === 'on') act++;
-      if (s.key === 'done') done++;
-    });
-    $('cSumActive').textContent = act;
-    $('cSumUses').textContent = uses;
-    $('cSumDone').textContent = done;
+  function fmtNum(n) {
+    n = Number(n || 0);
+    try { return n.toLocaleString('ar-EG'); } catch (e) { return String(n); }
+  }
+  /* الأرقام بتيجي من lb_code_stats — مفيش عدّاد محلي */
+  function renderStats(st) {
+    st = st || {};
+    $('cSumBank').textContent = fmtNum(st.in_bank);
+    $('cSumReturned').textContent = fmtNum(st.returned);
+    $('cSumUsed').textContent = fmtNum(st.used_total);
+    var b = $('cBank');
+    if (b) b.textContent = 'في البنك دلوقتي: ' + fmtNum(st.in_bank) + ' كود جاهز';
+  }
+  function renderState(rows) {
+    var act = 0;
+    rows.forEach(function (r) { if (statusOf(r).key === 'on') act++; });
     $('codesState').textContent = rows.length ? (act + ' شغال') : 'فاضي';
     $('codesState').className = 'state ' + (act ? 'on' : 'off');
+  }
+  function bucketLabel(b) {
+    if (b === 'in_bank') return 'في البنك';
+    if (b === 'returned') return 'رجعت للبنك';
+    if (b === 'used') return 'اتستخدم';
+    if (b === 'paused') return 'متوقف';
+    return '';
   }
 
   /* ---------- الدفعة المتولدة + التقدّم ---------- */
@@ -911,14 +935,16 @@
   }
 
   /* ---------- الليستة الرئيسية (صفحات محلية) ---------- */
-  var cache = [], shown = 0;
+  var cache = [], cacheAll = [], shown = 0, filterBucket = 'all';
   function rowHtml(r) {
     var s = statusOf(r);
     var stopBtn = s.key === 'on' ? '<button type="button" class="mini danger ar" data-stop="' + r.code + '">وقف</button>' : '';
+    var bk = bucketLabel(r.bucket);
     var note = r.note ? ' · ' + r.note : '';
     return '<div class="lrow"><div class="top">' +
       '<span class="cd">' + r.code + '</span>' +
       '<span class="st ' + s.key + '">' + s.label + '</span>' +
+      (bk ? '<span class="st">' + bk + '</span>' : '') +
       '<button type="button" class="mini ar" data-copy="' + r.code + '">نسخ</button>' + stopBtn +
       '</div><div class="meta">' + featureLabel(r.feature) + ' · ' + Number(r.days || 0) + ' يوم · ' +
       'اتستخدم ' + Number(r.used || 0) + ' من ' + Number(r.maxUses || 0) + ' · ' + fmtDate(r.createdAt) + note + '</div></div>';
@@ -940,11 +966,18 @@
       });
     });
   }
-  function renderList(rows) {
+  function renderList(all) {
     var box = $('cList');
+    var rows = filterBucket === 'all' ? all : all.filter(function (r) { return String(r.bucket || '') === filterBucket; });
+    cacheAll = all;
     cache = rows; shown = Math.min(PAGE, rows.length);
-    if (!rows.length) {
+    renderState(all);
+    if (!all.length) {
       box.innerHTML = '<div class="empty ar">لسه مفيش أكواد. ولّد أول كود من الفورم فوق.</div>';
+      return;
+    }
+    if (!rows.length) {
+      box.innerHTML = '<div class="empty ar">مفيش أكواد في الفلتر ده.</div>';
       return;
     }
     box.innerHTML = '<div class="listbar"><button type="button" class="mini ar" id="cCopyLoaded">نسخ الكل</button>' +
@@ -989,9 +1022,13 @@
   function hideMsg() { $('cMsg').classList.add('hidden'); }
 
   function refresh() {
-    return novaCodesApi('list', { p_limit: 200 }).then(function (d) {
-      renderSummary(d.codes || []);
+    return Promise.all([
+      novaCodesApi('list', { p_limit: 200 }).catch(function (e) { throw e; }),
+      novaCodesApi('stats', {}).catch(function () { return null; })
+    ]).then(function (res) {
+      var d = res[0] || {}, st = res[1];
       renderList(d.codes || []);
+      renderStats(st && st.raw ? st.raw : null);
       return d.codes || [];
     }).catch(function (e) {
       $('cList').innerHTML = '<div class="empty ar">' + errText(e) + '</div>';
@@ -1000,7 +1037,7 @@
 
   /* ---------- التوليد بدفعات ---------- */
   function generate(opts, box) {
-    var got = [], made = 0, failed = null;
+    var got = [], made = 0, failed = null, msTotal = 0;
     var action = opts.action || 'create';
     var chunk = opts.chunk || CHUNK;
     cancelFlag = false;
@@ -1018,6 +1055,7 @@
         p_count: take, p_kind: 'gift', p_note: opts.note
       }).then(function (d) {
         got = got.concat(d.codes || []);
+        msTotal += Number(d.ms || 0);
         made += (d.created !== undefined && d.created !== null) ? Number(d.created) : (d.codes || []).length || take;
         box.innerHTML = progressHtml(Math.min(made, opts.count), opts.count);
         var cb = $('cCancel'); if (cb) cb.addEventListener('click', function () { cancelFlag = true; });
@@ -1026,10 +1064,10 @@
     }
 
     return step().then(function (state) {
-      return { codes: got, made: made, state: state };
+      return { codes: got, made: made, state: state, ms: msTotal };
     }, function (e) {
       failed = e;
-      return { codes: got, made: made, state: 'error', error: e };
+      return { codes: got, made: made, state: 'error', error: e, ms: msTotal };
     });
   }
 
@@ -1065,17 +1103,34 @@
 
     $('cBulk').addEventListener('click', function () { runBulk(100000); });
     $('cBulkMore').addEventListener('click', function () { runBulk(100000); });
-    updateBank();
+
+    var ro = $('cReoffer');
+    if (ro) ro.addEventListener('click', function () {
+      hideMsg();
+      ro.disabled = true;
+      novaCodesApi('reoffer', {}).then(function (d) {
+        var raw = d.raw || {};
+        var n = (raw.reoffered !== undefined) ? raw.reoffered : (raw.count !== undefined ? raw.count : (raw.returned !== undefined ? raw.returned : 0));
+        showMsg('رجعت ' + fmtNum(n) + ' كود للبنك.', '');
+        return refresh();
+      }).catch(function (e) { showMsg(errText(e), 'bad'); })
+        .then(function () { ro.disabled = false; });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('#cFilters [data-bucket]'), function (b) {
+      b.addEventListener('click', function () {
+        filterBucket = b.getAttribute('data-bucket');
+        Array.prototype.forEach.call(document.querySelectorAll('#cFilters [data-bucket]'), function (x) {
+          x.className = 'mini ar' + (x === b ? ' on' : '');
+        });
+        renderList(cacheAll);
+      });
+    });
 
     refresh();
   }
 
   /* ---------- بنك الأكواد ---------- */
-  var bankMade = 0;
-  function updateBank() {
-    var el = $('cBank');
-    if (el) el.textContent = bankMade ? ('البنك: ' + bankMade.toLocaleString('ar-EG') + ' كود اتولدوا من الصفحة دي') : 'البنك: —';
-  }
   function runBulk(n) {
     hideMsg();
     var days = Math.max(1, Math.min(3650, Math.floor(Number($('cDays').value) || 0))) || 30;
@@ -1090,10 +1145,9 @@
         if (res.state === 'error') {
           showMsg('البنك وقف عند ' + res.made + ': ' + errText(res.error), 'bad');
         } else {
-          showMsg('اتعمل ' + res.made + ' كود' + (res.state === 'cancelled' ? ' (اتلغى)' : '') + ' — شوفهم في الليستة تحت.', '');
+          var ms = res.ms ? ' في ' + (res.ms / 1000).toFixed(1) + ' ثانية' : '';
+          showMsg('اتعمل ' + fmtNum(res.made) + ' كود' + ms + (res.state === 'cancelled' ? ' (اتلغى)' : '') + ' — الليستة تحت بتتحدّث لوحدها.', '');
         }
-        bankMade += res.made || 0;
-        updateBank();
         var b = $('cBatch');
         if (b) { b.innerHTML = ''; b.classList.add('hidden'); }
         return refresh();
