@@ -139,6 +139,7 @@
     <div class="sum">
       <div class="card"><span class="num" id="cSumBank">—</span><span class="lbl">بريميوم في البنك</span></div>
       <div class="card"><span class="num" id="cSumReturned">—</span><span class="lbl">رجعت للبنك</span></div>
+      <div class="card"><span class="num" id="cSumEmpty">—</span><span class="lbl">فاضي في البنك</span></div>
       <div class="card"><span class="num" id="cSumUsed">—</span><span class="lbl">مرات الاستخدام</span></div>
     </div>
 
@@ -159,6 +160,7 @@
       <div id="cFeatMode" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">
         <button type="button" class="mini ar on" data-mode="full">بريميوم كامل (كل حاجة)</button>
         <button type="button" class="mini ar" data-mode="pick">ميزات محددة</button>
+        <button type="button" class="mini ar" data-mode="empty">كود فاضي (من غير ميزة)</button>
       </div>
       <div id="cFeatPick" class="hidden" style="margin:0 0 10px"></div>
       <div class="row3" style="margin-top:10px">
@@ -185,6 +187,27 @@
       <div class="msg hidden" id="cMsg"></div>
     </div>
 
+    <div class="card" id="cIssue">
+      <h3 class="sub">اصرف كود</h3>
+      <p class="dim ar" style="font-size:11.5px;margin:0 0 10px">بتاخد كود من البنك الفاضي وتحطه على ميزة ومدة. الكود بعد الصرف مخصص خلاص ومش بيرجع للبنك.</p>
+      <label class="ar" for="cIssueFeature">الميزة</label>
+      <select id="cIssueFeature"></select>
+      <div class="row3" style="margin-top:10px">
+        <div><label class="ar" for="cIssuePlan">الخطة</label>
+          <select id="cIssuePlan">
+            <option value="30" selected>شهر (٣٠ يوم)</option>
+            <option value="90">٣ شهور (٩٠ يوم)</option>
+            <option value="365">سنة (٣٦٥ يوم)</option>
+          </select>
+        </div>
+        <div><label class="ar" for="cIssueCount">عدد الأكواد</label><input id="cIssueCount" type="number" min="1" max="10000" value="1"></div>
+        <div><label class="ar" for="cIssueMax">أقصى عدد مستخدمين</label><input id="cIssueMax" type="number" min="1" max="10000" value="1"></div>
+      </div>
+      <button id="cIssueBtn" type="button" class="ar">اصرف الأكواد</button>
+      <div class="msg hidden" id="cIssueMsg"></div>
+      <div id="cIssueOut"></div>
+    </div>
+
     <div class="card hidden" id="cBatch"></div>
 
     <h3 class="sub">كل الأكواد</h3>
@@ -198,6 +221,11 @@
       <button type="button" class="mini ar" data-days="30">شهر</button>
       <button type="button" class="mini ar" data-days="90">٣ شهور</button>
       <button type="button" class="mini ar" data-days="365">سنة</button>
+    </div>
+    <div id="cKindFilters" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px">
+      <button type="button" class="mini ar on" data-kind="all">فاضي ومخصص</button>
+      <button type="button" class="mini ar" data-kind="empty">فاضي</button>
+      <button type="button" class="mini ar" data-kind="made">مخصص</button>
     </div>
     <div id="cHideFilters" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px">
       <button type="button" class="mini ar on" data-hidef="visible">الظاهر</button>
@@ -782,7 +810,7 @@
      مفيش أي مفتاح في الصفحة. النداء بيتبعت بتوكن الجلسة بتاع نوفا،
      والسيرفر بيرفض أي حد مش في lb_admins.
      ============================================================= */
-  var RPC = { create: 'lb_code_create', list: 'lb_code_list', lookup: 'lb_code_lookup', status: 'lb_code_set_status', bulk: 'lb_code_bulk', stats: 'lb_code_stats', reoffer: 'lb_code_reoffer', features: 'lb_features_list', hide: 'lb_code_hide', hideBatch: 'lb_code_hide_batch' };
+  var RPC = { create: 'lb_code_create', list: 'lb_code_list', lookup: 'lb_code_lookup', status: 'lb_code_set_status', bulk: 'lb_code_bulk', stats: 'lb_code_stats', reoffer: 'lb_code_reoffer', features: 'lb_features_list', hide: 'lb_code_hide', hideBatch: 'lb_code_hide_batch', issue: 'lb_code_issue' };
 
   /* الميزات: زوّد سطر هنا وخلاص، الـdropdown بيتبني منها */
   var FEATURES = [
@@ -984,6 +1012,9 @@
     $('cSumBank').textContent = fmtNum(premBank);
     $('cSumReturned').textContent = fmtNum(st.returned);
     $('cSumUsed').textContent = fmtNum(st.used_total);
+    var emptyN = (st.empty_in_bank !== undefined) ? st.empty_in_bank
+      : ((st.plans || []).filter(function (pl) { return !pl.feature; }).reduce(function (n, pl) { return n + Number(pl.in_bank || 0); }, 0) || null);
+    $('cSumEmpty').textContent = (emptyN === null || emptyN === undefined) ? '—' : fmtNum(emptyN);
     var b = $('cBank');
     if (b) {
       b.textContent = 'بريميوم في البنك: ' + fmtNum(premBank) + ' كود جاهز' +
@@ -1061,7 +1092,7 @@
   var cache = [], cacheAll = [], shown = 0, filterBucket = 'all';
   function featureChips(r) {
     var list = (r.features && r.features.length) ? r.features : (r.feature ? [r.feature] : []);
-    if (!list.length) return '';
+    if (!list.length) return '<span class="st">فاضي</span>';
     return list.map(function (f) {
       return '<span class="st">' + esc(catLabel(f)) + '</span>';
     }).join('');
@@ -1126,6 +1157,8 @@
   var filterFeature = 'all';
   var filterPlan = 'all';
   var filterHidden = 'visible';   // visible | hidden | all
+  var filterKind = 'all';         // all | empty | made
+  function isBlank(r) { return !r.feature && (!r.features || !r.features.length); }
   var listSearch = '';
   function listParams() {
     return {
@@ -1186,7 +1219,8 @@
     var rows = all.filter(function (r) {
       var okB = filterBucket === 'all' || String(r.bucket || '') === filterBucket;
       var okF = filterFeature === 'all' || String(r.feature || '') === filterFeature;
-      return okB && okF;
+      var okK = filterKind === 'all' || (filterKind === 'empty' ? isBlank(r) : !isBlank(r));
+      return okB && okF && okK;
     });
     cache = rows; shown = Math.min(PAGE, rows.length);
     renderState(all);
@@ -1418,7 +1452,14 @@
   /* ---------- التهيئة ---------- */
   function init() {
     buildFeatPicker();
-    loadCatalog();
+    loadCatalog().then(function (cat) {
+      var list = [{ key: 'premium', title_ar: 'بريميوم كامل (كل حاجة)' }].concat(
+        (cat && cat.length ? cat : FEATURES.map(function (f) { return { key: f.id, title_ar: f.label }; }))
+          .filter(function (f) { return f.key !== 'premium'; }));
+      $('cIssueFeature').innerHTML = list.map(function (f) {
+        return '<option value="' + f.key + '">' + (f.title_ar || f.key) + '</option>';
+      }).join('');
+    });
     Array.prototype.forEach.call(document.querySelectorAll('#cFeatMode [data-mode]'), function (b) {
       b.addEventListener('click', function () {
         featMode = b.getAttribute('data-mode');
@@ -1448,6 +1489,10 @@
       }
       var n = noteWithPlan($('cNote').value, days);
       var opts = { feature: 'premium', days: days, maxUses: maxUses, count: count, note: n };
+      if (featMode === 'empty') {
+        opts.feature = '';
+        opts.note = 'كود فاضي';
+      }
       if (feats.length) {
         opts.feature = feats[0];
         opts.extra = { p_features: feats };
@@ -1457,7 +1502,12 @@
       generate(opts, box).then(function (res) {
         btn.disabled = false;
         renderBatch(res.codes || [], count);
-        if (res.state === 'error') showMsg(errText(res.error), 'bad');
+        if (res.state === 'error') {
+          var em = (res.error && res.error.message) || '';
+          showMsg(/feature_required/.test(em)
+            ? 'توليد الأكواد الفاضية لسه مش متاح على السيرفر — استخدم «اصرف كود» لما lb_code_issue تنزل.'
+            : errText(res.error), 'bad');
+        }
         else showMsg('اتعمل ' + fmtNum(res.made || (res.codes || []).length) + ' كود' +
           (feats.length ? (' على ' + fmtNum(feats.length) + ' ميزة') : '') + '.', '');
         return refresh();
@@ -1470,6 +1520,15 @@
       if (custom) { $('cDays').focus(); }
     });
 
+    Array.prototype.forEach.call(document.querySelectorAll('#cKindFilters [data-kind]'), function (b) {
+      b.addEventListener('click', function () {
+        filterKind = b.getAttribute('data-kind');
+        Array.prototype.forEach.call(document.querySelectorAll('#cKindFilters [data-kind]'), function (x) {
+          x.classList.toggle('on', x === b);
+        });
+        renderList(cacheAll);
+      });
+    });
     Array.prototype.forEach.call(document.querySelectorAll('#cHideFilters [data-hidef]'), function (b) {
       b.addEventListener('click', function () {
         filterHidden = b.getAttribute('data-hidef');
@@ -1507,6 +1566,52 @@
       var o = $('cSearchOut');
       if (o && o.getAttribute('data-for') !== $('cSearch').value) o.innerHTML = '';
       o && o.removeAttribute('data-for');
+    });
+
+    $('cIssueBtn').addEventListener('click', function () {
+      var box = $('cIssueOut'), msgEl = $('cIssueMsg');
+      var feat = $('cIssueFeature').value;
+      var days = Number($('cIssuePlan').value) || 30;
+      var count = Math.max(1, Math.min(10000, Math.floor(Number($('cIssueCount').value) || 1)));
+      var maxUses = Math.max(1, Math.min(10000, Math.floor(Number($('cIssueMax').value) || 1)));
+      var btn = $('cIssueBtn');
+      btn.disabled = true;
+      msgEl.classList.add('hidden');
+      box.innerHTML = '<div class="dim ar">بصرف…</div>';
+      novaCodesApi('issue', { p_feature: feat, p_days: days, p_count: count, p_max_users: maxUses })
+        .then(function (d) {
+          var raw = (d && d.raw) || {};
+          var codes = (raw.codes || []).map(function (c) { return typeof c === 'string' ? c : c.code; }).filter(Boolean);
+          if (!codes.length) { box.innerHTML = '<div class="warn ar">السيرفر مرجّعش أكواد.</div>'; return; }
+          box.innerHTML = '<div class="lrow"><div class="top"><span class="ar" style="font-weight:900">' +
+            fmtNum(codes.length) + ' كود مخصص · ' + esc(catLabel(feat)) + ' · ' + planLabel(days) + '</span>' +
+            '<button type="button" class="mini ar" id="cIssueCopyAll">انسخ الكل</button></div>' +
+            codes.map(function (c) {
+              return '<div class="codebox"><span class="cd">' + esc(c) + '</span>' +
+                '<button type="button" class="mini ar" data-copy="' + esc(c) + '">نسخ</button></div>';
+            }).join('') +
+            '<div class="meta">اتخصصت خلاص ومش هترجع للبنك.</div></div>';
+          var ca = $('cIssueCopyAll');
+          if (ca) ca.addEventListener('click', function () {
+            copyText(codes.join('
+')).then(function () { flash(ca, 'اتنسخوا ✓'); }, function () { flash(ca, 'فشل'); });
+          });
+          Array.prototype.forEach.call(box.querySelectorAll('[data-copy]'), function (b2) {
+            b2.addEventListener('click', function () {
+              copyText(b2.getAttribute('data-copy')).then(function () { flash(b2); }, function () { flash(b2, 'فشل'); });
+            });
+          });
+          return refresh();
+        })
+        .catch(function (e) {
+          var m = (e && e.message) || '';
+          box.innerHTML = '';
+          msgEl.textContent = /404|not found|does not exist|PGRST202/i.test(m)
+            ? 'الصرف لسه مش جاهز على السيرفر (lb_code_issue لسه مش موجودة).'
+            : errText(e);
+          msgEl.className = 'msg bad';
+        })
+        .then(function () { btn.disabled = false; });
     });
 
     $('cBulk').addEventListener('click', function () { runBulk(100000); });
