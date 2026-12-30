@@ -1171,7 +1171,7 @@ html body #zgSoundBtn{left:0!important;top:14px!important}
     /* select=* عشان لو اتضاف عمود رقم الصفحة بعدين يوصل من غير ما نسمّيه هنا */
     var SEL = '*';
     function page(from){
-      var url = SB + '/rest/v1/library_files?select=' + SEL + '&order=created_at.desc,id.asc&limit=' + PAGE + '&offset=' + from;
+      var url = SB + '/rest/v1/library_files?select=' + SEL + '&hidden=not.is.true&order=created_at.desc,id.asc&limit=' + PAGE + '&offset=' + from;
       return fetch(url, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, Prefer: 'count=exact' } })
         .then(function(r){
           if (!r.ok) throw new Error('HTTP ' + r.status);
