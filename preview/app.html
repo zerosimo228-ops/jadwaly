@@ -2015,7 +2015,9 @@ body.jw-exam-screen #zgBubble{display:none!important;visibility:hidden!important
       </div>
     </section>
 
-  <div id="homeExamCountdown" class="notice good" style="display:none;margin-bottom:14px;position:sticky;top:8px;z-index:3" aria-live="polite"></div>
+  <div class="panel jw-curve" id="jwCurvePanel"><div class="panel-head"><div><h2>منحنى تقدمك 📈</h2><p id="jwCurveSub">آخر ٣٠ يوم من نشاطك المسجّل على السيرفر.</p></div></div><div id="jwCurveBody" aria-live="polite"><p style="font-size:12px;color:var(--muted,#6b7080);margin:0">جارٍ التحميل…</p></div></div>
+
+<div id="homeExamCountdown" class="notice good" style="display:none;margin-bottom:14px;position:sticky;top:8px;z-index:3" aria-live="polite"></div>
 
   <div class="jw-strip" role="list">
     <div class="jw-strip-item" role="listitem"><strong id="statLessons">0</strong><span>درس مسجل</span></div>
@@ -2026,7 +2028,7 @@ body.jw-exam-screen #zgBubble{display:none!important;visibility:hidden!important
   </div>
 
     <div class="panel" id="zaghloolPanel"><div class="zaghlool-card"><img data-jw-img="zg" alt="زغلول" loading="lazy" decoding="async"><div class="zaghlool-copy"><span class="intro-kicker">رفيق المذاكرة</span><h2>زغلول</h2><p id="zaghloolMessage">أهلًا! خلّينا نبدأ بمهمة واحدة وننجزها.</p><div class="tool-row"><button class="primary" type="button" id="zaghloolTip">نصيحة من زغلول</button><button class="secondary" type="button" id="zaghloolCheer">شجّعني</button></div></div></div></div>
-    <div class="panel"><div class="panel-head"></div><div id="achievementsGrid" class="achievements-grid"></div></div>
+    
     <div class="jw-mid">
     <div class="panel">
       <div class="panel-head"><div><h2>جدول الأسبوع</h2><p>نظرة سريعة على مواعيد دروسك</p></div><button class="secondary" id="addLessonWeek">＋ درس جديد</button></div>
@@ -2137,8 +2139,8 @@ body.jw-exam-screen #zgBubble{display:none!important;visibility:hidden!important
   <section id="rank" class="tab">
     <div class="page-intro"><div><span class="intro-kicker">التصنيف</span><h2>أعلى ١٠ طلاب بالنقاط</h2><p>الترتيب بيتجمّد كل يوم الساعة ١٢ بالليل. لو عدّيت حد النهارده، بتظهر فوقه بكرة — مش على طول.</p></div><div class="intro-icon">🏆</div></div>
     <div class="panel" id="jwRankPanel"><div id="jwRankBody" aria-live="polite"><p style="font-size:12px;color:var(--muted,#6b7080);margin:0">جارٍ التحميل…</p></div></div>
-  
-<div><h2>إنجازاتك</h2><p>بتتفتح مع تقدمك في المهام والدروس وجلسات التركيز.</p></div>
+    
+<div class="panel" id="jwAchPanel"><div class="panel-head"><div><h2>إنجازاتك 🏅</h2><p>١٢ إنجاز × ٣ مستويات، بتتفتح على السيرفر مع كل فعل بتعمله.</p></div></div><div id="jwSrvAch"></div><div id="achievementsGrid" class="achievements-grid"></div></div>
   </section>
   <section id="grades" class="tab">
     <div class="page-intro"><div><span class="intro-kicker">متابعة المستوى</span><h2>افهم نتيجتك وتطورك</h2><p>سجّل الدرجة والنهاية العظمى وتاريخ الاختبار؛ وسيحسب الموقع النسبة ويعرض سجلّك.</p></div><span class="intro-icon">📊</span></div>
@@ -2990,7 +2992,8 @@ function openTab(name){
  const moreMenu=$('mobileMoreMenu');
  if(moreMenu){moreMenu.classList.remove('show');moreMenu.setAttribute('aria-hidden','true');}
  if(moreButton)moreButton.setAttribute('aria-expanded','false');
- if(name==='exams')renderExams();if(name==='rank'){try{if(window.jwRankRender)jwRankRender();if(window.renderAchievements)renderAchievements();}catch(e){}}if(name==='grades')renderGrades();if(name==='notes')renderNotes();if(name==='calendar')renderCalendar();if(name==='home'){renderFullProgress();window.renderAchievements?.()}if(name==='settings')updateNotificationStatus();
+ if(name==='exams')renderExams();if(name==='rank'){try{if(window.jwRankRender)jwRankRender();if(window.renderAchievements)renderAchievements();if(window.jwSrvAchRender)jwSrvAchRender();}catch(e){}}
+    if(name==='home'){try{if(window.jwCurveRender)jwCurveRender();}catch(e){}}if(name==='grades')renderGrades();if(name==='notes')renderNotes();if(name==='calendar')renderCalendar();if(name==='home'){renderFullProgress();window.renderAchievements?.()}if(name==='settings')updateNotificationStatus();
  window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('[data-tab]').forEach(b=>{b.addEventListener('click',()=>openTab(b.dataset.tab))});
@@ -17226,6 +17229,9 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     '#rank .rk-av.sm{width:29px;height:29px;font-size:12px}' +
     '#rank .rk-nm{font-size:12px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '#rank .rk-pt{font-size:11px;color:var(--muted,#6b7080);font-weight:700}' +
+    '#rank .rk-badges{display:inline-flex;gap:2px;vertical-align:middle;margin-inline-start:4px}' +
+    '#rank .rk-badges i{font-style:normal;font-size:10px;line-height:1;background:#f1edff;border:1px solid #e0d8ff;border-radius:7px;padding:2px 3px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Noto Sans Symbols2",sans-serif}' +
+    'body.dark #rank .rk-badges i{background:#241f45;border-color:#3a3268}' +
     '#rank .rk-you{position:absolute;bottom:-9px;font-size:9.5px;font-weight:800;background:var(--brand,#5a45bd);color:#fff;padding:2px 8px;border-radius:999px}' +
     '#rank .rk-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:7px}' +
     '#rank .rk-list li{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--line,#e6e4f5);border-radius:12px;background:var(--card,#fff)}' +
@@ -17252,11 +17258,19 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     document.head.appendChild(st);
   }
 
+  function badges(r) {
+    var a = (r && r.achievements) || [];
+    if (!a.length) return '';
+    return '<span class="rk-badges">' + a.slice(0, 3).map(function (x) {
+      return '<i title="' + esc(x.title || x.id) + '">' + esc(x.icon || '🏅') + '</i>';
+    }).join('') + '</span>';
+  }
+
   function pod(r, cls) {
     return '<div class="rk-pod ' + cls + '">' +
       '<span class="rk-medal">' + (r ? r.pos : '-') + '</span>' +
       '<span class="rk-av">' + (r ? esc(initials(r.name)) : '?') + '</span>' +
-      '<b class="rk-nm">' + (r ? esc(r.name) : '—') + '</b>' +
+      '<b class="rk-nm">' + (r ? esc(r.name) : '—') + '</b>' + (r ? badges(r) : '') +
       '<span class="rk-pt">' + (r ? r.points : 0) + ' نقطة</span>' +
       (r && r.is_me ? '<span class="rk-you">انت</span>' : '') +
       '</div>';
@@ -17293,7 +17307,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
       if (rows.length > 3) {
         out += '<ol class="rk-list">' + rows.slice(3).map(function (r) {
           return '<li' + (r.is_me ? ' class="me"' : '') + '><span class="rk-pos">' + r.pos + '</span>' +
-            '<span class="rk-av sm">' + esc(initials(r.name)) + '</span><b>' + esc(r.name) + '</b>' +
+            '<span class="rk-av sm">' + esc(initials(r.name)) + '</span><b>' + esc(r.name) + '</b>' + badges(r) +
             '<span class="rk-pt">' + r.points + '</span></li>';
         }).join('') + '</ol>';
       }
@@ -17341,11 +17355,18 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     if (!sess()) return Promise.resolve(null);
     return rpc('lb_progress', { p_days: days || 30, p_metric: metric || 'points' }).catch(function () { return null });
   };
+  window.jwLbProfile = function () {
+    if (!sess()) return Promise.resolve(null);
+    return rpc('lb_profile_get', {}).catch(function () { return null });
+  };
+  window.jwLbSigned = function () { return !!sess() };
 
   function demoData(){
     var names=['يوسف','مريم','سلمى','عبدالرحمن','ملك','أنس','حبيبة','زياد','نور','كريم'];
     var pts=[312,287,264,233,211,198,176,155,140,121];
-    var rows=names.map(function(n,i){ return {pos:i+1,name:n,points:pts[i],is_me:(i===5)} });
+    var dAch=[['📚','منظّم',2],['🔥','سلسلة',1],['🏆','العشرة الكبار',1]];
+    var rows=names.map(function(n,i){ return {pos:i+1,name:n,points:pts[i],is_me:(i===5),
+      achievements:i<3?dAch.slice(0,i+1):(i%3===0?dAch.slice(0,1):[]) } });
     window.__jwRankDemo=1;
     var t=new Date();
     var day=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);
@@ -17380,7 +17401,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
 
   function boot() {
     ensureCss();
-    if (sess()) setTimeout(function () { submit() }, 5000);
+    if (sess()) setTimeout(function () { profileSet() }, 5000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
@@ -17423,7 +17444,12 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
       /* التطبيق بيكتب مفتاح النقاط أكتر من مرة على نفس الإجابة، فبنبعت مرة
          واحدة كل ثانيتين بأقصى تقدير: الإجابة نفسها مش بتتجاوب في أقل من كده */
       if(c>correct){ correct=c; var now=Date.now();
-        if(!lastDq || now-lastDq>2000){ lastDq=now; award('daily_question','dq:'+c,{level:String((x&&x.lastLevel)||window.__jwLastLevel||'')}) } }
+        if(!lastDq || now-lastDq>2000){
+          lastDq=now;
+          /* المرجع هو id السؤال نفسه: نفس السؤال مبيتحسبش مرتين */
+          var dq=rd('jadwaly_daily_q',null), ref=(dq&&dq.id)?String(dq.id):('dq:'+c);
+          award('daily_question',ref,{level:String((x&&x.lastLevel)||window.__jwLastLevel||'')});
+        } }
     }
   }
 
@@ -17473,6 +17499,338 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ watch(); sync(); });
   else { watch(); sync(); }
   try{ new MutationObserver(function(){ if(!document.getElementById('jwExLog')) return; watch(); sync(); }).observe(document.body,{childList:true}); }catch(e){}
+})();
+</script>
+
+<script id="jw-unit-fix">
+/* الوحدات اللي فيها أس (زي أوم⁻¹.متر⁻¹ أو سم²) كانت بتتكسر على سطرين في
+   الورقة وفي شاشة الامتحان. بنلف أي كلمة فيها أس في span مش بيتكسر، وأي حاجة
+   بتتضاف للصفحة بعد كده بتتصلح لوحدها. */
+(function(){
+  'use strict';
+  if(window.__jwUnitFix) return; window.__jwUnitFix=1;
+  if(/[?&]nofix=1/.test(location.search)) return;
+  var SUP=/[\u2070-\u209F\u00B2\u00B3\u00B9\u00BC-\u00BE]/;
+  var SP=/^\s+$/;
+  function css(){
+    if(document.getElementById('jw-unit-css')) return;
+    var st=document.createElement('style'); st.id='jw-unit-css';
+    st.textContent='.jw-unit{white-space:nowrap}';
+    document.head.appendChild(st);
+  }
+  function fixText(t){
+    var p=t.parentNode;
+    if(!p||p.nodeType!==1) return;
+    if(p.classList&&p.classList.contains('jw-unit')) return;
+    var v=t.nodeValue||'';
+    if(!SUP.test(v)) return;
+    var parts=v.split(/(\s+)/), i, any=false;
+    for(i=0;i<parts.length;i++){ if(parts[i]&&!SP.test(parts[i])&&SUP.test(parts[i])) any=true }
+    if(!any) return;
+    var f=document.createDocumentFragment();
+    for(i=0;i<parts.length;i++){
+      var seg=parts[i]; if(!seg) continue;
+      if(!SP.test(seg)&&SUP.test(seg)){
+        var sp=document.createElement('span'); sp.className='jw-unit'; sp.textContent=seg; f.appendChild(sp);
+      } else f.appendChild(document.createTextNode(seg));
+    }
+    p.replaceChild(f,t);
+  }
+  function scan(root){
+    if(!root) return;
+    if(root.nodeType===3){ fixText(root); return }
+    if(root.nodeType!==1&&root.nodeType!==11) return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n, list=[];
+    while((n=w.nextNode())){ if(n.nodeValue&&SUP.test(n.nodeValue)) list.push(n) }
+    for(var i=0;i<list.length;i++) fixText(list[i]);
+  }
+  /* لو الوحدة كتلة واحدة ومش داخلة في العمود، بنصغّر خط الخيار نص نقطة
+     لحد ما تدخل — بدل ما تتقطع على سطرين. */
+  function fit(el){
+    if(!el||!el.getAttribute||el.getAttribute('data-jwfit')) return;
+    var cw=el.clientWidth;
+    if(!cw) return;
+    var fs=parseFloat(window.getComputedStyle(el).fontSize)||11, guard=0;
+    while(el.scrollWidth>cw+1&&guard<5){ fs-=0.5; el.style.fontSize=fs+'px'; guard++ }
+    el.setAttribute('data-jwfit','1');
+  }
+  function fitAll(){
+    var els=document.querySelectorAll('#jwPaper .jwp-opt,#jwPaper .jwp-qq,#jwExamModal .jwe-opt .ot,#jwExamModal .jwe-qq'), i;
+    for(i=0;i<els.length;i++) fit(els[i]);
+  }
+  var fitT=0;
+  function fitSoon(){ if(fitT) return; fitT=setTimeout(function(){ fitT=0; fitAll() },80) }
+  function boot(){
+    css(); scan(document.body); fitSoon();
+    try{
+      new MutationObserver(function(muts){
+        for(var i=0;i<muts.length;i++){
+          var m=muts[i];
+          if(m.type==='childList'){ for(var j=0;j<m.addedNodes.length;j++) scan(m.addedNodes[j]) }
+        }
+        fitSoon();
+      }).observe(document.body,{childList:true,subtree:true});
+      window.addEventListener('resize',fitSoon);
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+</script>
+
+<script id="jw-srv-ach">
+/* الإنجازات والمستوى من السيرفر: lb_profile_get هو المصدر الوحيد.
+   ١٢ إنجاز × ٣ مستويات، والقيمة والحد الجاي جايين من السيرفر نفسه. */
+(function(){
+  'use strict';
+  if(window.__jwSrvAch) return; window.__jwSrvAch=1;
+  var LVN=['مبتدئ','متعلم','متمرس','متقدم','متمكن'], LAD=[0,40,120,260,480];
+  function $(id){return document.getElementById(id)}
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function css(){
+    if(document.getElementById('jw-sach-css')) return;
+    var st=document.createElement('style'); st.id='jw-sach-css';
+    st.textContent=
+      '#jwSrvAch{display:grid;gap:10px}'+
+      '.jw-lv{border:1px solid var(--line,#e6e4f5);border-radius:14px;padding:12px;background:linear-gradient(180deg,#f7f4ff,#fff)}'+
+      'body.dark .jw-lv{background:linear-gradient(180deg,#211d3d,#191d30);border-color:#332c58}'+
+      '.jw-lv-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}'+
+      '.jw-lv-name{font-size:12px;font-weight:800;color:#fff;background:var(--brand,#5a45bd);border-radius:999px;padding:3px 10px}'+
+      '.jw-lv-top b{font-size:15px}.jw-lv-top small{font-size:11.5px;color:var(--muted,#6b7080)}'+
+      '.jw-lv-bar{height:8px;border-radius:999px;background:#e9e6f7;margin:9px 0 8px;overflow:hidden}'+
+      '.jw-lv-bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#6b57c9,#9a7cf0)}'+
+      '.jw-lv-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;color:var(--muted,#6b7080)}'+
+      '.jw-lv-meta span{background:#f1eeff;border-radius:999px;padding:2px 8px;white-space:nowrap}'+
+      'body.dark .jw-lv-meta span{background:#241f45}'+
+      '.jw-sa-h{margin:2px 0 0;font-size:11.5px;color:var(--muted,#6b7080)}'+
+      '.jw-sa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}'+
+      '.jw-sa{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;border:1px solid var(--line,#e6e4f5);border-radius:12px;padding:9px 10px;background:var(--card,#fff);min-width:0}'+
+      '.jw-sa.on{border-color:#cfc0ff;background:#fbf9ff}'+
+      'body.dark .jw-sa{background:#1b1f36}body.dark .jw-sa.on{background:#221d40;border-color:#3d3369}'+
+      '.jw-sa-ic{font-size:18px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Noto Sans Symbols2",sans-serif}'+
+      '.jw-sa-t b{display:block;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
+      '.jw-sa-t small{display:block;font-size:10.5px;color:var(--muted,#6b7080)}'+
+      '.jw-sa-seg{grid-column:1/-1;display:flex;gap:3px}'+
+      '.jw-sa-seg i{flex:1;height:4px;border-radius:999px;background:#e9e6f7}'+
+      '.jw-sa-seg i.on{background:var(--brand,#5a45bd)}'+
+      '.jw-sa-bar{grid-column:1/-1;height:4px;border-radius:999px;background:#eee9fb;overflow:hidden}'+
+      '.jw-sa-bar span{display:block;height:100%;background:linear-gradient(90deg,#6b57c9,#9a7cf0)}'+
+      '.jw-sa-n{grid-column:1/-1;font-size:10px;color:var(--muted,#6b7080)}';
+    document.head.appendChild(st);
+  }
+  function card(a){
+    var lv=Number(a.level)||0, max=Number(a.max)||3, nextAt=Number(a.next_at)||0, val=Number(a.value)||0;
+    var seg='', i;
+    for(i=0;i<max;i++) seg+='<i class="'+(i<lv?'on':'')+'"></i>';
+    var pct=nextAt?Math.max(0,Math.min(100,Math.round(val/nextAt*100))):100;
+    return '<div class="jw-sa'+(lv>0?' on':'')+'">'+
+      '<span class="jw-sa-ic">'+esc(a.icon||'🏅')+'</span>'+
+      '<div class="jw-sa-t"><b>'+esc(a.title||a.id)+'</b><small>'+(lv>=max?'وصلت أعلى مستوى':('المستوى '+lv+' من '+max))+'</small></div>'+
+      '<div class="jw-sa-seg">'+seg+'</div>'+
+      '<div class="jw-sa-bar"><span style="width:'+pct+'%"></span></div>'+
+      '<small class="jw-sa-n">'+(nextAt?(val+' من '+nextAt):'مكتمل')+'</small>'+
+      '</div>';
+  }
+  function paint(p){
+    var box=$('jwSrvAch'), grid=$('achievementsGrid'), more=$('jwAchMore');
+    if(!box) return;
+    if(!p){
+      box.innerHTML=''; box.style.display='none';
+      var pnl=box.closest?box.closest('.panel'):null;
+      if(pnl) pnl.style.display='';
+      if(grid) grid.style.display='';
+      if(more) more.style.display='';
+      return;
+    }
+    css();
+    box.style.display='grid';
+    var panel=box.closest?box.closest('.panel'):null;
+    if(panel) panel.style.display='block';
+    if(grid) grid.style.display='none';
+    if(more) more.style.display='none';
+    var lv=p.level||{}, t=p.totals||{}, stk=p.streak||{}, rk=p.rank||{};
+    var all=Number(t.all_time)||0, idx=Number(lv.idx)||0, next=Number(lv.next)||0, need=Number(lv.need)||0;
+    var base=LAD[idx]||0;
+    var pct=next?Math.max(3,Math.min(100,Math.round((all-base)/Math.max(1,next-base)*100))):100;
+    var today=Number(t.today)||0, cap=Number(t.today_cap)||200, days=Number(stk.days)||0;
+    var out='<div class="jw-lv">'+
+      '<div class="jw-lv-top"><span class="jw-lv-name">'+esc(lv.name||LVN[idx]||'مبتدئ')+'</span>'+
+        '<b>'+all+' نقطة</b>'+
+        (next?'<small>باقي '+need+' نقطة لمستوى '+esc(LVN[idx+1]||'')+'</small>':'<small>وصلت أعلى مستوى</small>')+
+      '</div>'+
+      '<div class="jw-lv-bar"><span style="width:'+pct+'%"></span></div>'+
+      '<div class="jw-lv-meta"><span>اليوم '+today+' من '+cap+'</span>'+
+        '<span>سلسلة '+(days?days+' يوم':'لسه بادئة')+'</span>'+
+        (rk&&rk.live?'<span>ترتيبك #'+rk.live+'</span>':'')+
+      '</div></div>';
+    var list=Array.isArray(p.achievements)?p.achievements:[];
+    if(list.length){
+      var got=0; list.forEach(function(a){ if(Number(a.level)>0) got++ });
+      out+='<p class="jw-sa-h">فتحت '+got+' من '+list.length+' إنجاز · كل إنجاز ٣ مستويات</p>'+
+        '<div class="jw-sa-grid">'+list.map(card).join('')+'</div>';
+    } else {
+      out+='<p class="jw-sa-h">السيرفر لسه مبيرجّعش إنجازات للحساب ده.</p>';
+    }
+    box.innerHTML=out;
+  }
+  /* بيانات العرض التجريبي للتصوير بس — نفس شكل رد lb_profile_get بالحرف */
+  function demo(){
+    var A=[
+      ['first_step','أول خطوة','🌱',[1,5,20],2,7],
+      ['organizer','منظّم','📚',[1,4,10],3,10],
+      ['focus','تركيز','🎯',[1,8,24],2,12],
+      ['examiner','ممتحن','📝',[1,3,8],2,4],
+      ['high_marks','درجات عالية','⭐',[1,3,6],1,2],
+      ['perfect','علامة كاملة','💯',[1,2,4],0,0],
+      ['mistakes','غلطاتي','🔁',[1,10,30],2,14],
+      ['streak','سلسلة','🔥',[3,7,30],1,4],
+      ['regular','منتظم','📅',[3,10,21],1,6],
+      ['solver','حلّال','🧠',[10,50,150],2,62],
+      ['points_hunter','جامع النقاط','💎',[50,200,500],1,198],
+      ['top_ten','العشرة الكبار','🏆',[1,3,7],0,0]
+    ];
+    return {signed_in:true,name:'إسلام مصطفى',stage:'ثانوي · الثالثة',
+      totals:{all_time:198,week:96,today:22,today_cap:200},
+      level:{idx:2,name:'متمرس',next:260,need:62},
+      streak:{days:4,best:9,last_day:'2026-12-30',today:true},
+      counters:{tasks:12,focus_minutes:340,exams:6,exams_high:4,exams_perfect:1,mistakes:18,questions:120,days_active:11,top10_days:2},
+      rank:{live:6,today:6,week:4,total:37},
+      achievements:A.map(function(a){
+        var lv=a[4], lvls=a[3];
+        return {id:a[0],title:a[1],title_en:'',icon:a[2],levels:lvls,level:lv,max:3,value:a[5],next_at:lvls[Math.min(lv,2)]||null};
+      })};
+  }
+  window.jwSrvAchRender=function(){
+    var box=$('jwSrvAch');
+    if(!box) return Promise.resolve(false);
+    if(/[?&]demo=1/.test(location.search)){ paint(demo()); return Promise.resolve(true) }
+    if(!window.jwLbProfile){ paint(null); return Promise.resolve(false) }
+    return window.jwLbProfile().then(function(p){ paint(p); return !!p }).catch(function(){ paint(null); return false });
+  };
+  function boot(){ if(document.getElementById('rank')&&document.getElementById('rank').classList.contains('active')) window.jwSrvAchRender() }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+</script>
+
+<script id="jw-curve">
+/* منحنى التقدم في الرئيسية من lb_progress: السلسلة اليومية اللي السيرفر بيرجّعها
+   (series[{day,value,cum}]) مع مقارنة بالفترة اللي قبلها. مفيش حساب نقاط هنا. */
+(function(){
+  'use strict';
+  if(window.__jwCurve) return; window.__jwCurve=1;
+  var M=[['points','النقاط'],['tasks','المهام'],['focus','التركيز'],['exams','الامتحانات']];
+  var metric='points', busy=false;
+  function $(id){return document.getElementById(id)}
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function dm(s){ var p=String(s||'').split('-'); return p.length===3?((+p[2])+'/'+(+p[1])):'' }
+  function css(){
+    if(document.getElementById('jw-cv-css')) return;
+    var st=document.createElement('style'); st.id='jw-cv-css';
+    st.textContent=
+      '#jwCurvePanel .jw-cv-tabs{display:flex;gap:6px;flex-wrap:wrap}'+
+      '#jwCurvePanel .jw-cv-tab{border:1px solid var(--line,#e6e4f5);background:var(--card,#fff);color:var(--text,#202342);border-radius:999px;padding:6px 11px;font:800 11.5px/1.2 Tahoma,Arial,sans-serif;cursor:pointer}'+
+      '#jwCurvePanel .jw-cv-tab.on{background:var(--brand,#5a45bd);border-color:var(--brand,#5a45bd);color:#fff}'+
+      '#jwCurvePanel .jw-cv-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 8px}'+
+      '#jwCurvePanel .jw-cv-top b{font-size:24px;line-height:1.1}'+
+      '#jwCurvePanel .jw-cv-top span{font-size:12px;color:var(--muted,#6b7080)}'+
+      '#jwCurvePanel .jw-cv-top i{font-style:normal;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;margin-inline-start:auto}'+
+      '#jwCurvePanel .jw-cv-top i.up{background:#e9f7ee;color:#1c7a44}'+
+      '#jwCurvePanel .jw-cv-top i.down{background:#fdeef1;color:#a3243c}'+
+      '#jwCurvePanel .jw-cv-top i.flat{background:#f1eeff;color:#5a45bd}'+
+      'body.dark #jwCurvePanel .jw-cv-top i.up{background:#173626;color:#7fdcab}'+
+      'body.dark #jwCurvePanel .jw-cv-top i.down{background:#3a1f28;color:#ffaab8}'+
+      '#jwCurvePanel .jw-cv-svg{display:block;width:100%;height:104px;overflow:visible}'+
+      '#jwCurvePanel .jw-cv-area{fill:url(#jwCvGrad)}'+
+      '#jwCurvePanel .jw-cv-line{fill:none;stroke:#6b57c9;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}'+
+      '#jwCurvePanel .jw-cv-dot{fill:#6b57c9;stroke:#fff;stroke-width:2}'+
+      '#jwCurvePanel .jw-cv-x{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted,#6b7080);margin-top:2px}'+
+      '#jwCurvePanel .jw-cv-empty{font-size:12px;color:var(--muted,#6b7080);margin:0;line-height:1.8}'+
+      '#jwCurvePanel .jw-cv-cta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted,#6b7080);line-height:1.8}'+
+      '#jwCurvePanel .jw-cv-cta button{border:0;border-radius:12px;padding:9px 14px;font:800 12.5px Tahoma,Arial,sans-serif;background:var(--brand,#5a45bd);color:#fff;cursor:pointer}';
+    document.head.appendChild(st);
+  }
+  function chart(d){
+    var ser=Array.isArray(d.series)?d.series:[];
+    if(!ser.length) return '<p class="jw-cv-empty">مفيش بيانات في المدة دي لسه.</p>';
+    var n=ser.length, max=1, i;
+    for(i=0;i<n;i++){ var v=Number(ser[i].cum)||0; if(v>max) max=v }
+    var W=320,H=104,PAD=9, pts=[];
+    for(i=0;i<n;i++){
+      /* الوقت بيمشي من اليمين للشمال زي القراية العربية */
+      var px=n>1?W-PAD-(W-2*PAD)*i/(n-1):W/2;
+      var py=H-PAD-(H-2*PAD)*((Number(ser[i].cum)||0)/max);
+      pts.push([px,py]);
+    }
+    var line='';
+    for(i=0;i<pts.length;i++) line+=(i?'L':'M')+pts[i][0].toFixed(1)+' '+pts[i][1].toFixed(1);
+    var area=line+' L'+pts[pts.length-1][0].toFixed(1)+' '+(H-PAD)+' L'+pts[0][0].toFixed(1)+' '+(H-PAD)+' Z';
+    var last=pts[pts.length-1];
+    return '<svg class="jw-cv-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="منحنى '+esc(metric)+'">'+
+      '<defs><linearGradient id="jwCvGrad" x1="0" y1="0" x2="0" y2="1">'+
+        '<stop offset="0" stop-color="#6b57c9" stop-opacity=".28"/><stop offset="1" stop-color="#6b57c9" stop-opacity="0"/>'+
+      '</linearGradient></defs>'+
+      '<path d="'+area+'" class="jw-cv-area"/><path d="'+line+'" class="jw-cv-line"/>'+
+      '<circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="3.2" class="jw-cv-dot"/></svg>'+
+      '<div class="jw-cv-x"><span>'+esc(dm(ser[0].day))+'</span><span>'+esc(dm(ser[n-1].day))+'</span></div>';
+  }
+  function html(d){
+    var lab='', i;
+    for(i=0;i<M.length;i++) if(M[i][0]===metric) lab=M[i][1];
+    var total=Number(d.total)||0, delta=Number(d.delta)||0, days=Number(d.days)||30;
+    var cls=delta>0?'up':(delta<0?'down':'flat');
+    var txt=delta>0?('+'+delta+' عن الـ'+days+' يوم اللي فاتوا'):(delta<0?(delta+' عن الـ'+days+' يوم اللي فاتوا'):'زي الـ'+days+' يوم اللي فاتوا');
+    var tabs='<div class="jw-cv-tabs">'+M.map(function(m){
+      return '<button type="button" class="jw-cv-tab'+(m[0]===metric?' on':'')+'" data-metric="'+m[0]+'">'+m[1]+'</button>';
+    }).join('')+'</div>';
+    return tabs+'<div class="jw-cv-top"><b>'+total+'</b><span>'+lab+' في '+days+' يوم</span><i class="'+cls+'">'+txt+'</i></div>'+chart(d);
+  }
+  function promptHtml(){
+    return '<div class="jw-cv-cta"><span>المنحنى بيتبني من نشاطك المحفوظ على السيرفر: المهام، جلسات التركيز، الامتحانات، والنقاط. سجّل حسابك عشان يبدأ يترسم.</span>'+
+      '<button type="button" id="jwCurveSignup">سجّل أو ادخل</button></div>';
+  }
+  function failHtml(){ return '<p class="jw-cv-empty">مقدرناش نجيب بيانات المنحنى دلوقتي. جرّب تحديث الصفحة بعد شوية.</p>' }
+  function bind(body){
+    Array.prototype.forEach.call(body.querySelectorAll('[data-metric]'),function(b){
+      b.addEventListener('click',function(){
+        var m=b.getAttribute('data-metric');
+        if(m===metric) return;
+        metric=m; busy=false; render();
+      });
+    });
+    var su=$('jwCurveSignup');
+    if(su) su.addEventListener('click',function(){
+      if(window.jwOpenAuthSheet) window.jwOpenAuthSheet();
+      else { var t=document.querySelector('[data-tab="settings"]'); if(t) t.click(); }
+    });
+  }
+  var DEMO=[4,0,6,8,2,0,5,7,3,0,9,6,4,8,0,3,7,5,6,2,0,8,4,6,9,3,0,5,7,4];
+  function demo(){
+    var out=[], acc=0, base=new Date(); base.setHours(0,0,0,0); base=base.getTime()-(DEMO.length-1)*864e5;
+    for(var i=0;i<DEMO.length;i++){
+      var d=new Date(base+i*864e5), v=metric==='points'?DEMO[i]:Math.round(DEMO[i]/2);
+      acc+=v;
+      out.push({day:d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),value:v,cum:acc});
+    }
+    var prev=Math.round(acc*0.72);
+    return {metric:metric,days:DEMO.length,series:out,total:acc,prev_total:prev,delta:acc-prev,daily_cap:200};
+  }
+  function render(){
+    var body=$('jwCurveBody');
+    if(!body) return Promise.resolve(false);
+    css();
+    if(/[?&]demo=1/.test(location.search)){ body.innerHTML=html(demo()); bind(body); return Promise.resolve(true) }
+    if(!window.jwLbProgress||!window.jwLbSigned||!window.jwLbSigned()){ body.innerHTML=promptHtml(); bind(body); return Promise.resolve(false) }
+    if(busy) return Promise.resolve(false);
+    busy=true;
+    return window.jwLbProgress(30,metric).then(function(d){
+      busy=false;
+      body.innerHTML=d?html(d):failHtml();
+      bind(body);
+      return !!d;
+    }).catch(function(){ busy=false; body.innerHTML=failHtml(); bind(body); return false });
+  }
+  window.jwCurveRender=render;
+  function boot(){ if(document.getElementById('home')&&document.getElementById('home').classList.contains('active')) render() }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
 
