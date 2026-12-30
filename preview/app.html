@@ -1941,6 +1941,110 @@ body.jw-exam-screen #zgVoice,
 body.jw-exam-screen #zgVoiceBtn,
 body.jw-exam-screen #zgBubble{display:none!important;visibility:hidden!important}
 </style>
+<style id="jw-prem-css">
+#premium{--brand:#5a45cf; --brand2:#7b5ff0; --ink:#1d1b3a; --muted:#6b6a86; --line:#e8e4f7; --bg:#f5f3fc; --gold-1:#fff8d6; --gold-2:#f2d888; --gold-3:#c9a24a; --gold-4:#8c6520; --gold-5:#f6e3a8;}
+#premium .jp-top{background:linear-gradient(135deg,#4c37bd 0%,#6a4fe0 55%,#8b6ff5 100%); padding:14px 16px 16px; border-radius:0 0 26px 26px; color:#fff; box-shadow:0 14px 30px -22px #3a2a9e; position:relative; overflow:hidden;}
+#premium .jp-top:after{content:""; position:absolute; inset:-40% -10% auto auto; width:200px; height:200px; background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.28),transparent 62%);}
+#premium .jp-toprow{display:flex; align-items:center; justify-content:space-between; gap:10px; position:relative}
+#premium .jp-brand{font-size:19px; font-weight:900; letter-spacing:-.2px}
+#premium .jp-brand small{display:block; font-size:9.5px; font-weight:600; opacity:.8; letter-spacing:.2px}
+#premium .jp-hpill{font-size:10.5px; font-weight:800; padding:6px 11px; border-radius:999px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28);}
+#premium .jp-crumb{margin-top:12px; display:flex; align-items:center; gap:6px; font-size:11px; font-weight:700; opacity:.92; position:relative}
+#premium .jp-crumb i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-style:normal;font-size:10px}
+#premium .jp-page{padding:18px 16px 26px}
+#premium .jp-gold-frame{position:relative; border-radius:28px; padding:2.2px; background: linear-gradient(150deg,#fff8d6 0%,#e6c574 12%,#a97c2a 26%,#f7e6ae 38%,#c9a24a 52%,#8c6520 64%,#f2d888 78%,#fff6cf 92%,#c9a24a 100%); box-shadow:0 26px 44px -26px rgba(110,74,12,.55), 0 2px 0 rgba(255,255,255,.55) inset;}
+#premium .jp-gold-frame:before{content:""; position:absolute; inset:0; border-radius:28px; pointer-events:none; background:repeating-linear-gradient(118deg,rgba(255,255,255,.20) 0 1px,rgba(255,255,255,0) 1px 6px); opacity:.55;}
+#premium .jp-gold-card{position:relative; border-radius:26px; overflow:hidden; background: radial-gradient(120% 90% at 80% -10%, #4a3390 0%, #2b1f5e 42%, #1c1440 100%); padding:22px 18px 20px; color:#fff;}
+#premium .jp-gold-card:before{content:""; position:absolute; inset:0; pointer-events:none; background: radial-gradient(60% 40% at 82% 4%, rgba(255,232,168,.28), transparent 70%), repeating-linear-gradient(118deg, rgba(255,255,255,.05) 0 1px, rgba(255,255,255,0) 1px 7px);}
+#premium .jp-gold-card:after{content:""; position:absolute; inset:6px; border-radius:20px; pointer-events:none; border:1px solid rgba(242,216,136,.35); box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);}
+#premium .jp-seal{position:absolute; top:-1px; left:16px; width:64px; height:64px; z-index:3; border-radius:50%; display:grid; place-items:center; text-align:center; background: conic-gradient(from 210deg,#fff6cf,#d9b45e,#8c6520,#f2d888,#a97c2a,#fff3c4,#c9a24a,#8c6520,#fff6cf); box-shadow:0 10px 20px -10px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.55), inset 0 0 14px rgba(120,80,10,.5); color:#3a2705; font-weight:900; font-size:10px; line-height:1.15; letter-spacing:.2px;}
+#premium .jp-seal b{display:block; font-size:13px; letter-spacing:.5px}
+#premium .jp-seal:after{content:""; position:absolute; inset:5px; border-radius:50%; border:1px dashed rgba(90,60,5,.45);}
+#premium .jp-kicker{display:inline-flex; align-items:center; gap:6px; font-size:10px; font-weight:800; padding:5px 10px; border-radius:999px; color:#2a1e06; background:linear-gradient(135deg,#fdf3c9,#e2c274 60%,#f7e7ad); box-shadow:0 6px 14px -8px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.7);}
+#premium .jp-gtitle{margin:14px 0 4px; font-size:29px; line-height:1.25; font-weight:900; letter-spacing:-.4px; background:linear-gradient(160deg,#fffdf0 0%,#f7e6ae 34%,#e3c274 58%,#fff8dc 86%); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 1px 0 rgba(0,0,0,.25);}
+#premium .jp-gsub{margin:0; font-size:12.5px; line-height:1.8; color:#d9d3f2; font-weight:600}
+#premium .jp-price{display:flex; align-items:flex-end; gap:8px; margin:16px 0 2px}
+#premium .jp-price b{font-size:34px; line-height:1; font-weight:900; background:linear-gradient(160deg,#fffbe6,#f2d888 45%,#b8903c 80%); -webkit-background-clip:text; background-clip:text; color:transparent;}
+#premium .jp-price>span{font-size:11.5px; font-weight:700; color:#cfc8ea; padding-bottom:4px}
+#premium .jp-price>small,#premium .jp-gold-card>small{display:block; font-size:10.5px; color:#a9a1cc; font-weight:600; margin-top:6px}
+#premium .jp-cta{display:block; width:100%; margin-top:16px; border:0; cursor:pointer; border-radius:16px; padding:15px 14px; font-family:inherit; font-size:14.5px; font-weight:900; color:#2c1e05; background:linear-gradient(135deg,#fff7d4 0%,#eccd82 22%,#c39a44 46%,#f7e6ae 62%,#b8892f 82%,#ffeec0 100%); box-shadow:0 12px 22px -14px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -2px 6px rgba(120,80,10,.35); position:relative; overflow:hidden;}
+#premium .jp-cta:after{content:""; position:absolute; top:-40%; bottom:-40%; right:-30%; width:60%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent); transform:rotate(8deg);}
+#premium .jp-under{display:flex; align-items:center; justify-content:center; gap:6px; margin-top:10px; font-size:10.5px; color:#b9b2da; font-weight:600}
+#premium .jp-sec{margin:22px 0 10px; display:flex; align-items:center; justify-content:space-between}
+#premium .jp-sec b{font-size:14px; font-weight:900}
+#premium .jp-sec span{font-size:10.5px; color:var(--muted); font-weight:700}
+#premium .jp-card{background:#fff; border:1px solid var(--line); border-radius:20px; box-shadow:0 16px 30px -26px rgba(46,32,120,.5); padding:6px 14px;}
+#premium .jp-feat{display:flex; align-items:center; gap:11px; padding:12px 0; border-bottom:1px solid #f1eefb}
+#premium .jp-feat:last-child{border-bottom:0}
+#premium .jp-tick{width:26px; height:26px; border-radius:50%; flex:0 0 26px; display:grid; place-items:center; background:linear-gradient(140deg,#fdf3c9,#dfbd6d 55%,#f6e3a8); box-shadow:inset 0 0 0 1px rgba(255,255,255,.7), 0 4px 8px -6px rgba(120,80,10,.7); color:#5b3f06; font-size:13px; font-weight:900;}
+#premium .jp-feat .jp-tx{flex:1; min-width:0}
+#premium .jp-feat .jp-tx b{display:block; font-size:12.5px; font-weight:800}
+#premium .jp-feat .jp-tx small{display:block; font-size:10.5px; color:var(--muted); font-weight:600; margin-top:2px}
+#premium .jp-feat .jp-tag{font-size:9.5px; font-weight:800; color:#7a5a10; background:#fdf6e0; border:1px solid #efdfae; padding:3px 7px; border-radius:999px}
+#premium .jp-cmp{display:grid; grid-template-columns:1.25fr .85fr .95fr; gap:0; background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:0 16px 30px -26px rgba(46,32,120,.5)}
+#premium .jp-cmp>div{padding:11px 8px; font-size:11px; font-weight:700; text-align:center; border-bottom:1px solid #f1eefb}
+#premium .jp-cmp .jp-h{background:#faf8ff; font-size:10.5px; font-weight:900; color:#4a4568}
+#premium .jp-cmp .jp-h.jp-pro{background:linear-gradient(180deg,#2b1f5e,#3a2a7d); color:#f2d888; position:relative}
+#premium .jp-cmp .jp-h.jp-pro:after{content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:linear-gradient(90deg,#c9a24a,#f6e3a8,#c9a24a)}
+#premium .jp-cmp .jp-lbl{text-align:right; color:#3a3660; padding-right:12px}
+#premium .jp-cmp .jp-no{color:#b9b6cc; font-weight:900}
+#premium .jp-cmp .jp-pro-col{background:#fbf8ef}
+#premium .jp-cmp .jp-row-last{border-bottom:0}
+#premium .jp-trust{display:flex; gap:8px; margin-top:14px}
+#premium .jp-trust div{flex:1; background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 8px; text-align:center; font-size:10px; font-weight:800; color:#4a4568}
+#premium .jp-trust div i{display:block; height:20px; margin-bottom:5px; line-height:0}
+#premium .jp-trust div svg{width:18px; height:18px; fill:none; stroke:#7a5a10; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+#premium .jp-foot{margin:18px 2px 0; font-size:10px; line-height:1.9; color:#8b87a6; text-align:center; font-weight:600}
+#premium.tab{max-width:none}
+#premium .jp-page{max-width:520px;margin:0 auto}
+#premium .jp-gtitle{font-family:inherit}
+#premium .jp-redeem{margin-top:14px;background:#fff;border:1px solid #e8e4f7;border-radius:18px;padding:14px;box-shadow:0 16px 30px -26px rgba(46,32,120,.5)}
+#premium .jp-redeem h4{margin:0 0 4px;font-size:13px;font-weight:900;color:#2b2550}
+#premium .jp-redeem p{margin:0 0 10px;font-size:11.5px;color:#6b6a86;font-weight:600;line-height:1.7}
+#premium .jp-redeem .jp-row{display:flex;gap:8px}
+#premium .jp-redeem input{flex:1;min-width:0;border:1px solid #e8e4f7;border-radius:12px;padding:11px 12px;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.05em;background:#fbfaff;color:#1d1b3a}
+#premium .jp-redeem input::placeholder{color:#b3afc9;font-weight:600;letter-spacing:.02em}
+#premium .jp-redeem button{border:0;border-radius:12px;padding:0 16px;min-height:44px;font-family:inherit;font-weight:900;font-size:13px;color:#fff;background:#5a45cf;cursor:pointer}
+#premium .jp-redeem button:hover{background:#4c39bb}
+#premium .jp-cta-note{margin-top:10px;font-size:11px;font-weight:700;color:#f2d888;line-height:1.7;text-align:center}
+#premium .jp-cta-note:empty{display:none}
+#premium .jp-redeem-note{margin:9px 0 0;font-size:11.5px;font-weight:700;color:#5a45cf;line-height:1.6}
+#premium .jp-redeem-note:empty{display:none}
+body.dark #premium{--line:#2b2f4c;--muted:#a9a5c6}
+body.dark #premium .jp-card{background:#171a2e;border-color:#2b2f4c;box-shadow:none}
+body.dark #premium .jp-feat{border-bottom-color:#252a44}
+body.dark #premium .jp-cmp{background:#171a2e;border-color:#2b2f4c;box-shadow:none}
+body.dark #premium .jp-cmp>div{border-bottom-color:#252a44}
+body.dark #premium .jp-cmp .jp-h{background:#1d2138;color:#cfc9ea}
+body.dark #premium .jp-cmp .jp-pro-col{background:#20233a}
+body.dark #premium .jp-lbl{color:#ded9f6}
+body.dark #premium .jp-trust div{background:#171a2e;border-color:#2b2f4c;color:#ded9f6}
+body.dark #premium .jp-redeem{background:#171a2e;border-color:#2b2f4c;box-shadow:none}
+body.dark #premium .jp-redeem h4{color:#e8e4fb}
+body.dark #premium .jp-redeem p{color:#a9a5c6}
+body.dark #premium .jp-redeem input{background:#101326;border-color:#2b2f4c;color:#eae7fb}
+body.dark #premium #jwPremNote{color:#b9a9ff}
+#jwPremiumOpen{border:1px solid #e6d29a!important;background:linear-gradient(135deg,#fffdf3,#f8eecb)!important;color:#6b4c07!important;font-weight:900!important}
+body.dark #jwPremiumOpen{background:linear-gradient(135deg,#2a2440,#3b3018)!important;color:#f2d888!important;border-color:#6b5624!important}
+@media(max-width:520px){#premium .jp-page{padding:14px 12px 22px}#premium .jp-gtitle{font-size:26px}}
+
+</style>
+<script id="jw-base-path">
+(function(){
+  var prev=/\/preview\//.test(location.pathname);
+  window.JW_BASE = prev ? '../' : './';
+  window.jwGo = function(p){ location.href = (window.JW_BASE||'./') + p; };
+  if(!prev) return;
+  function fix(){
+    var q=document.querySelectorAll.bind(document);
+    q('a[href="download.html"]').forEach(function(a){a.setAttribute('href','../download.html')});
+    q('a[href="privacy.html"]').forEach(function(a){a.setAttribute('href','../privacy.html')});
+    q('[data-jw-go="./library.html"]').forEach(function(a){a.setAttribute('data-jw-go','../library.html')});
+    q('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){l.setAttribute('href','../icons/icon-192.png')});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fix); else fix();
+})();
+</script>
 </head>
 <body>
 <div id="welcomeScreen" hidden role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
@@ -1975,10 +2079,11 @@ body.jw-exam-screen #zgBubble{display:none!important;visibility:hidden!important
     <button data-tab="calendar"><span class="ico">📅</span>التقويم</button>
     <div class="nav-label">أدوات إضافية</div>
     <button data-tab="tools"><span class="ico">🧰</span>الأدوات والنسخ الاحتياطي</button>
-    <button type="button" onclick="location.href='./library.html'"><span class="ico">📚</span>المكتبة</button>
+    <button type="button" onclick="jwGo('library.html')"><span class="ico">📚</span>المكتبة</button>
     <button data-tab="notes"><span class="ico">🗒️</span>دفتر الملاحظات</button>
     <button data-tab="helpGuide"><span class="ico">❔</span>شرح استخدام الموقع</button>
     <button data-tab="download"><span class="ico">⬇️</span>تحميل التطبيق</button>
+    <button data-tab="premium"><span class="ico">✦</span>الاشتراك · بريميوم</button>
     <button data-tab="settings"><span class="ico">⚙️</span>الإعدادات</button>
   </nav>
   <div class="side-note"><b>خطوة كل يوم ✨</b>نظّم دروسك، واستغل أوقات الفراغ، وخلي مذاكرتك أسهل.</div>
@@ -1986,7 +2091,7 @@ body.jw-exam-screen #zgBubble{display:none!important;visibility:hidden!important
 <main>
   <header class="topbar">
     <div><div class="eyebrow">مساحتك لتنظيم يومك</div><h1 id="pageTitle">أهلاً بيك 👋</h1><div class="date" id="todayDate"></div></div>
-    <div class="top-actions"><input id="globalSearch" class="global-search" type="search" maxlength="80" placeholder="بحث عن مادة أو درس أو مهمة..." aria-label="بحث"><button class="secondary" id="topThemeToggle" type="button" aria-label="تبديل الوضع"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="vertical-align:-2px;margin-inline-end:4px"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>الوضع الليلي</button><button class="secondary" id="desktopAskJadwaly" type="button">🤖 اسأل جدولي</button><button class="secondary support-trigger" id="supportOpen" type="button" hidden>دعم المطوّر</button></div>
+    <div class="top-actions"><button class="secondary" id="jwPremiumOpen" type="button" onclick="openTab('premium')">✦ الاشتراك · بريميوم</button><input id="globalSearch" class="global-search" type="search" maxlength="80" placeholder="بحث عن مادة أو درس أو مهمة..." aria-label="بحث"><button class="secondary" id="topThemeToggle" type="button" aria-label="تبديل الوضع"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="vertical-align:-2px;margin-inline-end:4px"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>الوضع الليلي</button><button class="secondary" id="desktopAskJadwaly" type="button">🤖 اسأل جدولي</button><button class="secondary support-trigger" id="supportOpen" type="button" hidden>دعم المطوّر</button></div>
   </header>
 
   <div id="jadwalyCloudWidget"><button id="jadwalyCloudOpen" type="button">👤 دخول</button></div>
@@ -2342,12 +2447,122 @@ body.jw-exam-screen #zgBubble{display:none!important;visibility:hidden!important
     <p><b>مش عايز تثبّت؟</b> استخدم جدولي بلس من المتصفح، وأضفه للشاشة الرئيسية من قائمة المتصفح «إضافة إلى الشاشة الرئيسية». نفس الدروس ونفس المزامنة.</p>
   </div>
 </section>
+<section id="premium" class="tab" aria-labelledby="jwPremTitle">
+<div class="jp-page">
+
+
+  <div class="jp-gold-frame">
+    <div class="jp-gold-card">
+      <div class="jp-seal"><span>بريميوم<b>★</b></span></div>
+      <div style="margin-top:38px">
+        <span class="jp-kicker">✦ جدولي بلس · النسخة الكاملة</span>
+        <h1 class="jp-gtitle">كل حاجة في جدولي،<br>من غير حدود</h1>
+        <p class="jp-gsub">امتحانات بلا عدد، تحليل غلطاتك، وخطة مذاكرة بتتظبط على وقتك.</p>
+      </div>
+
+      <div class="jp-price">
+        <b>٥٠</b><span>جنيه / شهر</span>
+      </div>
+      <small style="display:block;font-size:10.5px;color:#a9a1cc;font-weight:600;margin-top:6px">أو <span dir="ltr" style="unicode-bidi:isolate">٣٠٠</span> جنيه في السنة — توفير <span dir="ltr" style="unicode-bidi:isolate">٥٠٪</span> بدل <span dir="ltr" style="unicode-bidi:isolate">٦٠٠</span></small>
+
+      <button class="jp-cta" id="jwPremStart" type="button">ابدأ ٧ أيام مجانًا</button>
+      <div class="jp-cta-note" id="jwPremNote" role="status" aria-live="polite"></div>
+      <div class="jp-under">بدون التزام · تقدر تلغي في أي وقت</div>
+    </div>
+  </div>
+
+  <div class="jp-sec"><b>اللي هتاخده في بريميوم</b><span>كله في مكان واحد</span></div>
+
+  <div class="jp-card">
+    <div class="jp-feat">
+      <span class="jp-tick">✓</span>
+      <span class="jp-tx"><b>امتحانات بلا حدود</b><small>من بنك الأسئلة كله، بدل امتحان واحد في اليوم</small></span>
+      <span class="jp-tag">الأكثر استخدامًا</span>
+    </div>
+    <div class="jp-feat">
+      <span class="jp-tick">✓</span>
+      <span class="jp-tx"><b>امتحان لحد ٦٠ سؤال</b><small>والتوليد في ١–٥ دقايق بدل ١٠–١٥</small></span>
+    </div>
+    <div class="jp-feat">
+      <span class="jp-tick">✓</span>
+      <span class="jp-tx"><b>تحليل غلطاتي</b><small>سجل أطول لتغلطاتك وتقارير بتوريك اللي بيتكرر</small></span>
+    </div>
+    <div class="jp-feat">
+      <span class="jp-tick">✓</span>
+      <span class="jp-tx"><b>«اسأل جدولي» النسخة الكاملة</b><small>مش قاموس محلي بس — إجابات على أسئلتك كلها</small></span>
+    </div>
+    <div class="jp-feat">
+      <span class="jp-tick">✓</span>
+      <span class="jp-tx"><b>ثيمات وأشكال زغلول + بادج ذهبي</b><small>وشكل مختلف لحسابك في التصنيف</small></span>
+    </div>
+  </div>
+
+  <div class="jp-sec"><b>مجاني ولا بريميوم؟</b><span>قارن</span></div>
+
+  <div class="jp-cmp">
+    <div class="jp-h jp-lbl">الميزة</div>
+    <div class="jp-h">مجاني</div>
+    <div class="jp-h jp-pro">بريميوم</div>
+
+    <div class="jp-lbl">امتحانات في اليوم</div>
+    <div class="">١</div>
+    <div class="jp-pro-col"><b>بلا حدود</b></div>
+
+    <div class="jp-lbl">أقصى عدد أسئلة في الامتحان</div>
+    <div class="">٣٠</div>
+    <div class="jp-pro-col"><b>٦٠</b></div>
+
+    <div class="jp-lbl">وقت توليد الامتحان</div>
+    <div class=""><span dir="ltr" style="unicode-bidi:isolate">١٠–١٥</span> دقيقة</div>
+    <div class="jp-pro-col"><b><span dir="ltr" style="unicode-bidi:isolate">١–٥</span> دقايق</b></div>
+
+    <div class="jp-lbl">سجل «غلطاتي»</div>
+    <div class="">مدة أقصر</div>
+    <div class="jp-pro-col"><b>مدة أطول</b></div>
+
+    <div class="jp-lbl">«اسأل جدولي»</div>
+    <div class="">قاموس محلي</div>
+    <div class="jp-pro-col"><b>كامل</b></div>
+
+    <div class="jp-lbl">ثيمات وأشكال زغلول</div>
+    <div class="jp-no">—</div>
+    <div class="jp-pro-col"><b>✓</b></div>
+
+    <div class="jp-lbl">أولوية في طابور التوليد</div>
+    <div class="jp-no">—</div>
+    <div class="jp-pro-col"><b>✓</b></div>
+
+    <div class="jp-lbl jp-row-last">بادج ذهبي على حسابك</div>
+    <div class="jp-no jp-row-last">—</div>
+    <div class="jp-pro-col jp-row-last"><b>✓</b></div>
+
+  </div>
+
+  <div class="jp-trust">
+    <div><i><svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.4"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.2" r="1.3" fill="#7a5a10" stroke="none"/></svg></i>دفع آمن</div>
+    <div><i><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4.2V10h-5.6"/></svg></i>إلغاء في أي وقت</div>
+    <div><i><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="13" height="9.5" rx="1.8"/><rect x="15.5" y="9.5" width="5.5" height="9" rx="1.6"/><path d="M6.5 19h6"/></svg></i>حساب واحد لكل أجهزتك</div>
+  </div>
+
+  <p class="jp-foot">الأسعار بالجنيه المصري وتشمل الضرائب. الاشتراك بيتجدد تلقائيًا إلا لو ألغيته قبل ٢٤ ساعة من موعد التجديد.</p>
+
+  <div class="jp-redeem">
+    <h4>عندك كود اشتراك؟</h4>
+    <p>اكتب الكود اللي وصلك وهيتفعّل على حسابك.</p>
+    <div class="jp-row">
+      <input id="jwPremCode" dir="ltr" inputmode="text" autocomplete="off" spellcheck="false" placeholder="JW-XXXX-XXXX" aria-label="كود الاشتراك">
+      <button id="jwPremRedeem" type="button">تفعيل</button>
+    </div>
+    <div class="jp-redeem-note" id="jwPremNote2" role="status" aria-live="polite"></div>
+  </div>
+</div>
+</section>
 </main>
 </div>
 <div class="mobile-more-menu" id="mobileMoreMenu" aria-label="باقي أقسام الموقع" aria-hidden="true">
   <div class="more-menu-head"><strong>باقي الأقسام</strong><span>اختار الصفحة اللي محتاجها</span></div>
   <div class="more-menu-grid">
-    <button type="button" onclick="location.href='./library.html'"><span>📚</span>المكتبة</button>
+    <button type="button" onclick="jwGo('library.html')"><span>📚</span>المكتبة</button>
     <button type="button" data-tab="printStudioPage"><span>🖨️</span>طباعة الجداول</button>
     <button type="button" data-tab="subjects"><span>📘</span>خطة المواد</button>
     <button type="button" data-tab="exams"><span>📝</span>الامتحانات</button><button type="button" data-tab="rank"><span>🏆</span>التصنيف</button>
@@ -2356,6 +2571,7 @@ body.jw-exam-screen #zgBubble{display:none!important;visibility:hidden!important
     <button type="button" data-tab="notes"><span>🗒️</span>الملاحظات</button>
     <button type="button" data-tab="tools"><span>🧰</span>الأدوات والنسخ الاحتياطي</button>
     <button type="button" data-tab="helpGuide"><span>❔</span>شرح الموقع</button>
+    <button type="button" data-tab="premium"><span>✦</span>الاشتراك · بريميوم</button>
     <button type="button" data-tab="settings"><span>⚙️</span>الإعدادات</button>
     <button type="button" data-tab="download"><span>⬇️</span>تحميل التطبيق</button>
     <button type="button" data-jw-proxy="mobileAskJadwaly"><span>💬</span>اسأل جدولي</button>
@@ -2943,14 +3159,14 @@ function sendNotice(title,body,key){if(reminderSent.has(key))return;reminderSent
 function checkReminders(){if(!reminderSettings.enabled||!notificationAvailable()||Notification.permission!=='granted')return;let now=new Date(),todayIndex=(now.getDay()+1)%7,nowM=now.getHours()*60+now.getMinutes();lessons.filter(x=>x.day===todayIndex).forEach(x=>{let diff=mins(x.start)-nowM;if(diff>=0&&diff<=Number(reminderSettings.lessonLead)){let key=`lesson-${isoDate(now)}-${x.id}`;sendNotice('موعد درس قريب',`${x.subject} يبدأ بعد ${diff} دقيقة`,key)}});tasks.filter(x=>x.dueDate).forEach(x=>{let target=new Date(x.dueDate+'T09:00:00'),diff=Math.round((target-now)/60000);if(!x.done&&diff>=0&&diff<=Number(reminderSettings.taskLead)){let key=`task-${x.id}-${x.dueDate}`;sendNotice('تذكير بمهمة مذاكرة',`${x.title} · ${x.subject||''}`,key)}})}
 updateNotificationStatus();if(!window.Capacitor)initServiceWorker();setInterval(checkReminders,30000);
 // Search through real records and open the matching section.
-const tabTitles={rank:'التصنيف',cards:'بطاقات المراجعة',prayer:'مواقيت الصلاة',download:'تحميل التطبيق',home:'أهلاً بيك 👋',lessons:'دروسك كلها',study:'مهام مذاكرتك',planner:'منظّم يومك الذكي',printStudioPage:'طباعة الجداول',subjects:'خطة المواد',tools:'النسخ الاحتياطي',exams:'الامتحانات',grades:'درجاتي',calendar:'التقويم الشهري',notes:'دفتر الملاحظات',helpGuide:'شرح استخدام الموقع',settings:'الإعدادات'};
+const tabTitles={premium:'الاشتراك · بريميوم',rank:'التصنيف',cards:'بطاقات المراجعة',prayer:'مواقيت الصلاة',download:'تحميل التطبيق',home:'أهلاً بيك 👋',lessons:'دروسك كلها',study:'مهام مذاكرتك',planner:'منظّم يومك الذكي',printStudioPage:'طباعة الجداول',subjects:'خطة المواد',tools:'النسخ الاحتياطي',exams:'الامتحانات',grades:'درجاتي',calendar:'التقويم الشهري',notes:'دفتر الملاحظات',helpGuide:'شرح استخدام الموقع',settings:'الإعدادات'};
 function openTab(name){
  if(!tabTitles[name]||!$(name))return;
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===name));
  document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));
  $('pageTitle').textContent=tabTitles[name];
  if(name==='printStudioPage'&&typeof syncPeriod==='function'){try{syncPeriod()}catch(e){}}
- const morePages=['subjects','tools','exams','grades','calendar','notes','printStudioPage','helpGuide','settings','download'];
+ const morePages=['subjects','tools','exams','grades','calendar','notes','printStudioPage','helpGuide','premium','settings','download'];
  const moreButton=$('mobileMoreToggle');
  if(moreButton)moreButton.classList.toggle('active',morePages.includes(name));
  const moreMenu=$('mobileMoreMenu');
@@ -5288,8 +5504,6 @@ $z('reloadAppBtn')?.addEventListener('click',()=>location.reload());
         '<div class="jw3-sheet-head"><strong>كل الأقسام</strong><button type="button" id="jw3Close" aria-label="إغلاق">✕</button></div>'+
         '<div class="jw3-group"><span>المتابعة</span><div class="jw3-grid">'+
           item('study','بطاقات المراجعة','data-tab="cards"')+
-          item('help','غلطاتي','data-jw-proxy="jwMistakesOpenBtn"')+
-          item('exams','إنشاء امتحان','data-jw-proxy="jwExamOpenBtn"')+
           item('planner','مواقيت الصلاة','data-tab="prayer"')+
           item('subjects','خطة المواد','data-tab="subjects"')+
           item('grades','درجاتي','data-tab="grades"')+
@@ -10161,7 +10375,7 @@ function jwCtx(ds){
 <!-- بيانات بنك الأسئلة وأسئلة اليوم اتنقلت لملفات في data/ بتتحمّل بعد أول رسم -->
 <script id="jw-bank-loader">
 (function(){
-  var V='20261220a', url='./data/bank.json?v='+V;
+  var V='20261220a', url=(window.JW_BASE||'./')+'data/bank.json?v='+V;
   function apply(txt){
     var d=JSON.parse(txt);
     window.jadwalyBank={stages:d.s,subjects:d.u,levels:d.l,items:d.q};
@@ -14828,7 +15042,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
 })();
 </script>
 
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b12 · 30/12 15:27</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b13 · 30/12 19:18</span></div>
 </body>
 <script id="jw-header-tidy-js">
 (function(){
@@ -16884,3 +17098,20 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
 </style>
 </body>
 </html>
+
+<script id="jw-prem-js">
+(function(){
+  function el(i){return document.getElementById(i)}
+  function note(id,t){var n=el(id); if(n) n.textContent=t;}
+  var b=el('jwPremStart');
+  if(b) b.addEventListener('click',function(){
+    note('jwPremNote','البريميوم لسه بيتجهّز — مش متاح للاشتراك دلوقتي. أول ما يفتح هتلاقيه هنا.');
+  });
+  var r=el('jwPremRedeem');
+  if(r) r.addEventListener('click',function(){
+    var v=(el('jwPremCode')&&el('jwPremCode').value||'').trim();
+    note('jwPremNote2',v?'الكود اتسجّل عندك. التفعيل هيتفتح قريب.':'اكتب الكود الأول.');
+  });
+  if(/^#premium$/.test(location.hash)) setTimeout(function(){ try{ openTab('premium'); }catch(e){} },80);
+})();
+</script>
