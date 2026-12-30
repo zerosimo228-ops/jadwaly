@@ -201,7 +201,6 @@
           </select>
         </div>
         <div><label class="ar" for="cIssueCount">عدد الأكواد</label><input id="cIssueCount" type="number" min="1" max="10000" value="1"></div>
-        <div><label class="ar" for="cIssueMax">أقصى عدد مستخدمين</label><input id="cIssueMax" type="number" min="1" max="10000" value="1"></div>
       </div>
       <button id="cIssueBtn" type="button" class="ar">اصرف الأكواد</button>
       <div class="msg hidden" id="cIssueMsg"></div>
@@ -1540,12 +1539,7 @@
       generate(opts, box).then(function (res) {
         btn.disabled = false;
         renderBatch(res.codes || [], count);
-        if (res.state === 'error') {
-          var em = (res.error && res.error.message) || '';
-          showMsg(/feature_required/.test(em)
-            ? 'توليد الأكواد الفاضية لسه مش متاح على السيرفر — استخدم «اصرف كود» لما lb_code_issue تنزل.'
-            : errText(res.error), 'bad');
-        }
+        if (res.state === 'error') showMsg(errText(res.error), 'bad');
         else showMsg('اتعمل ' + fmtNum(res.made || (res.codes || []).length) + ' كود' +
           (feats.length ? (' على ' + fmtNum(feats.length) + ' ميزة') : '') + '.', '');
         return refresh();
@@ -1612,14 +1606,19 @@
       var feat = $('cIssueFeature').value;
       var days = Number($('cIssuePlan').value) || 30;
       var count = Math.max(1, Math.min(10000, Math.floor(Number($('cIssueCount').value) || 1)));
-      var maxUses = Math.max(1, Math.min(10000, Math.floor(Number($('cIssueMax').value) || 1)));
       var btn = $('cIssueBtn');
       btn.disabled = true;
       msgEl.classList.add('hidden');
       box.innerHTML = '<div class="dim ar">بصرف…</div>';
-      novaCodesApi('issue', { p_feature: feat, p_days: days, p_count: count, p_max_users: maxUses })
+      novaCodesApi('issue', { p_feature: feat, p_days: days, p_count: count })
         .then(function (d) {
           var raw = (d && d.raw) || {};
+          if (raw.ok === false) {
+            box.innerHTML = '';
+            msgEl.textContent = raw.message || ('الصرف فشل: ' + (raw.error || ''));
+            msgEl.className = 'msg bad';
+            return;
+          }
           var codes = (raw.codes || []).map(function (c) { return typeof c === 'string' ? c : c.code; }).filter(Boolean);
           if (!codes.length) { box.innerHTML = '<div class="warn ar">السيرفر مرجّعش أكواد.</div>'; return; }
           box.innerHTML = '<div class="lrow"><div class="top"><span class="ar" style="font-weight:900">' +
@@ -1629,7 +1628,8 @@
               return '<div class="codebox"><span class="cd">' + esc(c) + '</span>' +
                 '<button type="button" class="mini ar" data-copy="' + esc(c) + '">نسخ</button></div>';
             }).join('') +
-            '<div class="meta">اتخصصت خلاص ومش هترجع للبنك.</div></div>';
+            '<div class="meta">اتخصصت خلاص ومش هترجع للبنك.' +
+            ((raw.blanks_left !== undefined) ? (' · فاضل في البنك ' + fmtNum(raw.blanks_left) + ' كود فاضي') : '') + '</div></div>';
           var ca = $('cIssueCopyAll');
           if (ca) ca.addEventListener('click', function () {
             copyText(codes.join(String.fromCharCode(10))).then(function () { flash(ca, 'اتنسخوا ✓'); }, function () { flash(ca, 'فشل'); });
