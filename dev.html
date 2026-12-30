@@ -408,9 +408,30 @@
     var rl = $('reload');
     if (rl) rl.addEventListener('click', function () { load('', rl); });
     var out = $('logout');
-    if (out) out.addEventListener('click', function () { if (window.confirm('تسجيل الخروج من اللوحة على الجهاز ده؟')) signOut(); });
+    if (out) out.addEventListener('click', function () { window.jwAsk('تسجيل الخروج من اللوحة على الجهاز ده؟', signOut); });
   }
 
+  /* تأكيد وتنبيه جوه الصفحة — window.confirm/alert بيتقفلوا في براوزرات كتير */
+  window.jwAsk = function (text, onYes) {
+    var w = document.createElement('div');
+    w.style.cssText = 'position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px';
+    w.innerHTML = '<div style="max-width:340px;width:100%;background:#0b1116;border:1px solid #22323c;border-radius:12px;padding:16px">' +
+      '<div class="ar" style="font-size:13px;line-height:1.9;margin:0 0 14px">' + text + '</div>' +
+      '<div style="display:flex;gap:8px"><button type="button" class="mini ar" data-yes style="background:#39ff9c;color:#04120a;border-color:#39ff9c;min-height:38px;padding:0 16px">أيوه</button>' +
+      '<button type="button" class="mini ar" data-no style="min-height:38px;padding:0 16px">إلغاء</button></div></div>';
+    document.body.appendChild(w);
+    w.querySelector('[data-yes]').onclick = function () { w.remove(); onYes(); };
+    w.querySelector('[data-no]').onclick = function () { w.remove(); };
+    w.onclick = function (e) { if (e.target === w) w.remove(); };
+  };
+  window.jwToast = function (text) {
+    var t = document.createElement('div');
+    t.className = 'ar';
+    t.style.cssText = 'position:fixed;left:12px;right:12px;bottom:16px;z-index:9999;background:#1a1113;border:1px solid #4a1f26;color:#ff8d8d;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.8';
+    t.textContent = text;
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 5000);
+  };
   function showList() {
     var board = $('board');
     var rows = PROJECTS.map(function (p) {
@@ -429,7 +450,7 @@
       b.addEventListener('click', function () { openProject(b.getAttribute('data-open')); });
     });
     var out = $('logout');
-    if (out) out.addEventListener('click', function () { if (window.confirm('تسجيل الخروج من اللوحة على الجهاز ده؟')) signOut(); });
+    if (out) out.addEventListener('click', function () { window.jwAsk('تسجيل الخروج من اللوحة على الجهاز ده؟', signOut); });
   }
 
   function openProject(id) {
@@ -685,16 +706,23 @@
   function flipSwitch(project, btn) {
     var isClosed = btn.dataset.closed === '1';
     var next = isClosed ? '0' : '1';
-    if (next === '1' && !window.confirm('هتقفل الموقع لكل الناس. أي حد يفتحه هيلاقي «مقفول مؤقتاً» بس، وتقدر تفتحه تاني من هنا في أي وقت. تحب تكمل؟')) return;
+    if (next === '1') {
+      window.jwAsk('هتقفل الموقع لكل الناس. أي حد يفتحه هيلاقي «مقفول مؤقتاً» بس، وتقدر تفتحه تاني من هنا في أي وقت. تحب تكمل؟',
+        function () { doFlip(project, btn, next); });
+      return;
+    }
+    doFlip(project, btn, next);
+  }
+  function doFlip(project, btn, next) {
     btn.disabled = true;
     fetch(API + '/switch?project=' + encodeURIComponent(project) + '&closed=' + next, { method: 'POST', cache: 'no-store', headers: { Authorization: 'Bearer ' + token() } })
       .then(function (r) { return r.json(); })
       .then(function (b) {
         if (b && b.ok) { load(currentPass, null, true); return; }
         btn.disabled = false;
-        alert(b && b.error === 'unauthorized' ? 'الجلسة انتهت. سجّل دخولك تاني.' : 'مقدرتش أغيّر حالة الموقع. جرّب تاني.');
+        window.jwToast(b && b.error === 'unauthorized' ? 'الجلسة انتهت. سجّل دخولك تاني.' : ('مقدرتش أغيّر حالة الموقع. ' + (b && b.error ? 'السبب: ' + b.error : 'جرّب تاني.')));
       })
-      .catch(function () { btn.disabled = false; alert('مفيش اتصال بالخدمة.'); });
+      .catch(function () { btn.disabled = false; window.jwToast('مفيش اتصال بالخدمة.'); });
   }
 
   $('go').addEventListener('click', function () {
@@ -782,6 +810,7 @@
   #codes .cd{font-family:var(--mono);font-size:16px;letter-spacing:.12em;direction:ltr;color:var(--green);word-break:break-all}
   #codes .mini{width:auto;min-height:36px;margin:0;padding:0 12px;font-size:12px;font-family:var(--sans)}
   #codes .mini.on{background:var(--green);color:#04120a;border-color:var(--green)}
+  #codes .mini.armed{background:var(--red);color:#fff;border-color:var(--red)}
   #codes .big{font-family:var(--mono);font-size:clamp(20px,7vw,30px);letter-spacing:.14em;direction:ltr;color:var(--green);word-break:break-all;line-height:1.3}
   #codes .lrow{border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 10px;background:var(--panel)}
   #codes .lrow .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -812,7 +841,7 @@
      مفيش أي مفتاح في الصفحة. النداء بيتبعت بتوكن الجلسة بتاع نوفا،
      والسيرفر بيرفض أي حد مش في lb_admins.
      ============================================================= */
-  var RPC = { create: 'lb_code_create', list: 'lb_code_list', lookup: 'lb_code_lookup', status: 'lb_code_set_status', bulk: 'lb_code_bulk', stats: 'lb_code_stats', reoffer: 'lb_code_reoffer', features: 'lb_features_list', hide: 'lb_code_hide', hideBatch: 'lb_code_hide_batch', issue: 'lb_code_issue' };
+  var RPC = { create: 'lb_code_create', list: 'lb_code_list', lookup: 'lb_code_lookup', status: 'lb_code_set_status', bulk: 'lb_code_bulk', stats: 'lb_code_stats', reoffer: 'lb_code_reoffer', features: 'lb_features_list', hide: 'lb_code_hide', hideBatch: 'lb_code_hide_batch', issue: 'lb_code_issue', unassign: 'lb_code_unassign' };
 
   /* الميزات: زوّد سطر هنا وخلاص، الـdropdown بيتبني منها */
   var FEATURES = [
@@ -889,8 +918,17 @@
         body: JSON.stringify(payload)
       });
     }).then(function (r) {
-      if (r.status === 401 || r.status === 403) throw new Error('not_admin');
-      if (!r.ok) return r.text().then(function (tx) { throw new Error('rpc_' + r.status + (tx ? ': ' + tx.slice(0, 140) : '')); });
+      if (!r.ok) return r.text().then(function (tx) {
+        var info = null;
+        try { info = JSON.parse(tx); } catch (e0) {}
+        var e = new Error((info && info.message) ? String(info.message) : ('HTTP ' + r.status));
+        e.http = r.status;
+        e.pg = info;
+        e.text = tx || '';
+        e.unauth = (r.status === 401 || r.status === 403);
+        e.notThere = /PGRST202|does not exist|schema cache/i.test(e.text + ' ' + ((info && info.code) || ''));
+        throw e;
+      });
       return r.json();
     }).then(function (d) {
       return {
@@ -1174,10 +1212,31 @@
       '<span class="st">' + planLabel(r.days) + '</span>' +
       featureChips(r) +
       (bk ? '<span class="st">' + bk + '</span>' : '') +
-      '<button type="button" class="mini ar" data-copy="' + r.code + '">نسخ</button>' + stopBtn + hidBtn +
+      '<button type="button" class="mini ar" data-copy="' + r.code + '">نسخ</button>' + stopBtn +
+      (r.feature ? '<button type="button" class="mini ar" data-unassign="' + r.code + '">رجّعه فاضي</button>' : '') + hidBtn +
       '</div><div class="meta">' + featureLabel(r.feature) + ' · ' + Number(r.days || 0) + ' يوم · ' +
       'اتستخدم ' + Number(r.used || 0) + ' من ' + Number(r.maxUses || 0) + ' · ' + fmtDate(r.createdAt) + note + '</div></div>';
   }
+  /* تأكيد جوه الصفحة — window.confirm بيتقفل في براوزرات كتير فمكانش بيحصل حاجة */
+  var armedBtn = null, armedTimer = null;
+  function disarmBtn(b) {
+    if (!b) return;
+    b.dataset.armed = '0';
+    if (b.dataset.old) b.textContent = b.dataset.old;
+    b.classList.remove('armed');
+    if (armedBtn === b) { armedBtn = null; if (armedTimer) { clearTimeout(armedTimer); armedTimer = null; } }
+  }
+  function askConfirm(b, run) {
+    if (b.dataset.armed === '1') { disarmBtn(b); run(); return; }
+    if (armedBtn && armedBtn !== b) disarmBtn(armedBtn);
+    b.dataset.old = b.textContent;
+    b.dataset.armed = '1';
+    b.textContent = 'متأكد؟';
+    b.classList.add('armed');
+    armedBtn = b;
+    armedTimer = setTimeout(function () { disarmBtn(b); }, 4000);
+  }
+  function busy(b, txt) { if (!b) return; b.disabled = true; b.dataset.old = b.dataset.old || b.textContent; b.textContent = txt || '…'; }
   function bindRows(box) {
     Array.prototype.forEach.call(box.querySelectorAll('[data-copy]'), function (b) {
       b.addEventListener('click', function () {
@@ -1197,21 +1256,51 @@
     Array.prototype.forEach.call(box.querySelectorAll('[data-hidebatch]'), function (b) {
       b.addEventListener('click', function () {
         var note = b.getAttribute('data-hidebatch');
-        if (!window.confirm('إخفاء كل الأكواد اللي ملاحظتها «' + note + '»؟')) return;
-        b.disabled = true;
-        novaCodesApi('hideBatch', { p_note: note, p_hidden: true })
-          .then(function (d) { var n = (d && d.raw && (d.raw.hidden !== undefined ? d.raw.hidden : d.raw.count)) || 0; showMsg('اتخفي ' + fmtNum(n) + ' كود. الإخفاء للعرض بس.', ''); return refresh(); })
-          .catch(function (e) { b.disabled = false; showMsg(errText(e), 'bad'); });
+        askConfirm(b, function () {
+          busy(b, 'بيخفي…');
+          novaCodesApi('hideBatch', { p_note: note, p_hidden: true })
+            .then(function (d) {
+              var raw = (d && d.raw) || {};
+              var n = (raw.updated !== undefined) ? Number(raw.updated)
+                    : ((raw.count !== undefined) ? Number(raw.count) : null);
+              if (raw.ok === false) { disarmBtn(b); b.disabled = false; showMsg('السيرفر رفض: ' + JSON.stringify(raw), 'bad'); return; }
+              showMsg(n === null ? 'تم الإخفاء.' : ('اتخفي ' + fmtNum(n) + ' كود من الدفعة «' + note + '». الإخفاء للعرض بس — شوفهم من فلتر «المخفي».'), '');
+              return refresh();
+            })
+            .catch(function (e) { disarmBtn(b); b.disabled = false; showMsg(errText(e), 'bad'); });
+        });
       });
     });
     Array.prototype.forEach.call(box.querySelectorAll('[data-stop]'), function (b) {
       b.addEventListener('click', function () {
         var code = b.getAttribute('data-stop');
-        if (!window.confirm('توقف الكود ' + code + '؟')) return;
-        b.disabled = true;
-        novaCodesApi('status', { p_code: code, p_status: 'paused' })
-          .then(function () { return refresh(); })
-          .catch(function (e) { b.disabled = false; showMsg(errText(e), 'bad'); });
+        askConfirm(b, function () {
+          busy(b, 'بيوقف…');
+          novaCodesApi('status', { p_code: code, p_status: 'paused' })
+            .then(function (d) {
+              var ok = !(d && d.raw && d.raw.ok === false);
+              if (!ok) { disarmBtn(b); b.disabled = false; showMsg('السيرفر رفض: ' + JSON.stringify(d.raw), 'bad'); return; }
+              showMsg('اتوقف ' + code + '.', '');
+              return refresh();
+            })
+            .catch(function (e) { disarmBtn(b); b.disabled = false; showMsg(errText(e), 'bad'); });
+        });
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-unassign]'), function (b) {
+      b.addEventListener('click', function () {
+        var code = b.getAttribute('data-unassign');
+        askConfirm(b, function () {
+          busy(b, 'بيرجّعه…');
+          novaCodesApi('unassign', { p_code: code })
+            .then(function (d) {
+              var raw = d.raw || {};
+              if (raw.ok === false) { disarmBtn(b); b.disabled = false; showMsg('السيرفر رفض: ' + (raw.message || JSON.stringify(raw)), 'bad'); return; }
+              showMsg('الكود ' + code + ' رجع فاضي للبنك.', '');
+              return refresh();
+            })
+            .catch(function (e) { disarmBtn(b); b.disabled = false; showMsg(errText(e), 'bad'); });
+        });
       });
     });
   }
@@ -1381,11 +1470,23 @@
     });
   }
 
+  /* رسالة السيرفر الحقيقية — الكود والرسالة والتفاصيل زي ما رجعوا */
   function errText(e) {
     var m = (e && e.message) || 'خطأ';
     if (m === 'not_signed_in' || m === 'auth_missing') return 'لازم تسجل دخول الأول.';
-    if (m === 'not_admin') return 'الحساب ده مش في lb_admins.';
-    return 'الطلب فشل: ' + m;
+    if (m === 'bad_action') return 'إجراء مش معروف في الصفحة.';
+    var out = (e && e.http) ? ('فشل (HTTP ' + e.http + '): ' + m) : ('فشل: ' + m);
+    if (e && e.pg) {
+      var bits = [];
+      if (e.pg.code) bits.push('code ' + e.pg.code);
+      if (e.pg.details) bits.push('details ' + e.pg.details);
+      if (e.pg.hint) bits.push('hint ' + e.pg.hint);
+      if (bits.length) out += ' · ' + bits.join(' · ');
+    }
+    if (e && e.notThere) out += ' · الفنكشن دي لسه مش موجودة على السيرفر.';
+    else if (e && e.unauth) out += ' · الجلسة مش مقبولة — اطلع وادخل تاني.';
+    else if (e && !e.http && e.text) out += ' · ' + String(e.text).slice(0, 160);
+    return out;
   }
   function showMsg(t, tone) {
     var el = $('cMsg');
@@ -1436,6 +1537,7 @@
       '<span class="st ' + key + '">' + label + '</span>' +
       (bk ? '<span class="st">' + bk + '</span>' : '') +
       (avail ? '<button type="button" class="mini ar" data-copy="' + esc(r.code) + '">انسخ</button>' : '') +
+      ((r.feature && used === 0) ? '<button type="button" class="mini ar" data-unassign="' + esc(r.code) + '">رجّعه فاضي</button>' : '') +
       '</div><div class="meta">' + lines.join('<br>') + '</div></div>';
     return html;
   }
@@ -1457,6 +1559,22 @@
     Array.prototype.forEach.call(out.querySelectorAll('[data-copy]'), function (b) {
       b.addEventListener('click', function () {
         copyText(b.getAttribute('data-copy')).then(function () { flash(b); }, function () { flash(b, 'فشل'); });
+      });
+    });
+    Array.prototype.forEach.call(out.querySelectorAll('[data-unassign]'), function (b) {
+      b.addEventListener('click', function () {
+        var code = b.getAttribute('data-unassign');
+        askConfirm(b, function () {
+          busy(b, 'بيرجّعه…');
+          novaCodesApi('unassign', { p_code: code })
+            .then(function (d) {
+              var raw = d.raw || {};
+              if (raw.ok === false) { disarmBtn(b); b.disabled = false; showMsg('السيرفر رفض: ' + (raw.message || JSON.stringify(raw)), 'bad'); return; }
+              showMsg('الكود ' + code + ' رجع فاضي للبنك.', '');
+              doSearch();
+            })
+            .catch(function (e) { disarmBtn(b); b.disabled = false; showMsg(errText(e), 'bad'); });
+        });
       });
     });
     Array.prototype.forEach.call(out.querySelectorAll('[data-pick]'), function (b) {
