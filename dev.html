@@ -188,6 +188,17 @@
     <div class="card hidden" id="cBatch"></div>
 
     <h3 class="sub">كل الأكواد</h3>
+    <div style="display:flex;gap:8px;margin:0 0 8px;flex-wrap:wrap">
+      <input id="cListSearch" type="text" placeholder="دوّر في القايمة بالكود أو الملاحظة" autocomplete="off" spellcheck="false"
+             style="flex:1 1 200px;margin:0;letter-spacing:0;font-size:14px;direction:rtl;text-align:right">
+      <button id="cListSearchBtn" type="button" class="mini ar" style="min-height:42px;padding:0 14px">بحث</button>
+    </div>
+    <div id="cPlanFilters" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px">
+      <button type="button" class="mini ar on" data-days="all">كل المدد</button>
+      <button type="button" class="mini ar" data-days="30">شهر</button>
+      <button type="button" class="mini ar" data-days="90">٣ شهور</button>
+      <button type="button" class="mini ar" data-days="365">سنة</button>
+    </div>
     <div id="cFeatFilters" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px"></div>
     <div id="cFilters" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">
       <button type="button" class="mini ar on" data-bucket="all">الكل</button>
@@ -764,7 +775,7 @@
      مفيش أي مفتاح في الصفحة. النداء بيتبعت بتوكن الجلسة بتاع نوفا،
      والسيرفر بيرفض أي حد مش في lb_admins.
      ============================================================= */
-  var RPC = { create: 'lb_code_create', list: 'lb_code_list', lookup: 'lb_code_lookup', status: 'lb_code_set_status', bulk: 'lb_code_bulk', stats: 'lb_code_stats', reoffer: 'lb_code_reoffer' };
+  var RPC = { create: 'lb_code_create', list: 'lb_code_list', lookup: 'lb_code_lookup', status: 'lb_code_set_status', bulk: 'lb_code_bulk', stats: 'lb_code_stats', reoffer: 'lb_code_reoffer', features: 'lb_features_list' };
 
   /* الميزات: زوّد سطر هنا وخلاص، الـdropdown بيتبني منها */
   var FEATURES = [
@@ -779,6 +790,26 @@
   ];
 
   var featMode = 'full';    // full = بريميوم كامل، pick = ميزات محددة
+  var CATALOG = [];         // كتالوج الميزات من lb_features_list
+  function catLabel(key) {
+    for (var i = 0; i < CATALOG.length; i++) if (CATALOG[i].key === key) return CATALOG[i].title_ar || CATALOG[i].key;
+    return featureLabel(key);
+  }
+  function buildFeatPicker() {
+    var list = CATALOG.length ? CATALOG.map(function (f) { return { id: f.key, label: f.title_ar || f.key }; }) : FEATURES;
+    $('cFeatPick').innerHTML = list.map(function (f) {
+      return '<label class="ar" style="display:flex;align-items:center;gap:8px;padding:7px 0;font-size:13px;cursor:pointer">' +
+        '<input type="checkbox" value="' + f.id + '" style="width:18px;height:18px;margin:0;flex:0 0 auto">' +
+        '<span>' + f.label + '</span></label>';
+    }).join('');
+  }
+  function loadCatalog() {
+    return novaCodesApi('features', {}).then(function (d) {
+      var arr = d && d.raw;
+      if (Array.isArray(arr) && arr.length) { CATALOG = arr; buildFeatPicker(); }
+      return CATALOG;
+    }).catch(function () { return CATALOG; });
+  }
   function pickedFeatures() {
     if (featMode !== 'pick') return [];
     return Array.prototype.slice.call(document.querySelectorAll('#cFeatPick input[type=checkbox]'))
@@ -1052,6 +1083,16 @@
     });
   }
   var filterFeature = 'all';
+  var filterPlan = 'all';
+  var listSearch = '';
+  function listParams() {
+    return {
+      p_limit: 200,
+      p_search: listSearch || null,
+      p_feature: filterFeature === 'all' ? null : filterFeature,
+      p_days: filterPlan === 'all' ? null : Number(filterPlan)
+    };
+  }
   function renderFeatureFilters(all) {
     var box = $('cFeatFilters');
     if (!box) return;
@@ -1070,7 +1111,10 @@
     Array.prototype.forEach.call(box.querySelectorAll('[data-feat]'), function (b) {
       b.addEventListener('click', function () {
         filterFeature = b.getAttribute('data-feat');
-        renderList(cacheAll);
+        Array.prototype.forEach.call(box.querySelectorAll('[data-feat]'), function (x) {
+          x.classList.toggle('on', x === b);
+        });
+        refresh();
       });
     });
   }
@@ -1273,7 +1317,7 @@
 
   function refresh() {
     return Promise.all([
-      novaCodesApi('list', { p_limit: 200, p_search: null }).catch(function (e) { throw e; }),
+      novaCodesApi('list', listParams()).catch(function (e) { throw e; }),
       novaCodesApi('stats', {}).catch(function () { return null; })
     ]).then(function (res) {
       var d = res[0] || {}, st = res[1];
@@ -1300,10 +1344,12 @@
       var remaining = opts.count - made;
       if (remaining <= 0) return Promise.resolve('done');
       var take = Math.min(chunk, remaining);
-      return novaCodesApi(action, {
+      var payload = {
         p_feature: opts.feature, p_days: opts.days, p_max_users: opts.maxUses,
         p_count: take, p_kind: 'gift', p_note: opts.note
-      }).then(function (d) {
+      };
+      if (opts.extra) { for (var k in opts.extra) if (Object.prototype.hasOwnProperty.call(opts.extra, k)) payload[k] = opts.extra[k]; }
+      return novaCodesApi(action, payload).then(function (d) {
         got = got.concat(d.codes || []);
         msTotal += Number(d.ms || 0);
         made += (d.created !== undefined && d.created !== null) ? Number(d.created) : (d.codes || []).length || take;
@@ -1323,11 +1369,8 @@
 
   /* ---------- التهيئة ---------- */
   function init() {
-    $('cFeatPick').innerHTML = FEATURES.map(function (f) {
-      return '<label class="ar" style="display:flex;align-items:center;gap:8px;padding:7px 0;font-size:13px;cursor:pointer">' +
-        '<input type="checkbox" value="' + f.id + '" style="width:18px;height:18px;margin:0;flex:0 0 auto">' +
-        '<span>' + f.label + '</span></label>';
-    }).join('');
+    buildFeatPicker();
+    loadCatalog();
     Array.prototype.forEach.call(document.querySelectorAll('#cFeatMode [data-mode]'), function (b) {
       b.addEventListener('click', function () {
         featMode = b.getAttribute('data-mode');
@@ -1355,28 +1398,20 @@
         showMsg('اختار ميزة واحدة على الأقل، أو ارجع لـ«بريميوم كامل».', 'bad');
         return;
       }
-      var jobs = feats.length ? feats : ['premium'];
-      var all = [], totalWanted = count * jobs.length, failed = null;
-      var chain = Promise.resolve();
-      jobs.forEach(function (fid) {
-        chain = chain.then(function () {
-          if (failed) return null;
-          var n = noteWithPlan($('cNote').value, days);
-          if (feats.length) n = featureLabel(fid) + ' · ' + n;
-          return generate({ feature: fid, days: days, maxUses: maxUses, count: count, note: n }, box)
-            .then(function (res) {
-              all = all.concat(res.codes || []);
-              if (res.state === 'error') failed = res.error;
-              return null;
-            });
-        });
-      });
-      chain.then(function () {
+      var n = noteWithPlan($('cNote').value, days);
+      var opts = { feature: 'premium', days: days, maxUses: maxUses, count: count, note: n };
+      if (feats.length) {
+        opts.feature = feats[0];
+        opts.extra = { p_features: feats };
+        n = feats.map(catLabel).join(' + ') + ' · ' + n;
+        opts.note = n;
+      }
+      generate(opts, box).then(function (res) {
         btn.disabled = false;
-        renderBatch(all, totalWanted);
-        if (failed) showMsg(errText(failed), 'bad');
-        else showMsg('اتعمل ' + fmtNum(all.length) + ' كود' +
-          (feats.length > 1 ? (' على ' + fmtNum(feats.length) + ' ميزات') : '') + '.', '');
+        renderBatch(res.codes || [], count);
+        if (res.state === 'error') showMsg(errText(res.error), 'bad');
+        else showMsg('اتعمل ' + fmtNum(res.made || (res.codes || []).length) + ' كود' +
+          (feats.length ? (' على ' + fmtNum(feats.length) + ' ميزة') : '') + '.', '');
         return refresh();
       });
     });
@@ -1385,6 +1420,24 @@
       var custom = $('cPlan').value === 'custom';
       $('cDays').classList.toggle('hidden', !custom);
       if (custom) { $('cDays').focus(); }
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('#cPlanFilters [data-days]'), function (b) {
+      b.addEventListener('click', function () {
+        filterPlan = b.getAttribute('data-days');
+        Array.prototype.forEach.call(document.querySelectorAll('#cPlanFilters [data-days]'), function (x) {
+          x.classList.toggle('on', x === b);
+        });
+        refresh();
+      });
+    });
+    function runListSearch() {
+      listSearch = String($('cListSearch').value || '').trim();
+      refresh();
+    }
+    $('cListSearchBtn').addEventListener('click', runListSearch);
+    $('cListSearch').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); runListSearch(); }
     });
 
     $('cSearchBtn').addEventListener('click', doSearch);
@@ -1443,7 +1496,9 @@
       showMsg('بنك الأكواد بيتعمل على ميزة واحدة — اختار ميزة واحدة بالظبط أو «بريميوم كامل».', 'bad');
       return;
     }
-    generate({ action: 'bulk', chunk: 5000, count: n, feature: feats.length ? feats[0] : 'premium', days: days, maxUses: maxUses, note: note || null }, box)
+    var bopts = { action: 'bulk', chunk: 5000, count: n, feature: feats.length ? feats[0] : 'premium', days: days, maxUses: maxUses, note: note || null };
+    if (feats.length) bopts.extra = { p_features: feats };
+    generate(bopts, box)
       .then(function (res) {
         btns.forEach(function (b) { if (b) b.disabled = false; });
         if (res.state === 'error') {
