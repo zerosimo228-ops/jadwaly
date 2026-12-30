@@ -15065,7 +15065,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
 })();
 </script>
 
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b21 · 30/12 20:16</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b22 · 30/12 20:18</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
@@ -17197,8 +17197,6 @@ body.jw-prem-open #premium #jwPremGift{display:block}
      الكود بيتفعّل على السيرفر (lb_code_redeem) والاشتراك بيتقرأ من
      lb_entitlements_my. بنخزّن آخر نتيجة محليًا للعرض السريع بس. */
   var PREM_KEY = 'jadwaly_premium';
-  // REMOVE FROM CLIENT when premium codes are validated on the server.
-  var OWNER_CODE = 'ZICO-OWNER-2026';
   var SB = 'https://yepvyqctkdgwovjsiely.supabase.co';
   var SB_KEY = 'sb_publishable_pzpqGxg4IvftFdb4YvQwDw_8nwqftE4';
   var SESS_KEY = 'jadwaly_sb_session';
@@ -17272,16 +17270,15 @@ body.jw-prem-open #premium #jwPremGift{display:block}
     return best;
   }
 
+  /* «مفتوح» قرار السيرفر بس: premium_active من lb_entitlements_my.
+     التواريخ المحلية للعرض فقط، ومش بتفتح أي حاجة. */
   function openNow(){
-    var st=state();
-    if(st.owner) return true;
-    if(st.premiumActive===true) return true;
-    return !!(st.giftUntil && new Date(st.giftUntil).getTime()>Date.now());
+    return state().premiumActive === true;
   }
   function paint(){
     var st=state();
     try{
-      document.body.classList.toggle('jw-owner', !!st.owner);
+      document.body.classList.toggle('jw-owner', st.premiumActive === true);
       document.body.classList.toggle('jw-prem-open', openNow());
     }catch(e){}
     var g=el('jwPremGift');
@@ -17300,10 +17297,8 @@ body.jw-prem-open #premium #jwPremGift{display:block}
       var rows=rowsOf(d), until=untilOf(rows), st=state();
       var prem = (d && typeof d.premium_active === 'boolean') ? d.premium_active : null;
       st.features=rows.map(function(r){return r.feature}).filter(Boolean);
-      if(until) st.giftUntil=until;
-      else if(!st.owner) st.giftUntil='';
-      st.premiumActive = (prem===true) || !!until || !!st.owner;
-      if(!st.premiumActive && !st.owner){ st.giftUntil=''; }
+      st.premiumActive = (prem===true);
+      st.giftUntil = st.premiumActive ? (until || '') : '';
       FEAT_CACHE={};
       save(st); paint();
       return rows;
@@ -17337,15 +17332,6 @@ body.jw-prem-open #premium #jwPremGift{display:block}
     var v=(inp&&inp.value||'').trim().toUpperCase();
     if(!v){ note('jwPremNote2','اكتب الكود الأول.'); return; }
 
-    /* كود المالك: محلي على الجهاز زي ما كان */
-    if(v===OWNER_CODE){
-      var st=state();
-      st.owner=true; st.plan='owner'; st.code=OWNER_CODE; st.since=st.since||new Date().toISOString();
-      save(st); paint();
-      if(inp) inp.value='';
-      note('jwPremNote2','الكود اتفعّل — البريميوم مفتوح على حسابك للأبد ✦');
-      return;
-    }
 
     if(!sess()){ note('jwPremNote2','سجّل دخول الأول — الكود بيتحسب على حسابك.'); return; }
 
