@@ -14781,7 +14781,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
 })();
 </script>
 
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b3 · 30/12 14:15</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b4 · 30/12 14:19</span></div>
 </body>
 <script id="jw-header-tidy-js">
 (function(){
@@ -15306,14 +15306,20 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     var ys=years();
     if(ys.length){
       html+='<div class="jwe-step"><span class="jwe-steplbl">السنة</span><div class="jwe-chips">';
-      for(i=0;i<ys.length;i++){
-        var ylab=ys[i].name, ycnt=0;
-        for(var pi2=0;pi2<packs.length;pi2++){
-          var pg=(packs[pi2].taxonomy||{}).grade||{};
-          if(pg.key===ys[i].key) ycnt+=(packs[pi2].q!=null?Number(packs[pi2].q):(packs[pi2].questions||[]).length);
+        /* الأعداد من فهرس البنك — الباكجات المحمّلة بتكون فاضية أول ما تفتح،
+           والسنين اللي مفيهاش ولا سؤال مش بتظهر */
+        var yc={}, anyY=0, pi2, pg;
+        for(pi2=0;pi2<IDX.packs.length;pi2++){
+          pg=(IDX.packs[pi2].taxonomy||{}).grade||{};
+          if(!pg.key) continue;
+          yc[pg.key]=(yc[pg.key]||0)+(IDX.packs[pi2].q!=null?Number(IDX.packs[pi2].q):((IDX.packs[pi2].questions||[]).length));
         }
-        html+=chip(ylab,ycnt||null,(st.year===ys[i].key),'data-year="'+esc(ys[i].key)+'"');
-      }
+        for(pi2=0;pi2<ys.length;pi2++){ if(yc[ys[pi2].key]>0){ anyY=1; break } }
+        for(i=0;i<ys.length;i++){
+          var ylab=ys[i].name, ycnt=yc[ys[i].key]||0;
+          if(anyY && !ycnt) continue;
+          html+=chip(ylab,ycnt||null,(st.year===ys[i].key),'data-year="'+esc(ys[i].key)+'"');
+        }
       html+='</div></div>';
       if(st.year){
         html+='<div class="jwe-step"><span class="jwe-steplbl">النظام</span><div class="jwe-chips">';
@@ -16413,9 +16419,17 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     return true;
   }
   function escH(v){ return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') }
+  /* عناصر محتواها مش نص عادي — لو لفّينا جواها span بنكسر الـCSS/الـJS */
+  var SKIP_TAG={STYLE:1,SCRIPT:1,TEXTAREA:1,NOSCRIPT:1,TITLE:1,LINK:1,META:1,TEMPLATE:1};
+  function skipEl(n){
+    if(!n||n.nodeType!==1) return true;
+    return !!SKIP_TAG[String(n.tagName||'').toUpperCase()];
+  }
   function fixText(t){
     var p=t.parentNode;
     if(!p||p.nodeType!==1) return;
+    if(skipEl(p)) return;
+    if(!document.body||!document.body.contains(p)) return;
     if(p.classList&&(p.classList.contains('jw-num')||p.classList.contains('jw-unit'))) return;
     var v=t.nodeValue||'';
     if(!/[0-9\u0660-\u0669]/.test(v)&&!SUP.test(v)) return;
@@ -16451,7 +16465,16 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     if(!root) return;
     if(root.nodeType===3){ fixText(root); return }
     if(root.nodeType!==1&&root.nodeType!==11) return;
-    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n, list=[];
+    if(root.nodeType===1){
+      if(skipEl(root)) return;
+      if(!document.body||!document.body.contains(root)) return;
+    }
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        if(skipEl(n.parentNode)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    },false), n, list=[];
     while((n=w.nextNode())){ if(n.nodeValue&&(/[0-9\u0660-\u0669]/.test(n.nodeValue)||SUP.test(n.nodeValue))) list.push(n) }
     for(var i=0;i<list.length;i++) fixText(list[i]);
   }
