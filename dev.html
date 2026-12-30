@@ -981,10 +981,6 @@
     el.textContent = txt;
     el.classList.toggle('jw-long', String(txt).length > 5);
   }
-  function fmtNum(n) {
-    n = Number(n || 0);
-    try { return n.toLocaleString('ar-EG'); } catch (e) { return String(n); }
-  }
   /* الخطط: المدة بتحدد اسم الخطة في كل حتة */
   var PLAN_NAMES = { 30: 'شهر', 90: '٣ شهور', 365: 'سنة' };
   function planLabel(days) {
@@ -1007,9 +1003,15 @@
   }
   /* الأرقام بتيجي من lb_code_stats — مفيش عدّاد محلي */
   function isPremiumPlan(pl) { return String(pl && pl.feature || '') === 'premium'; }
-  var SERVER_COUNTS = { byFeature: null, byPlan: null };
+  var SERVER_COUNTS = { top: null, byFeature: null, byPlan: null };
+  /* أرقام السيرفر بالأرقام الغربية — الأرقام العربية بتتلخبط في الخط الصغير */
+  function fmtNum(en) {
+    en = Number(en || 0);
+    try { return en.toLocaleString('en-US'); } catch (e) { return String(en); }
+  }
   function renderStats(st) {
     st = st || {};
+    SERVER_COUNTS.top = st;
     SERVER_COUNTS.byFeature = Array.isArray(st.by_feature) ? st.by_feature : null;
     SERVER_COUNTS.byPlan = Array.isArray(st.by_plan) ? st.by_plan : null;
     var allPlans = Array.isArray(st.plans) ? st.plans.slice() : [];
@@ -1022,8 +1024,8 @@
     setNum('cSumBank', fmtNum(premBank));
     setNum('cSumReturned', fmtNum(st.returned));
     setNum('cSumUsed', fmtNum(st.used_total));
-    var emptyN = (st.blank !== undefined) ? st.blank
-      : ((st.empty_in_bank !== undefined) ? st.empty_in_bank : null);
+    var emptyN = (st.empty_in_bank !== undefined) ? st.empty_in_bank
+      : ((st.blank !== undefined) ? st.blank : null);
     setNum('cSumEmpty', (emptyN === null || emptyN === undefined) ? '—' : fmtNum(emptyN));
     var b = $('cBank');
     if (b) {
@@ -1085,11 +1087,15 @@
       }).join('');
     }
   }
-  function renderState(rows) {
-    var act = 0;
-    rows.forEach(function (r) { if (statusOf(r).key === 'on') act++; });
-    $('codesState').textContent = rows.length ? (act + ' شغال') : 'فاضي';
-    $('codesState').className = 'state ' + (act ? 'on' : 'off');
+  function renderState() {
+    var el = $('codesState');
+    if (!el) return;
+    var st = SERVER_COUNTS.top;
+    var act = (st && st.active !== undefined && st.active !== null) ? Number(st.active) : null;
+    if (act === null) { el.textContent = '—'; el.className = 'state off'; el.title = 'مش قادر أقرأ lb_code_stats'; return; }
+    el.textContent = fmtNum(act) + ' شغال';
+    el.title = 'من lb_code_stats.active';
+    el.className = 'state ' + (act ? 'on' : 'off');
   }
   function bucketLabel(b) {
     if (b === 'in_bank') return 'في البنك';
@@ -1229,6 +1235,7 @@
     var counts = {}, order = [];
     if (SERVER_COUNTS.byFeature) {
       SERVER_COUNTS.byFeature.forEach(function (x) {
+        if (x.blank || !x.feature) return;          /* الفاضي ليه قسم لوحده تحت */
         var f = String(x.feature || '');
         counts[f] = Number(x.total || x.in_bank || 0);
         order.push(f);
@@ -1265,13 +1272,22 @@
     });
     return c;
   }
+  /* فلتر الحالة: الأرقام من lb_code_stats. «متوقف» مفيش له رقم على السيرفر فبيفضل من غير رقم */
   function renderBucketChips(all) {
-    var c = bucketCounts(all);
+    var page = bucketCounts(all);
+    var st = SERVER_COUNTS.top;
+    var srv = null;
+    if (st) srv = { all: st.total, in_bank: st.in_bank, returned: st.returned };
     Array.prototype.forEach.call(document.querySelectorAll('#cFilters [data-bucket]'), function (b) {
       var k = b.getAttribute('data-bucket');
       var label = b.getAttribute('data-label');
       if (!label) { label = b.textContent.replace(/\s*\(.*\)$/, ''); b.setAttribute('data-label', label); }
-      b.textContent = label + ' (' + fmtNum(c[k] || 0) + ')';
+      var v = null;
+      if (srv) { v = (srv[k] === undefined || srv[k] === null) ? null : srv[k]; }
+      else { v = page[k]; }
+      if (v === null || v === undefined) { b.textContent = label; b.title = 'الرقم مش متاح من السيرفر'; return; }
+      b.textContent = label + ' (' + fmtNum(v) + ')';
+      b.title = srv ? 'من lb_code_stats' : 'من الأكواد المحمّلة بس';
     });
   }
   function renderList(all) {
@@ -1288,7 +1304,7 @@
       return okB && okF && okK;
     });
     cache = rows; shown = Math.min(PAGE, rows.length);
-    renderState(all);
+    renderState();
     if (!all.length) {
       box.innerHTML = '<div class="empty ar">لسه مفيش أكواد. ولّد أول كود من الفورم فوق.</div>';
       return;
@@ -1311,9 +1327,12 @@
         return String(a).localeCompare(String(b2));
       });
       var left = shown;
+      var srvByFeat = {};
+      if (SERVER_COUNTS.byFeature) SERVER_COUNTS.byFeature.forEach(function (x) { srvByFeat[String(x.feature || '')] = Number(x.total || 0); });
       body = gorder.map(function (f) {
         if (left <= 0) return '';
         var blankGroup = (f === '');
+        var gTotal = (srvByFeat[f] !== undefined) ? srvByFeat[f] : groups[f].length;
         if (blankGroup && filterKind !== 'empty' && !showBlankGroup) {
           return '<div class="listbar" style="margin-top:12px"><span class="ar" style="font-weight:900">' +
             'أكواد فاضية · ' + fmtNum(groups[f].length) + ' كود (مطوية)</span>' +
