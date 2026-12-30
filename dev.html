@@ -1429,8 +1429,8 @@
       novaCodesApi('stats', {}).catch(function () { return null; })
     ]).then(function (res) {
       var d = res[0] || {}, st = res[1];
-      renderList(d.codes || []);
       renderStats(st && st.raw ? st.raw : null);
+      renderList(d.codes || []);
       return d.codes || [];
     }).catch(function (e) {
       $('cList').innerHTML = '<div class="empty ar">' + errText(e) + '</div>';
