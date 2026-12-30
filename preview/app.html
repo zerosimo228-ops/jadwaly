@@ -15065,7 +15065,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
 })();
 </script>
 
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b20 · 30/12 20:08</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b21 · 30/12 20:16</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
@@ -17274,7 +17274,9 @@ body.jw-prem-open #premium #jwPremGift{display:block}
 
   function openNow(){
     var st=state();
-    return !!st.owner || !!(st.giftUntil && new Date(st.giftUntil).getTime()>Date.now());
+    if(st.owner) return true;
+    if(st.premiumActive===true) return true;
+    return !!(st.giftUntil && new Date(st.giftUntil).getTime()>Date.now());
   }
   function paint(){
     var st=state();
@@ -17283,7 +17285,9 @@ body.jw-prem-open #premium #jwPremGift{display:block}
       document.body.classList.toggle('jw-prem-open', openNow());
     }catch(e){}
     var g=el('jwPremGift');
-    if(g) g.textContent = st.giftUntil ? ('✦ بريميوم مفعّل على حسابك — مفتوح لحد ' + fmtDate(st.giftUntil)) : '';
+    if(g) g.textContent = st.giftUntil
+      ? ('✦ بريميوم مفعّل على حسابك — مفتوح لحد ' + fmtDate(st.giftUntil))
+      : (st.premiumActive===true ? '✦ بريميوم مفعّل على حسابك' : '');
   }
   window.jwPremState = state;
   window.jwIsOwner = function(){ return !!state().owner };
@@ -17294,17 +17298,33 @@ body.jw-prem-open #premium #jwPremGift{display:block}
     if(!sess()) return Promise.resolve(null);
     return rpc('lb_entitlements_my',{}).then(function(d){
       var rows=rowsOf(d), until=untilOf(rows), st=state();
-      if(until){
-        st.giftUntil=until;
-        st.features=rows.map(function(r){return r.feature}).filter(Boolean);
-      } else if(!st.owner){
-        st.giftUntil='';
-      }
+      var prem = (d && typeof d.premium_active === 'boolean') ? d.premium_active : null;
+      st.features=rows.map(function(r){return r.feature}).filter(Boolean);
+      if(until) st.giftUntil=until;
+      else if(!st.owner) st.giftUntil='';
+      st.premiumActive = (prem===true) || !!until || !!st.owner;
+      if(!st.premiumActive && !st.owner){ st.giftUntil=''; }
+      FEAT_CACHE={};
       save(st); paint();
       return rows;
     }).catch(function(){ return null });
   }
   window.jwSyncEntitlements = syncEntitlements;
+
+  /* فحص الميزة على السيرفر: premium بيفتح كل حاجة، وأي مفتاح تاني بيتحسب لوحده.
+     أي جزء في التطبيق عايز يقفل حاجة على الميزة يستخدم jwHasFeature(key). */
+  var FEAT_CACHE = {};
+  function hasFeature(key){
+    var k = String(key || '').trim().toLowerCase();
+    if(!k) return Promise.resolve(false);
+    if(Object.prototype.hasOwnProperty.call(FEAT_CACHE,k)) return Promise.resolve(FEAT_CACHE[k]);
+    if(!sess()) return Promise.resolve(false);
+    return rpc('lb_has_feature',{p_feature:k}).then(function(v){
+      FEAT_CACHE[k]=!!v; return !!v;
+    }).catch(function(){ return false });
+  }
+  window.jwHasFeature = hasFeature;
+  window.jwFeatureKeys = function(){ return ['premium','summaries','exams','exams_unlimited','question_bank','offline_library','progress','ai_assistant','gold_badge']; };
 
   var b=el('jwPremStart');
   if(b) b.addEventListener('click',function(){
