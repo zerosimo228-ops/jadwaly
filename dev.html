@@ -134,8 +134,9 @@
   <section id="codes" class="hidden">
     <h2 class="sect">أكواد الهدايا <b id="codesState" class="state on">—</b></h2>
 
+    <div class="sum" id="cPlans"></div>
     <div class="sum">
-      <div class="card"><span class="num" id="cSumBank">—</span><span class="lbl">في البنك</span></div>
+      <div class="card"><span class="num" id="cSumBank">—</span><span class="lbl">في البنك (الكل)</span></div>
       <div class="card"><span class="num" id="cSumReturned">—</span><span class="lbl">رجعت للبنك</span></div>
       <div class="card"><span class="num" id="cSumUsed">—</span><span class="lbl">مرات الاستخدام</span></div>
     </div>
@@ -156,7 +157,15 @@
       <label class="ar" for="cFeature">الميزة</label>
       <select id="cFeature"></select>
       <div class="row3" style="margin-top:10px">
-        <div><label class="ar" for="cDays">عدد الأيام</label><input id="cDays" type="number" min="1" max="3650" value="30"></div>
+        <div><label class="ar" for="cPlan">الخطة</label>
+          <select id="cPlan">
+            <option value="30" selected>شهر (٣٠ يوم)</option>
+            <option value="90">٣ شهور (٩٠ يوم)</option>
+            <option value="365">سنة (٣٦٥ يوم)</option>
+            <option value="custom">مخصص</option>
+          </select>
+          <input id="cDays" class="hidden" type="number" min="1" max="3650" value="30" placeholder="عدد الأيام" style="margin-top:8px">
+        </div>
         <div><label class="ar" for="cMax">أقصى عدد مستخدمين</label><input id="cMax" type="number" min="1" max="10000" value="1"></div>
         <div><label class="ar" for="cCount">عدد الأكواد</label><input id="cCount" type="number" min="1" max="10000" step="1" value="1"></div>
       </div>
@@ -888,6 +897,26 @@
     n = Number(n || 0);
     try { return n.toLocaleString('ar-EG'); } catch (e) { return String(n); }
   }
+  /* الخطط: المدة بتحدد اسم الخطة في كل حتة */
+  var PLAN_NAMES = { 30: 'شهر', 90: '٣ شهور', 365: 'سنة' };
+  function planLabel(days) {
+    var d = Number(days || 0);
+    return PLAN_NAMES[d] || (d ? (fmtNum(d) + ' يوم') : '—');
+  }
+  function planFromForm() {
+    var sel = $('cPlan') ? $('cPlan').value : '30';
+    if (sel === 'custom') {
+      var d = Math.max(1, Math.min(3650, Math.floor(Number($('cDays').value) || 0))) || 30;
+      if ($('cDays')) $('cDays').value = d;
+      return d;
+    }
+    return Number(sel) || 30;
+  }
+  function noteWithPlan(note, days) {
+    var tag = 'خطة ' + planLabel(days);
+    var n = (note || '').trim();
+    return n ? (n + ' · ' + tag) : tag;
+  }
   /* الأرقام بتيجي من lb_code_stats — مفيش عدّاد محلي */
   function renderStats(st) {
     st = st || {};
@@ -896,6 +925,17 @@
     $('cSumUsed').textContent = fmtNum(st.used_total);
     var b = $('cBank');
     if (b) b.textContent = 'في البنك دلوقتي: ' + fmtNum(st.in_bank) + ' كود جاهز';
+    var box = $('cPlans');
+    if (box) {
+      var plans = Array.isArray(st.plans) ? st.plans.slice() : [];
+      plans.sort(function (a, b2) { return Number(a.days || 0) - Number(b2.days || 0); });
+      box.innerHTML = plans.map(function (pl) {
+        return '<div class="card"><span class="num">' + fmtNum(pl.in_bank) + '</span>' +
+          '<span class="lbl">' + planLabel(pl.days) + ' · في البنك</span>' +
+          '<span class="dim" style="font-size:10.5px;display:block;margin-top:2px">شغال ' + fmtNum(pl.active) +
+          ' من ' + fmtNum(pl.total) + ' · رجع ' + fmtNum(pl.returned) + '</span></div>';
+      }).join('');
+    }
   }
   function renderState(rows) {
     var act = 0;
@@ -964,6 +1004,7 @@
     return '<div class="lrow"><div class="top">' +
       '<span class="cd">' + r.code + '</span>' +
       '<span class="st ' + s.key + '">' + s.label + '</span>' +
+      '<span class="st">' + planLabel(r.days) + '</span>' +
       (bk ? '<span class="st">' + bk + '</span>' : '') +
       '<button type="button" class="mini ar" data-copy="' + r.code + '">نسخ</button>' + stopBtn +
       '</div><div class="meta">' + featureLabel(r.feature) + ' · ' + Number(r.days || 0) + ' يوم · ' +
@@ -1197,10 +1238,10 @@
     $('cGen').addEventListener('click', function () {
       hideMsg();
       var count = Math.max(1, Math.floor(Number($('cCount').value) || 0));
-      var days = Math.max(1, Math.min(3650, Math.floor(Number($('cDays').value) || 0)));
+      var days = planFromForm();
       var maxUses = Math.max(1, Math.min(100000, Math.floor(Number($('cMax').value) || 0)));
-      var note = ($('cNote').value || '').trim();
-      $('cCount').value = count; $('cDays').value = days; $('cMax').value = maxUses;
+      var note = noteWithPlan($('cNote').value, days);
+      $('cCount').value = count; $('cMax').value = maxUses;
 
       var btn = $('cGen');
       btn.disabled = true;
@@ -1217,6 +1258,12 @@
           }
           return refresh();
         });
+    });
+
+    $('cPlan').addEventListener('change', function () {
+      var custom = $('cPlan').value === 'custom';
+      $('cDays').classList.toggle('hidden', !custom);
+      if (custom) { $('cDays').focus(); }
     });
 
     $('cSearchBtn').addEventListener('click', doSearch);
@@ -1256,9 +1303,9 @@
   /* ---------- بنك الأكواد ---------- */
   function runBulk(n) {
     hideMsg();
-    var days = Math.max(1, Math.min(3650, Math.floor(Number($('cDays').value) || 0))) || 30;
+    var days = planFromForm() || 30;
     var maxUses = Math.max(1, Math.min(100000, Math.floor(Number($('cMax').value) || 0))) || 1;
-    var note = ($('cNote').value || '').trim();
+    var note = noteWithPlan($('cNote').value, days);
     var box = $('cBatch');
     var btns = [$('cGen'), $('cBulk'), $('cBulkMore')];
     btns.forEach(function (b) { if (b) b.disabled = true; });
