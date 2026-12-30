@@ -16039,6 +16039,8 @@ html body #timerMinutes,html body #restMinutes{min-height:44px!important}
 #jwExamModal .jwe-sticky{position:sticky;top:0;z-index:60;box-shadow:0 6px 14px -10px rgba(30,25,80,.45);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;margin:0 0 8px;background:#f5f1ff;border:1px solid #e2daf7;border-radius:12px;font-size:11.5px;font-weight:800;color:#4a38a6}
 #jwExamModal .jwe-sticky .jwe-hint{font-weight:600;color:#7a6fa8;font-size:10.5px}
 #jwExamModal .jwe-q{padding-top:12px}
+#jwExamModal .jwe-pending{border:1px solid #e3d6ac;background:#fdf8e8;border-radius:12px;padding:10px 12px;margin:10px 0 2px;font-size:12px;line-height:1.8;color:#6a5410}
+#jwExamModal .jwe-pending b{display:block;font-size:12.5px;margin-bottom:2px}
 #jwExamModal .jwe-pgbrk{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font-size:10.5px;font-weight:800;color:#6b6f8c}
 #jwExamModal .jwe-pgbrk:before,#jwExamModal .jwe-pgbrk:after{content:"";flex:1;border-top:1px dashed #d9d2b4}
 #jwExamModal .jwe-q+.jwe-q{border-top:1px dashed #e3d6ac;margin-top:10px}
@@ -16335,6 +16337,8 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
         });
       }
     }
+    /* الورقة بتاخد ٣ مقالاتي بالكتير — البنك فيه ١٦ في المادة كلها */
+    if(out.length>3) out=out.sort(function(){ return Math.random()-0.5 }).slice(0,3);
     return out;
   }
 
@@ -16459,7 +16463,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
         var ylab=ys[i].name, ycnt=0;
         for(var pi2=0;pi2<packs.length;pi2++){
           var pg=(packs[pi2].taxonomy||{}).grade||{};
-          if(pg.key===ys[i].key) ycnt+=packs[pi2].questions.length;
+          if(pg.key===ys[i].key) ycnt+=(packs[pi2].q!=null?Number(packs[pi2].q):(packs[pi2].questions||[]).length);
         }
         html+=chip(ylab,ycnt||null,(st.year===ys[i].key),'data-year="'+esc(ys[i].key)+'"');
       }
@@ -17166,6 +17170,14 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
         '<div class="jwe-result-lbl">صح '+right+' من '+total+' · '+pct+'% · التقدير: '+grade+'</div>'+
         '<p class="jwe-note2">'+esc(msg)+'</p>'+
       '</div>'+
+      (function(){
+        var es=exam.essays||[];
+        if(!es.length) return '';
+        var m=0; for(var i=0;i<es.length;i++) m+=Number(es[i].marks)||0;
+        return '<div class="jwe-pending"><b>المقالي: في انتظار التصحيح</b>'+
+          '<span>'+es.length+' سؤال'+(m?(' · '+m+' درجة'):'')+' — المقالي مش بيتصحح آلي، فدرجته لسه معلّقة. '+
+          'ورقة الإجابة في آخر ورقة الامتحان.</span></div>';
+      })()+
       (w.length?'<div class="jwe-weak"><b>راجع إيه قبل الامتحان الجاي</b>'+
         w.map(function(x){ return '<span>'+esc(x.name)+' — محتاج مراجعة '+x.wrong+' من '+x.total+'</span>' }).join('')+'</div>'
         :'<p class="jwe-note2">مفيش جزء ضعيف في الامتحان ده — كمّل كده 👌</p>')+
