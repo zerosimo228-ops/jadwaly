@@ -1016,7 +1016,8 @@
     SERVER_COUNTS.byPlan = Array.isArray(st.by_plan) ? st.by_plan : null;
     var allPlans = Array.isArray(st.plans) ? st.plans.slice() : [];
     var premPlans = allPlans.filter(isPremiumPlan);
-    var otherPlans = allPlans.filter(function (pl) { return !isPremiumPlan(pl); });
+    /* الفاضي مش «بادج ذهبي» — الفاضي ليه رقمه لوحده */
+    var otherPlans = allPlans.filter(function (pl) { return pl && pl.feature && !isPremiumPlan(pl); });
     var premBank = premPlans.length
       ? premPlans.reduce(function (n, pl) { return n + Number(pl.in_bank || 0); }, 0)
       : Number(st.in_bank || 0);
