@@ -15055,7 +15055,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
 })();
 </script>
 
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b16 · 30/12 19:45</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b17 · 30/12 19:47</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
@@ -17184,6 +17184,7 @@ body.jw-prem-open #premium #jwPremGift{display:block}
   }
   function rowsOf(d){
     if(Array.isArray(d)) return d;
+    if(d&&Array.isArray(d.features)) return d.features;
     if(d&&Array.isArray(d.entitlements)) return d.entitlements;
     if(d&&Array.isArray(d.rows)) return d.rows;
     if(d&&typeof d==='object'&&(d.feature||d.expires_at||d.until||d.valid_until)) return [d];
@@ -17192,6 +17193,7 @@ body.jw-prem-open #premium #jwPremGift{display:block}
   function untilOf(rows){
     var best='';
     rows.forEach(function(r){
+      if(r && r.active===false) return;
       var u=r.expires_at||r.until||r.expiry||r.valid_until||'';
       if(u && (!best || new Date(u)>new Date(best))) best=u;
     });
