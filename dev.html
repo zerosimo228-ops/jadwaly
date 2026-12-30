@@ -147,11 +147,15 @@
       <div class="row3" style="margin-top:10px">
         <div><label class="ar" for="cDays">عدد الأيام</label><input id="cDays" type="number" min="1" max="3650" value="30"></div>
         <div><label class="ar" for="cMax">أقصى عدد مستخدمين</label><input id="cMax" type="number" min="1" max="10000" value="1"></div>
-        <div><label class="ar" for="cCount">عدد الأكواد</label><input id="cCount" type="number" min="1" step="1" value="1"></div>
+        <div><label class="ar" for="cCount">عدد الأكواد</label><input id="cCount" type="number" min="1" max="10000" step="1" value="1"></div>
       </div>
       <label class="ar" for="cNote" style="margin-top:10px">ملاحظة (اختياري)</label>
       <input id="cNote" type="text" maxlength="80" placeholder="مثال: جروب الواتساب" style="letter-spacing:0;font-size:14px;direction:rtl;text-align:right">
       <button id="cGen" type="button" class="ar">ولّد كود</button>
+      <div class="bankline"><span id="cBank">البنك: —</span>
+        <button id="cBulk" type="button" class="mini ar">ولّد بنك ١٠٠ ألف</button>
+        <button id="cBulkMore" type="button" class="mini ar">زوّد ١٠٠ ألف</button>
+      </div>
       <div class="msg hidden" id="cMsg"></div>
     </div>
 
@@ -699,6 +703,10 @@
   #codes .st.done{color:var(--grey);border-color:var(--line)}
   #codes .st.off{color:var(--red);border-color:#4a1f26}
   #codes .warn{margin:0 0 12px;font-family:var(--sans);font-size:11.5px;color:var(--amber);border:1px dashed #4a3c14;border-radius:8px;padding:8px 10px;line-height:1.9}
+  #codes .bankline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+  #codes .bankline span{font-family:var(--sans);font-size:11.5px;color:var(--grey)}
+  #codes .listbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+  #codes .listbar span{font-family:var(--sans);font-size:11px}
   #codes .cprog{margin:10px 0 4px}
   #codes .cbar{height:8px;border-radius:6px;background:#04080b;border:1px solid var(--line2);overflow:hidden}
   #codes .cbar i{display:block;height:100%;background:var(--green);width:0;transition:width .25s}
@@ -714,7 +722,7 @@
      مفيش أي مفتاح في الصفحة. النداء بيتبعت بتوكن الجلسة بتاع نوفا،
      والسيرفر بيرفض أي حد مش في lb_admins.
      ============================================================= */
-  var RPC = { create: 'lb_code_create', list: 'lb_code_list', status: 'lb_code_set_status' };
+  var RPC = { create: 'lb_code_create', list: 'lb_code_list', status: 'lb_code_set_status', bulk: 'lb_code_bulk' };
 
   /* الميزات: زوّد سطر هنا وخلاص، الـdropdown بيتبني منها */
   var FEATURES = [
@@ -767,7 +775,13 @@
       if (r.status === 401 || r.status === 403) throw new Error('not_admin');
       if (!r.ok) return r.text().then(function (tx) { throw new Error('rpc_' + r.status + (tx ? ': ' + tx.slice(0, 140) : '')); });
       return r.json();
-    }).then(function (d) { return { codes: normalize(d) }; });
+    }).then(function (d) {
+      return {
+        codes: normalize(d),
+        created: (d && (d.created !== undefined ? d.created : (d.count !== undefined ? d.count : null))),
+        ok: !(d && d.ok === false)
+      };
+    });
   }
 
   /* ---------- تطبيع الرد ---------- */
@@ -933,12 +947,19 @@
       box.innerHTML = '<div class="empty ar">لسه مفيش أكواد. ولّد أول كود من الفورم فوق.</div>';
       return;
     }
-    box.innerHTML = rows.slice(0, shown).map(rowHtml).join('') +
+    box.innerHTML = '<div class="listbar"><button type="button" class="mini ar" id="cCopyLoaded">نسخ الكل</button>' +
+      '<span class="dim ar">محمّل ' + rows.length + ' كود من السيرفر</span></div>' +
+      rows.slice(0, shown).map(rowHtml).join('') +
       '<div id="cMoreWrap">' + (shown < rows.length
         ? '<button type="button" class="out ar" id="cMore">حمّل المزيد (' + (rows.length - shown) + ')</button>'
         : '') +
       '<div class="dim ar" style="font-size:11px;margin-top:8px">بيتعرض لحد ٢٠٠ كود من السيرفر (أحدث الأكواد).</div></div>';
     bindRows(box);
+    var cl = $('cCopyLoaded');
+    if (cl) cl.addEventListener('click', function () {
+      var all = cache.map(function (r) { return r.code; }).join('\n');
+      copyText(all).then(function () { flash(cl, 'اتنسخ ' + cache.length + ' ✓'); }, function () { flash(cl, 'فشل'); });
+    });
     var more = $('cMore');
     if (more) more.addEventListener('click', function () {
       var from = shown;
@@ -979,34 +1000,36 @@
 
   /* ---------- التوليد بدفعات ---------- */
   function generate(opts, box) {
-    var got = [], failed = null;
+    var got = [], made = 0, failed = null;
+    var action = opts.action || 'create';
+    var chunk = opts.chunk || CHUNK;
     cancelFlag = false;
     box.classList.remove('hidden');
     box.innerHTML = progressHtml(0, opts.count);
-    $('cCancel').addEventListener('click', function () { cancelFlag = true; });
+    var c0 = $('cCancel'); if (c0) c0.addEventListener('click', function () { cancelFlag = true; });
 
     function step() {
       if (cancelFlag) return Promise.resolve('cancelled');
-      var remaining = opts.count - got.length;
+      var remaining = opts.count - made;
       if (remaining <= 0) return Promise.resolve('done');
-      var take = Math.min(CHUNK, remaining);
-      return novaCodesApi('create', {
+      var take = Math.min(chunk, remaining);
+      return novaCodesApi(action, {
         p_feature: opts.feature, p_days: opts.days, p_max_users: opts.maxUses,
         p_count: take, p_kind: 'gift', p_note: opts.note
       }).then(function (d) {
         got = got.concat(d.codes || []);
-        box.innerHTML = progressHtml(got.length, opts.count);
-        var cb = $('cCancel');
-        if (cb) cb.addEventListener('click', function () { cancelFlag = true; });
+        made += (d.created !== undefined && d.created !== null) ? Number(d.created) : (d.codes || []).length || take;
+        box.innerHTML = progressHtml(Math.min(made, opts.count), opts.count);
+        var cb = $('cCancel'); if (cb) cb.addEventListener('click', function () { cancelFlag = true; });
         return step();
       });
     }
 
     return step().then(function (state) {
-      return { codes: got, state: state };
+      return { codes: got, made: made, state: state };
     }, function (e) {
       failed = e;
-      return { codes: got, state: 'error', error: e };
+      return { codes: got, made: made, state: 'error', error: e };
     });
   }
 
@@ -1040,7 +1063,41 @@
         });
     });
 
+    $('cBulk').addEventListener('click', function () { runBulk(100000); });
+    $('cBulkMore').addEventListener('click', function () { runBulk(100000); });
+    updateBank();
+
     refresh();
+  }
+
+  /* ---------- بنك الأكواد ---------- */
+  var bankMade = 0;
+  function updateBank() {
+    var el = $('cBank');
+    if (el) el.textContent = bankMade ? ('البنك: ' + bankMade.toLocaleString('ar-EG') + ' كود اتولدوا من الصفحة دي') : 'البنك: —';
+  }
+  function runBulk(n) {
+    hideMsg();
+    var days = Math.max(1, Math.min(3650, Math.floor(Number($('cDays').value) || 0))) || 30;
+    var maxUses = Math.max(1, Math.min(100000, Math.floor(Number($('cMax').value) || 0))) || 1;
+    var note = ($('cNote').value || '').trim();
+    var box = $('cBatch');
+    var btns = [$('cGen'), $('cBulk'), $('cBulkMore')];
+    btns.forEach(function (b) { if (b) b.disabled = true; });
+    generate({ action: 'bulk', chunk: 5000, count: n, feature: $('cFeature').value, days: days, maxUses: maxUses, note: note || null }, box)
+      .then(function (res) {
+        btns.forEach(function (b) { if (b) b.disabled = false; });
+        if (res.state === 'error') {
+          showMsg('البنك وقف عند ' + res.made + ': ' + errText(res.error), 'bad');
+        } else {
+          showMsg('اتعمل ' + res.made + ' كود' + (res.state === 'cancelled' ? ' (اتلغى)' : '') + ' — شوفهم في الليستة تحت.', '');
+        }
+        bankMade += res.made || 0;
+        updateBank();
+        var b = $('cBatch');
+        if (b) { b.innerHTML = ''; b.classList.add('hidden'); }
+        return refresh();
+      });
   }
 
   function revealIfSignedIn() {
