@@ -1914,6 +1914,34 @@ body.jwe-paper-open #zgBubble,body.jwe-paper-open #zgVoice,body.jwe-paper-open #
 #jwPaper .jwp-ans .jwp-ans-foot .who{font-size:9.5pt;color:#3a3a52;line-height:1.7}
 #jwPaper .jwp-ans .jwp-ans-foot .who b{display:block;font-size:11pt;color:#2a2550}
 </style>
+
+<style id="jw-paper-match">
+#jweBody .jwe-paper-head{align-items:center;gap:8px}
+#jweBody .jwe-headmid{flex:1 1 auto;text-align:center;min-width:0}
+#jweBody .jwe-headmid .jwe-paper-h{margin:0;font-size:15px}
+#jweBody .jwe-headmid .jwe-paper-sub{margin:2px 0 0}
+#jweBody .jwe-opts{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px!important;flex-direction:row!important}
+#jweBody .jwe-opt{flex-direction:column!important;align-items:stretch!important;gap:4px!important;min-height:52px!important;padding:6px 6px 7px!important;font-size:11.5px!important;line-height:1.55!important;text-align:center!important}
+#jweBody .jwe-opt .lt{width:20px;height:20px;font-size:11px;margin:0 auto}
+#jweBody .jwe-opt .ot{font-size:11.5px;overflow-wrap:anywhere}
+#jweBody .jwe-paper.ink-paused canvas.jwe-ink{pointer-events:none}
+#jweBody .jwe-paper.ink-on.ink-paused .jwe-opt{pointer-events:auto}
+#jweInkPause.on{background:var(--brand,#5a45bd);color:#fff;border-color:var(--brand,#5a45bd)}
+</style>
+
+<style id="jw-paper-clean">
+/* الهيدر زي الـPDF: البراند بياخد عرضه الطبيعي من غير ما يتقص */
+#jweBody .jwe-paper-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:7px}
+#jweBody .jwe-brand{flex:0 0 auto;white-space:nowrap;font-size:13px;line-height:1.35}
+#jweBody .jwe-brand small{display:block;font-size:8.5px;white-space:nowrap;opacity:.85}
+#jweBody .jwe-paper-h{text-align:center;margin:8px 0 2px;font-size:16px}
+#jweBody .jwe-paper-sub{text-align:center}
+#jweBody .jwe-stage{flex:0 0 auto;font-size:10px;line-height:1.4;max-width:46%;text-align:left;white-space:normal}
+/* توست الصوت مبيظهرش على أي شاشة امتحان */
+body.jw-exam-screen #zgVoice,
+body.jw-exam-screen #zgVoiceBtn,
+body.jw-exam-screen #zgBubble{display:none!important;visibility:hidden!important}
+</style>
 </head>
 <body>
 <div id="welcomeScreen" hidden role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
@@ -15283,6 +15311,12 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
     });
     $('jwXMistakes').addEventListener('click', function () {
       mark('jwXMistakes');
+      /* غلطاتي = الامتحانات اللي الطالب امتحنها، مش أسئلة عشوائية */
+      try {
+        if (window.jwExamHistory && window.jwExamHistory.list && window.jwExamHistory.list().length) {
+          window.jwExamHistory.open(); return;
+        }
+      } catch (e) {}
       var b = $('jwMistakesOpenBtn'); if (b) { b.click(); return }
       if (window.jwMistakesOpen) window.jwMistakesOpen();
     });
@@ -15599,6 +15633,18 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
   var AR = ['أ', 'ب', 'ج', 'د'];
   function letter(k) { k = Number(k); return k >= 0 && k < 4 ? AR[k] : '—' }
+  /* التاريخ والوقت اللي الطالب امتحن فيه */
+  function when(e) {
+    var d = null;
+    if (e && e.at) d = new Date(Number(e.at));
+    else if (e && e.date) { d = new Date(String(e.date) + 'T00:00:00'); }
+    if (!d || isNaN(d.getTime())) return { date: (e && e.date) || '', time: '' };
+    var pad = function (x) { return ('0' + x).slice(-2) };
+    return {
+      date: d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear(),
+      time: pad(d.getHours()) + ':' + pad(d.getMinutes())
+    };
+  }
 
   function add(e) {
     if (!e || !e.id) return;
@@ -15629,7 +15675,11 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
     '#jwMistakesExams{border:1px solid var(--line,#e6e4f5);border-radius:14px;padding:10px 11px;margin:0 0 12px;background:var(--surface-2,#faf9ff)}' +
     '#jwMistakesExams b.jme-t{display:block;font-size:12.5px;margin-bottom:7px}' +
     '#jwMistakesExams button{display:block;width:100%;text-align:right;border:1px solid var(--line,#e6e4f5);background:#fff;border-radius:11px;padding:8px 10px;margin-bottom:6px;font:inherit;font-size:12px;cursor:pointer}' +
-    '#jwMistakesExams button span{display:block;font-size:10.5px;color:var(--muted,#6b7080);margin-top:2px}';
+    '#jwMistakesExams button span{display:block;font-size:10.5px;color:var(--muted,#6b7080);margin-top:2px}' +
+    '#jwExLog .jx-o.mine{background:#eef0ff;color:#3b2f8f;font-weight:800}' +
+    '#jwExLog .jx-o.good{background:#e9f7ef;color:#1f7a4d}' +
+    '#jwExLog .jx-close.ghost{background:transparent;color:var(--brand,#5a45bd);border:1px solid var(--line,#e6e4f5);margin-top:6px}' +
+    '#jwExLog .jx-x[hidden]{display:none}';
 
   function css() {
     if (document.getElementById('jw-exlog-css')) return;
@@ -15651,8 +15701,9 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
     host.innerHTML = '<div class="jx" role="dialog" aria-modal="true" aria-label="امتحاناتي">' +
       '<h3>امتحاناتي</h3><p class="jx-sub">كل امتحان عملته من بنك الأسئلة، وافتح أي واحد تشوف غلطاته.</p>' +
       '<div class="jx-list">' + (l.length ? l.map(function (e) {
+        var d = when(e);
         return '<button type="button" data-ex="' + esc(e.id) + '"><b>' + esc(e.title || 'امتحان') + ' · ' + esc(e.subject || '') + '</b>' +
-          '<small>' + esc(e.date || '') + ' · ' + e.right + ' من ' + e.total + ' صح · ' + (e.wrong || []).length + ' غلطة</small></button>';
+          '<small>' + esc(d.date) + ' · ' + esc(d.time) + ' · ' + e.right + ' من ' + e.total + '</small></button>';
       }).join('') : '<p class="jx-sub">لسه معملتش امتحان من البنك. اعمل واحد من «إنشاء امتحان».</p>') + '</div>' +
       '<button type="button" class="jx-close" id="jxClose">إغلاق</button></div>';
     host.classList.add('show');
@@ -15666,7 +15717,38 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
     var e = null, l = list();
     for (var i = 0; i < l.length; i++) if (l[i].id === id) e = l[i];
     if (!e) return;
-    var host = overlay(), wrong = e.wrong || [];
+    var host = overlay(), wrong = e.wrong || [], items = e.items || [], picks = e.picks || [];
+    if (items.length) {
+      var d0 = when(e);
+      var rows = items.map(function (it, idx) {
+        var pick = (picks[idx] === undefined) ? null : picks[idx];
+        var opts = (it.o || []).map(function (v, k) {
+          return '<div class="jx-o' + (Number(k) === Number(pick) ? ' mine' : '') + '" data-ans="' + (Number(k) === Number(it.c)) + '">' +
+            letter(k) + ') ' + esc(v) + (Number(k) === Number(pick) ? ' ← إجابتك' : '') + '</div>';
+        }).join('');
+        return '<div class="jx-row" data-i="' + idx + '"><div class="jx-q">' + (idx + 1) + '. ' + esc(it.q) + '</div>' + opts +
+          '<div class="jx-x" hidden><b>الصح:</b> ' + letter(it.c) + (it.o && it.o[it.c] ? ' — ' + esc(it.o[it.c]) : '') +
+          (it.x ? '<br><b>الشرح:</b> ' + esc(it.x) : '') + '</div></div>';
+      }).join('');
+      host.innerHTML = '<div class="jx" role="dialog" aria-modal="true" aria-label="امتحان">' +
+        '<h3>' + esc(e.title || 'امتحان') + '</h3>' +
+        '<p class="jx-sub">' + esc(e.subject || '') + ' · ' + esc(d0.date) + ' · ' + esc(d0.time) + ' · ' + e.right + ' من ' + e.total + ' صح</p>' +
+        rows +
+        '<button type="button" class="jx-close" id="jxReveal">اظهر الإجابة</button>' +
+        '<button type="button" class="jx-close ghost" id="jxClose">إغلاق</button></div>';
+      host.classList.add('show');
+      host.querySelector('#jxClose').addEventListener('click', close);
+      host.querySelector('#jxReveal').addEventListener('click', function () {
+        var open = this.getAttribute('data-open') === '1';
+        Array.prototype.forEach.call(host.querySelectorAll('.jx-x'), function (x) { x.hidden = open });
+        Array.prototype.forEach.call(host.querySelectorAll('.jx-o'), function (o) {
+          if (o.getAttribute('data-ans') === 'true') o.classList.toggle('good', !open);
+        });
+        this.setAttribute('data-open', open ? '0' : '1');
+        this.textContent = open ? 'اظهر الإجابة' : 'اخفي الإجابة';
+      });
+      return;
+    }
     var body = wrong.length ? wrong.map(function (w) {
       var opts = (w.o || []).map(function (v, k) {
         var cls = Number(k) === Number(w.c) ? ' good' : (Number(k) === Number(w.p) ? ' bad' : '');
@@ -16783,7 +16865,8 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     var el=document.getElementById('jweInkTools');
     if(el) return el;
     el=document.createElement('div'); el.id='jweInkTools'; el.className='jwe-inktools'; el.hidden=true;
-    el.innerHTML='<button type="button" data-tool="pen" class="on">✏️ قلم</button>'+
+    el.innerHTML='<button type="button" id="jweInkPause">✋ ارفع القلم</button>'+
+      '<button type="button" data-tool="pen" class="on">✏️ قلم</button>'+
       '<button type="button" data-tool="hl">🖍️ تظليل</button>'+
       '<button type="button" data-tool="er">🧽 ممحاة</button>'+
       '<button type="button" id="jweInkClear">🗑️ مسح</button>'+
@@ -16791,6 +16874,13 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     document.body.appendChild(el);
     el.addEventListener('click',function(e){
       var b=e.target&&e.target.closest?e.target.closest('button'):null; if(!b) return;
+      if(b.id==='jweInkPause'){
+        var paper=document.querySelector('#jweBody .jwe-paper');
+        var paused=paper?paper.classList.toggle('ink-paused'):false;
+        b.classList.toggle('on',paused);
+        b.textContent=paused?'✋ القلم مرفوع — المس للرسم':'✋ ارفع القلم';
+        return;
+      }
       var t=b.getAttribute('data-tool');
       if(t){ inkTool=t; Array.prototype.forEach.call(el.querySelectorAll('[data-tool]'),function(x){ x.classList.toggle('on',x===b) }); return }
       if(b.id==='jweInkClear'){
@@ -16920,7 +17010,9 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
         }
         window.jwExamHistory.add({
           id:g[g.length-1].id, title:exam.title||'امتحان', subject:exam.subject||'',
-          date:g[g.length-1].date, total:exam.items.length, right:exam.right, wrong:wrong
+          date:g[g.length-1].date, at:Date.now(), total:exam.items.length, right:exam.right, wrong:wrong,
+          items:(exam.items||[]).map(function(it){ return {q:it.q,o:it.o,c:it.c,x:it.x,l:it.l,s:it.s} }),
+          picks:(exam.picks||[]).slice(0, exam.items.length)
         });
       }
     }catch(e){}
@@ -17355,6 +17447,32 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     return r;
   };
   window.addEventListener('storage',function(){ snap() });
+})();
+</script>
+
+
+<script id="jw-exam-screen-guard">
+/* شاشة الامتحانات (التاب أو قايمة امتحاناتي) = شاشة نضيفة: مفيش فقاعة ولا توست صوت */
+(function(){
+  'use strict';
+  if(window.__jwExamScreenGuard) return; window.__jwExamScreenGuard=1;
+  function sync(){
+    var on = !!document.querySelector('#exams.active') || !!document.querySelector('#jwExLog.show');
+    document.body.classList.toggle('jw-exam-screen', on);
+  }
+  function watch(){
+    var tabs=document.querySelectorAll('.tab');
+    for(var i=0;i<tabs.length;i++){
+      (function(t){
+        new MutationObserver(sync).observe(t,{attributes:true,attributeFilter:['class']});
+      })(tabs[i]);
+    }
+    var log=document.getElementById('jwExLog');
+    if(log) new MutationObserver(sync).observe(log,{attributes:true,attributeFilter:['class']});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ watch(); sync(); });
+  else { watch(); sync(); }
+  try{ new MutationObserver(function(){ if(!document.getElementById('jwExLog')) return; watch(); sync(); }).observe(document.body,{childList:true}); }catch(e){}
 })();
 </script>
 
