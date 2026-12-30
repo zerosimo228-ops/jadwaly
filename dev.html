@@ -132,8 +132,8 @@
   <section id="board" class="hidden"></section>
 
   <section id="codes" class="hidden">
-    <h2 class="sect">أكواد الهدايا <b id="codesState" class="state on">—</b></h2>
-    <div class="dim ar" style="font-size:11px;margin:-4px 0 10px">نسخة الصفحة: خطط-2026-12-30 · لو الشكل قديم اعمل تحديث (اسحب لتحت).</div>
+    <h2 class="sect">أكواد الهدايا <b id="codesState" class="state on">—</b> <b class="state" style="font-size:10px">v-2026-12-30-2031</b></h2>
+    <div class="dim ar" style="font-size:11px;margin:-4px 0 10px">نسخة الصفحة: v-2026-12-30-2031 · لو الشكل قديم اعمل تحديث (اسحب لتحت).</div>
 
     <div class="sum" id="cPlans"></div>
     <div class="sum">
@@ -222,9 +222,9 @@
       <button type="button" class="mini ar" data-days="365">سنة</button>
     </div>
     <div id="cKindFilters" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px">
-      <button type="button" class="mini ar on" data-kind="all">فاضي ومخصص</button>
+      <button type="button" class="mini ar on" data-kind="made">مخصص</button>
       <button type="button" class="mini ar" data-kind="empty">فاضي</button>
-      <button type="button" class="mini ar" data-kind="made">مخصص</button>
+      <button type="button" class="mini ar" data-kind="all">الكل</button>
     </div>
     <div id="cHideFilters" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px">
       <button type="button" class="mini ar on" data-hidef="visible">الظاهر</button>
@@ -240,6 +240,7 @@
       <button type="button" class="mini ar" data-bucket="paused">متوقف</button>
     </div>
     <div id="cList"></div>
+    <div id="cBlankStock"></div>
   </section>
 
 </div>
@@ -1034,6 +1035,37 @@
         b.textContent = (SERVER_COUNTS.byPlan && k !== 'all') ? (lbl + ' (' + fmtNum(byPlan[k] || 0) + ')') : lbl;
       });
     }
+    var stock = $('cBlankStock');
+    if (stock) {
+      var blanks = (st.blank !== undefined) ? Number(st.blank) : null;
+      if (blanks === null) stock.innerHTML = '';
+      else stock.innerHTML =
+        '<div style="margin-top:14px;border:1.5px solid #b8860b;background:rgba(184,134,11,.10);border-radius:12px;padding:12px">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
+        '<span class="ar" style="font-weight:900;color:#e8c063">مخزون فاضي · ' + fmtNum(blanks) + ' كود (مطوي)</span>' +
+        '<button type="button" class="mini ar" id="cBlankToggle" style="border-color:#b8860b;color:#e8c063">اعرض عيّنة</button></div>' +
+        '<div class="ar" style="font-size:11px;color:#c9a24a;margin-top:6px">دي مخزون مش أكواد جاهزة — بيتخصص من قسم «اصرف كود».</div>' +
+        '<div id="cBlankSample" class="hidden" style="margin-top:8px"></div></div>';
+      var tg = $('cBlankToggle');
+      if (tg) tg.addEventListener('click', function () {
+        var sample = (cacheAll || []).filter(isBlank).slice(0, 20);
+        var box2 = $('cBlankSample');
+        if (!sample.length) {
+          box2.innerHTML = '<div class="ar" style="font-size:11.5px;color:#e8c063">العدد من السيرفر؛ الأكواد الفاضية مش بتتحمّل في الليستة.</div>';
+        } else {
+          box2.innerHTML = sample.map(function (r) {
+            return '<div class="codebox"><span class="cd">' + esc(r.code) + '</span>' +
+              '<button type="button" class="mini ar" data-copy="' + esc(r.code) + '">انسخ</button></div>';
+          }).join('');
+          Array.prototype.forEach.call(box2.querySelectorAll('[data-copy]'), function (b) {
+            b.addEventListener('click', function () {
+              copyText(b.getAttribute('data-copy')).then(function () { flash(b); }, function () { flash(b, 'فشل'); });
+            });
+          });
+        }
+        box2.classList.toggle('hidden');
+      });
+    }
     var box = $('cPlans');
     if (box) {
       var plans = (premPlans.length ? premPlans : allPlans).slice();
@@ -1171,7 +1203,7 @@
   var filterFeature = 'all';
   var filterPlan = 'all';
   var filterHidden = 'visible';   // visible | hidden | all
-  var filterKind = 'all';         // all | empty | made
+  var filterKind = 'made';        // made (افتراضي) | empty | all
   var showBlankGroup = false;     // أكواد البنك الفاضي مطوية افتراضيًا
   function isBlank(r) { return !r.feature && (!r.features || !r.features.length); }
   var listSearch = '';
@@ -1241,6 +1273,8 @@
     renderFeatureFilters(all);
     renderBucketChips(all);
     var rows = all.filter(function (r) {
+      if (filterKind === 'made' && isBlank(r)) return false;
+      if (filterKind === 'all' && isBlank(r)) return false;   /* الفاضي ليه قسم لوحده */
       var okB = filterBucket === 'all' || String(r.bucket || '') === filterBucket;
       var okF = filterFeature === 'all' || String(r.feature || '') === filterFeature;
       var okK = filterKind === 'all' || (filterKind === 'empty' ? isBlank(r) : !isBlank(r));
@@ -1464,7 +1498,9 @@
       if (remaining <= 0) return Promise.resolve('done');
       var take = Math.min(chunk, remaining);
       var payload = {
-        p_feature: opts.feature, p_days: opts.days, p_max_users: opts.maxUses,
+        p_feature: (opts.feature === '' ? null : opts.feature),
+        p_days: (opts.days === null ? null : opts.days),
+        p_max_users: opts.maxUses,
         p_count: take, p_kind: 'gift', p_note: opts.note
       };
       if (opts.extra) { for (var k in opts.extra) if (Object.prototype.hasOwnProperty.call(opts.extra, k)) payload[k] = opts.extra[k]; }
@@ -1696,8 +1732,8 @@
       showMsg('بنك الأكواد بيتعمل على ميزة واحدة — اختار ميزة واحدة بالظبط أو «بريميوم كامل».', 'bad');
       return;
     }
-    var bopts = { action: 'bulk', chunk: 5000, count: n, feature: feats.length ? feats[0] : 'premium', days: days, maxUses: maxUses, note: note || null };
-    if (feats.length) bopts.extra = { p_features: feats };
+    /* البنك بيتولّد فاضي دايمًا: من غير ميزة ولا مدة. التخصيص من «اصرف كود». */
+    var bopts = { action: 'bulk', chunk: 5000, count: n, feature: null, days: null, maxUses: maxUses, note: 'بنك فاضي' };
     generate(bopts, box)
       .then(function (res) {
         btns.forEach(function (b) { if (b) b.disabled = false; });
