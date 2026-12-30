@@ -141,6 +141,17 @@
     </div>
 
     <div class="card">
+      <h3 class="sub">ابحث عن كود</h3>
+      <label class="ar" for="cSearch">اكتب الكود</label>
+      <div style="display:flex;gap:8px;align-items:stretch;flex-wrap:wrap">
+        <input id="cSearch" type="text" maxlength="40" placeholder="AQ7J-3KCU-2C2C" autocomplete="off" spellcheck="false"
+               style="flex:1 1 200px;letter-spacing:.08em;direction:ltr;text-align:left;font-family:var(--mono);margin:0">
+        <button id="cSearchBtn" type="button" class="mini ar" style="min-height:42px;padding:0 18px">بحث</button>
+      </div>
+      <div id="cSearchOut" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
       <h3 class="sub">ولّد أكواد</h3>
       <label class="ar" for="cFeature">الميزة</label>
       <select id="cFeature"></select>
@@ -730,7 +741,7 @@
      مفيش أي مفتاح في الصفحة. النداء بيتبعت بتوكن الجلسة بتاع نوفا،
      والسيرفر بيرفض أي حد مش في lb_admins.
      ============================================================= */
-  var RPC = { create: 'lb_code_create', list: 'lb_code_list', status: 'lb_code_set_status', bulk: 'lb_code_bulk', stats: 'lb_code_stats', reoffer: 'lb_code_reoffer' };
+  var RPC = { create: 'lb_code_create', list: 'lb_code_list', lookup: 'lb_code_lookup', status: 'lb_code_set_status', bulk: 'lb_code_bulk', stats: 'lb_code_stats', reoffer: 'lb_code_reoffer' };
 
   /* الميزات: زوّد سطر هنا وخلاص، الـdropdown بيتبني منها */
   var FEATURES = [
@@ -1022,9 +1033,76 @@
   }
   function hideMsg() { $('cMsg').classList.add('hidden'); }
 
+  /* ---------- البحث عن كود ---------- */
+  function esc(t) {
+    return String(t === undefined || t === null ? '' : t)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function lookupCard(r, typed) {
+    var st = String(r.status || 'active').toLowerCase();
+    var used = Number(r.uses || 0), max = Number(r.max_uses || r.maxUses || 0);
+    var rem = (r.remaining !== undefined && r.remaining !== null) ? Number(r.remaining) : Math.max(0, max - used);
+    var key, label;
+    if (st !== 'active') { key = 'off'; label = 'متوقف'; }
+    else if (max && used >= max) { key = 'done'; label = 'اتستخدم خلاص'; }
+    else { key = 'on'; label = 'شغال'; }
+    var bk = bucketLabel(r.bucket);
+    if (bk === label || bk === 'اتستخدم') bk = '';
+    var users = Array.isArray(r.last_users) ? r.last_users : [];
+    var lines = [];
+    lines.push('الميزة: ' + esc(featureLabel(r.feature)) + ' · ' + fmtNum(r.days) + ' يوم');
+    lines.push('المستخدمين: ' + fmtNum(used) + ' من ' + fmtNum(max) + (rem ? (' — فاضي ' + fmtNum(rem)) : ''));
+    lines.push('اتولد: ' + fmtDate(r.created_at) + (r.last_offered_at ? (' · آخر عرض للبنك: ' + fmtDate(r.last_offered_at)) : ''));
+    if (users.length) {
+      lines.push('اللي خده: ' + users.map(function (u) {
+        return esc(u.email || u.uid || '—') + ' (' + fmtDate(u.used_at) + ')';
+      }).join(' · '));
+    } else if (r.first_used_at || r.last_used_at) {
+      lines.push('اتستخدم: ' + fmtDate(r.first_used_at) + (r.last_used_at && r.last_used_at !== r.first_used_at ? (' · آخر مرة: ' + fmtDate(r.last_used_at)) : ''));
+    }
+    if (r.note) lines.push('ملاحظة: ' + esc(r.note));
+    var avail = (key === 'on' && rem > 0);
+    var html = '<div class="lrow"><div class="top">' +
+      '<span class="cd">' + esc(r.code) + '</span>' +
+      '<span class="st ' + key + '">' + label + '</span>' +
+      (bk ? '<span class="st">' + bk + '</span>' : '') +
+      (avail ? '<button type="button" class="mini ar" data-copy="' + esc(r.code) + '">انسخ</button>' : '') +
+      '</div><div class="meta">' + lines.join('<br>') + '</div></div>';
+    return html;
+  }
+  function notFoundCard(typed) {
+    return '<div class="lrow"><div class="top"><span class="cd">' + esc(typed) + '</span>' +
+      '<span class="st off">مش موجود</span></div>' +
+      '<div class="meta">الكود ده مش موجود في البنك.</div></div>';
+  }
+  function doSearch() {
+    var out = $('cSearchOut');
+    var raw = String($('cSearch').value || '');
+    var norm = raw.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+    if (!norm) { out.innerHTML = '<div class="warn ar">اكتب الكود الأول.</div>'; return; }
+    var btn = $('cSearchBtn');
+    btn.disabled = true;
+    out.innerHTML = '<div class="dim ar">بندور…</div>';
+    novaCodesApi('lookup', { p_code: raw })
+      .then(function (d) {
+        var r = d.raw;
+        if (!r || !r.code) { out.innerHTML = notFoundCard(norm); return; }
+        out.innerHTML = lookupCard(r, norm);
+        Array.prototype.forEach.call(out.querySelectorAll('[data-copy]'), function (b) {
+          b.addEventListener('click', function () {
+            copyText(b.getAttribute('data-copy')).then(function () { flash(b); }, function () { flash(b, 'فشل'); });
+          });
+        });
+      })
+      .catch(function (e) {
+        out.innerHTML = '<div class="warn ar">' + esc(errText(e)) + '</div>';
+      })
+      .then(function () { btn.disabled = false; });
+  }
+
   function refresh() {
     return Promise.all([
-      novaCodesApi('list', { p_limit: 200 }).catch(function (e) { throw e; }),
+      novaCodesApi('list', { p_limit: 200, p_search: null }).catch(function (e) { throw e; }),
       novaCodesApi('stats', {}).catch(function () { return null; })
     ]).then(function (res) {
       var d = res[0] || {}, st = res[1];
@@ -1100,6 +1178,11 @@
           }
           return refresh();
         });
+    });
+
+    $('cSearchBtn').addEventListener('click', doSearch);
+    $('cSearch').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); doSearch(); }
     });
 
     $('cBulk').addEventListener('click', function () { runBulk(100000); });
