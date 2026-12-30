@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-29T12:17:55Z",
+ "generated_at": "2026-12-30T11:44:08Z",
  "school_year": "2026/2027",
  "policy": "قايمة الجديد بس: كل ملف مش موجود في library_files ولا في فهرس الوزارة ولا في سجل تيليجرام. الإضافة بتتم بموافقة من لوحة الإدارة.",
  "counts": {
-  "total": 30,
+  "total": 37,
   "by_kind": {
-   "book": 5,
+   "book": 6,
    "assessment": 0,
    "guide": 0,
-   "exam": 3,
-   "summary": 22
+   "exam": 4,
+   "summary": 27
   }
  },
  "sources": [
@@ -210,7 +210,7 @@
    "name": "مستر فوزي الصعيدي",
    "url": "https://t.me/s/fawzi_elsaedi",
    "status": "ok",
-   "found": 2
+   "found": 3
   },
   {
    "id": "tg:frechawy",
@@ -252,7 +252,7 @@
    "name": "معًا نتعلم - الأول الثانوي",
    "url": "https://t.me/s/learn_togetherprep2",
    "status": "ok",
-   "found": 3
+   "found": 1
   },
   {
    "id": "tg:magfullmarkg3",
@@ -350,14 +350,14 @@
    "name": "معًا نتعلم - الثالث الثانوي",
    "url": "https://t.me/s/togetherwelearn2",
    "status": "ok",
-   "found": 5
+   "found": 3
   },
   {
    "id": "tg:togtherwelcomprep3",
    "name": "معًا نتعلم - الثاني الثانوي",
    "url": "https://t.me/s/togtherwelcomprep3",
    "status": "ok",
-   "found": 4
+   "found": 3
   }
  ],
  "items": [
@@ -418,6 +418,25 @@
    "status": "new"
   },
   {
+   "title": "اسئلة كتاب الصف الثاني.pdf",
+   "kind": "book",
+   "grade": "sec2",
+   "subject": "مناهج الأزهر الشرعية",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/togtherwelcomprep3/4683",
+   "source": "معًا نتعلم - الثاني الثانوي (قناة تلجرام)",
+   "source_page": "https://t.me/togtherwelcomprep3",
+   "source_kind": "teacher",
+   "published_at": "2026-12-29T20:10:26+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "f2e2274dac2f",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2026-12-30",
+   "first_seen": "2026-12-30",
+   "status": "new"
+  },
+  {
    "title": "معا_نتعلم_الرياضيات_حلول_تطبيقات_الرياضيات_كتاب_المدرسه_نهائي.pdf",
    "kind": "book",
    "grade": "sec2",
@@ -434,6 +453,25 @@
    "grade_label": "الثاني الثانوي",
    "found_at": "2026-12-29",
    "first_seen": "2026-12-29",
+   "status": "new"
+  },
+  {
+   "title": "إجابة نماذج الفقه المالكي.pdf",
+   "kind": "exam",
+   "grade": "sec1",
+   "subject": "مناهج الأزهر الشرعية",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/learn_togetherprep2/5728",
+   "source": "معًا نتعلم - الأول الثانوي (قناة تلجرام)",
+   "source_page": "https://t.me/learn_togetherprep2",
+   "source_kind": "teacher",
+   "published_at": "2026-12-29T22:45:17+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "fe1e1ee349ac",
+   "grade_label": "الأول الثانوي",
+   "found_at": "2026-12-30",
+   "first_seen": "2026-12-30",
    "status": "new"
   },
   {
@@ -608,6 +646,25 @@
    "status": "new"
   },
   {
+   "title": "مذكرة الدرس الأول بخط سلطان.pdf",
+   "kind": "summary",
+   "grade": "sec2",
+   "subject": "فلسفة، علم نفس",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/fawzi_elsaedi/2037",
+   "source": "مستر فوزي الصعيدي (قناة تلجرام)",
+   "source_page": "https://t.me/fawzi_elsaedi",
+   "source_kind": "teacher",
+   "published_at": "2026-12-29T23:06:28+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "bd72b41ff223",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2026-12-30",
+   "first_seen": "2026-12-30",
+   "status": "new"
+  },
+  {
    "title": "نسخة_الوحدة_الرابعة_كومبيوتر_بدون_امثلة.pdf",
    "kind": "summary",
    "grade": "sec2",
@@ -722,6 +779,101 @@
    "status": "new"
   },
   {
+   "title": "الإحتكاك  أفقي ومائل_261228_212121.pdf",
+   "kind": "summary",
+   "grade": "sec2",
+   "subject": "مناهج الأزهر الشرعية",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/togtherwelcomprep3/4673",
+   "source": "معًا نتعلم - الثاني الثانوي (قناة تلجرام)",
+   "source_page": "https://t.me/togtherwelcomprep3",
+   "source_kind": "teacher",
+   "published_at": "2026-12-28T19:23:31+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "3bab19df9c4a",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2026-12-29",
+   "first_seen": "2026-12-29",
+   "status": "new"
+  },
+  {
+   "title": "مراجعة_شاملة_لمنهج_الترم_الأول_فقه_شافعي_للصف_الثاني_الثانوي.pdf",
+   "kind": "summary",
+   "grade": "sec2",
+   "subject": "مناهج الأزهر الشرعية",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/togtherwelcomprep3/4675",
+   "source": "معًا نتعلم - الثاني الثانوي (قناة تلجرام)",
+   "source_page": "https://t.me/togtherwelcomprep3",
+   "source_kind": "teacher",
+   "published_at": "2026-12-29T16:56:07+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "f677d64de0d4",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2026-12-30",
+   "first_seen": "2026-12-30",
+   "status": "new"
+  },
+  {
+   "title": "اختبار_على_النباتات_الزهرية_معا_نتعلم_.pdf",
+   "kind": "summary",
+   "grade": "sec2",
+   "subject": "مناهج الأزهر الشرعية",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/togetherwelearn2/4483",
+   "source": "معًا نتعلم - الثالث الثانوي (قناة تلجرام)",
+   "source_page": "https://t.me/togetherwelearn2",
+   "source_kind": "teacher",
+   "published_at": "2026-12-29T17:17:50+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "74484be0df6e",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2026-12-30",
+   "first_seen": "2026-12-30",
+   "status": "new"
+  },
+  {
+   "title": "الفصل_الثالث_الثورة_العربية_في_ورقة_واحدة.pdf",
+   "kind": "summary",
+   "grade": "sec2",
+   "subject": "مناهج الأزهر الشرعية",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/togetherwelearn2/4493",
+   "source": "معًا نتعلم - الثالث الثانوي (قناة تلجرام)",
+   "source_page": "https://t.me/togetherwelearn2",
+   "source_kind": "teacher",
+   "published_at": "2026-12-29T19:26:30+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "ce422de655d7",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2026-12-30",
+   "first_seen": "2026-12-30",
+   "status": "new"
+  },
+  {
+   "title": "احداث الثورة العرابية.pdf",
+   "kind": "summary",
+   "grade": "sec2",
+   "subject": "مناهج الأزهر الشرعية",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/togetherwelearn2/4499",
+   "source": "معًا نتعلم - الثالث الثانوي (قناة تلجرام)",
+   "source_page": "https://t.me/togetherwelearn2",
+   "source_kind": "teacher",
+   "published_at": "2026-12-29T20:05:22+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "56eb6ef7a4e6",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2026-12-30",
+   "first_seen": "2026-12-30",
+   "status": "new"
+  },
+  {
    "title": "Revision for second year secondary stage.pdf",
    "kind": "summary",
    "grade": "sec2",
@@ -757,25 +909,6 @@
    "grade_label": "الثاني الثانوي",
    "found_at": "2026-12-28",
    "first_seen": "2026-12-28",
-   "status": "new"
-  },
-  {
-   "title": "الإحتكاك  أفقي ومائل_261228_212121.pdf",
-   "kind": "summary",
-   "grade": "sec2",
-   "subject": "مناهج الأزهر الشرعية",
-   "term": null,
-   "year": null,
-   "url": "https://t.me/togtherwelcomprep3/4673",
-   "source": "معًا نتعلم - الثاني الثانوي (قناة تلجرام)",
-   "source_page": "https://t.me/togtherwelcomprep3",
-   "source_kind": "teacher",
-   "published_at": "2026-12-28T19:23:31+00:00",
-   "note": "بوست في قناة المدرس — الملف جوه البوست",
-   "id": "3bab19df9c4a",
-   "grade_label": "الثاني الثانوي",
-   "found_at": "2026-12-29",
-   "first_seen": "2026-12-29",
    "status": "new"
   },
   {
