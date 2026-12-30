@@ -199,6 +199,12 @@
       <button type="button" class="mini ar" data-days="90">٣ شهور</button>
       <button type="button" class="mini ar" data-days="365">سنة</button>
     </div>
+    <div id="cHideFilters" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px">
+      <button type="button" class="mini ar on" data-hidef="visible">الظاهر</button>
+      <button type="button" class="mini ar" data-hidef="hidden">المخفي</button>
+      <button type="button" class="mini ar" data-hidef="all">الكل</button>
+    </div>
+    <div class="dim ar" style="font-size:11px;margin:0 0 8px">الإخفاء للعرض بس — الكود المخفي بيفضل شغال وبيتفعّل عادي.</div>
     <div id="cFeatFilters" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px"></div>
     <div id="cFilters" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">
       <button type="button" class="mini ar on" data-bucket="all">الكل</button>
@@ -749,6 +755,7 @@
   #codes .big{font-family:var(--mono);font-size:clamp(20px,7vw,30px);letter-spacing:.14em;direction:ltr;color:var(--green);word-break:break-all;line-height:1.3}
   #codes .lrow{border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 10px;background:var(--panel)}
   #codes .lrow .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  #codes .lrow.jw-hidden-row{opacity:.45;border-style:dashed}
   #codes .lrow .meta{font-family:var(--sans);font-size:11.5px;color:var(--grey);margin-top:6px;line-height:1.9}
   #codes .st{font-family:var(--sans);font-size:10.5px;padding:1px 8px;border-radius:4px;border:1px solid var(--line2)}
   #codes .st.on{color:var(--green)}
@@ -775,7 +782,7 @@
      مفيش أي مفتاح في الصفحة. النداء بيتبعت بتوكن الجلسة بتاع نوفا،
      والسيرفر بيرفض أي حد مش في lb_admins.
      ============================================================= */
-  var RPC = { create: 'lb_code_create', list: 'lb_code_list', lookup: 'lb_code_lookup', status: 'lb_code_set_status', bulk: 'lb_code_bulk', stats: 'lb_code_stats', reoffer: 'lb_code_reoffer', features: 'lb_features_list' };
+  var RPC = { create: 'lb_code_create', list: 'lb_code_list', lookup: 'lb_code_lookup', status: 'lb_code_set_status', bulk: 'lb_code_bulk', stats: 'lb_code_stats', reoffer: 'lb_code_reoffer', features: 'lb_features_list', hide: 'lb_code_hide', hideBatch: 'lb_code_hide_batch' };
 
   /* الميزات: زوّد سطر هنا وخلاص، الـdropdown بيتبني منها */
   var FEATURES = [
@@ -889,6 +896,7 @@
         createdAt: pick(r, ['created_at', 'createdAt'], ''),
         status: String(pick(r, ['status', 'p_status'], 'active')),
         bucket: String(pick(r, ['bucket'], '')),
+        hidden: !!(pick(r, ['hidden', 'is_hidden'], false)),
         features: Array.isArray(r.features) ? r.features : (r.features && typeof r.features === 'object' ? Object.keys(r.features) : []),
         note: pick(r, ['note', 'p_note'], '')
       };
@@ -1064,13 +1072,17 @@
     var bk = bucketLabel(r.bucket);
     if (bk === s.label) bk = '';
     var note = r.note ? ' · ' + r.note : '';
-    return '<div class="lrow"><div class="top">' +
+    var hidBtn = '<button type="button" class="mini ar" data-hide="' + r.code + '" data-to="' + (r.hidden ? '0' : '1') + '">' +
+      (r.hidden ? 'إظهار' : 'إخفاء') + '</button>';
+    var hidTag = r.hidden ? '<span class="st off">مخفي</span>' : '';
+    return '<div class="lrow' + (r.hidden ? ' jw-hidden-row' : '') + '"><div class="top">' +
       '<span class="cd">' + r.code + '</span>' +
+      hidTag +
       '<span class="st ' + s.key + '">' + s.label + '</span>' +
       '<span class="st">' + planLabel(r.days) + '</span>' +
       featureChips(r) +
       (bk ? '<span class="st">' + bk + '</span>' : '') +
-      '<button type="button" class="mini ar" data-copy="' + r.code + '">نسخ</button>' + stopBtn +
+      '<button type="button" class="mini ar" data-copy="' + r.code + '">نسخ</button>' + stopBtn + hidBtn +
       '</div><div class="meta">' + featureLabel(r.feature) + ' · ' + Number(r.days || 0) + ' يوم · ' +
       'اتستخدم ' + Number(r.used || 0) + ' من ' + Number(r.maxUses || 0) + ' · ' + fmtDate(r.createdAt) + note + '</div></div>';
   }
@@ -1078,6 +1090,26 @@
     Array.prototype.forEach.call(box.querySelectorAll('[data-copy]'), function (b) {
       b.addEventListener('click', function () {
         copyText(b.getAttribute('data-copy')).then(function () { flash(b); }, function () { flash(b, 'فشل'); });
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-hide]'), function (b) {
+      b.addEventListener('click', function () {
+        var code = b.getAttribute('data-hide');
+        var to = b.getAttribute('data-to') === '1';
+        b.disabled = true;
+        novaCodesApi('hide', { p_code: code, p_hidden: to })
+          .then(function () { showMsg(to ? ('اتخفي ' + code + ' — لسه شغال زي ما هو.') : ('ظهر ' + code + ' تاني.'), ''); return refresh(); })
+          .catch(function (e) { b.disabled = false; showMsg(errText(e), 'bad'); });
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-hidebatch]'), function (b) {
+      b.addEventListener('click', function () {
+        var note = b.getAttribute('data-hidebatch');
+        if (!window.confirm('إخفاء كل الأكواد اللي ملاحظتها «' + note + '»؟')) return;
+        b.disabled = true;
+        novaCodesApi('hideBatch', { p_note: note, p_hidden: true })
+          .then(function (d) { var n = (d && d.raw && (d.raw.hidden !== undefined ? d.raw.hidden : d.raw.count)) || 0; showMsg('اتخفي ' + fmtNum(n) + ' كود. الإخفاء للعرض بس.', ''); return refresh(); })
+          .catch(function (e) { b.disabled = false; showMsg(errText(e), 'bad'); });
       });
     });
     Array.prototype.forEach.call(box.querySelectorAll('[data-stop]'), function (b) {
@@ -1093,13 +1125,15 @@
   }
   var filterFeature = 'all';
   var filterPlan = 'all';
+  var filterHidden = 'visible';   // visible | hidden | all
   var listSearch = '';
   function listParams() {
     return {
       p_limit: 200,
       p_search: listSearch || null,
       p_feature: filterFeature === 'all' ? null : filterFeature,
-      p_days: filterPlan === 'all' ? null : Number(filterPlan)
+      p_days: filterPlan === 'all' ? null : Number(filterPlan),
+      p_hidden: filterHidden === 'all' ? null : (filterHidden === 'hidden')
     };
   }
   function renderFeatureFilters(all) {
@@ -1177,8 +1211,11 @@
         if (left <= 0) return '';
         var g = groups[f].slice(0, left);
         left -= g.length;
+        var gNote = (groups[f].find(function (x) { return x.note; }) || {}).note || '';
         return '<div class="listbar" style="margin-top:12px"><span class="ar" style="font-weight:900">' +
-          esc(featureLabel(f)) + ' · ' + fmtNum(groups[f].length) + ' كود</span></div>' +
+          esc(featureLabel(f)) + ' · ' + fmtNum(groups[f].length) + ' كود</span>' +
+          (gNote ? '<button type="button" class="mini ar" data-hidebatch="' + esc(gNote) + '">إخفاء الدفعة</button>' : '') +
+          '</div>' +
           g.map(rowHtml).join('');
       }).join('');
     } else {
@@ -1433,6 +1470,15 @@
       if (custom) { $('cDays').focus(); }
     });
 
+    Array.prototype.forEach.call(document.querySelectorAll('#cHideFilters [data-hidef]'), function (b) {
+      b.addEventListener('click', function () {
+        filterHidden = b.getAttribute('data-hidef');
+        Array.prototype.forEach.call(document.querySelectorAll('#cHideFilters [data-hidef]'), function (x) {
+          x.classList.toggle('on', x === b);
+        });
+        refresh();
+      });
+    });
     Array.prototype.forEach.call(document.querySelectorAll('#cPlanFilters [data-days]'), function (b) {
       b.addEventListener('click', function () {
         filterPlan = b.getAttribute('data-days');
