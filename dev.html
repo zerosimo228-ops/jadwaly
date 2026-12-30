@@ -1023,6 +1023,18 @@
       b.textContent = 'بريميوم في البنك: ' + fmtNum(premBank) + ' كود جاهز' +
         (otherBank ? (' · وكمان ' + fmtNum(otherBank) + ' كود بادج ذهبي') : '');
     }
+    /* أرقام أزرار الخطط من by_plan لما السيرفر يبعتها */
+    var planChips = document.querySelectorAll('#cPlanFilters [data-days]');
+    if (planChips.length) {
+      var byPlan = {};
+      if (SERVER_COUNTS.byPlan) SERVER_COUNTS.byPlan.forEach(function (x) { byPlan[String(x.days)] = Number(x.total || 0); });
+      Array.prototype.forEach.call(planChips, function (b) {
+        var k = b.getAttribute('data-days');
+        var lbl = b.getAttribute('data-label');
+        if (!lbl) { lbl = b.textContent.replace(/\s*\(.*\)$/, ''); b.setAttribute('data-label', lbl); }
+        b.textContent = (SERVER_COUNTS.byPlan && k !== 'all') ? (lbl + ' (' + fmtNum(byPlan[k] || 0) + ')') : lbl;
+      });
+    }
     var box = $('cPlans');
     if (box) {
       var plans = (premPlans.length ? premPlans : allPlans).slice();
