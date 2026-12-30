@@ -1061,8 +1061,11 @@
     var users = Array.isArray(r.last_users) ? r.last_users : [];
     var lines = [];
     lines.push('الميزة: ' + esc(featureLabel(r.feature)) + ' · ' + fmtNum(r.days) + ' يوم');
-    lines.push('المستخدمين: ' + fmtNum(used) + ' من ' + fmtNum(max) + (rem ? (' — فاضي ' + fmtNum(rem)) : ''));
-    lines.push('اتولد: ' + fmtDate(r.created_at) + (r.last_offered_at ? (' · آخر عرض للبنك: ' + fmtDate(r.last_offered_at)) : ''));
+    lines.push('المستخدمين: ' + fmtNum(used) + (max ? (' من ' + fmtNum(max)) : '') + (rem ? (' — فاضي ' + fmtNum(rem)) : ''));
+    if (r.created_at || r.last_offered_at) {
+      lines.push('اتولد: ' + (r.created_at ? fmtDate(r.created_at) : '—') +
+        (r.last_offered_at ? (' · آخر عرض للبنك: ' + fmtDate(r.last_offered_at)) : ''));
+    }
     if (users.length) {
       lines.push('اللي خده: ' + users.map(function (u) {
         return esc(u.email || u.uid || '—') + ' (' + fmtDate(u.used_at) + ')';
