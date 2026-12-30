@@ -1043,9 +1043,10 @@
     var used = Number(r.uses || 0), max = Number(r.max_uses || r.maxUses || 0);
     var rem = (r.remaining !== undefined && r.remaining !== null) ? Number(r.remaining) : Math.max(0, max - used);
     var key, label;
-    if (st !== 'active') { key = 'off'; label = 'متوقف'; }
-    else if (max && used >= max) { key = 'done'; label = 'اتستخدم خلاص'; }
-    else { key = 'on'; label = 'شغال'; }
+    if (st === 'used_up' || st === 'deleted' || st === 'used') { key = 'done'; label = r.status_ar || 'اتستخدم واتشال'; }
+    else if (st !== 'active') { key = 'off'; label = r.status_ar || 'متوقف'; }
+    else if (max && used >= max) { key = 'done'; label = r.status_ar || 'اتستخدم خلاص'; }
+    else { key = 'on'; label = r.status_ar || 'شغال'; }
     var bk = bucketLabel(r.bucket);
     if (bk === label || bk === 'اتستخدم') bk = '';
     var users = Array.isArray(r.last_users) ? r.last_users : [];
@@ -1070,10 +1071,32 @@
       '</div><div class="meta">' + lines.join('<br>') + '</div></div>';
     return html;
   }
-  function notFoundCard(typed) {
-    return '<div class="lrow"><div class="top"><span class="cd">' + esc(typed) + '</span>' +
+  function notFoundCard(typed, near) {
+    var html = '<div class="lrow"><div class="top"><span class="cd">' + esc(typed) + '</span>' +
       '<span class="st off">مش موجود</span></div>' +
-      '<div class="meta">الكود ده مش موجود في البنك.</div></div>';
+      '<div class="meta">الكود ده مش موجود، اتأكد من الحروف.</div></div>';
+    if (near && near.length) {
+      html += '<div class="dim ar" style="margin:10px 0 6px;font-size:11.5px">يمكن تقصد:</div>' +
+        near.slice(0, 3).map(function (r) {
+          return '<div class="codebox"><span class="cd">' + esc(r.code) + '</span>' +
+            '<button type="button" class="mini ar" data-copy="' + esc(r.code) + '">انسخ</button>' +
+            '<button type="button" class="mini ar" data-pick="' + esc(r.code) + '">بحث عنه</button></div>';
+        }).join('');
+    }
+    return html;
+  }
+  function bindSearchOut(out) {
+    Array.prototype.forEach.call(out.querySelectorAll('[data-copy]'), function (b) {
+      b.addEventListener('click', function () {
+        copyText(b.getAttribute('data-copy')).then(function () { flash(b); }, function () { flash(b, 'فشل'); });
+      });
+    });
+    Array.prototype.forEach.call(out.querySelectorAll('[data-pick]'), function (b) {
+      b.addEventListener('click', function () {
+        $('cSearch').value = b.getAttribute('data-pick');
+        doSearch();
+      });
+    });
   }
   function doSearch() {
     var out = $('cSearchOut');
@@ -1086,13 +1109,17 @@
     novaCodesApi('lookup', { p_code: raw })
       .then(function (d) {
         var r = d.raw;
-        if (!r || !r.code) { out.innerHTML = notFoundCard(norm); return; }
+        if (!r || !r.code) {
+          return novaCodesApi('list', { p_limit: 50, p_search: raw })
+            .then(function (ld) {
+              var near = (ld && ld.codes) ? ld.codes : [];
+              out.innerHTML = notFoundCard(norm, near);
+              bindSearchOut(out);
+            })
+            .catch(function () { out.innerHTML = notFoundCard(norm, []); });
+        }
         out.innerHTML = lookupCard(r, norm);
-        Array.prototype.forEach.call(out.querySelectorAll('[data-copy]'), function (b) {
-          b.addEventListener('click', function () {
-            copyText(b.getAttribute('data-copy')).then(function () { flash(b); }, function () { flash(b, 'فشل'); });
-          });
-        });
+        bindSearchOut(out);
       })
       .catch(function (e) {
         out.innerHTML = '<div class="warn ar">' + esc(errText(e)) + '</div>';
