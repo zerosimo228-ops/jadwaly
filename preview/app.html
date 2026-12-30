@@ -15542,9 +15542,12 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
     document.getElementById('jwpPrint').addEventListener('click', function () {
       var btn = this, old = btn.textContent;
       btn.disabled = true; btn.textContent = 'بنجهّز الـPDF…';
+      /* الـPDF صفحة A4 عريضة: بنرجّع ٤ اختيارات في السطر وقت التصوير
+         حتى لو الشاشة موبايل (عليها ٢×٢) */
+      host.classList.add('jw-pdf');
       jwSheetPdf(host.querySelectorAll('.jwp-page'), 'jadwaly-exam' + (data.code ? '-' + data.code : '') + '.pdf')
-        .then(function (name) { btn.textContent = 'نزل الملف: ' + name; setTimeout(function () { btn.textContent = old; btn.disabled = false }, 3000) })
-        .catch(function () { btn.textContent = 'مش قدرنا نجهّز الملف — جرّب تاني'; btn.disabled = false; setTimeout(function () { btn.textContent = old }, 3000) });
+        .then(function (name) { host.classList.remove('jw-pdf'); btn.textContent = 'نزل الملف: ' + name; setTimeout(function () { btn.textContent = old; btn.disabled = false }, 3000) })
+        .catch(function () { host.classList.remove('jw-pdf'); btn.textContent = 'مش قدرنا نجهّز الملف — جرّب تاني'; btn.disabled = false; setTimeout(function () { btn.textContent = old }, 3000) });
     });
     document.getElementById('jwpClose').addEventListener('click', function () {
       host.classList.remove('show'); document.documentElement.style.overflow = '';
@@ -17503,55 +17506,98 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
 </script>
 
 <script id="jw-unit-fix">
-/* الوحدات اللي فيها أس (زي أوم⁻¹.متر⁻¹ أو سم²) كانت بتتكسر على سطرين في
-   الورقة وفي شاشة الامتحان. بنلف أي كلمة فيها أس في span مش بيتكسر، وأي حاجة
-   بتتضاف للصفحة بعد كده بتتصلح لوحدها. */
+/* مشكلتين في النصوص اللي فيها أرقام ووحدات جوه نص عربي:
+   ١) الرقم اللي فيه أس (2×10⁻⁸) بيتقلب ترتيبه لأن الـbidi بيعامله كأرقام متفرقة.
+   ٢) الوحدة (Ω⁻¹.m⁻¹) كانت بتنفصل عن الرقم وتنزل سطر لوحدها.
+   الحل: المقدار كله (الرقم + الوحدة) بيتحط في عنصر واحد dir=ltr وunicode-bidi:isolate
+   وwhite-space:nowrap، فأي حاجة بتتضاف للصفحة بعد كده بتتصلح لوحدها. */
 (function(){
   'use strict';
   if(window.__jwUnitFix) return; window.__jwUnitFix=1;
   if(/[?&]nofix=1/.test(location.search)) return;
   var SUP=/[\u2070-\u209F\u00B2\u00B3\u00B9\u00BC-\u00BE]/;
-  var SP=/^\s+$/;
+  var ARL=/[\u0621-\u063A\u0641-\u064A\u0671-\u06D3]/;
+  var TAIL=/[،؛؟.,:!]+$/;
+  var W=/^\s+$/;
   function css(){
     if(document.getElementById('jw-unit-css')) return;
     var st=document.createElement('style'); st.id='jw-unit-css';
-    st.textContent='.jw-unit{white-space:nowrap}';
+    st.textContent=
+      '.jw-num,.jw-unit{white-space:nowrap}.jw-num{unicode-bidi:isolate}'+
+      /* على الموبايل أربع اختيارات في سطر مستحيلة لمقدار زي 2×10⁻⁸ Ω⁻¹.m⁻¹ */
+      '@media screen and (max-width:520px){'+
+        '#jwPaper:not(.jw-pdf) .jwp-opts{grid-template-columns:repeat(2,1fr)}'+
+        '#jweBody .jwe-opts{grid-template-columns:repeat(2,1fr)!important}'+
+      '}';
     document.head.appendChild(st);
+  }
+  function mathy(tok){
+    if(!tok) return false;
+    if(ARL.test(tok)) return false;
+    if(!/[0-9\u0660-\u0669]/.test(tok)&&!SUP.test(tok)&&!/[Ω°µμ]/.test(tok)) return false;
+    return true;
+  }
+  function mk(cls,dir,txt){
+    var sp=document.createElement('span');
+    sp.className=cls;
+    if(dir) sp.setAttribute('dir','ltr');
+    sp.textContent=txt;
+    return sp;
   }
   function fixText(t){
     var p=t.parentNode;
     if(!p||p.nodeType!==1) return;
-    if(p.classList&&p.classList.contains('jw-unit')) return;
+    if(p.classList&&(p.classList.contains('jw-num')||p.classList.contains('jw-unit'))) return;
     var v=t.nodeValue||'';
-    if(!SUP.test(v)) return;
-    var parts=v.split(/(\s+)/), i, any=false;
-    for(i=0;i<parts.length;i++){ if(parts[i]&&!SP.test(parts[i])&&SUP.test(parts[i])) any=true }
-    if(!any) return;
-    var f=document.createDocumentFragment();
-    for(i=0;i<parts.length;i++){
-      var seg=parts[i]; if(!seg) continue;
-      if(!SP.test(seg)&&SUP.test(seg)){
-        var sp=document.createElement('span'); sp.className='jw-unit'; sp.textContent=seg; f.appendChild(sp);
-      } else f.appendChild(document.createTextNode(seg));
+    if(!/[0-9\u0660-\u0669]/.test(v)&&!SUP.test(v)) return;
+    var parts=v.split(/(\s+)/), toks=[], seps=[], i;
+    for(i=0;i<parts.length;i+=2){ toks.push(parts[i]||''); seps.push(parts[i+1]||'') }
+    var f=document.createDocumentFragment(), any=false;
+    i=0;
+    while(i<toks.length){
+      var tk=toks[i]||'';
+      var tail='', m=tk.match(TAIL);
+      if(m&&tk.length>m[0].length){ tail=m[0]; tk=tk.slice(0,tk.length-tail.length) }
+      if(tk&&mathy(tk)){
+        var grp=[tk], j=i;
+        while(toks[j+1]){
+          var nx=toks[j+1], t2='', m2=nx.match(TAIL);
+          if(m2&&nx.length>m2[0].length){ t2=m2[0]; nx=nx.slice(0,nx.length-t2.length) }
+          if(!mathy(nx)) break;
+          j++; grp.push(nx);
+          if(t2){ tail=t2; break }
+        }
+        f.appendChild(mk('jw-num',1,grp.join(' ')));
+        any=true;
+        if(tail) f.appendChild(document.createTextNode(tail));
+        f.appendChild(document.createTextNode(seps[j]||''));
+        i=j+1;
+        continue;
+      }
+      if(tk){
+        if(SUP.test(tk)){ f.appendChild(mk('jw-unit',0,tk)); any=true }
+        else f.appendChild(document.createTextNode(tk));
+      }
+      if(tail) f.appendChild(document.createTextNode(tail));
+      if(seps[i]) f.appendChild(document.createTextNode(seps[i]));
+      i++;
     }
-    p.replaceChild(f,t);
+    if(any) p.replaceChild(f,t);
   }
   function scan(root){
     if(!root) return;
     if(root.nodeType===3){ fixText(root); return }
     if(root.nodeType!==1&&root.nodeType!==11) return;
     var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n, list=[];
-    while((n=w.nextNode())){ if(n.nodeValue&&SUP.test(n.nodeValue)) list.push(n) }
+    while((n=w.nextNode())){ if(n.nodeValue&&(/[0-9\u0660-\u0669]/.test(n.nodeValue)||SUP.test(n.nodeValue))) list.push(n) }
     for(var i=0;i<list.length;i++) fixText(list[i]);
   }
-  /* لو الوحدة كتلة واحدة ومش داخلة في العمود، بنصغّر خط الخيار نص نقطة
-     لحد ما تدخل — بدل ما تتقطع على سطرين. */
   function fit(el){
     if(!el||!el.getAttribute||el.getAttribute('data-jwfit')) return;
     var cw=el.clientWidth;
     if(!cw) return;
     var fs=parseFloat(window.getComputedStyle(el).fontSize)||11, guard=0;
-    while(el.scrollWidth>cw+1&&guard<5){ fs-=0.5; el.style.fontSize=fs+'px'; guard++ }
+    while(el.scrollWidth>cw+1&&guard<6){ fs-=0.5; el.style.fontSize=fs+'px'; guard++ }
     el.setAttribute('data-jwfit','1');
   }
   function fitAll(){
