@@ -32,6 +32,7 @@ og-cover.png
 
 # --- directories the pages load from -----------------------------------
 preview/
+assets/
 icons/
 fonts/
 shots/
