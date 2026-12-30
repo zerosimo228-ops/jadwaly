@@ -1000,8 +1000,11 @@
   }
   /* الأرقام بتيجي من lb_code_stats — مفيش عدّاد محلي */
   function isPremiumPlan(pl) { return String(pl && pl.feature || '') === 'premium'; }
+  var SERVER_COUNTS = { byFeature: null, byPlan: null };
   function renderStats(st) {
     st = st || {};
+    SERVER_COUNTS.byFeature = Array.isArray(st.by_feature) ? st.by_feature : null;
+    SERVER_COUNTS.byPlan = Array.isArray(st.by_plan) ? st.by_plan : null;
     var allPlans = Array.isArray(st.plans) ? st.plans.slice() : [];
     var premPlans = allPlans.filter(isPremiumPlan);
     var otherPlans = allPlans.filter(function (pl) { return !isPremiumPlan(pl); });
@@ -1012,8 +1015,8 @@
     $('cSumBank').textContent = fmtNum(premBank);
     $('cSumReturned').textContent = fmtNum(st.returned);
     $('cSumUsed').textContent = fmtNum(st.used_total);
-    var emptyN = (st.empty_in_bank !== undefined) ? st.empty_in_bank
-      : ((st.plans || []).filter(function (pl) { return !pl.feature; }).reduce(function (n, pl) { return n + Number(pl.in_bank || 0); }, 0) || null);
+    var emptyN = (st.blank !== undefined) ? st.blank
+      : ((st.empty_in_bank !== undefined) ? st.empty_in_bank : null);
     $('cSumEmpty').textContent = (emptyN === null || emptyN === undefined) ? '—' : fmtNum(emptyN);
     var b = $('cBank');
     if (b) {
@@ -1158,6 +1161,7 @@
   var filterPlan = 'all';
   var filterHidden = 'visible';   // visible | hidden | all
   var filterKind = 'all';         // all | empty | made
+  var showBlankGroup = false;     // أكواد البنك الفاضي مطوية افتراضيًا
   function isBlank(r) { return !r.feature && (!r.features || !r.features.length); }
   var listSearch = '';
   function listParams() {
@@ -1173,17 +1177,26 @@
     var box = $('cFeatFilters');
     if (!box) return;
     var counts = {}, order = [];
-    all.forEach(function (r) {
-      var f = String(r.feature || '');
-      if (!counts[f]) { counts[f] = 0; order.push(f); }
-      counts[f]++;
-    });
+    if (SERVER_COUNTS.byFeature) {
+      SERVER_COUNTS.byFeature.forEach(function (x) {
+        var f = String(x.feature || '');
+        counts[f] = Number(x.total || x.in_bank || 0);
+        order.push(f);
+      });
+    } else {
+      all.forEach(function (r) {
+        var f = String(r.feature || '');
+        if (!counts[f]) { counts[f] = 0; order.push(f); }
+        counts[f]++;
+      });
+    }
     var html = '<button type="button" class="mini ar' + (filterFeature === 'all' ? ' on' : '') + '" data-feat="all">كل الميزات</button>';
     order.sort().forEach(function (f) {
       html += '<button type="button" class="mini ar' + (filterFeature === f ? ' on' : '') + '" data-feat="' + esc(f) + '">' +
         esc(featureLabel(f)) + ' (' + fmtNum(counts[f]) + ')</button>';
     });
-    box.innerHTML = html;
+    box.innerHTML = html + (SERVER_COUNTS.byFeature ? '' :
+      '<span class="dim ar" style="font-size:10.5px;align-self:center">(أرقام آخر ' + fmtNum(all.length) + ' كود محمّل)</span>');
     Array.prototype.forEach.call(box.querySelectorAll('[data-feat]'), function (b) {
       b.addEventListener('click', function () {
         filterFeature = b.getAttribute('data-feat');
@@ -1240,14 +1253,25 @@
         if (!groups[f]) { groups[f] = []; gorder.push(f); }
         groups[f].push(r);
       });
+      gorder.sort(function (a, b2) {
+        if (a === '' && b2 !== '') return 1;
+        if (b2 === '' && a !== '') return -1;
+        return String(a).localeCompare(String(b2));
+      });
       var left = shown;
       body = gorder.map(function (f) {
         if (left <= 0) return '';
+        var blankGroup = (f === '');
+        if (blankGroup && filterKind !== 'empty' && !showBlankGroup) {
+          return '<div class="listbar" style="margin-top:12px"><span class="ar" style="font-weight:900">' +
+            'أكواد فاضية · ' + fmtNum(groups[f].length) + ' كود (مطوية)</span>' +
+            '<button type="button" class="mini ar" id="cShowBlank">اعرضهم</button></div>';
+        }
         var g = groups[f].slice(0, left);
         left -= g.length;
         var gNote = (groups[f].find(function (x) { return x.note; }) || {}).note || '';
         return '<div class="listbar" style="margin-top:12px"><span class="ar" style="font-weight:900">' +
-          esc(featureLabel(f)) + ' · ' + fmtNum(groups[f].length) + ' كود</span>' +
+          (blankGroup ? 'أكواد فاضية' : esc(featureLabel(f))) + ' · ' + fmtNum(groups[f].length) + ' كود</span>' +
           (gNote ? '<button type="button" class="mini ar" data-hidebatch="' + esc(gNote) + '">إخفاء الدفعة</button>' : '') +
           '</div>' +
           g.map(rowHtml).join('');
@@ -1268,6 +1292,8 @@
       var all = cache.map(function (r) { return r.code; }).join('\n');
       copyText(all).then(function () { flash(cl, 'اتنسخ ' + cache.length + ' ✓'); }, function () { flash(cl, 'فشل'); });
     });
+    var sb = $('cShowBlank');
+    if (sb) sb.addEventListener('click', function () { showBlankGroup = true; renderList(cacheAll); });
     var more = $('cMore');
     if (more) more.addEventListener('click', function () {
       var from = shown;
@@ -1523,6 +1549,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('#cKindFilters [data-kind]'), function (b) {
       b.addEventListener('click', function () {
         filterKind = b.getAttribute('data-kind');
+        showBlankGroup = (filterKind === 'empty');
         Array.prototype.forEach.call(document.querySelectorAll('#cKindFilters [data-kind]'), function (x) {
           x.classList.toggle('on', x === b);
         });
