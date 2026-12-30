@@ -1249,7 +1249,16 @@
         var to = b.getAttribute('data-to') === '1';
         b.disabled = true;
         novaCodesApi('hide', { p_code: code, p_hidden: to })
-          .then(function () { showMsg(to ? ('اتخفي ' + code + ' — لسه شغال زي ما هو.') : ('ظهر ' + code + ' تاني.'), ''); return refresh(); })
+          .then(function (d) {
+            var raw = (d && d.raw) || {};
+            if (raw.ok === false || raw.updated === 0) {
+              b.disabled = false;
+              showMsg('السيرفر مرجّعش أي صف اتغيّر (updated = 0) للكود ' + code + '.', 'bad');
+              return refresh();
+            }
+            showMsg(to ? ('اتخفي ' + code + ' — لسه شغال زي ما هو.') : ('ظهر ' + code + ' تاني.'), '');
+            return refresh();
+          })
           .catch(function (e) { b.disabled = false; showMsg(errText(e), 'bad'); });
       });
     });
@@ -1264,6 +1273,11 @@
               var n = (raw.updated !== undefined) ? Number(raw.updated)
                     : ((raw.count !== undefined) ? Number(raw.count) : null);
               if (raw.ok === false) { disarmBtn(b); b.disabled = false; showMsg('السيرفر رفض: ' + JSON.stringify(raw), 'bad'); return; }
+              if (n === 0) {
+                disarmBtn(b); b.disabled = false;
+                showMsg('السيرفر نفّذ الطلب بس مفيش ولا كود اتغيّر (updated = 0). يعني مفيش كود ملاحظته بالحرف «' + note + '». ' + (raw.note ? ('الملاحظة اللي السيرفر شافها: «' + raw.note + '».') : ''), 'bad');
+                return refresh();
+              }
               showMsg(n === null ? 'تم الإخفاء.' : ('اتخفي ' + fmtNum(n) + ' كود من الدفعة «' + note + '». الإخفاء للعرض بس — شوفهم من فلتر «المخفي».'), '');
               return refresh();
             })
