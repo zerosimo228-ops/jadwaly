@@ -1344,7 +1344,7 @@
         left -= g.length;
         var gNote = (groups[f].find(function (x) { return x.note; }) || {}).note || '';
         return '<div class="listbar" style="margin-top:12px"><span class="ar" style="font-weight:900">' +
-          (blankGroup ? 'أكواد فاضية' : esc(featureLabel(f))) + ' · ' + fmtNum(groups[f].length) + ' كود</span>' +
+          (blankGroup ? 'أكواد فاضية' : esc(featureLabel(f))) + ' · ' + fmtNum(gTotal) + ' كود</span>' +
           (gNote ? '<button type="button" class="mini ar" data-hidebatch="' + esc(gNote) + '">إخفاء الدفعة</button>' : '') +
           '</div>' +
           g.map(rowHtml).join('');
