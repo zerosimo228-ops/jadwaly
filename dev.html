@@ -147,7 +147,7 @@
       <div class="row3" style="margin-top:10px">
         <div><label class="ar" for="cDays">عدد الأيام</label><input id="cDays" type="number" min="1" max="3650" value="30"></div>
         <div><label class="ar" for="cMax">أقصى عدد مستخدمين</label><input id="cMax" type="number" min="1" max="10000" value="1"></div>
-        <div><label class="ar" for="cCount">عدد الأكواد</label><input id="cCount" type="number" min="1" max="100" value="1"></div>
+        <div><label class="ar" for="cCount">عدد الأكواد</label><input id="cCount" type="number" min="1" step="1" value="1"></div>
       </div>
       <label class="ar" for="cNote" style="margin-top:10px">ملاحظة (اختياري)</label>
       <input id="cNote" type="text" maxlength="80" placeholder="مثال: جروب الواتساب" style="letter-spacing:0;font-size:14px;direction:rtl;text-align:right">
@@ -699,6 +699,10 @@
   #codes .st.done{color:var(--grey);border-color:var(--line)}
   #codes .st.off{color:var(--red);border-color:#4a1f26}
   #codes .warn{margin:0 0 12px;font-family:var(--sans);font-size:11.5px;color:var(--amber);border:1px dashed #4a3c14;border-radius:8px;padding:8px 10px;line-height:1.9}
+  #codes .cprog{margin:10px 0 4px}
+  #codes .cbar{height:8px;border-radius:6px;background:#04080b;border:1px solid var(--line2);overflow:hidden}
+  #codes .cbar i{display:block;height:100%;background:var(--green);width:0;transition:width .25s}
+  #codes .ctxt{font-family:var(--sans);font-size:11.5px;color:var(--grey);margin-top:6px}
   @media (max-width:420px){#codes .row3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script id="codes-js">
@@ -707,14 +711,10 @@
   if (window.__novaCodes) return; window.__novaCodes = 1;
 
   /* ===================== مكان واحد للنداءات =====================
-     مفيش أي مفتاح في الصفحة. النداء بيتبعت بتوكن المستخدم المسجّل،
+     مفيش أي مفتاح في الصفحة. النداء بيتبعت بتوكن الجلسة بتاع نوفا،
      والسيرفر بيرفض أي حد مش في lb_admins.
      ============================================================= */
-  var RPC = {
-    create: 'lb_code_create',
-    list:   'lb_code_list',
-    status: 'lb_code_set_status'
-  };
+  var RPC = { create: 'lb_code_create', list: 'lb_code_list', status: 'lb_code_set_status' };
 
   /* الميزات: زوّد سطر هنا وخلاص، الـdropdown بيتبني منها */
   var FEATURES = [
@@ -728,25 +728,26 @@
     { id: 'gold_badge',      label: 'بادج ذهبي' }
   ];
 
-  var MAX_BATCH = 100;
+  var CHUNK = 500;          // كل نداء بياخد ٥٠٠ كود (السيرفر بيقبل لحد ٥٠٠٠)
+  var COPY_CAP = 5000;      // أقصى عدد في «نسخ الكل»
+  var RENDER_CAP = 500;     // أقصى عدد صفوف تترسم في الدفعة
+  var PAGE = 50;            // الليستة الرئيسية: ٥٠ في الصفحة
   var $ = function (id) { return document.getElementById(id); };
+  var cancelFlag = false;
 
   function featureLabel(id) {
     for (var i = 0; i < FEATURES.length; i++) if (FEATURES[i].id === id) return FEATURES[i].label;
     return id || '—';
   }
 
-  /* ---------- التوكن: من صفحة نوفا نفسها ---------- */
+  /* ---------- التوكن ---------- */
   function auth() { return window.__novaAuth || null; }
   function needToken() {
     var a = auth();
     if (!a) return Promise.reject(new Error('auth_missing'));
     var t = a.token();
     if (t) return Promise.resolve(t);
-    return a.renew().then(function (nt) {
-      if (!nt) throw new Error('not_signed_in');
-      return nt;
-    });
+    return a.renew().then(function (nt) { if (!nt) throw new Error('not_signed_in'); return nt; });
   }
 
   /* ---------- الدالة الوحيدة للنداءات ---------- */
@@ -759,27 +760,19 @@
       return fetch(a.sb + '/rest/v1/rpc/' + fn, {
         method: 'POST',
         cache: 'no-store',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': a.key,
-          'Authorization': 'Bearer ' + t
-        },
+        headers: { 'Content-Type': 'application/json', 'apikey': a.key, 'Authorization': 'Bearer ' + t },
         body: JSON.stringify(payload)
       });
     }).then(function (r) {
       if (r.status === 401 || r.status === 403) throw new Error('not_admin');
-      if (!r.ok) return r.text().then(function (tx) { throw new Error('rpc_' + r.status + (tx ? ': ' + tx.slice(0, 120) : '')); });
+      if (!r.ok) return r.text().then(function (tx) { throw new Error('rpc_' + r.status + (tx ? ': ' + tx.slice(0, 140) : '')); });
       return r.json();
-    }).then(function (d) {
-      return { codes: normalize(d) };
-    });
+    }).then(function (d) { return { codes: normalize(d) }; });
   }
 
   /* ---------- تطبيع الرد ---------- */
   function pick(o, names, dflt) {
-    for (var i = 0; i < names.length; i++) {
-      if (o && o[names[i]] !== undefined && o[names[i]] !== null) return o[names[i]];
-    }
+    for (var i = 0; i < names.length; i++) if (o && o[names[i]] !== undefined && o[names[i]] !== null) return o[names[i]];
     return dflt;
   }
   function normalize(d) {
@@ -787,16 +780,16 @@
     if (Array.isArray(d)) rows = d;
     else if (d && Array.isArray(d.codes)) rows = d.codes;
     else if (d && Array.isArray(d.rows)) rows = d.rows;
-    else if (d && typeof d === 'object') rows = [d];
+    else if (d && typeof d === 'object' && (d.code || d.p_code)) rows = [d];
     return rows.map(function (r) {
-      if (typeof r === 'string') return { code: r };
+      if (typeof r === 'string') return { code: r, status: 'active' };
       return {
-        code: pick(r, ['code', 'p_code', 'lb_code'], ''),
+        code: pick(r, ['code', 'p_code'], ''),
         feature: pick(r, ['feature', 'p_feature'], ''),
-        days: Number(pick(r, ['days', 'p_days', 'duration_days'], 0)),
-        maxUses: Number(pick(r, ['max_users', 'maxUses', 'p_max_users'], 0)),
-        used: Number(pick(r, ['used_count', 'used', 'p_used_count'], 0)),
-        createdAt: pick(r, ['created_at', 'createdAt', 'p_created_at'], ''),
+        days: Number(pick(r, ['days', 'p_days'], 0)),
+        maxUses: Number(pick(r, ['max_users', 'maxUses'], 0)),
+        used: Number(pick(r, ['used_count', 'used'], 0)),
+        createdAt: pick(r, ['created_at', 'createdAt'], ''),
         status: String(pick(r, ['status', 'p_status'], 'active')),
         note: pick(r, ['note', 'p_note'], '')
       };
@@ -845,7 +838,7 @@
     setTimeout(function () { btn.textContent = old; }, 1400);
   }
 
-  /* ---------- الرسم ---------- */
+  /* ---------- الملخص ---------- */
   function renderSummary(rows) {
     var act = 0, uses = 0, done = 0;
     rows.forEach(function (r) {
@@ -861,22 +854,40 @@
     $('codesState').className = 'state ' + (act ? 'on' : 'off');
   }
 
-  function renderBatch(codes) {
+  /* ---------- الدفعة المتولدة + التقدّم ---------- */
+  function progressHtml(done, total) {
+    var pctv = total ? Math.round((done / total) * 100) : 0;
+    return '<div class="cprog"><div class="cbar"><i style="width:' + pctv + '%"></i></div>' +
+      '<div class="ctxt">اتعمل ' + done + ' من ' + total + '</div>' +
+      '<button type="button" class="mini danger ar" id="cCancel">إلغاء</button></div>';
+  }
+
+  function renderBatch(codes, total) {
     var box = $('cBatch');
     if (!codes || !codes.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+    var shown = codes.slice(0, RENDER_CAP);
     var html = '<h3 class="sub">اتولّد ' + codes.length + ' كود</h3>';
+    if (total && codes.length < total) html += '<div class="warn">اتلغى بعد ' + codes.length + ' من ' + total + '.</div>';
     html += '<div style="margin:0 0 8px"><button type="button" class="mini ar" id="cCopyAll">نسخ الكل</button></div>';
     html += '<div class="big" style="margin:6px 0 10px">' + codes[0].code + '</div>';
-    html += codes.map(function (c) {
+    html += shown.map(function (c) {
       return '<div class="codebox"><span class="cd">' + c.code + '</span>' +
              '<button type="button" class="mini ar" data-copy="' + c.code + '">نسخ</button></div>';
     }).join('');
+    if (codes.length > shown.length) {
+      html += '<div class="warn">فيه ' + (codes.length - shown.length) + ' كود كمان مش معروضين هنا — استخدم «نسخ الكل».</div>';
+    }
     box.innerHTML = html;
     box.classList.remove('hidden');
-    var all = codes.map(function (c) { return c.code; }).join('\n');
+
     var ca = $('cCopyAll');
     if (ca) ca.addEventListener('click', function () {
-      copyText(all).then(function () { flash(ca, 'اتنسخوا ✓'); }, function () { flash(ca, 'فشل'); });
+      var list = codes.slice(0, COPY_CAP).map(function (c) { return c.code; });
+      var extra = codes.length > COPY_CAP ? '\n(اتنسخ أول ' + COPY_CAP + ' من ' + codes.length + ')' : '';
+      copyText(list.join('\n') + extra)
+        .then(function () { flash(ca, extra ? 'اتنسخ ' + COPY_CAP + ' ✓' : 'اتنسخوا ✓'); },
+              function () { flash(ca, 'فشل'); });
+      if (codes.length > COPY_CAP) showMsg('الأكواد أكتر من ' + COPY_CAP + ' — اتنسخ أول ' + COPY_CAP + ' بس.', 'bad');
     });
     Array.prototype.forEach.call(box.querySelectorAll('[data-copy]'), function (b) {
       b.addEventListener('click', function () {
@@ -885,30 +896,20 @@
     });
   }
 
-  function renderList(rows) {
-    var box = $('cList');
-    if (!rows.length) {
-      box.innerHTML = '<div class="empty ar">لسه مفيش أكواد. ولّد أول كود من الفورم فوق.</div>';
-      return;
-    }
-    box.innerHTML = rows.map(function (r) {
-      var s = statusOf(r);
-      var stopBtn = s.key === 'on'
-        ? '<button type="button" class="mini danger ar" data-stop="' + r.code + '">وقف</button>'
-        : '';
-      var note = r.note ? ' · ' + r.note : '';
-      return '<div class="lrow">' +
-        '<div class="top">' +
-          '<span class="cd">' + r.code + '</span>' +
-          '<span class="st ' + s.key + '">' + s.label + '</span>' +
-          '<button type="button" class="mini ar" data-copy="' + r.code + '">نسخ</button>' +
-          stopBtn +
-        '</div>' +
-        '<div class="meta">' + featureLabel(r.feature) + ' · ' + Number(r.days || 0) + ' يوم · ' +
-          'اتستخدم ' + Number(r.used || 0) + ' من ' + Number(r.maxUses || 0) + ' · ' + fmtDate(r.createdAt) + note + '</div>' +
-      '</div>';
-    }).join('');
-
+  /* ---------- الليستة الرئيسية (صفحات محلية) ---------- */
+  var cache = [], shown = 0;
+  function rowHtml(r) {
+    var s = statusOf(r);
+    var stopBtn = s.key === 'on' ? '<button type="button" class="mini danger ar" data-stop="' + r.code + '">وقف</button>' : '';
+    var note = r.note ? ' · ' + r.note : '';
+    return '<div class="lrow"><div class="top">' +
+      '<span class="cd">' + r.code + '</span>' +
+      '<span class="st ' + s.key + '">' + s.label + '</span>' +
+      '<button type="button" class="mini ar" data-copy="' + r.code + '">نسخ</button>' + stopBtn +
+      '</div><div class="meta">' + featureLabel(r.feature) + ' · ' + Number(r.days || 0) + ' يوم · ' +
+      'اتستخدم ' + Number(r.used || 0) + ' من ' + Number(r.maxUses || 0) + ' · ' + fmtDate(r.createdAt) + note + '</div></div>';
+  }
+  function bindRows(box) {
     Array.prototype.forEach.call(box.querySelectorAll('[data-copy]'), function (b) {
       b.addEventListener('click', function () {
         copyText(b.getAttribute('data-copy')).then(function () { flash(b); }, function () { flash(b, 'فشل'); });
@@ -919,10 +920,36 @@
         var code = b.getAttribute('data-stop');
         if (!window.confirm('توقف الكود ' + code + '؟')) return;
         b.disabled = true;
-        novaCodesApi('status', { p_code: code, p_status: 'paused', p_admin_key: null })
+        novaCodesApi('status', { p_code: code, p_status: 'paused' })
           .then(function () { return refresh(); })
           .catch(function (e) { b.disabled = false; showMsg(errText(e), 'bad'); });
       });
+    });
+  }
+  function renderList(rows) {
+    var box = $('cList');
+    cache = rows; shown = Math.min(PAGE, rows.length);
+    if (!rows.length) {
+      box.innerHTML = '<div class="empty ar">لسه مفيش أكواد. ولّد أول كود من الفورم فوق.</div>';
+      return;
+    }
+    box.innerHTML = rows.slice(0, shown).map(rowHtml).join('') +
+      '<div id="cMoreWrap">' + (shown < rows.length
+        ? '<button type="button" class="out ar" id="cMore">حمّل المزيد (' + (rows.length - shown) + ')</button>'
+        : '') +
+      '<div class="dim ar" style="font-size:11px;margin-top:8px">بيتعرض لحد ٢٠٠ كود من السيرفر (أحدث الأكواد).</div></div>';
+    bindRows(box);
+    var more = $('cMore');
+    if (more) more.addEventListener('click', function () {
+      var from = shown;
+      shown = Math.min(rows.length, shown + PAGE);
+      var frag = document.createElement('div');
+      frag.innerHTML = rows.slice(from, shown).map(rowHtml).join('');
+      var wrap = $('cMoreWrap');
+      while (frag.firstChild) wrap.parentNode.insertBefore(frag.firstChild, wrap);
+      bindRows(box);
+      if (shown >= rows.length) wrap.parentNode.removeChild(wrap);
+      else more.textContent = 'حمّل المزيد (' + (rows.length - shown) + ')';
     });
   }
 
@@ -932,7 +959,6 @@
     if (m === 'not_admin') return 'الحساب ده مش في lb_admins.';
     return 'الطلب فشل: ' + m;
   }
-
   function showMsg(t, tone) {
     var el = $('cMsg');
     el.textContent = t;
@@ -941,74 +967,93 @@
   }
   function hideMsg() { $('cMsg').classList.add('hidden'); }
 
-  var cache = [];
   function refresh() {
-    return novaCodesApi('list', { p_admin_key: null, p_limit: 200 }).then(function (d) {
-      cache = d.codes || [];
-      renderSummary(cache);
-      renderList(cache);
-      return cache;
+    return novaCodesApi('list', { p_limit: 200 }).then(function (d) {
+      renderSummary(d.codes || []);
+      renderList(d.codes || []);
+      return d.codes || [];
     }).catch(function (e) {
       $('cList').innerHTML = '<div class="empty ar">' + errText(e) + '</div>';
+    });
+  }
+
+  /* ---------- التوليد بدفعات ---------- */
+  function generate(opts, box) {
+    var got = [], failed = null;
+    cancelFlag = false;
+    box.classList.remove('hidden');
+    box.innerHTML = progressHtml(0, opts.count);
+    $('cCancel').addEventListener('click', function () { cancelFlag = true; });
+
+    function step() {
+      if (cancelFlag) return Promise.resolve('cancelled');
+      var remaining = opts.count - got.length;
+      if (remaining <= 0) return Promise.resolve('done');
+      var take = Math.min(CHUNK, remaining);
+      return novaCodesApi('create', {
+        p_feature: opts.feature, p_days: opts.days, p_max_users: opts.maxUses,
+        p_count: take, p_kind: 'gift', p_note: opts.note
+      }).then(function (d) {
+        got = got.concat(d.codes || []);
+        box.innerHTML = progressHtml(got.length, opts.count);
+        var cb = $('cCancel');
+        if (cb) cb.addEventListener('click', function () { cancelFlag = true; });
+        return step();
+      });
+    }
+
+    return step().then(function (state) {
+      return { codes: got, state: state };
+    }, function (e) {
+      failed = e;
+      return { codes: got, state: 'error', error: e };
     });
   }
 
   /* ---------- التهيئة ---------- */
   function init() {
     var sel = $('cFeature');
-    sel.innerHTML = FEATURES.map(function (f) {
-      return '<option value="' + f.id + '">' + f.label + '</option>';
-    }).join('');
+    sel.innerHTML = FEATURES.map(function (f) { return '<option value="' + f.id + '">' + f.label + '</option>'; }).join('');
 
     $('cGen').addEventListener('click', function () {
       hideMsg();
-      var feature = sel.value;
-      var days = Math.max(1, Math.min(3650, Number($('cDays').value) || 0));
-      var maxUses = Math.max(1, Math.min(10000, Number($('cMax').value) || 0));
-      var count = Math.max(1, Math.min(MAX_BATCH, Number($('cCount').value) || 0));
+      var count = Math.max(1, Math.floor(Number($('cCount').value) || 0));
+      var days = Math.max(1, Math.min(3650, Math.floor(Number($('cDays').value) || 0)));
+      var maxUses = Math.max(1, Math.min(100000, Math.floor(Number($('cMax').value) || 0)));
       var note = ($('cNote').value || '').trim();
-      $('cDays').value = days; $('cMax').value = maxUses; $('cCount').value = count;
+      $('cCount').value = count; $('cDays').value = days; $('cMax').value = maxUses;
+
       var btn = $('cGen');
       btn.disabled = true;
-      novaCodesApi('create', {
-        p_feature: feature,
-        p_days: days,
-        p_max_users: maxUses,
-        p_count: count,
-        p_kind: 'gift',
-        p_note: note || null,
-        p_admin_key: null
-      }).then(function (d) {
-        btn.disabled = false;
-        var codes = (d && d.codes) || [];
-        if (!codes.length) { showMsg('السيرفر رجّع صفر أكواد.', 'bad'); return; }
-        renderBatch(codes);
-        return refresh();
-      }).catch(function (e) {
-        btn.disabled = false;
-        showMsg(errText(e), 'bad');
-      });
+      var box = $('cBatch');
+      generate({ feature: sel.value, days: days, maxUses: maxUses, count: count, note: note || null }, box)
+        .then(function (res) {
+          btn.disabled = false;
+          if (res.state === 'error') {
+            renderBatch(res.codes, count);
+            showMsg(errText(res.error), 'bad');
+          } else {
+            renderBatch(res.codes, count);
+            if (res.state === 'cancelled') showMsg('اتلغى بعد ' + res.codes.length + ' كود.', 'bad');
+          }
+          return refresh();
+        });
     });
 
     refresh();
   }
 
-  /* القسم بيظهر بعد الدخول بس — بنراقب #board */
   function revealIfSignedIn() {
     var board = $('board'), codes = $('codes');
     if (!board || !codes) return;
-    if (!board.classList.contains('hidden')) {
-      if (codes.classList.contains('hidden')) {
-        codes.classList.remove('hidden');
-        init();
-      }
+    if (!board.classList.contains('hidden') && codes.classList.contains('hidden')) {
+      codes.classList.remove('hidden');
+      init();
     }
   }
   function boot() {
     var b = $('board');
-    if (b && window.MutationObserver) {
-      new MutationObserver(revealIfSignedIn).observe(b, { attributes: true, attributeFilter: ['class'] });
-    }
+    if (b && window.MutationObserver) new MutationObserver(revealIfSignedIn).observe(b, { attributes: true, attributeFilter: ['class'] });
     revealIfSignedIn();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
