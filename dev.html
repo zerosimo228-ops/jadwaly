@@ -521,6 +521,13 @@
       .catch(function () { return ''; });
   }
 
+  /* قسم الأكواد بيحتاج نفس الجلسة — بنعرّضها هنا بدل ما يعمل نسخة تانية */
+  window.__novaAuth = {
+    sb: SB, key: SB_KEY,
+    token: function () { return token(); },
+    renew: function () { return renew(); }
+  };
+
   function signOut() {
     clearStored();
     current = '';
