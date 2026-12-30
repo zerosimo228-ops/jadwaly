@@ -17202,5 +17202,57 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
+
+<script id="jw-points-bridge">
+/* جسر النقاط: التطبيق بيسجّل أفعاله في مفاتيحه زي ما هو، والجسر بيبعت الفعل
+   للسيرفر بـ lb_award. مفيش مجموع بيتحسب هنا: السيرفر هو اللي بيحدد النقاط
+   والسقف اليومي، والمرجع (p_ref) ثابت لكل فعل فالتكرار مش بيضاعف. */
+(function(){
+  'use strict';
+  if(window.__jwAwardBridge) return; window.__jwAwardBridge=1;
+  var TASKS='jadwaly_tasks', FOCUS='jadwaly_focus_sessions', MIST='jadwaly_mistakes_v1', XP='jadwaly_xp_v1';
+  function rd(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)); return v==null?d:v }catch(e){ return d } }
+  function award(src,ref,meta){ try{ if(window.jwLbAward) window.jwLbAward(src,ref,meta||{}) }catch(e){} }
+  var doneIds={}, focusIds={}, fixedIds={}, correct=0, lastDq=0;
+  function snap(){
+    var t=rd(TASKS,[]), f=rd(FOCUS,[]), m=rd(MIST,[]), x=rd(XP,{});
+    doneIds={}; if(Array.isArray(t)) t.forEach(function(it){ if(it&&it.done) doneIds[String(it.id)]=1 });
+    focusIds={}; if(Array.isArray(f)) f.forEach(function(it){ if(it&&it.id) focusIds[String(it.id)]=1 });
+    fixedIds={}; if(Array.isArray(m)) m.forEach(function(it){ if(it&&it.f) fixedIds[String(it.id)]=1 });
+    correct=Number(x&&x.correct)||0;
+  }
+  function check(key){
+    var i,it,id;
+    if(key===TASKS){
+      var t=rd(TASKS,[]); if(!Array.isArray(t)) return;
+      for(i=0;i<t.length;i++){ it=t[i]; if(!it||!it.done) continue; id=String(it.id);
+        if(!doneIds[id]){ doneIds[id]=1; award('task_done','task:'+id,{}) } }
+    } else if(key===FOCUS){
+      var f=rd(FOCUS,[]); if(!Array.isArray(f)) return;
+      for(i=0;i<f.length;i++){ it=f[i]; if(!it||!it.id) continue; id=String(it.id);
+        if(!focusIds[id]){ focusIds[id]=1; award('focus_session','focus:'+id,{minutes:Number(it.minutes)||0}) } }
+    } else if(key===MIST){
+      var m=rd(MIST,[]); if(!Array.isArray(m)) return;
+      for(i=0;i<m.length;i++){ it=m[i]; if(!it||!it.f) continue; id=String(it.id);
+        if(!fixedIds[id]){ fixedIds[id]=1; award('mistake_review','mistake:'+id,{}) } }
+    } else if(key===XP){
+      var x=rd(XP,{}), c=Number(x&&x.correct)||0;
+      /* التطبيق بيكتب مفتاح النقاط أكتر من مرة على نفس الإجابة، فبنبعت مرة
+         واحدة كل ثانيتين بأقصى تقدير: الإجابة نفسها مش بتتجاوب في أقل من كده */
+      if(c>correct){ correct=c; var now=Date.now();
+        if(!lastDq || now-lastDq>2000){ lastDq=now; award('daily_question','dq:'+c,{level:String((x&&x.lastLevel)||'')}) } }
+    }
+  }
+  snap();
+  var si=Storage.prototype.setItem;
+  Storage.prototype.setItem=function(k,v){
+    var r=si.apply(this,arguments);
+    try{ if(k===TASKS||k===FOCUS||k===MIST||k===XP) check(k) }catch(e){}
+    return r;
+  };
+  window.addEventListener('storage',function(){ snap() });
+})();
+</script>
+
 </body>
 </html>
