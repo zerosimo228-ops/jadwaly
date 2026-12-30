@@ -642,5 +642,359 @@
   } catch (e) {}
 })();
 </script>
+<!-- ===== أكواد الهدايا — قسم مستقل، مش بيلمس باقي نوفا ===== -->
+<style id="codes-css">
+  #codes{margin-top:26px}
+  #codes .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+  #codes .sum .card{padding:10px 12px}
+  #codes .sum .num{font-size:clamp(22px,7vw,30px)}
+  #codes .sum span.lbl{display:block;font-family:var(--sans);font-size:11px;color:var(--grey);margin-top:4px}
+  #codes .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #codes select{width:100%;min-height:48px;border-radius:8px;border:1px solid var(--line2);background:#04080b;color:var(--green);
+        padding:12px;font-family:var(--sans);font-size:14px;direction:rtl;text-align:right;appearance:none}
+  #codes select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 2px #39ff9c26}
+  #codes input[type=number]{letter-spacing:0;font-size:15px;text-align:center;direction:ltr}
+  #codes .card{margin:0 0 12px}
+  #codes .codebox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;border-bottom:1px dashed var(--line)}
+  #codes .codebox:last-child{border-bottom:0}
+  #codes .cd{font-family:var(--mono);font-size:16px;letter-spacing:.12em;direction:ltr;color:var(--green);word-break:break-all}
+  #codes .mini{width:auto;min-height:36px;margin:0;padding:0 12px;font-size:12px;font-family:var(--sans)}
+  #codes .big{font-family:var(--mono);font-size:clamp(20px,7vw,30px);letter-spacing:.14em;direction:ltr;color:var(--green);word-break:break-all;line-height:1.3}
+  #codes .lrow{border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 10px;background:var(--panel)}
+  #codes .lrow .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  #codes .lrow .meta{font-family:var(--sans);font-size:11.5px;color:var(--grey);margin-top:6px;line-height:1.9}
+  #codes .st{font-family:var(--sans);font-size:10.5px;padding:1px 8px;border-radius:4px;border:1px solid var(--line2)}
+  #codes .st.on{color:var(--green)}
+  #codes .st.done{color:var(--grey);border-color:var(--line)}
+  #codes .st.off{color:var(--red);border-color:#4a1f26}
+  #codes .warn{margin:0 0 12px;font-family:var(--sans);font-size:11.5px;color:var(--amber);border:1px dashed #4a3c14;border-radius:8px;padding:8px 10px;line-height:1.9}
+  @media (max-width:420px){#codes .row3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="codes" class="hidden">
+  <h2 class="sect">أكواد الهدايا <b id="codesState" class="state on">—</b></h2>
+  <div class="warn hidden" id="codesDemo">وضع المعاينة: مفيش مفتاح إداري متظبط، فالأكواد دي محلية على المتصفح ومش حقيقية. أول ما `CODES_API.adminKey` يتظبط، النداءات هتروح للسيرفر.</div>
+
+  <div class="sum">
+    <div class="card"><span class="num" id="cSumActive">0</span><span class="lbl">أكواد شغالة</span></div>
+    <div class="card"><span class="num" id="cSumUses">0</span><span class="lbl">إجمالي الاستخدامات</span></div>
+    <div class="card"><span class="num" id="cSumDone">0</span><span class="lbl">أكواد خلصت</span></div>
+  </div>
+
+  <div class="card">
+    <h3 class="sub">ولّد أكواد</h3>
+    <label class="ar" for="cFeature">الميزة</label>
+    <select id="cFeature"></select>
+    <div class="row3" style="margin-top:10px">
+      <div><label class="ar" for="cDays">عدد الأيام</label><input id="cDays" type="number" min="1" max="3650" value="30"></div>
+      <div><label class="ar" for="cMax">أقصى عدد مستخدمين</label><input id="cMax" type="number" min="1" max="10000" value="1"></div>
+      <div><label class="ar" for="cCount">عدد الأكواد</label><input id="cCount" type="number" min="1" max="100" value="1"></div>
+    </div>
+    <button id="cGen" type="button" class="ar">ولّد كود</button>
+    <div class="msg hidden" id="cMsg"></div>
+  </div>
+
+  <div class="card hidden" id="cBatch"></div>
+
+  <h3 class="sub">كل الأكواد</h3>
+  <div id="cList"></div>
+</section>
+<script id="codes-js">
+(function () {
+  'use strict';
+  if (window.__novaCodes) return; window.__novaCodes = 1;
+
+  /* ===================== مكان واحد للنداءات =====================
+     غيّر adminKey هنا بس لما الإمضاء تيجي، والباقي كله هيشتغل من نفسه.
+     الشكل المتوقع: POST CODES_API.url  body {action, ...}  header Authorization: Bearer <adminKey>
+     action: 'create' {feature, days, maxUses, count} | 'list' {} | 'stop' {code}
+     الرد المتوقع: {codes:[{code, feature, days, maxUses, used, createdAt, stopped}]}
+     ============================================================= */
+  var CODES_API = {
+    url: 'https://yepvyqctkdgwovjsiely.supabase.co/functions/v1/jadwaly-stats/codes',
+    adminKey: ''            // ← المفتاح الإداري (constant واحدة)
+  };
+
+  /* الميزات: زوّد سطر هنا وخلاص، الـdropdown بيتبني منها */
+  var FEATURES = [
+    { id: 'exams_unlimited', label: 'امتحانات غير محدودة' },
+    { id: 'q60',             label: 'أسئلة لحد ٦٠' },
+    { id: 'fast_gen',        label: 'توليد سريع (١–٥ دقايق)' },
+    { id: 'mistakes_long',   label: 'سجل «غلطاتي» طويل' },
+    { id: 'ask_full',        label: '«اسأل جدولي» كامل' },
+    { id: 'themes',          label: 'ثيمات وأشكال زغلول' },
+    { id: 'queue_priority',  label: 'أولوية في الطابور' },
+    { id: 'gold_badge',      label: 'بادج ذهبي' }
+  ];
+
+  var MAX_BATCH = 100;
+  var LS = 'nova_codes_demo_v1';
+  var $ = function (id) { return document.getElementById(id); };
+
+  function featureLabel(id) {
+    for (var i = 0; i < FEATURES.length; i++) if (FEATURES[i].id === id) return FEATURES[i].label;
+    return id || '—';
+  }
+
+  /* ---------- التخزين المحلي لوضع المعاينة ---------- */
+  function demoRead() {
+    try { return JSON.parse(localStorage.getItem(LS) || '[]') || []; } catch (e) { return []; }
+  }
+  function demoWrite(rows) {
+    try { localStorage.setItem(LS, JSON.stringify(rows)); } catch (e) {}
+  }
+  var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  function block(n) {
+    var s = '';
+    for (var i = 0; i < n; i++) s += ALPHA.charAt(Math.floor(Math.random() * ALPHA.length));
+    return s;
+  }
+  function newCode() { return 'JDW-' + block(4) + '-' + block(4); }
+
+  /* ---------- الدالة الوحيدة للنداءات ---------- */
+  function novaCodesApi(action, payload) {
+    payload = payload || {};
+    if (!CODES_API.adminKey) return demoApi(action, payload);
+    var body = Object.assign({ action: action }, payload);
+    return fetch(CODES_API.url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + CODES_API.adminKey },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      if (!r.ok) throw new Error('codes_' + r.status);
+      return r.json();
+    }).then(function (d) { return { codes: (d && d.codes) || [] }; });
+  }
+  function demoApi(action, payload) {
+    var rows = demoRead();
+    if (action === 'create') {
+      var n = Math.max(1, Math.min(MAX_BATCH, Number(payload.count) || 1));
+      var made = [];
+      for (var i = 0; i < n; i++) {
+        var row = {
+          code: newCode(),
+          feature: payload.feature,
+          days: Number(payload.days) || 30,
+          maxUses: Number(payload.maxUses) || 1,
+          used: 0,
+          createdAt: new Date().toISOString(),
+          stopped: false
+        };
+        rows.unshift(row); made.push(row);
+      }
+      demoWrite(rows);
+      return Promise.resolve({ codes: made });
+    }
+    if (action === 'stop') {
+      rows.forEach(function (r) { if (r.code === payload.code) r.stopped = true; });
+      demoWrite(rows);
+      return Promise.resolve({ codes: rows });
+    }
+    return Promise.resolve({ codes: rows });
+  }
+
+  /* ---------- حالة الكود ---------- */
+  function statusOf(r) {
+    if (r.stopped) return { key: 'off', label: 'متوقف' };
+    var used = Number(r.used || 0), max = Number(r.maxUses || 1);
+    var created = Date.parse(r.createdAt || '') || 0;
+    var expires = created + (Number(r.days || 0) * 86400000);
+    if (used >= max) return { key: 'done', label: 'خلص' };
+    if (expires && Date.now() > expires) return { key: 'done', label: 'خلص' };
+    return { key: 'on', label: 'شغال' };
+  }
+  function fmtDate(iso) {
+    var d = new Date(iso || '');
+    if (isNaN(d.getTime())) return '—';
+    try { return d.toLocaleDateString('ar-EG', { day: '2-digit', month: '2-digit', year: 'numeric' }); }
+    catch (e) { return d.toISOString().slice(0, 10); }
+  }
+
+  /* ---------- النسخ ---------- */
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(t).catch(function () { return legacyCopy(t); });
+    }
+    return legacyCopy(t);
+  }
+  function legacyCopy(t) {
+    return new Promise(function (res, rej) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = t; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? res(true) : rej(new Error('copy_failed'));
+      } catch (e) { rej(e); }
+    });
+  }
+  function flash(btn, text) {
+    var old = btn.textContent;
+    btn.textContent = text || 'اتنسخ ✓';
+    setTimeout(function () { btn.textContent = old; }, 1400);
+  }
+
+  /* ---------- الرسم ---------- */
+  function renderSummary(rows) {
+    var act = 0, uses = 0, done = 0;
+    rows.forEach(function (r) {
+      var s = statusOf(r);
+      uses += Number(r.used || 0);
+      if (s.key === 'on') act++;
+      if (s.key === 'done') done++;
+    });
+    $('cSumActive').textContent = act;
+    $('cSumUses').textContent = uses;
+    $('cSumDone').textContent = done;
+    $('codesState').textContent = rows.length ? (act + ' شغال') : 'فاضي';
+    $('codesState').className = 'state ' + (act ? 'on' : 'off');
+  }
+
+  function renderBatch(codes) {
+    var box = $('cBatch');
+    if (!codes || !codes.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+    var html = '<h3 class="sub">اتولّد ' + codes.length + ' كود</h3>';
+    html += '<div style="margin:0 0 8px"><button type="button" class="mini ar" id="cCopyAll">نسخ الكل</button></div>';
+    html += '<div class="big" style="margin:6px 0 10px">' + codes[0].code + '</div>';
+    html += codes.map(function (c) {
+      return '<div class="codebox"><span class="cd">' + c.code + '</span>' +
+             '<button type="button" class="mini ar" data-copy="' + c.code + '">نسخ</button></div>';
+    }).join('');
+    box.innerHTML = html;
+    box.classList.remove('hidden');
+    var all = codes.map(function (c) { return c.code; }).join('\n');
+    var ca = $('cCopyAll');
+    if (ca) ca.addEventListener('click', function () {
+      copyText(all).then(function () { flash(ca, 'اتنسخوا ✓'); }, function () { flash(ca, 'فشل'); });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-copy]'), function (b) {
+      b.addEventListener('click', function () {
+        copyText(b.getAttribute('data-copy')).then(function () { flash(b); }, function () { flash(b, 'فشل'); });
+      });
+    });
+  }
+
+  function renderList(rows) {
+    var box = $('cList');
+    if (!rows.length) {
+      box.innerHTML = '<div class="empty ar">لسه مفيش أكواد. ولّد أول كود من الفورم فوق.</div>';
+      return;
+    }
+    box.innerHTML = rows.map(function (r) {
+      var s = statusOf(r);
+      var stopBtn = s.key === 'on'
+        ? '<button type="button" class="mini danger ar" data-stop="' + r.code + '">وقف</button>'
+        : '';
+      return '<div class="lrow">' +
+        '<div class="top">' +
+          '<span class="cd">' + r.code + '</span>' +
+          '<span class="st ' + s.key + '">' + s.label + '</span>' +
+          '<button type="button" class="mini ar" data-copy="' + r.code + '">نسخ</button>' +
+          stopBtn +
+        '</div>' +
+        '<div class="meta">' + featureLabel(r.feature) + ' · ' + Number(r.days || 0) + ' يوم · ' +
+          'اتستخدم ' + Number(r.used || 0) + ' من ' + Number(r.maxUses || 0) + ' · ' + fmtDate(r.createdAt) + '</div>' +
+      '</div>';
+    }).join('');
+
+    Array.prototype.forEach.call(box.querySelectorAll('[data-copy]'), function (b) {
+      b.addEventListener('click', function () {
+        copyText(b.getAttribute('data-copy')).then(function () { flash(b); }, function () { flash(b, 'فشل'); });
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-stop]'), function (b) {
+      b.addEventListener('click', function () {
+        var code = b.getAttribute('data-stop');
+        if (!window.confirm('توقف الكود ' + code + '؟')) return;
+        b.disabled = true;
+        novaCodesApi('stop', { code: code }).then(function () { return refresh(); }).catch(function () {
+          b.disabled = false; showMsg('مش عارف أوقف الكود دلوقتي.', 'bad');
+        });
+      });
+    });
+  }
+
+  function showMsg(t, tone) {
+    var el = $('cMsg');
+    el.textContent = t;
+    el.className = 'msg' + (tone ? ' ' + tone : '');
+    el.classList.remove('hidden');
+  }
+  function hideMsg() { $('cMsg').classList.add('hidden'); }
+
+  var cache = [];
+  function refresh() {
+    return novaCodesApi('list', {}).then(function (d) {
+      cache = d.codes || [];
+      renderSummary(cache);
+      renderList(cache);
+      return cache;
+    }).catch(function () {
+      $('cList').innerHTML = '<div class="empty ar">مش قادر أجيب الأكواد من السيرفر دلوقتي.</div>';
+    });
+  }
+
+  /* ---------- التهيئة ---------- */
+  function init() {
+    var sel = $('cFeature');
+    sel.innerHTML = FEATURES.map(function (f) {
+      return '<option value="' + f.id + '">' + f.label + '</option>';
+    }).join('');
+    if (!CODES_API.adminKey) $('codesDemo').classList.remove('hidden');
+
+    $('cGen').addEventListener('click', function () {
+      hideMsg();
+      var feature = sel.value;
+      var days = Math.max(1, Math.min(3650, Number($('cDays').value) || 0));
+      var maxUses = Math.max(1, Math.min(10000, Number($('cMax').value) || 0));
+      var count = Math.max(1, Math.min(MAX_BATCH, Number($('cCount').value) || 0));
+      $('cDays').value = days; $('cMax').value = maxUses; $('cCount').value = count;
+      var btn = $('cGen');
+      btn.disabled = true;
+      novaCodesApi('create', { feature: feature, days: days, maxUses: maxUses, count: count })
+        .then(function (d) {
+          btn.disabled = false;
+          var codes = (d && d.codes) || [];
+          if (!codes.length) { showMsg('السيرفر رجّع صفر أكواد.', 'bad'); return; }
+          renderBatch(codes);
+          return refresh();
+        })
+        .catch(function (e) {
+          btn.disabled = false;
+          showMsg('التوليد فشل: ' + (e && e.message ? e.message : 'خطأ'), 'bad');
+        });
+    });
+
+    refresh();
+  }
+
+  /* القسم بيظهر بعد الدخول بس — بنراقب #board */
+  function revealIfSignedIn() {
+    var board = $('board'), codes = $('codes');
+    if (!board || !codes) return;
+    if (!board.classList.contains('hidden')) {
+      if (codes.classList.contains('hidden')) {
+        codes.classList.remove('hidden');
+        init();
+      }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      var board = $('board');
+      if (board && window.MutationObserver) {
+        new MutationObserver(revealIfSignedIn).observe(board, { attributes: true, attributeFilter: ['class'] });
+      }
+      revealIfSignedIn();
+    });
+  } else {
+    var b2 = $('board');
+    if (b2 && window.MutationObserver) new MutationObserver(revealIfSignedIn).observe(b2, { attributes: true, attributeFilter: ['class'] });
+    revealIfSignedIn();
+  }
+})();
+</script>
+
 </body>
 </html>
