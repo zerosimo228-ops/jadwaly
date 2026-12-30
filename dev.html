@@ -130,6 +130,36 @@
   </section>
 
   <section id="board" class="hidden"></section>
+
+  <section id="codes" class="hidden">
+  <h2 class="sect">أكواد الهدايا <b id="codesState" class="state on">—</b></h2>
+  <div class="warn hidden" id="codesDemo">وضع المعاينة: مفيش مفتاح إداري متظبط، فالأكواد دي محلية على المتصفح ومش حقيقية. أول ما `CODES_API.adminKey` يتظبط، النداءات هتروح للسيرفر.</div>
+
+  <div class="sum">
+    <div class="card"><span class="num" id="cSumActive">0</span><span class="lbl">أكواد شغالة</span></div>
+    <div class="card"><span class="num" id="cSumUses">0</span><span class="lbl">إجمالي الاستخدامات</span></div>
+    <div class="card"><span class="num" id="cSumDone">0</span><span class="lbl">أكواد خلصت</span></div>
+  </div>
+
+  <div class="card">
+    <h3 class="sub">ولّد أكواد</h3>
+    <label class="ar" for="cFeature">الميزة</label>
+    <select id="cFeature"></select>
+    <div class="row3" style="margin-top:10px">
+      <div><label class="ar" for="cDays">عدد الأيام</label><input id="cDays" type="number" min="1" max="3650" value="30"></div>
+      <div><label class="ar" for="cMax">أقصى عدد مستخدمين</label><input id="cMax" type="number" min="1" max="10000" value="1"></div>
+      <div><label class="ar" for="cCount">عدد الأكواد</label><input id="cCount" type="number" min="1" max="100" value="1"></div>
+    </div>
+    <button id="cGen" type="button" class="ar">ولّد كود</button>
+    <div class="msg hidden" id="cMsg"></div>
+  </div>
+
+  <div class="card hidden" id="cBatch"></div>
+
+  <h3 class="sub">كل الأكواد</h3>
+  <div id="cList"></div>
+</section>
+
 </div>
 
 <script>
@@ -670,34 +700,6 @@
   #codes .warn{margin:0 0 12px;font-family:var(--sans);font-size:11.5px;color:var(--amber);border:1px dashed #4a3c14;border-radius:8px;padding:8px 10px;line-height:1.9}
   @media (max-width:420px){#codes .row3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section id="codes" class="hidden">
-  <h2 class="sect">أكواد الهدايا <b id="codesState" class="state on">—</b></h2>
-  <div class="warn hidden" id="codesDemo">وضع المعاينة: مفيش مفتاح إداري متظبط، فالأكواد دي محلية على المتصفح ومش حقيقية. أول ما `CODES_API.adminKey` يتظبط، النداءات هتروح للسيرفر.</div>
-
-  <div class="sum">
-    <div class="card"><span class="num" id="cSumActive">0</span><span class="lbl">أكواد شغالة</span></div>
-    <div class="card"><span class="num" id="cSumUses">0</span><span class="lbl">إجمالي الاستخدامات</span></div>
-    <div class="card"><span class="num" id="cSumDone">0</span><span class="lbl">أكواد خلصت</span></div>
-  </div>
-
-  <div class="card">
-    <h3 class="sub">ولّد أكواد</h3>
-    <label class="ar" for="cFeature">الميزة</label>
-    <select id="cFeature"></select>
-    <div class="row3" style="margin-top:10px">
-      <div><label class="ar" for="cDays">عدد الأيام</label><input id="cDays" type="number" min="1" max="3650" value="30"></div>
-      <div><label class="ar" for="cMax">أقصى عدد مستخدمين</label><input id="cMax" type="number" min="1" max="10000" value="1"></div>
-      <div><label class="ar" for="cCount">عدد الأكواد</label><input id="cCount" type="number" min="1" max="100" value="1"></div>
-    </div>
-    <button id="cGen" type="button" class="ar">ولّد كود</button>
-    <div class="msg hidden" id="cMsg"></div>
-  </div>
-
-  <div class="card hidden" id="cBatch"></div>
-
-  <h3 class="sub">كل الأكواد</h3>
-  <div id="cList"></div>
-</section>
 <script id="codes-js">
 (function () {
   'use strict';
