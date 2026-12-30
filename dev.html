@@ -728,6 +728,7 @@
   #codes .st.on{color:var(--green)}
   #codes .st.done{color:var(--grey);border-color:var(--line)}
   #codes .st.off{color:var(--red);border-color:#4a1f26}
+  #codes .st.paused{color:var(--amber);border-color:#4a3c14}
   #codes .warn{margin:0 0 12px;font-family:var(--sans);font-size:11.5px;color:var(--amber);border:1px dashed #4a3c14;border-radius:8px;padding:8px 10px;line-height:1.9}
   #codes .bankline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
   #codes .bankline span{font-family:var(--sans);font-size:11.5px;color:var(--grey)}
@@ -1051,6 +1052,7 @@
     var rem = (r.remaining !== undefined && r.remaining !== null) ? Number(r.remaining) : Math.max(0, max - used);
     var key, label;
     if (st === 'used_up' || st === 'deleted' || st === 'used') { key = 'done'; label = r.status_ar || 'اتستخدم واتشال'; }
+    else if (st === 'paused' || st === 'stopped') { key = 'paused'; label = r.status_ar || 'متوقف'; }
     else if (st !== 'active') { key = 'off'; label = r.status_ar || 'متوقف'; }
     else if (max && used >= max) { key = 'done'; label = r.status_ar || 'اتستخدم خلاص'; }
     else { key = 'on'; label = r.status_ar || 'شغال'; }
