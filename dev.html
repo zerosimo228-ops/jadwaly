@@ -133,10 +133,11 @@
 
   <section id="codes" class="hidden">
     <h2 class="sect">أكواد الهدايا <b id="codesState" class="state on">—</b></h2>
+    <div class="dim ar" style="font-size:11px;margin:-4px 0 10px">نسخة الصفحة: خطط-2026-12-30 · لو الشكل قديم اعمل تحديث (اسحب لتحت).</div>
 
     <div class="sum" id="cPlans"></div>
     <div class="sum">
-      <div class="card"><span class="num" id="cSumBank">—</span><span class="lbl">في البنك (الكل)</span></div>
+      <div class="card"><span class="num" id="cSumBank">—</span><span class="lbl">بريميوم في البنك</span></div>
       <div class="card"><span class="num" id="cSumReturned">—</span><span class="lbl">رجعت للبنك</span></div>
       <div class="card"><span class="num" id="cSumUsed">—</span><span class="lbl">مرات الاستخدام</span></div>
     </div>
@@ -918,16 +919,27 @@
     return n ? (n + ' · ' + tag) : tag;
   }
   /* الأرقام بتيجي من lb_code_stats — مفيش عدّاد محلي */
+  function isPremiumPlan(pl) { return String(pl && pl.feature || '') === 'premium'; }
   function renderStats(st) {
     st = st || {};
-    $('cSumBank').textContent = fmtNum(st.in_bank);
+    var allPlans = Array.isArray(st.plans) ? st.plans.slice() : [];
+    var premPlans = allPlans.filter(isPremiumPlan);
+    var otherPlans = allPlans.filter(function (pl) { return !isPremiumPlan(pl); });
+    var premBank = premPlans.length
+      ? premPlans.reduce(function (n, pl) { return n + Number(pl.in_bank || 0); }, 0)
+      : Number(st.in_bank || 0);
+    var otherBank = otherPlans.reduce(function (n, pl) { return n + Number(pl.in_bank || 0); }, 0);
+    $('cSumBank').textContent = fmtNum(premBank);
     $('cSumReturned').textContent = fmtNum(st.returned);
     $('cSumUsed').textContent = fmtNum(st.used_total);
     var b = $('cBank');
-    if (b) b.textContent = 'في البنك دلوقتي: ' + fmtNum(st.in_bank) + ' كود جاهز';
+    if (b) {
+      b.textContent = 'بريميوم في البنك: ' + fmtNum(premBank) + ' كود جاهز' +
+        (otherBank ? (' · وكمان ' + fmtNum(otherBank) + ' كود بادج ذهبي') : '');
+    }
     var box = $('cPlans');
     if (box) {
-      var plans = Array.isArray(st.plans) ? st.plans.slice() : [];
+      var plans = (premPlans.length ? premPlans : allPlans).slice();
       plans.sort(function (a, b2) { return Number(a.days || 0) - Number(b2.days || 0); });
       box.innerHTML = plans.map(function (pl) {
         return '<div class="card"><span class="num">' + fmtNum(pl.in_bank) + '</span>' +
@@ -1158,7 +1170,7 @@
     if (!norm) { out.innerHTML = '<div class="warn ar">اكتب الكود الأول.</div>'; return; }
     var btn = $('cSearchBtn');
     btn.disabled = true;
-    out.innerHTML = '<div class="dim ar">بندور…</div>';
+    out.innerHTML = '<div class="dim ar">بندور عن ' + esc(norm) + '…</div>';
     novaCodesApi('lookup', { p_code: raw })
       .then(function (d) {
         var r = d.raw;
@@ -1171,7 +1183,8 @@
             })
             .catch(function () { out.innerHTML = notFoundCard(norm, []); });
         }
-        out.innerHTML = lookupCard(r, norm);
+        out.innerHTML = '<div class="dim ar" style="margin:0 0 6px;font-size:11px">نتيجة البحث عن: ' + esc(norm) + '</div>' +
+          lookupCard(r, norm);
         bindSearchOut(out);
       })
       .catch(function (e) {
@@ -1269,6 +1282,13 @@
     $('cSearchBtn').addEventListener('click', doSearch);
     $('cSearch').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); doSearch(); }
+    });
+    /* نتيجة البحث بتتمسح أول ما الكود اللي في الخانة يتغير — عشان ميبقاش
+       الكارت بيوري كود غير اللي مكتوب */
+    $('cSearch').addEventListener('input', function () {
+      var o = $('cSearchOut');
+      if (o && o.getAttribute('data-for') !== $('cSearch').value) o.innerHTML = '';
+      o && o.removeAttribute('data-for');
     });
 
     $('cBulk').addEventListener('click', function () { runBulk(100000); });
