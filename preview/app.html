@@ -14031,7 +14031,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   width:max(100%,44px);height:max(100%,44px);background:transparent;pointer-events:auto}
 </style>
 
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b30 · 31/12 12:26</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b31 · 31/12 12:34</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
@@ -14997,6 +14997,17 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
   paint();
 })();
 </script>
+<style id="jw-prem-lock-css">
+/* نمط الاشتراك المعروف (Spotify / Duolingo): الميزة المقفولة بتفضل ظاهرة،
+   وعليها شارة صغيرة، والضغط عليها يفتح شيت الاشتراك — مش زر معطّل ولا شاشة فاضية. */
+.jp-skins.is-locked{position:relative;cursor:pointer;overflow:visible}
+.jp-skins.is-locked::after{content:"✦ بريميوم";position:absolute;top:50%;left:50%;right:auto;bottom:auto;
+  transform:translate(-50%,-50%);background:linear-gradient(135deg,#f7d97a,#d9a92c);color:#3a2c06;font:800 12px/1 Tahoma,Arial,sans-serif;
+  padding:9px 14px;border-radius:999px;box-shadow:0 8px 20px -10px #000a;white-space:nowrap;pointer-events:none;z-index:3}
+.jp-locked-card{position:relative;cursor:pointer}
+.jp-locked-card::after{content:"✦ بريميوم";position:absolute;inset-block-start:10px;inset-inline-end:10px;background:linear-gradient(135deg,#f7d97a,#d9a92c);
+  color:#3a2c06;font:800 10.5px/1 Tahoma,Arial,sans-serif;padding:5px 9px;border-radius:999px;box-shadow:0 6px 14px -8px #000a;pointer-events:none}
+</style>
 <style id="jw-devmsg-css">
 #devMsgTypes{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 #devMsgTypes .dev-type{flex:1 1 0;min-width:88px;font:800 13px/1.2 Tahoma,Arial,sans-serif;padding:10px 8px;border-radius:12px;border:1px solid var(--line,#e6e4f5);background:var(--card,#fff);color:var(--text,#202342);cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
@@ -15795,6 +15806,15 @@ body.jw-prem-open #premium #jwPremGift{display:block}
     if(lock) lock.hidden=on;
     if(box){
       box.style.opacity = on ? '1' : '.55';
+      box.classList.toggle('is-locked', !on);
+      if(!box.__jwLockBound){
+        box.__jwLockBound=true;
+        box.addEventListener('click', function(ev){
+          if(openNow()) return;
+          ev.preventDefault(); ev.stopPropagation();
+          try{ if(typeof window.jwOpenPremSheet==='function') window.jwOpenPremSheet(); else openTab('premium') }catch(e){}
+        }, true);
+      }
       [].slice.call(box.querySelectorAll('[data-zg-skin]')).forEach(function(b){
         var isOn = b.getAttribute('data-zg-skin')===k;
         b.classList.toggle('on', isOn);
