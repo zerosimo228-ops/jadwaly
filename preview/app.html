@@ -2537,7 +2537,7 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
   <button class="jp-sheet-x" id="jwPremSheetClose" type="button" aria-label="إغلاق">✕</button>
 </div>
 <div class="jp-hero" id="jwPremHero" hidden>
-  <span class="jp-hero-badge" aria-hidden="true">★</span>
+  <span class="jp-hero-badge jw-gold" aria-hidden="true">★</span>
   <div class="jp-hero-tx"><b id="jwPremHeroTitle"></b><small id="jwPremHeroSub"></small></div>
 </div>
 <div class="jp-cancel" id="jwPremCancelBox" hidden>
@@ -2556,7 +2556,7 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
 
   <div class="jp-gold-frame">
     <div class="jp-gold-card">
-      <div class="jp-seal"><span>بريميوم<b>★</b></span></div>
+      <div class="jp-seal"><span class="jw-gold">بريميوم<b>★</b></span></div>
       <div style="margin-top:38px">
         <span class="jp-kicker">✦ جدولي بلس · النسخة الكاملة</span>
         <h1 class="jp-gtitle">كل حاجة في جدولي،<br>من غير حدود</h1>
@@ -14277,7 +14277,8 @@ body.jwe-paper-open #zgSoundBtn{display:none!important}
     var a = (r && r.achievements) || [];
     if (!a.length) return '';
     return '<span class="rk-badges">' + a.slice(0, 3).map(function (x) {
-      return '<i title="' + esc(x.title || x.id) + '">' + esc(x.icon || '🏅') + '</i>';
+      var g = /premium|gold|بريميوم|ذهبي/i.test(String(x.id || '') + ' ' + String(x.title || ''));
+      return '<i' + (g ? ' class="rk-gold"' : '') + ' title="' + esc(x.title || x.id) + '">' + esc(x.icon || '🏅') + '</i>';
     }).join('') + '</span>';
   }
   function pod(r, cls) {
@@ -14931,6 +14932,24 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
   paint();
 })();
 </script>
+<style id="jw-gold-badge-css">
+.jw-gold{position:relative;display:inline-grid;place-items:center;border-radius:50%;
+  background:radial-gradient(circle at 32% 26%,#fff8d6 0%,#ffe27a 26%,#f0bf3c 55%,#c08d18 78%,#8a5f08 100%);
+  color:#4a3300;box-shadow:0 0 0 2px rgba(255,255,255,.55),0 0 0 4px rgba(240,191,60,.28),0 8px 20px rgba(120,80,0,.38),inset 0 -2px 6px rgba(120,80,0,.35),inset 0 2px 4px rgba(255,255,255,.85);
+  overflow:hidden;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.jw-gold::after{content:"";position:absolute;top:-60%;left:-120%;width:70%;height:220%;transform:rotate(18deg);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));
+  animation:jwGoldShine 3.4s ease-in-out infinite}
+@keyframes jwGoldShine{0%,62%{left:-120%}82%,100%{left:150%}}
+@media (prefers-reduced-motion:reduce){.jw-gold::after{animation:none}}
+#premium .jp-hero-badge.jw-gold{width:48px;height:48px;font-size:21px}
+#premium .jp-seal .jw-gold{width:58px;height:58px;font-size:12px;font-weight:900;line-height:1.05;text-align:center}
+.jw-gold-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:900;
+  color:#4a3300;background:linear-gradient(135deg,#fff3c4,#f3c84b 45%,#c99b1e);
+  box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 2px 6px rgba(150,110,10,.35);vertical-align:middle}
+#rank .rk-badges i.rk-gold{background:linear-gradient(135deg,#fff3c4,#f3c84b 50%,#c99b1e)!important;
+  border-color:#e0b73f!important;box-shadow:0 1px 4px rgba(160,120,10,.45)}
+</style>
 <style id="jw-prem-sheet-css">
 #jwPremBackdrop{position:fixed;inset:0;background:rgba(9,13,40,.55);z-index:2147481800;opacity:0;pointer-events:none;transition:opacity .25s ease}
 body.jw-prem-sheet-on #jwPremBackdrop{opacity:1;pointer-events:auto}
