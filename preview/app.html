@@ -2453,6 +2453,10 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
 
   <section id="settings" class="tab">
     <div class="page-intro"><div><span class="intro-kicker">تحكم كامل</span><h2>إعدادات جدولي بلس</h2><p>خصص شكل التطبيق والتنبيهات وطريقة استخدامه.</p></div><span class="intro-icon">⚙️</span></div>
+    <div class="panel" id="jwPremThemeCard">
+      <div class="panel-head"><div><h2>شكل بريميوم ✦</h2><p>لما حسابك بريميوم، شكل التطبيق بيتغيّر لوحده للألوان الذهبية. تقدر ترجّعه للشكل القديم في أي وقت — مفيش أي وظيفة بتتأثر.</p></div></div>
+      <div class="settings-option"><div><b id="jwPremThemeTitle">شكل بريميوم</b><small id="jwPremThemeState">الشكل العادي شغّال.</small></div><button class="secondary" type="button" id="jwPremThemeBtn">فعّل شكل بريميوم</button></div>
+    </div>
     <div class="panel" id="jwAcctCard">
       <div class="panel-head"><div><h2>حسابك في جدولي بلس 👤</h2><p id="jwAcctCardSub">سجّل دخولك بحسابك، أو اعمل حساب جديد، وبياناتك تمشي معاك على كل أجهزتك.</p></div></div>
       <div class="settings-option"><div><b id="jwAcctCardName">مش مسجل دخول</b><small id="jwAcctCardState">بياناتك محفوظة على الجهاز ده. سجّل حسابك عشان تلاقيها على أي جهاز.</small></div><button class="secondary" type="button" id="jwAcctCardBtn">دخول أو حساب جديد</button></div>
@@ -14932,6 +14936,35 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
   paint();
 })();
 </script>
+<style id="jw-prem-theme-css">
+/* ===== ثيم بريميوم: بيغيّر الشكل بس، مش بيلمس أي وظيفة ===== */
+body.jw-prem-theme{
+  --navy:#2a2113; --navy2:#3d3119;
+  --purple:#9a7a1f; --purple2:#f7efd5;
+  --bg:#faf6ea; --card:#fffdf7; --text:#2b2418; --muted:#8a7a55; --line:#ecdfbe;
+  --green:#1d7d5c; --red:#b8452f;
+  --shadow:0 14px 34px rgba(120,90,10,.10);
+  background:radial-gradient(1200px 600px at 50% -10%,#fff9e6 0%,#faf6ea 45%,#f5efdf 100%)!important;
+  color:var(--text);
+}
+body.jw-prem-theme .panel,body.jw-prem-theme .card,body.jw-prem-theme .modal{
+  border-color:var(--line)!important;
+  box-shadow:0 10px 26px rgba(140,110,20,.10)!important;
+}
+body.jw-prem-theme .panel-head h2,body.jw-prem-theme h1,body.jw-prem-theme h2{letter-spacing:.1px}
+body.jw-prem-theme .sidebar,body.jw-prem-theme aside{background:linear-gradient(180deg,#2a2113,#3d3119)!important}
+body.jw-prem-theme .sidebar *{color:#f3e6c4}
+body.jw-prem-theme .sidebar .brand-line{color:#e8cf8a!important}
+body.jw-prem-theme .primary,body.jw-prem-theme .btn-primary{
+  background:linear-gradient(135deg,#c9a227,#e3c25c 55%,#a8862a)!important;color:#2b2100!important;
+  box-shadow:0 8px 18px rgba(150,115,20,.28)!important;
+}
+body.jw-prem-theme .tab.active,body.jw-prem-theme .bottomnav .active{color:#8a6d1f!important}
+body.jw-prem-theme .page-intro .intro-icon{filter:drop-shadow(0 3px 8px rgba(180,140,20,.35))}
+/* إطار ذهبي رفيع حوالين الشاشة */
+body.jw-prem-theme::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;
+  box-shadow:inset 0 0 0 2px rgba(201,162,39,.30);border-radius:0}
+</style>
 <style id="jw-gold-badge-css">
 .jw-gold{position:relative;display:inline-grid;place-items:center;border-radius:50%;
   background:radial-gradient(circle at 32% 26%,#fff8d6 0%,#ffe27a 26%,#f0bf3c 55%,#c08d18 78%,#8a5f08 100%);
@@ -15439,8 +15472,31 @@ body.jw-prem-open #premium #jwPremGift{display:block}
       }).catch(function(){ yes.disabled=false; if(n) n.textContent='معرفناش نوصل للسيرفر — جرب تاني.' });
     });
   })();
+  /* ===== ثيم بريميوم ===== */
+  var THEME_KEY='jadwaly_prem_theme';
+  function themePref(){ try{ return localStorage.getItem(THEME_KEY)||'auto' }catch(e){ return 'auto' } }
+  function applyTheme(){
+    var on = openNow() && themePref()!=='off';
+    document.body.classList.toggle('jw-prem-theme', on);
+    var b=el('jwPremThemeBtn'), stx=el('jwPremThemeState');
+    if(b) b.textContent = on ? 'رجّع الشكل القديم' : 'فعّل شكل بريميوم';
+    if(stx) stx.textContent = on ? 'شكل بريميوم شغّال — ألوان ذهبية.' : (openNow() ? 'الشكل العادي شغّال (اخترته).' : 'شكل بريميوم بيتفعّل لوحده لما تشترك.');
+  }
+  (function(){
+    var b=el('jwPremThemeBtn');
+    if(b) b.addEventListener('click', function(){
+      var on = document.body.classList.contains('jw-prem-theme');
+      if(on){ try{ localStorage.setItem(THEME_KEY,'off') }catch(e){} }
+      else {
+        if(!openNow()){ var stx=el('jwPremThemeState'); if(stx) stx.textContent='شكل بريميوم للحسابات المشتركة بس — اشترك الأول.'; return }
+        try{ localStorage.setItem(THEME_KEY,'on') }catch(e){}
+      }
+      applyTheme();
+    });
+  })();
+
   var _paint0=paint;
-  paint=function(){ _paint0.apply(null,arguments); try{ paintHero() }catch(e){} };
+  paint=function(){ _paint0.apply(null,arguments); try{ paintHero(); applyTheme() }catch(e){} };
 
   paint();
   syncLimits();
