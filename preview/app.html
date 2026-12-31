@@ -14003,7 +14003,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   width:max(100%,44px);height:max(100%,44px);background:transparent;pointer-events:auto}
 </style>
 
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b26 · 31/12 12:02</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b27 · 31/12 12:10</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
@@ -14977,6 +14977,22 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
 body[data-zg="gold"] #zaghloolFloat .zg-hat{content:"";top:-6px;inset-inline-start:14px;width:56px;height:26px;
   background:linear-gradient(135deg,#fff3c4,#f3c84b 45%,#b9871d);clip-path:polygon(0 100%,8% 20%,28% 62%,50% 0,72% 62%,92% 20%,100% 100%);
   box-shadow:0 0 0 1px rgba(255,255,255,.5) inset}
+/* نفس اللبس على صورة زغلول في كارت الترحيب */
+.jw-hero-bear .zg-hero-outfit{position:absolute;inset:0;pointer-events:none;z-index:4}
+.jw-hero-bear .zg-hero-outfit i{position:absolute;font-style:normal;line-height:1;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}
+body[data-zg="gold"] .jw-hero-bear .zg-hat{top:-2px;inset-inline-start:26px;width:40px;height:19px;
+  background:linear-gradient(135deg,#fff3c4,#f3c84b 45%,#b9871d);clip-path:polygon(0 100%,8% 20%,28% 62%,50% 0,72% 62%,92% 20%,100% 100%)}
+body[data-zg="sky"] .jw-hero-bear .zg-glasses{inset-inline-start:34px;top:34px;width:34px;height:11px;border-radius:8px;
+  background:linear-gradient(180deg,#2a3350,#12172b);box-shadow:0 0 0 2px #d9d5c4}
+body[data-zg="mint"] .jw-hero-bear .zg-cap{inset-inline-start:24px;top:0;width:48px;height:15px;background:#22262f;border-radius:3px}
+body[data-zg="mint"] .jw-hero-bear .zg-cap::after{content:"";position:absolute;inset-inline-start:26px;bottom:-4px;width:22px;height:5px;background:#22262f;border-radius:3px}
+body[data-zg="panda"] .jw-hero-bear .zg-ear{top:6px;width:13px;height:13px;border-radius:50%;background:#1d1d1f}
+body[data-zg="panda"] .jw-hero-bear .zg-ear.l{inset-inline-start:20px}
+body[data-zg="panda"] .jw-hero-bear .zg-ear.r{inset-inline-start:58px}
+body[data-zg="panda"] .jw-hero-bear img{filter:grayscale(1) contrast(1.25) brightness(1.05)}
+body[data-zg="polar"] .jw-hero-bear img{filter:brightness(1.35) saturate(.55) hue-rotate(175deg)}
+body[data-zg="polar"] .jw-hero-bear .zg-scarf{inset-inline-start:30px;top:56px;width:32px;height:9px;border-radius:8px;
+  background:repeating-linear-gradient(45deg,#e34c4c 0 5px,#f5f5f5 5px 10px);transform:rotate(-6deg)}
 body[data-zg="gold"] #zaghloolFloat .zg-scarf{inset-inline-start:26px;top:64px;width:34px;height:10px;border-radius:8px;
   background:linear-gradient(135deg,#ffe27a,#d9b445);transform:rotate(-8deg)}
 /* نضارة */
@@ -15543,6 +15559,7 @@ body.jw-prem-open #premium #jwPremGift{display:block}
 
   /* ===== شيت الاشتراك (بوتوم شيت) ===== */
   function openSheet(){
+    try{ if(sess()){ syncEntitlements().then(function(){ paint(); paintHero(); applyTheme(); applySkin() }) } else { var st0=state(); if(st0.premiumActive){ st0.premiumActive=false; st0.until=''; save(st0) } } }catch(e){}
     document.body.classList.add('jw-prem-sheet-on');
     var b=el('jwPremBackdrop'); if(b) b.hidden=false;
     var sec=document.getElementById('premium'); if(sec) sec.scrollTop=0;
@@ -15575,6 +15592,14 @@ body.jw-prem-open #premium #jwPremGift{display:block}
     var st=state(), on=openNow();
     var hero=el('jwPremHero'), box=el('jwPremCancelBox');
     if(hero){
+      if(st.owner===true && !on){
+        var t0=el('jwPremHeroTitle'), s0=el('jwPremHeroSub');
+        if(t0) t0.textContent='حساب المالك — كل الميزات مفتوحة';
+        if(s0) s0.textContent='مش محتاج اشتراك. الميزات كلها شغالة على حسابك.';
+        hero.hidden=false;
+        if(box) box.hidden=true;
+        return;
+      }
       if(on){
         var left=0;
         if(st.until){ var ms=new Date(st.until).getTime()-Date.now(); left=Math.max(0,Math.ceil(ms/86400000)) }
@@ -15638,7 +15663,16 @@ body.jw-prem-open #premium #jwPremGift{display:block}
   /* ===== أشكال زغلول ===== */
   var ZG_KEY='jadwaly_zaghlool_skin';
   function zgSkin(){ try{ return localStorage.getItem(ZG_KEY)||'orig' }catch(e){ return 'orig' } }
+  function zgHeroOutfit(k){
+    var h=document.querySelector('.jw-hero-bear'); if(!h) return;
+    var b=h.querySelector('.zg-hero-outfit');
+    if(!b){ b=document.createElement('span'); b.className='zg-hero-outfit'; h.appendChild(b) }
+    var map={ gold:'<i class="zg-hat"></i>', sky:'<i class="zg-glasses"></i>', mint:'<i class="zg-cap"></i>',
+              panda:'<i class="zg-ear l"></i><i class="zg-ear r"></i>', polar:'<i class="zg-scarf"></i>', orig:'' };
+    b.innerHTML = map[k]||'';
+  }
   function zgOutfit(k){
+    try{ zgHeroOutfit(k) }catch(e){}
     var f=document.getElementById('zaghloolFloat'); if(!f) return;
     var box=f.querySelector('.zg-outfit');
     if(!box){ box=document.createElement('span'); box.className='zg-outfit'; f.appendChild(box) }
