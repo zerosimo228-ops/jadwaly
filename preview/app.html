@@ -13987,7 +13987,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   width:max(100%,44px);height:max(100%,44px);background:transparent;pointer-events:auto}
 </style>
 
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b25 · 31/12 12:00</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b26 · 31/12 12:02</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
@@ -15485,7 +15485,7 @@ body.jw-prem-open #premium #jwPremGift{display:block}
     redeem(v,false).then(function(d){
       var msg=(d&&d.message)?String(d.message):'';
       var stt=(d&&typeof d.status==='string')?d.status:((d&&d.error)?d.error:'ok');
-      if(stt==='has_active'){ showChoice(v,d); return }
+      if(stt==='has_active'){ if(state().owner===true){ redeem(v,true).then(function(){ hideChoice(); syncEntitlements(); syncLimits(); note('jwPremNote2','الكود اتفعّل على حساب المالك ✓') }); return } showChoice(v,d); return }
       var ok=(stt==='ok') && !(d&&d.ok===false);
       if(!ok){ note('jwPremNote2', ERR[stt] || msg || 'الكود مش مظبوط.'); if(stt==='used'||stt==='already_used') return syncEntitlements(); return }
       hideChoice();
