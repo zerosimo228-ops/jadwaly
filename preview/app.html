@@ -14031,7 +14031,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   width:max(100%,44px);height:max(100%,44px);background:transparent;pointer-events:auto}
 </style>
 
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b33 · 31/12 12:36</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b34 · 31/12 12:48</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
@@ -14957,6 +14957,56 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
 @media screen and (max-width:520px){#jweBody .jwp-opts{grid-template-columns:repeat(2,1fr)!important}}
 @media screen{#jweBody .jwp-page.jwp-ans{height:auto!important;min-height:0!important;padding:0!important}#jweBody .jwp-omr{min-height:0!important}}
 </style>
+<script id="jw-promo-js">
+(function(){
+  'use strict';
+  /* ⬇️ تاريخ نزول التحديث — المكان الوحيد اللي بيتغيّر */
+  var JW_RELEASE = '2026-12-31T12:00:00+02:00';
+  var DAYS = 3;
+  var KEY = 'jadwaly_promo_seen_' + JW_RELEASE.slice(0,10);
+  function start(){ var t = new Date(JW_RELEASE).getTime(); return isFinite(t) ? t : 0 }
+  function alive(){
+    var t = start(); if(!t) return false;
+    var end = t + DAYS*86400000;
+    var now = Date.now();
+    return now >= t - 86400000 && now < end;   /* يبدأ قبل النزول بيوم وينتهي في اليوم الرابع */
+  }
+  function mount(){
+    if(!alive()) { var old=document.getElementById('jwPromo'); if(old) old.remove(); return }
+    try{ if(localStorage.getItem(KEY)==='1') return }catch(e){}
+    var home = document.getElementById('home'); if(!home) return;
+    if(document.getElementById('jwPromo')) return;
+    var hero = home.querySelector('.jw-hero');
+    var box = document.createElement('div');
+    box.id='jwPromo';
+    box.innerHTML = '<span class="jw-promo-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#8a6212" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9.5" width="17" height="11" rx="2"/><path d="M2.5 9.5h19M12 9.5V21"/><path d="M12 9.5S9.6 4 7.2 5.4c-2 1.2.3 4.1 4.8 4.1Zm0 0S14.4 4 16.8 5.4c2 1.2-.3 4.1-4.8 4.1Z"/></svg></span>'+
+      '<div class="jw-promo-txt">جرّب جدولي بلس النسخة الكاملة <b>٣ أيام مجانًا</b><small>كل الميزات مفتوحة — من غير أي دفع.</small></div>'+
+      '<button class="jw-promo-go" type="button">ابدأ التجربة</button>'+
+      '<button class="jw-promo-x" type="button" aria-label="إغلاق">✕</button>';
+    if(hero && hero.parentNode===home) home.insertBefore(box, hero); else home.insertBefore(box, home.firstChild);
+    box.querySelector('.jw-promo-go').addEventListener('click', function(){
+      try{ if(typeof window.jwOpenPremSheet==='function') window.jwOpenPremSheet(); else openTab('premium') }catch(e){}
+    });
+    box.querySelector('.jw-promo-x').addEventListener('click', function(){
+      try{ localStorage.setItem(KEY,'1') }catch(e){}
+      box.remove();
+    });
+  }
+  /* الصفحة الرئيسية بتتعاد بناؤها كل شوية، فاللافتة بترجع تتحط لوحدها طالما لسه في وقتها */
+  function watch(){
+    var home=document.getElementById('home');
+    if(!home || home.__jwPromoObs) return;
+    home.__jwPromoObs = new MutationObserver(function(){
+      if(!alive()) return;
+      if(!document.getElementById('jwPromo')) setTimeout(mount, 60);
+    });
+    home.__jwPromoObs.observe(home, {childList:true});
+  }
+  function boot(){ mount(); watch(); setTimeout(function(){ mount(); watch() }, 1200); setTimeout(function(){ mount(); watch() }, 3500); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  window.jwPromoMount = mount;
+})();
+</script>
 </body>
 </html>
 
@@ -14997,6 +15047,21 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
   paint();
 })();
 </script>
+<style id="jw-promo-css">
+/* لافتة عرض الـ٣ أيام: تاريخ النزول ثابت في مكان واحد (JW_RELEASE في آخر الملف)،
+   واللافتة بتظهر لو النهاردة قبل تاريخ النزول + ٣ أيام، وبعد كده تختفي لوحدها. */
+#jwPromo{position:relative;display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:12px 14px;border-radius:16px;
+  background:linear-gradient(135deg,#fff6dc,#ffe9b3);border:1px solid #eccf7f;color:#4a3506;
+  font:800 12.5px/1.6 Tahoma,Arial,sans-serif;box-shadow:0 10px 24px -18px #8a6212}
+#jwPromo .jw-promo-ico{display:grid;place-items:center;flex:0 0 auto}
+#jwPromo .jw-promo-txt{flex:1;min-width:0}
+#jwPromo .jw-promo-txt small{display:block;font-weight:700;color:#7a5c12;margin-top:2px}
+#jwPromo .jw-promo-go{flex:0 0 auto;border:0;border-radius:11px;padding:8px 12px;font:800 12px/1 Tahoma,Arial,sans-serif;
+  background:linear-gradient(135deg,#f7d97a,#d9a92c);color:#3a2c06;cursor:pointer}
+#jwPromo .jw-promo-x{flex:0 0 auto;border:0;background:#00000010;color:#6b5416;border-radius:9px;width:26px;height:26px;font-size:14px;cursor:pointer}
+body.dark #jwPromo{background:linear-gradient(135deg,#2a2415,#3a3016);border-color:#5c4a1c;color:#f0e0b0}
+body.dark #jwPromo .jw-promo-txt small{color:#c9b378}
+</style>
 <style id="jw-prem-lock-css">
 /* نمط الاشتراك المعروف (Spotify / Duolingo): الميزة المقفولة بتفضل ظاهرة،
    وعليها شارة صغيرة، والضغط عليها يفتح شيت الاشتراك — مش زر معطّل ولا شاشة فاضية. */
