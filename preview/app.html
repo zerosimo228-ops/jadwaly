@@ -1957,8 +1957,8 @@ body.jw-exam-screen #zgBubble{display:none!important;visibility:hidden!important
 #premium .jp-gold-card{position:relative; border-radius:26px; overflow:hidden; background: radial-gradient(120% 90% at 80% -10%, #4a3390 0%, #2b1f5e 42%, #1c1440 100%); padding:22px 18px 20px; color:#fff;}
 #premium .jp-gold-card:before{content:""; position:absolute; inset:0; pointer-events:none; background: radial-gradient(60% 40% at 82% 4%, rgba(255,232,168,.28), transparent 70%), repeating-linear-gradient(118deg, rgba(255,255,255,.05) 0 1px, rgba(255,255,255,0) 1px 7px);}
 #premium .jp-gold-card:after{content:""; position:absolute; inset:6px; border-radius:20px; pointer-events:none; border:1px solid rgba(242,216,136,.35); box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);}
-#premium .jp-seal{position:absolute; top:-1px; left:16px; width:64px; height:64px; z-index:3; border-radius:50%; display:grid; place-items:center; text-align:center; background: conic-gradient(from 210deg,#fff6cf,#d9b45e,#8c6520,#f2d888,#a97c2a,#fff3c4,#c9a24a,#8c6520,#fff6cf); box-shadow:0 10px 20px -10px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.55), inset 0 0 14px rgba(120,80,10,.5); color:#3a2705; font-weight:900; font-size:10px; line-height:1.15; letter-spacing:.2px;}
-#premium .jp-seal b{display:block; font-size:13px; letter-spacing:.5px}
+#premium .jp-seal{position:absolute; top:12px; left:12px; width:58px; height:58px; z-index:3; border-radius:50%; display:grid; place-items:center; text-align:center; background: conic-gradient(from 210deg,#fff6cf,#d9b45e,#8c6520,#f2d888,#a97c2a,#fff3c4,#c9a24a,#8c6520,#fff6cf); box-shadow:0 10px 20px -10px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.55), inset 0 0 14px rgba(120,80,10,.5); color:#3a2705; font-weight:900; font-size:10px; line-height:1.15; letter-spacing:.2px;}
+#premium .jp-seal b{display:block; font-size:12px; letter-spacing:.4px}
 #premium .jp-seal:after{content:""; position:absolute; inset:5px; border-radius:50%; border:1px dashed rgba(90,60,5,.45);}
 #premium .jp-kicker{display:inline-flex; align-items:center; gap:6px; font-size:10px; font-weight:800; padding:5px 10px; border-radius:999px; color:#2a1e06; background:linear-gradient(135deg,#fdf3c9,#e2c274 60%,#f7e7ad); box-shadow:0 6px 14px -8px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.7);}
 #premium .jp-gtitle{margin:14px 0 4px; font-size:29px; line-height:1.25; font-weight:900; letter-spacing:-.4px; background:linear-gradient(160deg,#fffdf0 0%,#f7e6ae 34%,#e3c274 58%,#fff8dc 86%); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 1px 0 rgba(0,0,0,.25);}
@@ -2039,6 +2039,44 @@ body.jw-owner #rank .rk-me>b::after{content:" ✦";color:#c9a24a}
 body.jw-owner #rank li.me b::after{content:" ✦";color:#c9a24a;font-size:11px}
 
 
+</style>
+<style id="jw-prem2-css">
+/* ===== b15: خطط الاشتراك + حالة الحساب + أكواد ===== */
+#premium .jp-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 9px}
+#premium .jp-plan{position:relative;border:1px solid rgba(242,216,136,.4);background:rgba(255,255,255,.055);border-radius:16px;padding:11px 7px 9px;cursor:pointer;font-family:inherit;color:#efeaff;text-align:center;transition:background .18s,border-color .18s}
+#premium .jp-plan b{display:block;font-size:11.5px;font-weight:800;color:#d9d3f2;margin-bottom:6px}
+#premium .jp-plan i{display:block;font-style:normal;font-size:21px;font-weight:900;line-height:1.05;background:linear-gradient(160deg,#fffbe6,#f2d888 45%,#b8903c 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#premium .jp-plan i small{font-size:9.5px;font-weight:700;-webkit-text-fill-color:#cfc8ea;color:#cfc8ea;margin-inline-start:3px}
+#premium .jp-plan em{display:block;font-style:normal;font-size:9.5px;font-weight:700;color:#a9a1cc;margin-top:5px;line-height:1.55}
+#premium .jp-plan.on{background:linear-gradient(160deg,rgba(247,230,174,.22),rgba(247,230,174,.05));border-color:#f2d888;box-shadow:inset 0 0 0 1px #f2d888,0 12px 24px -20px rgba(0,0,0,.9)}
+#premium .jp-plan.on b{color:#f7e6ae}
+#premium .jp-best{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#fff7d4,#e2c274);color:#3a2705;font-size:8.5px;font-weight:900;padding:2px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 10px -6px rgba(0,0,0,.8)}
+#premium .jp-sum{margin:0 0 2px;text-align:center;font-size:10.5px;font-weight:700;color:#a9a1cc}
+#premium .jp-sum b{color:#f2d888}
+#premium .jp-btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#premium .jp-btn{width:100%;border:1px solid rgba(242,216,136,.5);background:rgba(255,255,255,.07);color:#f7e6ae;border-radius:14px;padding:11px 10px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+#premium .jp-btn:active{transform:scale(.985)}
+#premium .jp-status{display:none;margin-top:10px;font-size:11px;font-weight:800;color:#f2d888;background:rgba(242,216,136,.12);border:1px solid rgba(242,216,136,.32);border-radius:12px;padding:8px 10px;text-align:center;line-height:1.75}
+#premium .jp-status.on{display:block}
+#premium .jp-status b{color:#fff8dc}
+body.jw-owner #premium .jp-btnrow{display:none}
+/* لوحة الاختيار جوه كارت الكود */
+#premium .jp-choice{display:none;margin-top:11px;border:1px solid #e8ddb6;background:#fffbef;border-radius:14px;padding:11px 12px}
+#premium .jp-choice.on{display:block}
+#premium .jp-choice p{margin:0 0 9px;font-size:11.5px;line-height:1.85;color:#4a4232;font-weight:700}
+#premium .jp-choice p b{color:#2f2513}
+#premium .jp-choice .jp-cbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#premium .jp-choice button{border:1px solid #d9c98a;background:#fff;color:#5b3f06;border-radius:11px;padding:10px 8px;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+#premium .jp-choice button[data-choice="feature"]{background:linear-gradient(135deg,#fff7d4,#e2c274);border-color:#d8b25a}
+body.dark #premium .jp-choice{background:#2a2718;border-color:#6b5a2a}
+body.dark #premium .jp-choice p{color:#e8e2cf}
+body.dark #premium .jp-choice p b{color:#fff8dc}
+body.dark #premium .jp-choice button{background:#3a3520;color:#f2d888;border-color:#6b5a2a}
+
+body.jw-plus:not(.jw-owner) #jwAcctTitle::after{content:" ★";color:#c9a24a}
+body.jw-plus:not(.jw-owner) #rank .rk-you::after{content:" ★";color:#c9a24a;font-weight:900}
+body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
+#premium .jp-soon{margin:10px 2px 0;font-size:11.5px;font-weight:800;color:#6b6a86;line-height:1.85}
 </style>
 <script id="jw-base-path">
 (function(){
@@ -2500,26 +2538,23 @@ body.jw-owner #rank li.me b::after{content:" ✦";color:#c9a24a;font-size:11px}
       <div style="margin-top:38px">
         <span class="jp-kicker">✦ جدولي بلس · النسخة الكاملة</span>
         <h1 class="jp-gtitle">كل حاجة في جدولي،<br>من غير حدود</h1>
-        <p class="jp-gsub">امتحانات بلا عدد، تحليل غلطاتك، وخطة مذاكرة بتتظبط على وقتك.</p>
+        <p class="jp-gsub">سقف أعلى للأسئلة، وبادج ذهبي على حسابك.</p>
       </div>
 
-      <div class="jp-plans" id="jwPlans" role="radiogroup" aria-label="اختار خطتك">
-        <button class="jp-plan" type="button" role="radio" aria-checked="false" data-plan="m1" data-price="50" data-name="شهر" data-cta="اشترك — 50 جنيه في الشهر">
-          <span class="pp-info"><span class="pp-name">شهر</span><span class="pp-save">شهر واحد</span></span>
-          <span class="pp-price"><b>50</b><i>جنيه</i></span>
-        </button>
-        <button class="jp-plan is-on" type="button" role="radio" aria-checked="true" data-plan="m3" data-price="120" data-name="٣ شهور" data-cta="اشترك — 120 جنيه لـ٣ شهور">
-          <span class="pp-info"><span class="pp-name">٣ شهور</span><span class="pp-save">توفير 30 جنيه</span></span>
-          <span class="pp-price"><b>120</b><i>جنيه</i></span>
-        </button>
-        <button class="jp-plan" type="button" role="radio" aria-checked="false" data-plan="y1" data-price="300" data-name="سنة" data-cta="اشترك — 300 جنيه للسنة">
-          <span class="pp-info"><span class="pp-name">سنة<span class="pp-best">الأوفر</span></span><span class="pp-save">توفير 300 جنيه</span></span>
-          <span class="pp-price"><b>300</b><i>جنيه</i></span>
-        </button>
+      <div class="jp-plans" id="jwPremPlans" role="radiogroup" aria-label="اختار الخطة">
+        <button class="jp-plan" type="button" data-plan="m" role="radio" aria-checked="false"><b>شهري</b><i>50<small>جنيه</small></i><em>كل شهر</em></button>
+        <button class="jp-plan" type="button" data-plan="q" role="radio" aria-checked="false"><b>٣ شهور</b><i>120<small>جنيه</small></i><em>40 في الشهر<br>توفير ٢٠٪</em></button>
+        <button class="jp-plan on" type="button" data-plan="y" role="radio" aria-checked="true"><span class="jp-best">الأفضل</span><b>سنوي</b><i>300<small>جنيه</small></i><em>25 في الشهر<br>توفير ٥٠٪</em></button>
       </div>
+      <p class="jp-sum" id="jwPremSum">هتدفع <b>300</b> جنيه مرة واحدة في السنة — يعني 25 جنيه في الشهر</p>
 
       <button class="jp-cta" id="jwPremStart" type="button">ابدأ ٧ أيام مجانًا</button>
+      <div class="jp-btnrow">
+        <button class="jp-btn" id="jwPremRenew" type="button">جدد</button>
+        <button class="jp-btn" id="jwPremEnterCode" type="button">ادخل كود</button>
+      </div>
       <div class="jp-cta-note" id="jwPremNote" role="status" aria-live="polite"></div>
+      <div class="jp-status" id="jwPremStatus" role="status" aria-live="polite"></div>
       <div class="jp-owned">✦ مفتوح ليك — حساب المالك</div>
       <div class="jp-owned" id="jwPremGift"></div>
       <div class="jp-under">بدون التزام · تقدر تلغي في أي وقت</div>
@@ -2528,70 +2563,36 @@ body.jw-owner #rank li.me b::after{content:" ✦";color:#c9a24a;font-size:11px}
 
   <div class="jp-sec"><b>اللي هتاخده في بريميوم</b><span>كله في مكان واحد</span></div>
 
-  <div class="jp-card">
+    <div class="jp-card">
     <div class="jp-feat">
       <span class="jp-tick">✓</span>
-      <span class="jp-tx"><b>امتحانات بلا حدود</b><small>من بنك الأسئلة كله، بدل امتحان واحد في اليوم</small></span>
+      <span class="jp-tx"><b>امتحان لحد ٦٠ سؤال</b><small>ضعف سقف النسخة المجانية (٣٠ سؤال)</small></span>
       <span class="jp-tag">الأكثر استخدامًا</span>
     </div>
     <div class="jp-feat">
       <span class="jp-tick">✓</span>
-      <span class="jp-tx"><b>امتحان لحد ٦٠ سؤال</b><small>والتوليد في ١–٥ دقايق بدل ١٠–١٥</small></span>
-    </div>
-    <div class="jp-feat">
-      <span class="jp-tick">✓</span>
-      <span class="jp-tx"><b>تحليل غلطاتي</b><small>سجل أطول لتغلطاتك وتقارير بتوريك اللي بيتكرر</small></span>
-    </div>
-    <div class="jp-feat">
-      <span class="jp-tick">✓</span>
-      <span class="jp-tx"><b>«اسأل جدولي» النسخة الكاملة</b><small>مش قاموس محلي بس — إجابات على أسئلتك كلها</small></span>
-    </div>
-    <div class="jp-feat">
-      <span class="jp-tick">✓</span>
-      <span class="jp-tx"><b>ثيمات وأشكال زغلول + بادج ذهبي</b><small>وشكل مختلف لحسابك في التصنيف</small></span>
+      <span class="jp-tx"><b>بادج ذهبي على حسابك</b><small>علامة ★ جنب اسمك في حسابك وفي التصنيف</small></span>
     </div>
   </div>
 
   <div class="jp-sec"><b>مجاني ولا بريميوم؟</b><span>قارن</span></div>
 
-  <div class="jp-cmp">
+    <div class="jp-cmp">
     <div class="jp-h jp-lbl">الميزة</div>
     <div class="jp-h">مجاني</div>
     <div class="jp-h jp-pro">بريميوم</div>
 
-    <div class="jp-lbl">امتحانات في اليوم</div>
-    <div class="">١</div>
-    <div class="jp-pro-col"><b>بلا حدود</b></div>
-
     <div class="jp-lbl">أقصى عدد أسئلة في الامتحان</div>
-    <div class="">٣٠</div>
-    <div class="jp-pro-col"><b>٦٠</b></div>
-
-    <div class="jp-lbl">وقت توليد الامتحان</div>
-    <div class=""><span dir="ltr" style="unicode-bidi:isolate">١٠–١٥</span> دقيقة</div>
-    <div class="jp-pro-col"><b><span dir="ltr" style="unicode-bidi:isolate">١–٥</span> دقايق</b></div>
-
-    <div class="jp-lbl">سجل «غلطاتي»</div>
-    <div class="">مدة أقصر</div>
-    <div class="jp-pro-col"><b>مدة أطول</b></div>
-
-    <div class="jp-lbl">«اسأل جدولي»</div>
-    <div class="">قاموس محلي</div>
-    <div class="jp-pro-col"><b>كامل</b></div>
-
-    <div class="jp-lbl">ثيمات وأشكال زغلول</div>
-    <div class="jp-no">—</div>
-    <div class="jp-pro-col"><b>✓</b></div>
-
-    <div class="jp-lbl">أولوية في طابور التوليد</div>
-    <div class="jp-no">—</div>
-    <div class="jp-pro-col"><b>✓</b></div>
+    <div class="" id="jwPremFreeCap">٣٠</div>
+    <div class="jp-pro-col"><b id="jwPremProCap">٦٠</b></div>
 
     <div class="jp-lbl jp-row-last">بادج ذهبي على حسابك</div>
     <div class="jp-no jp-row-last">—</div>
     <div class="jp-pro-col jp-row-last"><b>✓</b></div>
 
   </div>
+
+  <p class="jp-soon">جاي في التحديث الجاي: ثيمات وأشكال زغلول، «اسأل جدولي» الكاملة، وتقارير أطول لسجل غلطاتك.</p>
 
   <div class="jp-trust">
     <div><i><svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.4"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.2" r="1.3" fill="#7a5a10" stroke="none"/></svg></i>دفع آمن</div>
@@ -2609,9 +2610,16 @@ body.jw-owner #rank li.me b::after{content:" ✦";color:#c9a24a;font-size:11px}
       <button id="jwPremRedeem" type="button">تفعيل</button>
     </div>
     <div class="jp-redeem-note" id="jwPremNote2" role="status" aria-live="polite"></div>
+    <div class="jp-choice" id="jwPremChoice" role="group" aria-label="اختار طريقة استخدام الكود">
+      <p>عندك اشتراك شغّال لحد <b id="jwPremChoiceUntil">—</b>، والكود ده <b id="jwPremChoiceWhat">—</b>. تحب تعمل إيه؟</p>
+      <div class="jp-cbtns">
+        <button type="button" data-choice="extend">زوّد الأيام على الاشتراك</button>
+        <button type="button" data-choice="feature">فعّل ميزة الكود</button>
+      </div>
+    </div>
   </div>
 </div>
-</section>
+
 </main>
 </div>
 <div class="mobile-more-menu" id="mobileMoreMenu" aria-label="باقي أقسام الموقع" aria-hidden="true">
@@ -13938,7 +13946,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   width:max(100%,44px);height:max(100%,44px);background:transparent;pointer-events:auto}
 </style>
 
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b22 · 30/12 20:18</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b23 · 31/12 11:10</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
@@ -14864,32 +14872,7 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
 </body>
 </html>
 
-<style id="jw-plans-css">
-/* تلات خطط الاشتراك: كروت واضحة، وبتتحول لصفوف على الموبايل */
-#premium .jp-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 12px;width:100%}
-#premium .jp-plan{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;
-  min-height:96px;padding:12px 8px 11px;border-radius:14px;cursor:pointer;font-family:inherit;
-  border:1.5px solid rgba(242,216,136,.26);background:rgba(255,255,255,.045);color:#efe9ff;
-  -webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s,box-shadow .15s}
-#premium .jp-plan:active{transform:none}
-#premium .pp-info{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
-#premium .pp-name{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:900;color:#d9d3f3;white-space:nowrap}
-#premium .pp-price{display:inline-flex;align-items:baseline;gap:4px;direction:rtl;line-height:1.25}
-#premium .pp-price b{font-size:clamp(21px,5.6vw,27px);font-weight:900;color:#f2d888;letter-spacing:0;direction:ltr;unicode-bidi:isolate}
-#premium .pp-price i{font-style:normal;font-size:10.5px;font-weight:800;color:#a9a1cc}
-#premium .pp-save{font-size:10px;font-weight:800;color:#8de0a8;background:rgba(141,224,168,.12);border-radius:999px;padding:2px 7px;white-space:nowrap}
-#premium .jp-plan[data-plan="m1"] .pp-save{color:#a9a1cc;background:rgba(255,255,255,.06)}
-#premium .pp-best{font-size:9px;font-weight:900;background:linear-gradient(180deg,#f7e3a1,#e9c35c);color:#3a2a00;border-radius:999px;padding:1px 6px;white-space:nowrap}
-#premium .jp-plan.is-on{border-color:#f2d888;background:rgba(242,216,136,.13);box-shadow:inset 0 0 0 1px rgba(242,216,136,.75)}
-#premium .jp-plan.is-on .pp-name{color:#fff}
-#premium .jp-plan:focus-visible{outline:2px solid #f2d888;outline-offset:3px}
-@media (max-width:430px){
-  #premium .jp-plans{grid-template-columns:1fr;gap:7px;margin:12px 0 10px}
-  #premium .jp-plan{flex-direction:row;align-items:center;justify-content:space-between;min-height:0;padding:11px 13px;gap:10px}
-  #premium .pp-info{align-items:flex-start;gap:3px}
-  #premium .pp-price b{font-size:23px}
-}
-</style>
+
 <script id="jw-plans-js">
 (function(){
   'use strict';
@@ -14934,17 +14917,40 @@ body.jw-prem-open #premium #jwPremGift{display:block}
 (function(){
   'use strict';
   /* ===== حالة البريميوم =====
-     الكود بيتفعّل على السيرفر (lb_code_redeem) والاشتراك بيتقرأ من
-     lb_entitlements_my. بنخزّن آخر نتيجة محليًا للعرض السريع بس. */
+     السيرفر هو المصدر: lb_entitlements_my (premium_active + الميزات + تاريخ الانتهاء)،
+     lb_code_redeem لتفعيل الكود، lb_trial_start للتجربة، lb_limits لسقف الأسئلة والأولوية.
+     بنخزّن آخر نتيجة محليًا للعرض السريع بس — مفيش أي فتح من الكلاينت. */
   var PREM_KEY = 'jadwaly_premium';
   var SB = 'https://yepvyqctkdgwovjsiely.supabase.co';
   var SB_KEY = 'sb_publishable_pzpqGxg4IvftFdb4YvQwDw_8nwqftE4';
   var SESS_KEY = 'jadwaly_sb_session';
+  var DAY = 86400000;
+  var PLANS = {
+    m: {label:'شهري',   price:'50',  months:1,  note:'هتدفع <b>50</b> جنيه كل شهر'},
+    q: {label:'٣ شهور', price:'120', months:3,  note:'هتدفع <b>120</b> جنيه مرة واحدة كل ٣ شهور — يعني <b>40</b> جنيه في الشهر'},
+    y: {label:'سنوي',   price:'300', months:12, note:'هتدفع <b>300</b> جنيه مرة واحدة في السنة — يعني <b>25</b> جنيه في الشهر'}
+  };
+  /* أسماء الميزات الرسمية: q60 = سقف ٦٠ سؤال، queue_priority = أولوية الطابور. الباقي احتياطي. */
+  var FEAT_LABEL = {cap60:'سقف ٦٠ سؤال', queue:'أولوية في الطابور',
+    q60:'سقف ٦٠ سؤال', queue_priority:'أولوية في الطابور',
+    exams:'الامتحانات', exams_unlimited:'امتحانات بلا حد',
+    fast_gen:'أولوية في الطابور', gold_badge:'بادج ذهبي', premium:'بريميوم'};
+  var FEAT_ALIAS = {q60:'cap60', queue_priority:'queue',
+    exams:'cap60', exams_unlimited:'cap60', fast_gen:'queue', queue:'queue', gold_badge:'badge'};
 
   function el(i){return document.getElementById(i)}
   function note(id,t){var n=el(id); if(n) n.textContent=t;}
   function state(){ try{ return JSON.parse(localStorage.getItem(PREM_KEY)||'{}')||{} }catch(e){ return {} } }
   function save(st){ try{ localStorage.setItem(PREM_KEY, JSON.stringify(st)) }catch(e){} }
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d] }) }
+  function dayWord(n){
+    if(n<=0) return 'آخر يوم';
+    if(n===1) return 'يوم واحد';
+    if(n===2) return 'يومين';
+    if(n<=10) return ar(n)+' أيام';
+    return ar(n)+' يوم';
+  }
+  function ts(v){ var t=v?new Date(v).getTime():0; return isFinite(t)&&t>0?t:0 }
 
   function sess(){
     try{ var s=JSON.parse(localStorage.getItem(SESS_KEY)||'null'); return (s&&s.access_token)?s:null }catch(e){ return null }
@@ -15010,27 +15016,79 @@ body.jw-prem-open #premium #jwPremGift{display:block}
     return best;
   }
 
-  /* «مفتوح» قرار السيرفر بس: premium_active من lb_entitlements_my.
-     التواريخ المحلية للعرض فقط، ومش بتفتح أي حاجة. */
-  function openNow(){
-    return state().premiumActive === true;
-  }
+  /* «مفتوح» قرار السيرفر بس: premium_active من lb_entitlements_my. */
+  function openNow(){ return state().premiumActive === true }
+
+  var sel='y';
+  function plan(){ return PLANS[sel]||PLANS.y }
+
   function paint(){
-    var st=state();
+    var st=state(), on=openNow();
     try{
       document.body.classList.toggle('jw-owner', st.premiumActive === true);
-      document.body.classList.toggle('jw-prem-open', openNow());
+      document.body.classList.toggle('jw-prem-open', on);
+      document.body.classList.toggle('jw-plus', on && st.owner !== true);
     }catch(e){}
     var g=el('jwPremGift');
     if(g) g.textContent = st.giftUntil
       ? ('✦ بريميوم مفعّل على حسابك — مفتوح لحد ' + fmtDate(st.giftUntil))
       : (st.premiumActive===true ? '✦ بريميوم مفعّل على حسابك' : '');
+    paintCard();
   }
+
+  function paintCard(){
+    var st=state(), on=openNow();
+    var ps=document.querySelectorAll('#jwPremPlans .jp-plan');
+    for(var k=0;k<ps.length;k++){
+      var p=ps[k].getAttribute('data-plan'), isOn=(p===sel);
+      ps[k].classList.toggle('on', isOn);
+      ps[k].setAttribute('aria-checked', isOn?'true':'false');
+    }
+    var sum=el('jwPremSum'); if(sum) sum.innerHTML = plan().note;
+
+    var cta=el('jwPremStart');
+    if(cta){
+      if(on) cta.textContent='جدد دلوقتي — '+plan().price+' جنيه';
+      else if(!st.trialUsed) cta.textContent='ابدأ ٧ أيام مجانًا';
+      else cta.textContent='اشترك دلوقتي — '+plan().price+' جنيه';
+    }
+
+    var s2=el('jwPremStatus');
+    if(s2){
+      var parts=[], u=ts(st.until), dl=u>Date.now()?Math.ceil((u-Date.now())/DAY):0;
+      if(on && u>Date.now()) parts.push('بريميوم شغّال لحد <b>'+fmtDate(st.until)+'</b> — باقي <b>'+dayWord(dl)+'</b>');
+      else if(on) parts.push('بريميوم شغّال على حسابك ✓');
+      else {
+        var fs=st.features||[], fl=[];
+        for(var i=0;i<fs.length;i++){
+          var f=fs[i]; if(!f) continue;
+          if(FEAT_ALIAS[f] && fs.indexOf(FEAT_ALIAS[f])>=0) continue;
+          fl.push(FEAT_LABEL[f]||f);
+        }
+        if(fl.length) parts.push('ميزة شغالة: <b>'+fl.join(' + ')+'</b>');
+      }
+      s2.innerHTML=parts.join('<br>');
+      s2.classList.toggle('on', parts.length>0);
+    }
+
+    /* أرقام السقف من السيرفر */
+    var lim=st.limits;
+    if(lim){
+      var fc=el('jwPremFreeCap'), pc=el('jwPremProCap');
+      if(fc && lim.questions_free) fc.textContent=ar(lim.questions_free);
+      if(pc && lim.questions_premium) pc.textContent=ar(lim.questions_premium);
+    }
+    try{ window.jwExamCap = (lim && lim.is_premium && lim.questions_premium) ? Number(lim.questions_premium) : (lim && lim.questions_free ? Number(lim.questions_free) : 30) }catch(e){}
+  }
+
   window.jwPremState = state;
   window.jwIsOwner = function(){ return !!state().owner };
   window.jwPaintOwner = paint;
+  window.jwPaintPremium = paint;
   window.jwPremiumOpen = openNow;
+  window.jwFeatureOn = function(k){ return openNow() || (state().features||[]).indexOf(k) >= 0 };
 
+  /* ===== السيرفر ===== */
   function syncEntitlements(){
     if(!sess()) return Promise.resolve(null);
     return rpc('lb_entitlements_my',{}).then(function(d){
@@ -15038,7 +15096,8 @@ body.jw-prem-open #premium #jwPremGift{display:block}
       var prem = (d && typeof d.premium_active === 'boolean') ? d.premium_active : null;
       st.features=rows.map(function(r){return r.feature}).filter(Boolean);
       st.premiumActive = (prem===true);
-      st.giftUntil = st.premiumActive ? (until || '') : '';
+      st.until = st.premiumActive ? (until || '') : '';
+      st.giftUntil = st.until;
       FEAT_CACHE={};
       save(st); paint();
       return rows;
@@ -15046,12 +15105,33 @@ body.jw-prem-open #premium #jwPremGift{display:block}
   }
   window.jwSyncEntitlements = syncEntitlements;
 
+  function syncLimits(){
+    return rpc('lb_limits',{}).then(function(d){
+      if(!d) return null;
+      var st=state(); st.limits=d;
+      if(d.is_admin) st.owner=true;
+      save(st); paintCard();
+      return d;
+    }).catch(function(){ return null });
+  }
+  function syncTrial(){
+    if(!sess()) return Promise.resolve(null);
+    return rpc('lb_trial_status',{}).then(function(d){
+      if(!d) return null;
+      var st=state();
+      if(d.used) st.trialUsed=true;
+      save(st); paintCard();
+      return d;
+    }).catch(function(){ return null });
+  }
+
   /* فحص الميزة على السيرفر: premium بيفتح كل حاجة، وأي مفتاح تاني بيتحسب لوحده.
-     أي جزء في التطبيق عايز يقفل حاجة على الميزة يستخدم jwHasFeature(key). */
+     بترجّع Promise — أي جزء عايز فحص فوري يستخدم jwFeatureOn(key). */
   var FEAT_CACHE = {};
   function hasFeature(key){
     var k = String(key || '').trim().toLowerCase();
     if(!k) return Promise.resolve(false);
+    if(openNow()) return Promise.resolve(true);
     if(Object.prototype.hasOwnProperty.call(FEAT_CACHE,k)) return Promise.resolve(FEAT_CACHE[k]);
     if(!sess()) return Promise.resolve(false);
     return rpc('lb_has_feature',{p_feature:k}).then(function(v){
@@ -15061,38 +15141,138 @@ body.jw-prem-open #premium #jwPremGift{display:block}
   window.jwHasFeature = hasFeature;
   window.jwFeatureKeys = function(){ return ['premium','summaries','exams','exams_unlimited','question_bank','offline_library','progress','ai_assistant','gold_badge']; };
 
-  var b=el('jwPremStart');
-  if(b) b.addEventListener('click',function(){
-    note('jwPremNote','البريميوم لسه بيتجهّز — مش متاح للاشتراك دلوقتي. أول ما يفتح هتلاقيه هنا.');
+  /* ===== الخطط ===== */
+  var plans=document.querySelectorAll('#jwPremPlans .jp-plan');
+  for(var q=0;q<plans.length;q++){
+    plans[q].addEventListener('click', function(){
+      sel=this.getAttribute('data-plan')||'y';
+      note('jwPremNote','');
+      paintCard();
+    });
+  }
+
+  /* ===== الدفع ===== */
+  function checkout(mode){
+    var p=plan(), st=state();
+    if(!sess()){ note('jwPremNote','سجّل دخول الأول عشان تكمل الاشتراك.'); return }
+    note('jwPremNote','بنسجّل طلبك…');
+    rpc('lb_queue_add',{p_kind:'subscription', p_payload:{plan:sel, price:p.price, months:p.months, mode:mode||'new', until:st.until||null}})
+      .then(function(r){
+        if(r && r.ok) note('jwPremNote','طلبك اتسجل — رقم '+ar(r.id)+'، ترتيبك في الطابور '+ar(r.position)+'. هنكمّل الدفع معاك.');
+        else note('jwPremNote','معرفناش نسجّل الطلب دلوقتي — جرب تاني.');
+      }, function(e){
+        note('jwPremNote', (e&&e.message==='no_session') ? 'سجّل دخول الأول عشان تكمل الاشتراك.' : 'معرفناش نتوصل بالسيرفر — جرب تاني.');
+      });
+  }
+
+  /* طلب توليد امتحان في طابور السيرفر (التسجيل بس — التوليد محلي) */
+  var queueInfo=null;
+  window.jwQueueExam=function(payload){
+    if(!sess()) return null;
+    rpc('lb_queue_add',{p_kind:'exam', p_payload:payload||{}}).then(function(r){
+      if(r && r.ok) queueInfo=r;
+    }, function(){});
+    return queueInfo;
+  };
+  window.jwQueueInfo=function(){ return queueInfo };
+
+  var cta=el('jwPremStart');
+  if(cta) cta.addEventListener('click', function(){
+    var st=state();
+    if(openNow()){ checkout('renew'); return }
+    if(!st.trialUsed){ startTrial(); return }
+    checkout('new');
   });
 
-  var r=el('jwPremRedeem');
-  if(r) r.addEventListener('click',function(){
+  function startTrial(){
+    var st=state();
+    if(st.trialUsed){ note('jwPremNote','جربت الأسبوع المجاني قبل كده — الاشتراك هو الخطوة الجاية.'); return }
+    if(!sess()){ note('jwPremNote','سجّل دخول الأول عشان تفعّل الأسبوع المجاني.'); return }
+    note('jwPremNote','بنفعّل التجربة…');
+    rpc('lb_trial_start',{}).then(function(r){
+      if(r && r.ok){ note('jwPremNote','أسبوع التجربة اتفعّل ✓'); return syncEntitlements() }
+      var e=r&&r.error;
+      if(e==='trial_used'){ var s2=state(); s2.trialUsed=true; save(s2); paintCard() }
+      note('jwPremNote', (r&&r.message) || 'معرفناش نفعّل التجربة دلوقتي — جرب تاني.');
+    }, function(e){
+      note('jwPremNote', (e&&e.message==='no_session') ? 'سجّل دخول الأول عشان تفعّل الأسبوع المجاني.' : 'معرفناش نتوصل بالسيرفر — جرب تاني.');
+    });
+  }
+
+  var ren=el('jwPremRenew');
+  if(ren) ren.addEventListener('click', function(){
+    if(!openNow()){ note('jwPremNote','مفيش اشتراك شغّال دلوقتي — اشترك الأول، وبعدها التجديد بيضيف المدة على تاريخ الانتهاء.'); return }
+    note('jwPremNote','التجديد بيضيف المدة على تاريخ الانتهاء الحالي ('+fmtDate(state().until)+') — مش بيستبدله.');
+    checkout('renew');
+  });
+
+  var goCode=el('jwPremEnterCode');
+  if(goCode) goCode.addEventListener('click', function(){
+    var box=document.querySelector('#premium .jp-redeem');
+    if(box && box.scrollIntoView) box.scrollIntoView({behavior:'smooth',block:'center'});
     var inp=el('jwPremCode');
-    var v=(inp&&inp.value||'').trim().toUpperCase();
-    if(!v){ note('jwPremNote2','اكتب الكود الأول.'); return; }
+    if(inp){ setTimeout(function(){ try{ inp.focus() }catch(e){} },320) }
+  });
 
+  /* ===== الكود ===== */
+  var ERR={
+    invalid:'الكود مش موجود. راجع الكود وجرب تاني.',
+    not_found:'الكود مش موجود. راجع الكود وجرب تاني.',
+    used:'الكود ده اتستخدم قبل كده على حساب.',
+    already_used:'الكود ده اتستخدم قبل كده على حساب.',
+    paused:'الأكواد متوقفة دلوقتي — جرب بعدين.',
+    exhausted:'الكود خلص — عدد مرات استخدامه انتهى.',
+    code_exhausted:'الكود خلص — عدد مرات استخدامه انتهى.',
+    blank:'اكتب الكود الأول.'
+  };
+  var pending=null;
+  function hideChoice(){ var c=el('jwPremChoice'); if(c) c.classList.remove('on'); pending=null }
 
-    if(!sess()){ note('jwPremNote2','سجّل دخول الأول — الكود بيتحسب على حسابك.'); return; }
+  function showChoice(code,res){
+    pending={code:code,res:res};
+    var cu=el('jwPremChoiceUntil'), cw=el('jwPremChoiceWhat'), ch=el('jwPremChoice');
+    if(cu) cu.textContent = res.active_until ? fmtDate(res.active_until) : fmtDate(state().until);
+    var what=res.label||(res.feature?FEAT_LABEL[res.feature]:'');
+    var daysTxt=res.days?(' لمدة '+ar(res.days)+' يوم'):'';
+    if(cw) cw.textContent = what ? ('بيدّي «'+what+'»'+daysTxt) : ('بيدّي ميزة'+(daysTxt||' زيادة'));
+    var bE=ch&&ch.querySelector('[data-choice="extend"]');
+    var bF=ch&&ch.querySelector('[data-choice="feature"]');
+    if(bE) bE.hidden=(res.kind==='gift');
+    if(bF) bF.hidden=(res.kind==='sub');
+    if(ch) ch.classList.add('on');
+    note('jwPremNote2','');
+  }
 
+  function redeem(code, confirm){
+    /* lb_code_redeem هو الاسم الحالي على السيرفر */
+    var body={p_code:code};
+    if(confirm) body.p_confirm=true;
+    return rpc('lb_code_redeem',body).catch(function(e){
+      if(confirm) throw e;
+      return rpc('lb_redeem',{p_code:code,p_confirm:false});
+    });
+  }
+
+  var r=el('jwPremRedeem');
+  if(r) r.addEventListener('click', function(){
+    var inp=el('jwPremCode');
+    var v=((inp&&inp.value)||'').trim().toUpperCase();
+    if(!v){ note('jwPremNote2', ERR.blank); return }
+    if(!sess()){ note('jwPremNote2','سجّل دخول الأول — الكود بيتحسب على حسابك.'); return }
     var old=r.textContent;
     r.disabled=true; r.textContent='بنتحقق…';
     note('jwPremNote2','');
-    rpc('lb_code_redeem',{p_code:v}).then(function(d){
+    redeem(v,false).then(function(d){
       var msg=(d&&d.message)?String(d.message):'';
-      /* السيرفر بيرجع status: ok | invalid | used | paused | exhausted */
-      var stt=(d&&typeof d.status==='string')?d.status:'ok';
-      var ok=(stt==='ok');
-      if(d&&d.ok===false) ok=false;
-      if(!ok){
-        note('jwPremNote2', msg || 'الكود مش مظبوط.');
-        return (stt==='used') ? syncEntitlements() : null;
-      }
-      note('jwPremNote2', msg || 'تم.');
+      var stt=(d&&typeof d.status==='string')?d.status:((d&&d.error)?d.error:'ok');
+      if(stt==='has_active'){ showChoice(v,d); return }
+      var ok=(stt==='ok') && !(d&&d.ok===false);
+      if(!ok){ note('jwPremNote2', ERR[stt] || msg || 'الكود مش مظبوط.'); if(stt==='used'||stt==='already_used') return syncEntitlements(); return }
+      hideChoice();
       if(inp) inp.value='';
       return syncEntitlements().then(function(){
         var s2=state();
-        if(s2.giftUntil) note('jwPremNote2', (msg?msg+' ':'') + '— مفتوح لحد ' + fmtDate(s2.giftUntil));
+        note('jwPremNote2', (msg||'الكود اتفعّل ✓') + (s2.until?(' — مفتوح لحد '+fmtDate(s2.until)):''));
       });
     }).catch(function(e){
       var m=(e&&e.message)||'';
@@ -15102,8 +15282,26 @@ body.jw-prem-open #premium #jwPremGift{display:block}
     });
   });
 
+  var choice=el('jwPremChoice');
+  if(choice) choice.addEventListener('click', function(e){
+    var b=e.target && e.target.closest ? e.target.closest('[data-choice]') : null;
+    if(!b || !pending) return;
+    var code=pending.code;
+    note('jwPremNote2','بنفعّل الكود…');
+    redeem(code,true).then(function(d){
+      var msg=(d&&d.message)?String(d.message):'';
+      hideChoice();
+      return syncEntitlements().then(function(){
+        note('jwPremNote2', msg || 'الكود اتفعّل ✓');
+      });
+    }).catch(function(e){
+      note('jwPremNote2', (e&&e.message)||'معرفناش نفعّل الكود — جرب تاني.');
+    });
+  });
+
   paint();
-  if(sess()) syncEntitlements();
+  syncLimits();
+  if(sess()){ syncEntitlements(); syncTrial(); }
   if(/^#premium$/.test(location.hash)) setTimeout(function(){ try{ openTab('premium'); }catch(e){} },80);
 })();
 </script>
