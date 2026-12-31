@@ -14918,7 +14918,7 @@ body.jw-prem-open #premium #jwPremGift{display:block}
   'use strict';
   /* ===== حالة البريميوم =====
      السيرفر هو المصدر: lb_entitlements_my (premium_active + الميزات + تاريخ الانتهاء)،
-     lb_code_redeem لتفعيل الكود، lb_trial_start للتجربة، lb_limits لسقف الأسئلة والأولوية.
+     lb_redeem(p_code,p_confirm) لتفعيل الكود، lb_trial_start للتجربة، lb_limits لسقف الأسئلة والأولوية.
      بنخزّن آخر نتيجة محليًا للعرض السريع بس — مفيش أي فتح من الكلاينت. */
   var PREM_KEY = 'jadwaly_premium';
   var SB = 'https://yepvyqctkdgwovjsiely.supabase.co';
@@ -15166,16 +15166,6 @@ body.jw-prem-open #premium #jwPremGift{display:block}
       });
   }
 
-  /* طلب توليد امتحان في طابور السيرفر (التسجيل بس — التوليد محلي) */
-  var queueInfo=null;
-  window.jwQueueExam=function(payload){
-    if(!sess()) return null;
-    rpc('lb_queue_add',{p_kind:'exam', p_payload:payload||{}}).then(function(r){
-      if(r && r.ok) queueInfo=r;
-    }, function(){});
-    return queueInfo;
-  };
-  window.jwQueueInfo=function(){ return queueInfo };
 
   var cta=el('jwPremStart');
   if(cta) cta.addEventListener('click', function(){
