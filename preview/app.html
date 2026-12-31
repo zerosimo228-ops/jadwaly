@@ -2528,8 +2528,30 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
     <p><b>مش عايز تثبّت؟</b> استخدم جدولي بلس من المتصفح، وأضفه للشاشة الرئيسية من قائمة المتصفح «إضافة إلى الشاشة الرئيسية». نفس الدروس ونفس المزامنة.</p>
   </div>
 </section>
+<div id="jwPremBackdrop" hidden aria-hidden="true"></div>
 <section id="premium" class="tab" aria-labelledby="jwPremTitle">
 <div class="jp-page">
+<div class="jp-sheet-bar">
+  <span class="jp-sheet-grip"></span>
+  <b id="jwPremSheetTitle">الاشتراك · بريميوم</b>
+  <button class="jp-sheet-x" id="jwPremSheetClose" type="button" aria-label="إغلاق">✕</button>
+</div>
+<div class="jp-hero" id="jwPremHero" hidden>
+  <span class="jp-hero-badge" aria-hidden="true">★</span>
+  <div class="jp-hero-tx"><b id="jwPremHeroTitle"></b><small id="jwPremHeroSub"></small></div>
+</div>
+<div class="jp-cancel" id="jwPremCancelBox" hidden>
+  <button class="jp-cancel-btn" id="jwPremCancelBtn" type="button">إلغاء الاشتراك والرجوع للمجاني</button>
+  <div class="jp-cancel-panel" id="jwPremCancelPanel" hidden>
+    <b>متأكد إنك عايز تلغي الاشتراك؟</b>
+    <small>هترجع للنسخة المجانية على طول: سقف الامتحان يرجع ٣٠ سؤال، والبادج الذهبي يتشال. تقدر تشترك تاني في أي وقت.</small>
+    <div class="jp-cancel-row">
+      <button id="jwPremCancelYes" type="button">أيوه، الغي الاشتراك</button>
+      <button id="jwPremCancelNo" type="button">رجوع</button>
+    </div>
+    <div id="jwPremCancelNote" role="status" aria-live="polite"></div>
+  </div>
+</div>
 
 
   <div class="jp-gold-frame">
@@ -14909,6 +14931,41 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
   paint();
 })();
 </script>
+<style id="jw-prem-sheet-css">
+#jwPremBackdrop{position:fixed;inset:0;background:rgba(9,13,40,.55);z-index:2147481800;opacity:0;pointer-events:none;transition:opacity .25s ease}
+body.jw-prem-sheet-on #jwPremBackdrop{opacity:1;pointer-events:auto}
+body.jw-prem-sheet-on{overflow:hidden}
+body.jw-prem-sheet-on #premium{display:block!important;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:2147481900;
+  max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#f6f5ff;
+  border-radius:24px 24px 0 0;box-shadow:0 -18px 50px rgba(10,12,40,.35);
+  animation:jwSheetIn .3s cubic-bezier(.2,.9,.3,1);padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+@keyframes jwSheetIn{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.jp-sheet-bar{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;
+  padding:16px 14px 8px;background:linear-gradient(#f6f5ff 60%,rgba(246,245,255,.86));backdrop-filter:blur(8px)}
+.jp-sheet-bar b{font-size:15px;font-weight:900;color:#2c2757}
+.jp-sheet-grip{position:absolute;left:50%;transform:translateX(-50%);top:7px;width:46px;height:5px;border-radius:99px;background:#cdc8ea}
+.jp-sheet-x{border:0;background:#eae7fb;color:#3b3470;width:34px;height:34px;border-radius:50%;font-size:15px;font-weight:800;cursor:pointer}
+.jp-hero{display:flex;align-items:center;gap:12px;margin:2px 14px 12px;padding:13px 14px;border-radius:18px;
+  background:linear-gradient(135deg,#2a2352,#413a86 55%,#6b5bd6);color:#fff;
+  box-shadow:0 12px 28px rgba(52,42,120,.28);border:1px solid rgba(255,214,120,.35)}
+.jp-hero-badge{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:20px;
+  background:radial-gradient(circle at 30% 25%,#fff3c4,#f3c84b 45%,#b9871d);
+  color:#4a3300;box-shadow:0 0 0 3px rgba(255,255,255,.18),0 6px 16px rgba(0,0,0,.35);text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.jp-hero-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.jp-hero-tx b{font-size:14.5px;font-weight:900}
+.jp-hero-tx small{font-size:12px;opacity:.86}
+.jp-cancel{margin:0 14px 12px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid #e8e5f7}
+.jp-cancel-btn{width:100%;border:1px solid #e0b4b4;background:#fff5f5;color:#a5352f;font:inherit;font-weight:800;
+  font-size:13.5px;padding:11px;border-radius:12px;cursor:pointer}
+.jp-cancel-panel{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.jp-cancel-panel b{font-size:13.5px;color:#2c2757}
+.jp-cancel-panel small{font-size:12px;color:#6b6788;line-height:1.6}
+.jp-cancel-row{display:flex;gap:8px}
+.jp-cancel-row button{flex:1;font:inherit;font-weight:800;font-size:13px;padding:10px;border-radius:11px;cursor:pointer;border:1px solid transparent}
+#jwPremCancelYes{background:#a5352f;color:#fff}
+#jwPremCancelNo{background:#efedfa;color:#3b3470}
+#jwPremCancelNote{font-size:12px;color:#6b6788;min-height:14px}
+</style>
 <style id="jw-prem-gift">
 body.jw-prem-open #premium #jwPremStart{display:none}
 body.jw-prem-open #premium #jwPremGift{display:block}
@@ -15025,7 +15082,7 @@ body.jw-prem-open #premium #jwPremGift{display:block}
   function paint(){
     var st=state(), on=openNow();
     try{
-      document.body.classList.toggle('jw-owner', st.premiumActive === true);
+      document.body.classList.toggle('jw-owner', st.owner === true);
       document.body.classList.toggle('jw-prem-open', on);
       document.body.classList.toggle('jw-plus', on && st.owner !== true);
     }catch(e){}
@@ -15293,6 +15350,78 @@ body.jw-prem-open #premium #jwPremGift{display:block}
       note('jwPremNote2','معرفناش نفعّل الكود دلوقتي — جرّب تاني بعد شوية.');
     });
   });
+
+  /* ===== شيت الاشتراك (بوتوم شيت) ===== */
+  function openSheet(){
+    document.body.classList.add('jw-prem-sheet-on');
+    var b=el('jwPremBackdrop'); if(b) b.hidden=false;
+    var sec=document.getElementById('premium'); if(sec) sec.scrollTop=0;
+  }
+  function closeSheet(){
+    document.body.classList.remove('jw-prem-sheet-on');
+    var b=el('jwPremBackdrop'); if(b) b.hidden=true;
+  }
+  window.jwOpenPremSheet=openSheet; window.jwClosePremSheet=closeSheet;
+  (function(){
+    var ot=window.openTab;
+    if(typeof ot==='function' && !ot.__jwPremWrap){
+      window.openTab=function(name){ if(name==='premium'){ openSheet(); return } return ot.apply(this, arguments) };
+      window.openTab.__jwPremWrap=1;
+    }
+    var x=el('jwPremSheetClose'); if(x) x.addEventListener('click', closeSheet);
+    var bd=el('jwPremBackdrop'); if(bd) bd.addEventListener('click', closeSheet);
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeSheet() });
+    var sec=document.getElementById('premium'), sy=null;
+    if(sec){
+      sec.addEventListener('touchstart', function(e){ if(sec.scrollTop<=0 && e.touches[0]) sy=e.touches[0].clientY }, {passive:true});
+      sec.addEventListener('touchmove', function(e){ if(sy!==null && e.touches[0] && (e.touches[0].clientY-sy)>90){ sy=null; closeSheet() } }, {passive:true});
+      sec.addEventListener('touchend', function(){ sy=null });
+    }
+  })();
+
+  /* ===== حالة الاشتراك + إلغاء الاشتراك ===== */
+  var CANCEL_FN='';   /* اسم دالة الإلغاء على السيرفر */
+  function paintHero(){
+    var st=state(), on=openNow();
+    var hero=el('jwPremHero'), box=el('jwPremCancelBox');
+    if(hero){
+      if(on){
+        var left=0;
+        if(st.until){ var ms=new Date(st.until).getTime()-Date.now(); left=Math.max(0,Math.ceil(ms/86400000)) }
+        var t=el('jwPremHeroTitle'), su=el('jwPremHeroSub');
+        if(t) t.textContent='بريميوم شغّال — باقي '+ar(left)+' يوم';
+        if(su) su.textContent = st.until ? ('بينتهي في '+fmtDate(st.until)+' · كل الميزات مفتوحة') : 'كل الميزات مفتوحة';
+        hero.hidden=false;
+        var old=el('jwPremStatus'); if(old){ old.hidden=true; old.textContent='' }
+      } else hero.hidden=true;
+    }
+    if(box) box.hidden=!on;
+    if(!on){
+      var pn=el('jwPremCancelPanel'); if(pn) pn.hidden=true;
+      var nn=el('jwPremCancelNote'); if(nn) nn.textContent='';
+    }
+  }
+  (function(){
+    var btn=el('jwPremCancelBtn'), panel=el('jwPremCancelPanel'),
+        yes=el('jwPremCancelYes'), no=el('jwPremCancelNo');
+    if(btn&&panel) btn.addEventListener('click', function(){ panel.hidden=false });
+    if(no&&panel) no.addEventListener('click', function(){ panel.hidden=true; var n=el('jwPremCancelNote'); if(n) n.textContent='' });
+    if(yes) yes.addEventListener('click', function(){
+      var n=el('jwPremCancelNote');
+      if(!sess()){ if(n) n.textContent='سجّل دخول الأول.'; return }
+      if(!CANCEL_FN){ if(n) n.textContent='الإلغاء لسه مش متوصل بالسيرفر.'; return }
+      yes.disabled=true; if(n) n.textContent='بنلغي الاشتراك…';
+      rpc(CANCEL_FN,{}).then(function(d){
+        yes.disabled=false;
+        if(d && d.ok===false){ if(n) n.textContent=(d.message||'معرفناش نلغي الاشتراك دلوقتي.'); return }
+        if(n) n.textContent='اتلغى — رجعت للنسخة المجانية.';
+        var st=state(); st.premiumActive=false; st.until=''; st.features=[]; save(st);
+        paint(); syncEntitlements(); syncLimits();
+      }).catch(function(){ yes.disabled=false; if(n) n.textContent='معرفناش نوصل للسيرفر — جرب تاني.' });
+    });
+  })();
+  var _paint0=paint;
+  paint=function(){ _paint0.apply(null,arguments); try{ paintHero() }catch(e){} };
 
   paint();
   syncLimits();
