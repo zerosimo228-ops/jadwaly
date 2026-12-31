@@ -2558,7 +2558,15 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
 </div>
 
 
-  <div class="jp-gold-frame">
+  <div class="jp-sec"><b>شكل زغلول</b><span>بريميوم</span></div>
+<div class="jp-skins" id="jwPremSkins" role="radiogroup" aria-label="شكل زغلول">
+  <button class="jp-skin on" type="button" data-zg-skin="orig" role="radio" aria-checked="true"><i>●</i>الأصلي</button>
+  <button class="jp-skin" type="button" data-zg-skin="gold" role="radio" aria-checked="false"><i>★</i>ذهبي</button>
+  <button class="jp-skin" type="button" data-zg-skin="sky" role="radio" aria-checked="false"><i>🕶️</i>أزرق</button>
+  <button class="jp-skin" type="button" data-zg-skin="mint" role="radio" aria-checked="false"><i>🎓</i>أخضر</button>
+</div>
+<div class="jp-skins-lock" id="jwPremSkinsLock" hidden>أشكال زغلول للحسابات البريميوم بس.</div>
+<div class="jp-gold-frame">
     <div class="jp-gold-card">
       <div class="jp-seal"><span class="jw-gold">بريميوم<b>★</b></span></div>
       <div style="margin-top:38px">
@@ -14938,6 +14946,26 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
   paint();
 })();
 </script>
+<style id="jw-zg-skin-css">
+/* ===== أشكال زغلول (بريميوم) ===== */
+.jw-hero-bear{position:relative}
+.jw-hero-bear img{transition:filter .25s ease}
+body[data-zg="gold"] .jw-hero-bear img{filter:sepia(.72) saturate(2.4) hue-rotate(-10deg) brightness(1.08)}
+body[data-zg="sky"]  .jw-hero-bear img{filter:hue-rotate(178deg) saturate(1.2) brightness(1.02)}
+body[data-zg="mint"] .jw-hero-bear img{filter:hue-rotate(92deg) saturate(1.15)}
+.jw-hero-bear::after{content:"";position:absolute;top:-8px;inset-inline-start:-6px;font-size:21px;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));pointer-events:none}
+body[data-zg="gold"] .jw-hero-bear::after{content:"♛";color:#f6d24a;font-size:22px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+body[data-zg="sky"]  .jw-hero-bear::after{content:"🕶️"}
+body[data-zg="mint"] .jw-hero-bear::after{content:"🎓"}
+.jp-skins{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 14px 12px}
+.jp-skin{border:1px solid #e8d6a6;background:#fffdf7;border-radius:14px;padding:9px 4px 7px;font:inherit;
+  font-size:11px;font-weight:800;color:#5a4713;cursor:pointer;display:grid;justify-items:center;gap:4px}
+.jp-skin i{font-style:normal;font-size:19px;line-height:1}
+.jp-skin.on{background:linear-gradient(180deg,#fff8e2,#f6e6b8);border-color:#d9b955;
+  box-shadow:0 6px 16px rgba(170,130,20,.28)}
+.jp-skins-lock{font-size:11.5px;color:#8a7a55;margin:-6px 16px 12px}
+</style>
 <style id="jw-prem-theme-css">
 /* ===== ثيم بريميوم: بيغيّر الشكل بس، مش بيلمس أي وظيفة ===== */
 body.jw-prem-theme{
@@ -15546,8 +15574,38 @@ body.jw-prem-open #premium #jwPremGift{display:block}
     });
   })();
 
+  /* ===== أشكال زغلول ===== */
+  var ZG_KEY='jadwaly_zaghlool_skin';
+  function zgSkin(){ try{ return localStorage.getItem(ZG_KEY)||'orig' }catch(e){ return 'orig' } }
+  function applySkin(){
+    var on=openNow(), k=zgSkin();
+    if(!on) k='orig';
+    document.body.setAttribute('data-zg', k);
+    var box=el('jwPremSkins'), lock=el('jwPremSkinsLock');
+    if(lock) lock.hidden=on;
+    if(box){
+      box.style.opacity = on ? '1' : '.55';
+      [].slice.call(box.querySelectorAll('[data-zg-skin]')).forEach(function(b){
+        var isOn = b.getAttribute('data-zg-skin')===k;
+        b.classList.toggle('on', isOn);
+        b.setAttribute('aria-checked', isOn?'true':'false');
+        b.disabled = !on;
+      });
+    }
+  }
+  (function(){
+    var box=el('jwPremSkins');
+    if(box) box.addEventListener('click', function(e){
+      var b=e.target && e.target.closest ? e.target.closest('[data-zg-skin]') : null;
+      if(!b) return;
+      if(!openNow()){ var l=el('jwPremSkinsLock'); if(l) l.hidden=false; return }
+      try{ localStorage.setItem(ZG_KEY, b.getAttribute('data-zg-skin')) }catch(err){}
+      applySkin();
+    });
+  })();
+
   var _paint0=paint;
-  paint=function(){ _paint0.apply(null,arguments); try{ paintHero(); applyTheme() }catch(e){} };
+  paint=function(){ _paint0.apply(null,arguments); try{ paintHero(); applyTheme(); applySkin() }catch(e){} };
 
   paint();
   syncLimits();
