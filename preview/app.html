@@ -14997,6 +14997,9 @@ body.jw-prem-theme .primary,body.jw-prem-theme .btn-primary{
 body.jw-prem-theme .tab.active,body.jw-prem-theme .bottomnav .active{color:#8a6d1f!important}
 body.jw-prem-theme .page-intro .intro-icon{filter:drop-shadow(0 3px 8px rgba(180,140,20,.35))}
 /* هيدر غامق بلمسة ذهب */
+body.jw-prem-theme header.topbar{padding:14px 12px 12px!important}
+body.jw-prem-theme header.topbar #pageTitle{font-size:17px!important;line-height:1.55!important;margin:3px 0 2px!important;overflow:visible!important}
+body.jw-prem-theme header.topbar .eyebrow{opacity:.72}
 body.jw-prem-theme header.topbar{
   background:linear-gradient(135deg,#241c0c 0%,#3a2d13 45%,#4a3a15 100%)!important;
   border-bottom:1px solid rgba(201,162,39,.55)!important;
@@ -15626,6 +15629,8 @@ body.jw-prem-open #premium #jwPremGift{display:block}
    '#perf .jwp-empty{font-size:12.5px;color:var(--muted,#777b98);line-height:1.8}'+
    '#perf .jwp-lock{border:1px solid #e8d6a6;background:linear-gradient(180deg,#fffdf6,#f8efd8);border-radius:18px;padding:16px;display:grid;gap:10px}'+
    '#perf .jwp-lock b{font-size:14px}'+
+   '#perf .jwp-chip{background:#f2eefb;border:1px solid #e2d9f7;color:#4b3f86;border-radius:99px;padding:3px 8px;font-size:11px;font-weight:800}'+
+   '#perf .page-intro{padding-top:6px}'+
    '#perf .jwp-lock button{font:inherit;font-weight:900;border:0;border-radius:12px;padding:11px;background:linear-gradient(135deg,#f4d97a,#d9b445 55%,#b8912a);color:#2a2100;cursor:pointer}';
   if(!document.getElementById('jw-perf-css')) document.head.appendChild(PERF_CSS);
 
@@ -15694,8 +15699,40 @@ body.jw-prem-open #premium #jwPremGift{display:block}
       html+='<div class="jwp-card"><h3>أخطاء بتتكرر</h3><div class="jwp-empty">مفيش أخطاء مسجّلة لحد دلوقتي. لما تحل امتحان وتغلط، الغلطات بتتجمع هنا وأنا أقولك المتكرر منها.</div></div>';
     }
     html+='<div class="jwp-card"><h3>الخلاصة</h3><div class="jwp-empty">أقوى مادة: <b>'+esc(best.name)+'</b> ('+ar(best.avg)+'٪) · '+(d.subs.length>1?('أضعف مادة: <b>'+esc(worst.name)+'</b> ('+ar(worst.avg)+'٪)'):'مادة واحدة مسجّلة لحد دلوقتي')+'<br>اتحللت '+ar(d.samples)+' نتيجة من '+ar(d.exams)+' امتحان و'+ar(d.grades)+' درجة.</div></div>';
+    /* خطة الأسبوع: بتتظبط على الأداء — الأضعف بياخد أكبر عدد جلسات */
+    var wp=weekPlan(d.subs);
+    html+='<div class="jwp-card"><h3>خطة الأسبوع <span style="font-weight:600;font-size:11px;color:var(--muted,#777b98)">· بتتظبط على أدائك</span></h3>'+
+      wp.map(function(day){
+        return '<div class="jwp-row"><b>'+esc(day.name)+'</b><small style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">'+
+          day.items.map(function(sj){ return '<span class="jwp-chip">'+esc(sj)+'</span>' }).join('')+'</small></div>';
+      }).join('')+
+      '<div class="jwp-empty" style="margin-top:8px">'+esc(wp.note)+'</div></div>';
     html+='</div>';
     box.innerHTML=html;
+  }
+  function weekPlan(subs){
+    var days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+    var today=new Date().getDay(), order=[];
+    for(var i=0;i<7;i++) order.push(days[(today+i)%7]);
+    if(!subs || !subs.length) return [];
+    var weak=subs.slice().sort(function(a,b){ return a.avg-b.avg });
+    var w=[3,2,2,1,1,1,1], pool=[];
+    weak.forEach(function(x,i){ var c=w[Math.min(i,w.length-1)]; for(var k=0;k<c;k++) pool.push(x.name) });
+    var plan=[];
+    for(var d=0;d<7;d++){
+      var items=[];
+      for(var j=0;j<2;j++){
+        var pick=null;
+        for(var t=0;t<pool.length;t++){ if(items.indexOf(pool[t])<0){ pick=pool[t]; pool.splice(t,1); break } }
+        if(!pick && pool.length){ pick=pool[0]; pool.shift() }
+        if(!pick) break;
+        items.push(pick);
+      }
+      plan.push({name:order[d], items:items});
+      if(!pool.length) pool=weak.map(function(x){ return x.name });
+    }
+    plan.note='الأضعف عندك ('+weak[0].name+') بياخد أكبر عدد جلسات، والأقوى بياخد أقل. الجلسة = ٢٥–٤٠ دقيقة + مراجعة الغلطات.';
+    return plan;
   }
   function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c] }) }
   window.jwRenderPerf=renderPerf;
