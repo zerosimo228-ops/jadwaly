@@ -4670,7 +4670,7 @@ function showPdfPages(pages){
     if (RE.outside.test(n)) return B.outside();
     let best = null;
     KB.forEach(k => { const s = scoreKB(n, k); if (!best || s > best.s) best = { k, s }; });
-    if (best && best.s >= 25) return kbAnswer(best.k);
+    if (best && best.s >= 25) { const r = kbAnswer(best.k); r.__score = best.s; return r; }
     const unknown = B.unknown();
     unknown.__intent = 'unknown';
     return unknown;
@@ -4793,14 +4793,20 @@ body.dark .jw2-chip[data-act^="done"],.dark .jw2-chip[data-act^="done"]{backgrou
     const resolve = q => new Promise(done => {
       setTimeout(() => {
         const a = respond(q);
-        if (a.__intent === 'unknown' && typeof window.JadwalyBotLLM === 'function') {
+        const weakKB = typeof a.__score === 'number' && a.__score < 45;
+        const wantsAI = a.__intent === 'unknown' ||
+          (weakKB && typeof window.JadwalyBotLLM === 'function' && window.JadwalyBotLLM.shouldAnswer && window.JadwalyBotLLM.shouldAnswer(q));
+        if (wantsAI && typeof window.JadwalyBotLLM === 'function') {
           let settled = false;
           const finish = v => {
             if (settled) return;
             settled = true;
-            done(typeof v === 'string' && v.trim() ? { text: v.trim(), chips: a.chips } : a);
+            done(
+              typeof v === 'string' && v.trim() ? { text: v.trim(), chips: a.chips }
+                : (v && typeof v === 'object' && typeof v.text === 'string' && v.text.trim() ? v : a)
+            );
           };
-          const timer = setTimeout(() => finish(a), 9000);
+          const timer = setTimeout(() => finish(a), 22000);
           Promise.resolve()
             .then(() => window.JadwalyBotLLM({ question: q, context: snapshot() }))
             .then(v => { clearTimeout(timer); finish(v); })
@@ -4812,10 +4818,14 @@ body.dark .jw2-chip[data-act^="done"],.dark .jw2-chip[data-act^="done"]{backgrou
       q = String(q || '').trim();
       if (!q) return;
       addMsg(q, 'user');
+      try { if (window.JadwalyAI) window.JadwalyAI.log('user', q); } catch (e) {}
       if (input) input.value = '';
       const t = typing();
       resolve(q)
-        .then(a => { t.remove(); addMsg(a.text, 'bot', a.chips); })
+        .then(a => {
+          t.remove(); addMsg(a.text, 'bot', a.chips);
+          try { if (window.JadwalyAI) window.JadwalyAI.log('assistant', a.text, a.via || 'local'); } catch (e) {}
+        })
         .catch(() => { t.remove(); const u = B.unknown(); addMsg(u.text, 'bot', u.chips); });
     };
     const doAct = (code, btn) => {
@@ -4829,6 +4839,11 @@ body.dark .jw2-chip[data-act^="done"],.dark .jw2-chip[data-act^="done"]{backgrou
         else { const b = document.querySelector('[data-tab="' + val + '"]'); if (b) b.click(); }
         addMsg('فتحت «' + label + '».', 'bot', [chip('رجّعني للمساعد', 'بتعرف تجاوب على ايه؟')]);
         if (window.matchMedia && window.matchMedia('(max-width:650px)').matches) closePanel();
+        return;
+      }
+      if (kind === 'ai-reset') {
+        try { if (window.JadwalyAI) window.JadwalyAI.clear(); } catch (e) {}
+        addMsg('مسحت المحادثة، نبدأ من جديد 🙌', 'bot', [chip('بتعرف تجاوب على ايه؟', 'بتعرف تجاوب على ايه؟')]);
         return;
       }
       if (kind === 'done') {
@@ -13893,6 +13908,7 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
 })();
 </script>
 <script id="jw-ask-loader">(function(){var ready=null;function load(){if(ready)return ready;ready=new Promise(function(ok,no){var s=document.createElement('script');s.src='ask/engine.js';s.async=true;s.onload=function(){ok();};s.onerror=function(){no(new Error('ask'));};document.head.appendChild(s);});return ready;}window.jwAskLoad=load;})();</script>
+<script src="js/ask-ai.js"></script>
 <script id="jw-welcome2-js">
 (function(){
   var KEY='jadwaly_welcome_seen';
