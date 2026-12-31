@@ -2134,9 +2134,9 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
     <div class="welcome-overline">أهلاً بيك في مساحتك الجديدة</div>
     <h1 id="welcomeTitle">جدولي</h1>
     <p class="welcome-quote">اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحَزن إذا شئت سهلاً.<br><br>مش لازم تنجز كل حاجة مرة واحدة؛<br>كل خطوة صغيرة ومنتظمة بتقرّبك من هدفك.</p>
-    <div class="welcome-points"><span>📚 دروسك</span><span>🎯 خطتك</span><span>✨ إنجازك</span></div>
+    <div class="welcome-points"><span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 7h7M8 10.5h5"/></svg> دروسك</span><span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg> خطتك</span><span><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2.6l1.9 5.3 5.3 1.9-5.3 1.9L12 17l-1.9-5.3L4.8 9.8l5.3-1.9z"/><path d="M18.6 15.2l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></svg> إنجازك</span></div>
     <button class="welcome-enter" id="welcomeEnter" type="button">اضغط هنا وابدأ <span>←</span></button>
-    <span class="welcome-foot">تقدر تسجّل حسابك في أي وقت من زرار 👤 فوق</span>
+    <span class="welcome-foot">تقدر تسجّل حسابك في أي وقت من زرار الحساب فوق</span>
   </div>
 </div>
 
@@ -3266,7 +3266,7 @@ async function initServiceWorker(){return null;if(!window.isSecureContext||!('se
     else if(/\/sw\.js$/.test(u)){ keep=r; }
   }
   if(keep){swRegistration=keep;updateNotificationStatus();return keep}
-  swRegistration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+  swRegistration=await navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'});
   await navigator.serviceWorker.ready;updateNotificationStatus();return swRegistration}catch(err){swRegistration=null;updateNotificationStatus();return null}}
 function showInAppReminder(title,body){let toast=document.createElement('div');toast.className='reminder-toast';toast.innerHTML=`<b>${esc(title)}</b>${esc(body)}`;document.body.appendChild(toast);setTimeout(()=>toast.remove(),7000)}
 $('enableNotifications').onclick=async()=>{if(!notificationAvailable()){alert('المتصفح لا يدعم الإشعارات؛ ستظهر التذكيرات داخل الموقع فقط.');return}if(!window.isSecureContext){alert('افتح الموقع من عنوان HTTPS أو localhost لمنح إذن الإشعارات.');updateNotificationStatus();return}try{let p=await Notification.requestPermission();if(p==='granted')await initServiceWorker();updateNotificationStatus();if(p==='granted')alert('تم منح الإذن. سإشعارات الموبايل بتشتغل لما يكون ملف التنبيهات موجود جانب الصفحة.')}catch(e){alert('تعذر طلب إذن الإشعارات من المتصفح.')}};
@@ -4913,6 +4913,7 @@ body.dark .jw2-chip[data-act^="done"],.dark .jw2-chip[data-act^="done"]{backgrou
     }, true);
     greet();
     window.jadwalyBot = { ask, answer: respond };
+    window.jadwalyBotOpen = onNavAsk;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
@@ -5510,7 +5511,7 @@ body.dark .jw2-chip[data-act^="done"],.dark .jw2-chip[data-act^="done"]{backgrou
       }
       return Promise.all(kill.map(function(r){return r.unregister().catch(function(){})})).then(function(){
         if(keep){ try{ keep.update(); }catch(e){} return keep; }
-        return navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+        return navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'});
       });
     }).catch(function(e){ try{console.warn('sw register failed',e);}catch(_){} });
   });
@@ -14032,7 +14033,37 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
 </style>
 
 <style id="jw-prevbadge-css">@media (max-width:400px){#jwPreviewBadge{right:8px!important;left:auto!important;font-size:9.5px!important;padding:3px 7px!important;max-width:calc(100vw - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}</style>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b36 · 31/12 12:54</span></div>
+<style id="jw-askbtn-css">
+#jwAskBtn{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;margin:10px 14px 0;font-weight:700}
+#jwAskBtn svg{flex:0 0 auto}
+@media (max-width:430px){#jwAskBtn{font-size:12.5px;padding:8px 12px}}
+</style>
+<script id="jw-askbtn-js">
+(function(){
+  if(window.__jwAskBtn) return; window.__jwAskBtn=1;
+  function add(){
+    if(document.getElementById('jwAskBtn')) return true;
+    var help=document.getElementById('jwHelpBtn');
+    if(!help||!help.parentNode) return false;
+    var b=document.createElement('button');
+    b.type='button'; b.className='secondary'; b.id='jwAskBtn';
+    b.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.5a7.5 7.5 0 0 1-7.5 7.5H8l-4 3v-4.6A7.5 7.5 0 0 1 8.5 5h4A7.5 7.5 0 0 1 20 12.5z"/><circle cx="9" cy="12.4" r="1" fill="currentColor" stroke="none"/><circle cx="12.4" cy="12.4" r="1" fill="currentColor" stroke="none"/><circle cx="15.8" cy="12.4" r="1" fill="currentColor" stroke="none"/></svg> اسأل جدولي';
+    b.addEventListener('click',function(){
+      if(typeof window.jadwalyBotOpen==='function'){ window.jadwalyBotOpen(); return; }
+      var t=document.querySelector('[data-jw-proxy="mobileAskJadwaly"]')||document.getElementById('mobileAskJadwaly');
+      if(t) t.click();
+    });
+    var bar=help.parentNode;
+    if(bar && bar.parentNode) bar.parentNode.insertBefore(b, bar.nextSibling);
+    else bar.appendChild(b);
+    return true;
+  }
+  var tries=0;
+  var iv=setInterval(function(){ if(add()||++tries>60) clearInterval(iv) },500);
+  try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
+})();
+</script>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b37 · 31/12 12:56</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
