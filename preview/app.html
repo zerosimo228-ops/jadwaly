@@ -14031,7 +14031,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   width:max(100%,44px);height:max(100%,44px);background:transparent;pointer-events:auto}
 </style>
 
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b29 · 31/12 12:22</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b30 · 31/12 12:26</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
@@ -15055,14 +15055,9 @@ body[data-zg="gold"] #zaghloolFloat .zaghlool-character{filter:saturate(1.15) co
 /* ===== أشكال زغلول (بريميوم) ===== */
 .jw-hero-bear{position:relative}
 .jw-hero-bear img{transition:filter .25s ease}
-body[data-zg="gold"] .jw-hero-bear img{filter:sepia(.72) saturate(2.4) hue-rotate(-10deg) brightness(1.08)}
-body[data-zg="sky"]  .jw-hero-bear img{filter:hue-rotate(178deg) saturate(1.2) brightness(1.02)}
-body[data-zg="mint"] .jw-hero-bear img{filter:hue-rotate(92deg) saturate(1.15)}
-.jw-hero-bear::after{content:"";position:absolute;top:-8px;inset-inline-start:-6px;font-size:21px;
-  filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));pointer-events:none}
-body[data-zg="gold"] .jw-hero-bear::after{content:"♛";color:#f6d24a;font-size:22px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
-body[data-zg="sky"]  .jw-hero-bear::after{content:"🕶️"}
-body[data-zg="mint"] .jw-hero-bear::after{content:"🎓"}
+/* اتشال: الزخرفة القديمة (♛ / 🕶️ / 🎓) اللي كانت بتتحط جنب راس الدب وتطلع تاج تاني.
+   اللبس دلوقتي SVG واحد على الراس، ومفيش أي فلتر ألوان على صورة الدب. */
+.jw-hero-bear::after,.jw-hero-bear::before{content:none!important;display:none!important}
 .jp-skins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 14px 12px}
 .jp-skin{border:1px solid #e8d6a6;background:#fffdf7;border-radius:14px;padding:9px 4px 7px;font:inherit;
   font-size:11px;font-weight:800;color:#5a4713;cursor:pointer;display:grid;justify-items:center;gap:4px}
