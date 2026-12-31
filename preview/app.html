@@ -2088,7 +2088,7 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
     var q=document.querySelectorAll.bind(document);
     q('a[href="download.html"]').forEach(function(a){a.setAttribute('href','../download.html')});
     q('a[href="privacy.html"]').forEach(function(a){a.setAttribute('href','../privacy.html')});
-    q('[data-jw-go="./library.html"]').forEach(function(a){a.setAttribute('data-jw-go','../library.html')});
+    q('[data-jw-go="./library.html"]').forEach(function(a){a.setAttribute('data-jw-go','library.html')});
     q('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){l.setAttribute('href','../icons/icon-192.png')});
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fix); else fix();
@@ -2160,7 +2160,7 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
     <button data-tab="calendar"><span class="ico">📅</span>التقويم</button>
     <div class="nav-label">أدوات إضافية</div>
     <button data-tab="tools"><span class="ico">🧰</span>الأدوات والنسخ الاحتياطي</button>
-    <button type="button" onclick="jwGo('library.html')"><span class="ico">📚</span>المكتبة</button>
+    <button type="button" onclick="location.href='library.html'"><span class="ico">📚</span>المكتبة</button>
     <button data-tab="notes"><span class="ico">🗒️</span>دفتر الملاحظات</button>
     <button data-tab="helpGuide"><span class="ico">❔</span>شرح استخدام الموقع</button>
     <button data-tab="download"><span class="ico">⬇️</span>تحميل التطبيق</button>
@@ -2663,7 +2663,7 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
 <div class="mobile-more-menu" id="mobileMoreMenu" aria-label="باقي أقسام الموقع" aria-hidden="true">
   <div class="more-menu-head"><strong>باقي الأقسام</strong><span>اختار الصفحة اللي محتاجها</span></div>
   <div class="more-menu-grid">
-    <button type="button" onclick="jwGo('library.html')"><span>📚</span>المكتبة</button>
+    <button type="button" onclick="location.href='library.html'"><span>📚</span>المكتبة</button>
     <button type="button" data-tab="printStudioPage"><span>🖨️</span>طباعة الجداول</button>
     <button type="button" data-tab="subjects"><span>📘</span>خطة المواد</button>
     <button type="button" data-tab="exams"><span>📝</span>الامتحانات</button><button type="button" data-tab="rank"><span>🏆</span>التصنيف</button>
