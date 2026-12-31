@@ -15228,8 +15228,9 @@ body.jw-prem-open #premium #jwPremGift{display:block}
     if(cw) cw.textContent = what ? ('بيدّي «'+what+'»'+daysTxt) : ('بيدّي ميزة'+(daysTxt||' زيادة'));
     var bE=ch&&ch.querySelector('[data-choice="extend"]');
     var bF=ch&&ch.querySelector('[data-choice="feature"]');
-    if(bE) bE.hidden=(res.kind==='gift');
-    if(bF) bF.hidden=(res.kind==='sub');
+    /* السيرفر بيعمل «زوّد الأيام» بس عند التأكيد؛ مفيش مسار «فعّل ميزة» منفصل */
+    if(bE) bE.hidden=false;
+    if(bF) bF.hidden=true;
     if(ch) ch.classList.add('on');
     note('jwPremNote2','');
   }
@@ -15278,6 +15279,12 @@ body.jw-prem-open #premium #jwPremGift{display:block}
     note('jwPremNote2','بنفعّل الكود…');
     redeem(code,true).then(function(d){
       var msg=(d&&d.message)?String(d.message):'';
+      if(d && d.ok===false){
+        var ec=String(d.error||d.status||'');
+        hideChoice();
+        note('jwPremNote2', ERR[ec] || msg || 'معرفناش نفعّل الكود دلوقتي.');
+        return;
+      }
       hideChoice();
       return syncEntitlements().then(function(){
         note('jwPremNote2', msg || 'الكود اتفعّل ✓');
