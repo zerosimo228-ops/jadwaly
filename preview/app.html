@@ -2059,7 +2059,8 @@ body.jw-owner #rank li.me b::after{content:" ✦";color:#c9a24a;font-size:11px}
 <style id="jw-noshadow">#zaghloolFloat::after{display:none!important;background:none!important}</style>
 <script id="jw-lazy-features">
 (function(){
-  var base=(window.JW_BASE||'./');
+  /* مسار الصفحة نفسها — مش JW_BASE، عشان يشتغل من أي فولدر */
+  var base=location.pathname.replace(/[^\/]*$/,'');
   function make(file){
     var pr=null;
     return function(){
