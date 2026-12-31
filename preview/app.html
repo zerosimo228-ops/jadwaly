@@ -2564,7 +2564,7 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
   <button class="jp-cancel-btn" id="jwPremCancelBtn" type="button">إلغاء الاشتراك والرجوع للمجاني</button>
   <div class="jp-cancel-panel" id="jwPremCancelPanel" hidden>
     <b>متأكد إنك عايز تلغي الاشتراك؟</b>
-    <small>هترجع للنسخة المجانية على طول: سقف الامتحان يرجع ٣٠ سؤال، والبادج الذهبي يتشال. تقدر تشترك تاني في أي وقت.</small>
+    <small>هترجع للنسخة المجانية على طول: الحد اليومي للأسئلة يرجع ٣٠ سؤال، والبادج الذهبي يتشال. تقدر تشترك تاني في أي وقت.</small>
     <div class="jp-cancel-row">
       <button id="jwPremCancelYes" type="button">أيوه، الغي الاشتراك</button>
       <button id="jwPremCancelNo" type="button">رجوع</button>
@@ -2618,7 +2618,7 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
     <div class="jp-card">
     <div class="jp-feat">
       <span class="jp-tick">✓</span>
-      <span class="jp-tx"><b>امتحان لحد ٦٠ سؤال</b><small>ضعف سقف النسخة المجانية (٣٠ سؤال)</small></span>
+      <span class="jp-tx"><b>٦٠ سؤال في اليوم</b><small>ضعف الحد اليومي في النسخة المجانية (٣٠ سؤال في اليوم) — عدد أسئلة الامتحان الواحد انت اللي بتختاره</small></span>
       <span class="jp-tag">الأكثر استخدامًا</span>
     </div>
     <div class="jp-feat">
@@ -2634,7 +2634,7 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
     <div class="jp-h">مجاني</div>
     <div class="jp-h jp-pro">بريميوم</div>
 
-    <div class="jp-lbl">أقصى عدد أسئلة في الامتحان</div>
+    <div class="jp-lbl">عدد الأسئلة في اليوم</div>
     <div class="" id="jwPremFreeCap">٣٠</div>
     <div class="jp-pro-col"><b id="jwPremProCap">٦٠</b></div>
 
@@ -14031,7 +14031,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   width:max(100%,44px);height:max(100%,44px);background:transparent;pointer-events:auto}
 </style>
 
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b34 · 31/12 12:48</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b35 · 31/12 12:45</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
@@ -15301,9 +15301,9 @@ body.jw-prem-open #premium #jwPremGift{display:block}
     q: {label:'٣ شهور', price:'120', months:3,  note:'هتدفع <b>120</b> جنيه مرة واحدة كل ٣ شهور — يعني <b>40</b> جنيه في الشهر'},
     y: {label:'سنوي',   price:'300', months:12, note:'هتدفع <b>300</b> جنيه مرة واحدة في السنة — يعني <b>25</b> جنيه في الشهر'}
   };
-  /* أسماء الميزات الرسمية: q60 = سقف ٦٠ سؤال، queue_priority = أولوية الطابور. الباقي احتياطي. */
-  var FEAT_LABEL = {cap60:'سقف ٦٠ سؤال', queue:'أولوية في الطابور',
-    q60:'سقف ٦٠ سؤال', queue_priority:'أولوية في الطابور',
+  /* أسماء الميزات الرسمية: q60 = حد ٦٠ سؤال في اليوم، queue_priority = أولوية الطابور. الباقي احتياطي. */
+  var FEAT_LABEL = {cap60:'حد ٦٠ سؤال في اليوم', queue:'أولوية في الطابور',
+    q60:'حد ٦٠ سؤال في اليوم', queue_priority:'أولوية في الطابور',
     exams:'الامتحانات', exams_unlimited:'امتحانات بلا حد',
     fast_gen:'أولوية في الطابور', gold_badge:'بادج ذهبي', premium:'بريميوم'};
   var FEAT_ALIAS = {q60:'cap60', queue_priority:'queue',
@@ -15363,6 +15363,25 @@ body.jw-prem-open #premium #jwPremGift{display:block}
       });
     });
   }
+
+  /* ===== الذكاء الاصطناعي (ask-ai-v2) ===== */
+  function aiCall(payload){
+    return token().then(function(t){
+      if(!t) throw new Error('no_session');
+      return fetch(SB+'/functions/v1/ask-ai-v2',{method:'POST',cache:'no-store',
+        headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+t},
+        body:JSON.stringify(payload)});
+    }).then(function(r){
+      return r.text().then(function(tx){
+        var d=null; try{ d=JSON.parse(tx) }catch(e){}
+        if(!r.ok) throw new Error((d&&(d.error||d.message))?String(d.error||d.message):('ai_'+r.status));
+        if(!d) throw new Error('ai_empty');
+        return d;
+      });
+    });
+  }
+  window.jwAiCall = aiCall;
+  window.jwAiHasSession = function(){ return !!sess() };
 
   function fmtDate(iso){
     var d=new Date(iso||'');

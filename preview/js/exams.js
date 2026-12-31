@@ -1013,9 +1013,10 @@
       html+='<div class="jwe-step"><span class="jwe-steplbl">المستوى</span><div class="jwe-chips">';
       for(i=0;i<lv.length;i++) html+=chip(LN[i],null,(st.level===lv[i]),'data-level="'+esc(lv[i])+'"');
       html+='</div></div>';
+      html+=aiStepHtml();
       var n=pool().length, avail=availCount();
       if(st.size) st.size=0;
-      html+='<div class="jwe-step"><p class="jwe-note">عدد الأسئلة بيختاره التطبيق كل مرة (<b>١٥ لـ٣٠ سؤال</b>)، والورقة بتتقسم على صفحتين أو تلاتة. '+
+      html+='<div class="jwe-step"><p class="jwe-note">امتحان بنك الأسئلة عدد أسئلته بيختاره التطبيق كل مرة (<b>١٥ لـ٣٠ سؤال</b>)، والورقة بتتقسم على صفحتين أو تلاتة. حد الأسئلة اليومي حاجة تانية خالص. '+
         'متاح في الاختيار ده: <b>'+avail+' سؤال</b>'+
         (avail>n?' (فيهم <b>'+n+'</b> على المستوى المختار، والباقي من مستويات تانية)':'')+'.</p></div>';
       if(avail<5){
@@ -1030,6 +1031,7 @@
       }
     }
     body.innerHTML=html;
+    wireAiStep(body);
     Array.prototype.forEach.call(body.querySelectorAll('[data-year]'),function(b){
       b.addEventListener('click',function(){
         st.year=b.getAttribute('data-year'); st.system=''; st.track='';
@@ -1153,6 +1155,216 @@
     var tx=packs[st.pack]&&packs[st.pack].taxonomy||{}, out=tx.chapter&&tx.chapter.name?tx.chapter.name:'المادة كلها';
     if(st.lesson>0){ var ls=tx.lessons||[]; for(var i=0;i<ls.length;i++){ if(Number(ls[i].no)===Number(st.lesson)) out=out+' — '+ls[i].name } }
     return out;
+  }
+
+  /* ===== الامتحان بالذكاء الاصطناعي + تصحيح الغلطات ===== */
+  var AIQ_KEY='jadwaly_ai_exam_quota';
+  var AIPOOL_KEY='jadwaly_ai_pool_v1';
+  var AI_CHUNK=12;          /* أقصى عدد أسئلة في النداء الواحد */
+  function ar(v){ return String(v==null?'':v).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[d] }) }
+  function aiPool(){
+    try{ var v=JSON.parse(localStorage.getItem(AIPOOL_KEY)||'{}'); return (v&&typeof v==='object'&&!Array.isArray(v))?v:{} }catch(e){ return {} }
+  }
+  function aiPoolSave(p){ try{ localStorage.setItem(AIPOOL_KEY, JSON.stringify(p)) }catch(e){} }
+  function aiKey(){ return [st.year||st.stage||'', st.system||'', st.track||'', st.subj||'', st.pack, st.lesson||0].join('|') }
+  function aiQuota(){ try{ var v=JSON.parse(localStorage.getItem(AIQ_KEY)||'null'); return (v&&typeof v==='object')?v:null }catch(e){ return null } }
+  function aiQuotaSave(d){ try{ localStorage.setItem(AIQ_KEY, JSON.stringify(d)) }catch(e){} }
+  /* العدد عشوائي: مجاني ١٠–٣٠، بلس ١٥–٦٠ */
+  function aiRange(){
+    var on=!!(window.jwPremiumOpen && window.jwPremiumOpen());
+    return on?[15,60]:[10,30];
+  }
+  function aiWant(){ var r=aiRange(); return r[0]+Math.floor(Math.random()*(r[1]-r[0]+1)) }
+  function aiLessonName(){
+    if(st.pack>=0){
+      var t=(packs[st.pack]||{}).taxonomy||{};
+      if(st.lesson>0){ var ls=t.lessons||[]; for(var i=0;i<ls.length;i++){ if(Number(ls[i].no)===Number(st.lesson)) return ls[i].name } }
+      if(t.chapter&&t.chapter.name) return t.chapter.name;
+    }
+    return st.subj||'';
+  }
+  function aiScopeText(){
+    var p=[];
+    if(st.year){ var yo=yearObj(st.year); p.push((yo&&yo.name)||st.year) }
+    else if(st.stage) p.push(st.stage);
+    if(st.system) p.push(st.system==='azhar'?'الأزهر الشريف':'التعليم العام');
+    if(st.track) p.push(trackName(st.track));
+    if(st.subj) p.push(st.subj);
+    if(st.pack>=0){
+      var t=(packs[st.pack]||{}).taxonomy||{};
+      if(t.chapter&&t.chapter.name) p.push(t.chapter.name);
+      if(st.lesson>0){ var ls=t.lessons||[]; for(var i=0;i<ls.length;i++){ if(Number(ls[i].no)===Number(st.lesson)) p.push(ls[i].name) } }
+    }
+    return p.join(' · ');
+  }
+  function aiCtx(){ return {grade:(st.year?(yearObj(st.year)||{}).name||st.year:(st.stage||'')), subject:st.subj||'', lesson:aiLessonName()} }
+  function aiPrompt(n,seedText){
+    return 'أنت واضع امتحانات في مدرسة مصرية. اكتب '+n+' سؤال اختيار من متعدد على: '+aiScopeText()+'.\n'+
+      'الشروط: كل سؤال 4 اختيارات وإجابة واحدة صح؛ عربي فصحى بسيط؛ الأسئلة من المنهج المقرر على '+
+      (st.system==='azhar'?'الأزهر الشريف':'التعليم العام')+' بالظبط ومن الجزء المحدد بس؛ ممنوع أي سؤال من برّه الجزء؛ '+
+      'نوّع الأفكار والصيغ ومتكررش نفس السؤال'+(seedText?('؛ خُد بالك إن فيه أسئلة اتولدت قبل كده على نفس الجزء زي: '+seedText):'')+'.\n'+
+      'رجّع JSON فقط بدون أي كلام قبله أو بعده، بالشكل ده بالظبط: '+
+      '[{"q":"نص السؤال","o":["اختيار 1","اختيار 2","اختيار 3","اختيار 4"],"c":0,"x":"شرح مختصر ليه الإجابة دي صح"}] '+
+      'و c رقم الاختيار الصح من 0 لـ3.';
+  }
+  function aiParse(txt){
+    var s=String(txt||'').replace(/```json/gi,'').replace(/```/g,'');
+    var a=s.indexOf('['), b=s.lastIndexOf(']');
+    if(a<0||b<=a) return [];
+    var raw=null;
+    try{ raw=JSON.parse(s.slice(a,b+1)) }catch(e){ raw=null }
+    if(!raw){
+      /* الموديل أحيانًا بيرجّع JSON فيه علامة اقتباس مش مهروبة — بنسلّم اللي سليم ونسيب الباقي */
+      var objs=s.match(/\{[^{}]*\}/g)||[];
+      raw=[];
+      for(var z=0;z<objs.length;z++){ try{ raw.push(JSON.parse(objs[z])) }catch(e2){} }
+    }
+    if(!raw||!raw.length) return [];
+    var L={'أ':0,'ا':0,'ب':1,'ج':2,'د':3,'a':0,'b':1,'c':2,'d':3}, out=[], i;
+    for(i=0;i<raw.length;i++){
+      var it=raw[i]; if(!it||typeof it!=='object') continue;
+      var q=String(it.q||it.question||'').trim();
+      var o=it.o||it.options||[]; o=(Array.isArray(o)?o:[]).map(function(v){ return String(v==null?'':v).trim() });
+      var c=(it.c!=null?it.c:(it.answer!=null?it.answer:0));
+      if(typeof c==='string'){ var k=c.trim(); c=(L[k]!=null?L[k]:Number(k)) }
+      c=Number(c); if(!isFinite(c)||c<0||c>3) c=0;
+      if(!q||o.length<4) continue;
+      out.push({q:q,o:o.slice(0,4),c:c,x:String(it.x||it.explain||'').trim(),
+        st:st.stage||'', s:st.subj||'', l:'متوسط', lessonName:aiLessonName(), ai:1});
+    }
+    return out;
+  }
+  function aiText(t){
+    var s=String(t==null?'':t).trim();
+    if(!s) return '';
+    return esc(s).replace(/\n{2,}/g,'<br><br>').replace(/\n/g,'<br>');
+  }
+  function aiCss(){
+    if(document.getElementById('jweAiCss')) return;
+    var stl=document.createElement('style'); stl.id='jweAiCss';
+    stl.textContent=
+      '.jwe-ai{border:1px solid #dfe6f5;background:#f6f8ff;border-radius:14px;padding:12px;margin-top:10px}'+
+      '.jwe-ai-h{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:#1d3f7a;margin-bottom:4px}'+
+      '.jwe-ai-p{font-size:12.5px;color:#4b5b76;line-height:1.7;margin:0 0 8px}'+
+      '.jwe-ai-q{font-size:11.5px;color:#6b7a94;margin-top:6px;line-height:1.7}'+
+      '.jwe-fixes{margin-top:14px;border-top:1px dashed #d8dfec;padding-top:12px}'+
+      '.jwe-fixes-h{display:block;font-size:15px;margin-bottom:8px;color:#1d3f7a}'+
+      '.jwe-fix{border:1px solid #e6ebf5;border-radius:12px;padding:10px;margin-bottom:10px;background:#fff}'+
+      '.jwe-fix-q{font-size:13.5px;font-weight:700;line-height:1.8;margin-bottom:6px}'+
+      '.jwe-fix-a{display:flex;flex-direction:column;gap:3px;font-size:12.5px;margin-bottom:6px}'+
+      '.jwe-fix-a .bad{color:#b3261e}'+
+      '.jwe-fix-a .good{color:#1a7f37}'+
+      '.jwe-fix-x{font-size:12.5px;line-height:1.8;color:#41506a;background:#f6f8ff;border-radius:8px;padding:8px;margin:6px 0}'+
+      '.jwe-fix-out{font-size:12.5px;line-height:1.9;color:#25324a;margin-top:6px}'+
+      '.jwe-fix-btn{margin-top:6px}';
+    document.head.appendChild(stl);
+  }
+  function aiStepHtml(){
+    aiCss();
+    var on=!!(window.jwPremiumOpen && window.jwPremiumOpen()), r=aiRange();
+    var q=aiQuota(), quotaLine='';
+    if(q&&q.limit!=null&&q.used!=null){
+      var rem=Math.max(0,Number(q.limit)-Number(q.used));
+      quotaLine='<p class="jwe-ai-q">حد الأسئلة اليومي: استخدمت '+ar(q.used)+' من '+ar(q.limit)+' (فاضل '+ar(rem)+'). الحد اليومي ده غير عدد أسئلة الامتحان — عدد أسئلة الامتحان بيتطلع عشوائي.</p>';
+    }
+    return '<div class="jwe-step"><span class="jwe-steplbl">الذكاء الاصطناعي</span>'+
+      '<div class="jwe-ai"><div class="jwe-ai-h">امتحان جديد من المنهج</div>'+
+      '<p class="jwe-ai-p">الذكاء الاصطناعي بيكتب أسئلة جديدة على «'+esc(aiScopeText())+'» — مش من بنك الأسئلة. عدد الأسئلة بيتطلع <b>عشوائي</b> كل مرة: '+
+      (on?('من '+ar(r[0])+' لـ'+ar(r[1])+' سؤال (بلس) — الأسئلة نفسها عشوائية كمان.'):('من '+ar(r[0])+' لـ'+ar(r[1])+' سؤال.'))+
+      ' والتصحيح بيشرحلك كل غلطة.</p>'+
+      '<button type="button" class="secondary jwe-go" id="jweAiGo">اعمل امتحان بالذكاء الاصطناعي</button>'+
+      '<div class="jwe-ai-q" id="jweAiMsg"></div>'+quotaLine+'</div></div>';
+  }
+  function aiMsg(t){ var m=document.getElementById('jweAiMsg'); if(m) m.innerHTML=t }
+  function aiErrMsg(m){
+    m=String(m||'');
+    if(m==='no_session') return 'سجّل دخول الأول عشان تستخدم الامتحان بالذكاء الاصطناعي.';
+    if(/limit|quota|exceed|خلاص|انته/i.test(m)) return 'خلص عدّاد الأسئلة بتاع النهارده — جرّب تاني بكرة.';
+    if(m==='short') return 'الذكاء الاصطناعي رجّع أسئلة ناقصة — جرّب تاني.';
+    return 'معرفناش نجهّز الأسئلة دلوقتي — جرّب تاني بعد شوية.';
+  }
+  /* بيكمّل بنك الدرس لحد ما يبقى فيه أسئلة كفاية، وبعدين بياخد منه عشوائي */
+  function aiFill(need, pool, key, tries){
+    if(pool.length>=need || tries<=0) return Promise.resolve(pool);
+    var sample=pool.slice(0,6).map(function(x){ return x.q }).join(' | ');
+    return window.jwAiCall({q:aiPrompt(AI_CHUNK, sample), ctx:aiCtx(), history:[]}).then(function(d){
+      if(d&&d.used!=null) aiQuotaSave({used:d.used, limit:d.limit, at:Date.now()});
+      var got=aiParse(d&&d.answer);
+      if(got.length){
+        var seen={}, add=[], i;
+        for(i=0;i<pool.length;i++) seen[String(pool[i].q).replace(/\s+/g,' ').trim()]=1;
+        for(i=0;i<got.length;i++){ var k2=String(got[i].q).replace(/\s+/g,' ').trim(); if(!seen[k2]){ seen[k2]=1; add.push(got[i]) } }
+        pool=pool.concat(add);
+        var all=aiPool(); all[key]=pool.slice(0,240); aiPoolSave(all);
+      }
+      return aiFill(need, pool, key, tries-1);
+    });
+  }
+  function aiExam(btn){
+    if(!window.jwAiCall){ aiMsg('مش قادر أوصل للذكاء الاصطناعي دلوقتي — حدّث الصفحة وجرّب.'); return }
+    if(window.jwAiHasSession && !window.jwAiHasSession()){ aiMsg('سجّل دخول الأول عشان تستخدم الامتحان بالذكاء الاصطناعي.'); return }
+    var need=aiWant(), key=aiKey(), all=aiPool(), pool=(all[key]&&all[key].length)?all[key].slice():[];
+    var old=btn.textContent; btn.disabled=true;
+    btn.textContent=pool.length>=need?'بنجهّز '+ar(need)+' سؤال…':'بنجهّز أسئلة جديدة ('+ar(need)+')…';
+    aiMsg('');
+    aiFill(need, pool, key, 3).then(function(pool2){
+      if(!pool2.length) throw new Error('short');
+      var items=shuffle(pool2.slice()).slice(0,Math.min(need,pool2.length));
+      if(items.length<5) throw new Error('short');
+      exam={items:items, i:0, right:0, picks:[], size:items.length, essays:[],
+        subject:st.subj||'', title:aiLessonName()||'امتحان ذكاء اصطناعي', stageLabel:stageText(),
+        heading:'امتحان '+(st.subj||'')+' — ذكاء اصطناعي', showMark:false, ai:true};
+      exam.code=examCode(); exam.ts=Date.now();
+      try{ saveCode(exam) }catch(e){}
+      view='exam'; paint();
+    }).catch(function(err){
+      btn.disabled=false; btn.textContent=old;
+      aiMsg(aiErrMsg(err&&err.message));
+    });
+  }
+  function wireAiStep(body){
+    var go=document.getElementById('jweAiGo');
+    if(go) go.addEventListener('click',function(){ aiExam(go) });
+  }
+  function corrHtml(){
+    if(!exam||!exam.items) return '';
+    aiCss();
+    var items=exam.items, picks=exam.picks||[], rows=[], i;
+    for(i=0;i<items.length;i++){
+      var it=items[i], pk=picks[i];
+      if(pk==null||Number(pk)===Number(it.c)) continue;
+      rows.push('<div class="jwe-fix"><div class="jwe-fix-q">'+(i+1)+'. '+esc(it.q)+'</div>'+
+        '<div class="jwe-fix-a"><span class="bad">إجابتك: '+OPT_LETTERS[pk]+') '+esc(it.o[pk]||'')+'</span>'+
+        '<span class="good">الصح: '+OPT_LETTERS[it.c]+') '+esc(it.o[it.c]||'')+'</span></div>'+
+        (it.x?'<p class="jwe-fix-x">'+esc(it.x)+'</p>':'')+
+        '<button type="button" class="secondary jwe-fix-btn" data-why="'+i+'">'+(it.x?'اشرحلي أكتر':'اشرحلي الغلطة')+'</button>'+
+        '<div class="jwe-fix-out" id="jweFixOut'+i+'"></div>'+
+        '</div>');
+    }
+    if(!rows.length) return '';
+    return '<div class="jwe-fixes"><b class="jwe-fixes-h">صحّح غلطاتك ('+rows.length+')</b>'+rows.join('')+'</div>';
+  }
+  function wireCorrections(body){
+    var op=document.getElementById('jweFixOpen');
+    if(op) op.addEventListener('click',function(){ if(window.jwOpenPremSheet) window.jwOpenPremSheet() });
+    Array.prototype.forEach.call(body.querySelectorAll('[data-why]'),function(b){
+      b.addEventListener('click',function(){
+        var i=Number(b.getAttribute('data-why')), it=(exam&&exam.items)?exam.items[i]:null;
+        var out=document.getElementById('jweFixOut'+i);
+        if(!it||!out) return;
+        if(!window.jwAiCall){ out.textContent='مش قادر أوصل للذكاء الاصطناعي دلوقتي.'; return }
+        if(window.jwAiHasSession && !window.jwAiHasSession()){ out.textContent='سجّل دخول الأول عشان نشرحلك الغلطة.'; return }
+        var pk=(exam.picks||[])[i];
+        b.disabled=true; var old=b.textContent; b.textContent='بشرح…';
+        var pr='طالب في '+aiScopeText()+' جاوب غلط على السؤال ده: "'+it.q+'". الاختيارات: '+
+          it.o.map(function(t,k){ return OPT_LETTERS[k]+') '+t }).join(' | ')+
+          '. الإجابة الصح: '+OPT_LETTERS[it.c]+') '+it.o[it.c]+'. هو اختار: '+OPT_LETTERS[pk]+') '+(it.o[pk]||'')+
+          '. اشرحله بالعربي في 3 أو 4 سطور: ليه الصح صح، وليه اختياره غلط، وإيه الفكرة اللي لازم يفتكرها. من غير مقدمات.';
+        window.jwAiCall({q:pr, ctx:{grade:(aiCtx().grade), subject:it.s||st.subj||'', lesson:it.lessonName||''}, history:[]})
+          .then(function(d){ var t=aiText(d&&d.answer); if(!t) throw new Error('empty'); out.innerHTML=t; b.hidden=true })
+          .catch(function(){ b.disabled=false; b.textContent=old; out.textContent='معرفناش نجيب الشرح دلوقتي — جرّب تاني.' });
+      });
+    });
   }
   function startExam(){
     var p=buildItems();
@@ -1612,11 +1824,12 @@ function setInkMode(on){
       (w.length?'<div class="jwe-weak"><b>راجع إيه قبل الامتحان الجاي</b>'+
         w.map(function(x){ return '<span>'+esc(x.name)+' — محتاج مراجعة '+x.wrong+' من '+x.total+'</span>' }).join('')+'</div>'
         :'<p class="jwe-note2">مفيش جزء ضعيف في الامتحان ده — كمّل كده 👌</p>')+
-      paperFoot()+'</div>'+
+      paperFoot()+'</div>'+corrHtml()+
       '<div class="jwe-acts"><button type="button" class="primary" id="jweAgain">امتحان تاني</button>'+
       '<button type="button" class="secondary" id="jweBackPick">غيّر الاختيار</button></div>';
     $('jweAgain').addEventListener('click',function(){ startExam() });
     $('jweBackPick').addEventListener('click',function(){ view='pick'; exam=null; paint() });
+    wireCorrections(body);
   }
   function paint(){
     var body=$('jweBody');
