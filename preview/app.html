@@ -14972,8 +14972,12 @@ body.jw-prem-theme header.topbar{
 body.jw-prem-theme header.topbar *{color:#f6ecd0!important}
 body.jw-prem-theme header.topbar svg{stroke:#f6ecd0!important}
 body.jw-prem-theme header.topbar button,body.jw-prem-theme header.topbar .pill,body.jw-prem-theme header.topbar .lang{
-  background:rgba(255,255,255,.08)!important;border-color:rgba(232,207,138,.45)!important;color:#f6ecd0!important
+  background:linear-gradient(180deg,#fffaf0,#f7ecd0)!important;border:1px solid #e3c979!important;
+  color:#4a3a12!important;box-shadow:0 4px 12px rgba(60,45,5,.18)!important
 }
+body.jw-prem-theme header.topbar button *,body.jw-prem-theme header.topbar .pill *{color:#4a3a12!important}
+body.jw-prem-theme header.topbar button svg,body.jw-prem-theme header.topbar button svg *{stroke:#4a3a12!important}
+body.jw-prem-theme header.topbar .pill:hover{background:linear-gradient(180deg,#fff,#f2e3bd)!important}
 /* الأزرار الأساسية */
 body.jw-prem-theme .jw-start-go,body.jw-prem-theme .btn-primary,body.jw-prem-theme .primary,
 body.jw-prem-theme button.jw-start-go{
@@ -14999,6 +15003,15 @@ body.jw-prem-theme .jw-hero{
   box-shadow:0 16px 34px rgba(60,45,5,.28)!important
 }
 body.jw-prem-theme .jw-hero *{color:#f7edd2!important}
+/* أزرار ثانوية وشيبس فاتحة */
+body.jw-prem-theme .secondary,body.jw-prem-theme button.secondary,body.jw-prem-theme .jw-acct-secondary,
+body.jw-prem-theme .jw-btn-ghost{
+  background:linear-gradient(180deg,#fffdf6,#f8efd8)!important;border:1px solid #e3c979!important;color:#5a4713!important
+}
+body.jw-prem-theme .pill:not(header.topbar .pill),body.jw-prem-theme .chip,
+body.jw-prem-theme [class*=step-pill],body.jw-prem-theme [class*=ob-step]{
+  background:#f8eecb!important;border:1px solid #e6cf92!important;color:#6b5314!important
+}
 /* إطار ذهبي رفيع حوالين الشاشة */
 body.jw-prem-theme::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;
   box-shadow:inset 0 0 0 2px rgba(201,162,39,.30);border-radius:0}
