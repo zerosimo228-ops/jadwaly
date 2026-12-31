@@ -2565,9 +2565,11 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
   <div class="jp-sec"><b>شكل زغلول</b><span>بريميوم</span></div>
 <div class="jp-skins" id="jwPremSkins" role="radiogroup" aria-label="شكل زغلول">
   <button class="jp-skin on" type="button" data-zg-skin="orig" role="radio" aria-checked="true"><i>●</i>الأصلي</button>
-  <button class="jp-skin" type="button" data-zg-skin="gold" role="radio" aria-checked="false"><i>★</i>ذهبي</button>
-  <button class="jp-skin" type="button" data-zg-skin="sky" role="radio" aria-checked="false"><i>🕶️</i>أزرق</button>
-  <button class="jp-skin" type="button" data-zg-skin="mint" role="radio" aria-checked="false"><i>🎓</i>أخضر</button>
+  <button class="jp-skin" type="button" data-zg-skin="gold" role="radio" aria-checked="false"><i>★</i>ملكي</button>
+  <button class="jp-skin" type="button" data-zg-skin="sky" role="radio" aria-checked="false"><i>🕶️</i>نضارة</button>
+  <button class="jp-skin" type="button" data-zg-skin="mint" role="radio" aria-checked="false"><i>🎓</i>تخرج</button>
+  <button class="jp-skin" type="button" data-zg-skin="panda" role="radio" aria-checked="false"><i>🐼</i>باندا</button>
+  <button class="jp-skin" type="button" data-zg-skin="polar" role="radio" aria-checked="false"><i>❄</i>قطبي</button>
 </div>
 <div class="jp-skins-lock" id="jwPremSkinsLock" hidden>أشكال زغلول للحسابات البريميوم بس.</div>
 <div class="jp-gold-frame">
@@ -13985,7 +13987,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   width:max(100%,44px);height:max(100%,44px);background:transparent;pointer-events:auto}
 </style>
 
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b24 · 31/12 11:54</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b25 · 31/12 12:00</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
@@ -14951,6 +14953,39 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
   paint();
 })();
 </script>
+<style id="jw-zg-outfit-css">
+/* ===== لبس زغلول المتحرك (بريميوم) ===== */
+#zaghloolFloat .zg-outfit{position:absolute;inset:0;pointer-events:none;z-index:3}
+#zaghloolFloat .zg-outfit i{position:absolute;font-style:normal;line-height:1;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+/* تاج ذهبي */
+body[data-zg="gold"] #zaghloolFloat .zg-hat{content:"";top:-6px;inset-inline-start:14px;width:56px;height:26px;
+  background:linear-gradient(135deg,#fff3c4,#f3c84b 45%,#b9871d);clip-path:polygon(0 100%,8% 20%,28% 62%,50% 0,72% 62%,92% 20%,100% 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.5) inset}
+body[data-zg="gold"] #zaghloolFloat .zg-scarf{inset-inline-start:26px;top:64px;width:34px;height:10px;border-radius:8px;
+  background:linear-gradient(135deg,#ffe27a,#d9b445);transform:rotate(-8deg)}
+/* نضارة */
+body[data-zg="sky"] #zaghloolFloat .zg-glasses{inset-inline-start:22px;top:38px;width:40px;height:13px;border-radius:8px;
+  background:linear-gradient(180deg,#2a3350,#12172b);box-shadow:0 0 0 2px #d9d5c4}
+/* قبعة تخرج */
+body[data-zg="mint"] #zaghloolFloat .zg-cap{inset-inline-start:12px;top:-4px;width:60px;height:18px;background:#22262f;border-radius:3px}
+body[data-zg="mint"] #zaghloolFloat .zg-cap::after{content:"";position:absolute;inset-inline-start:34px;bottom:-5px;width:26px;height:6px;background:#22262f;border-radius:3px}
+body[data-zg="mint"] #zaghloolFloat .zg-tassel{inset-inline-start:60px;top:8px;width:5px;height:20px;background:#e0b73f;border-radius:3px}
+/* باندا */
+body[data-zg="panda"] #zaghloolFloat .zaghlool-character{filter:grayscale(1) contrast(1.25) brightness(1.05) drop-shadow(0 5px 7px #171b3b35)}
+body[data-zg="panda"] #zaghloolFloat .zg-ear{top:10px;width:16px;height:16px;border-radius:50%;background:#1d1d1f}
+body[data-zg="panda"] #zaghloolFloat .zg-ear.l{inset-inline-start:12px}
+body[data-zg="panda"] #zaghloolFloat .zg-ear.r{inset-inline-start:56px}
+body[data-zg="panda"] #zaghloolFloat .zg-patch{top:36px;width:15px;height:13px;border-radius:50%;background:#1d1d1f;transform:rotate(-12deg)}
+body[data-zg="panda"] #zaghloolFloat .zg-patch.l{inset-inline-start:22px}
+body[data-zg="panda"] #zaghloolFloat .zg-patch.r{inset-inline-start:47px;transform:rotate(12deg)}
+/* دب قطبى */
+body[data-zg="polar"] #zaghloolFloat .zaghlool-character{filter:brightness(1.35) saturate(.55) hue-rotate(175deg) drop-shadow(0 5px 7px #171b3b35)}
+body[data-zg="polar"] #zaghloolFloat .zg-scarf{inset-inline-start:24px;top:62px;width:38px;height:11px;border-radius:8px;
+  background:repeating-linear-gradient(45deg,#e34c4c 0 6px,#f5f5f5 6px 12px);transform:rotate(-6deg)}
+body[data-zg="polar"] #zaghloolFloat .zg-hat{top:-4px;inset-inline-start:20px;width:44px;height:16px;border-radius:10px 10px 4px 4px;background:#2b6cb0}
+/* البطل: كاب */
+body[data-zg="gold"] #zaghloolFloat .zaghlool-character{filter:saturate(1.15) contrast(1.05)}
+</style>
 <style id="jw-zg-skin-css">
 /* ===== أشكال زغلول (بريميوم) ===== */
 .jw-hero-bear{position:relative}
@@ -14963,7 +14998,7 @@ body[data-zg="mint"] .jw-hero-bear img{filter:hue-rotate(92deg) saturate(1.15)}
 body[data-zg="gold"] .jw-hero-bear::after{content:"♛";color:#f6d24a;font-size:22px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
 body[data-zg="sky"]  .jw-hero-bear::after{content:"🕶️"}
 body[data-zg="mint"] .jw-hero-bear::after{content:"🎓"}
-.jp-skins{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 14px 12px}
+.jp-skins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 14px 12px}
 .jp-skin{border:1px solid #e8d6a6;background:#fffdf7;border-radius:14px;padding:9px 4px 7px;font:inherit;
   font-size:11px;font-weight:800;color:#5a4713;cursor:pointer;display:grid;justify-items:center;gap:4px}
 .jp-skin i{font-style:normal;font-size:19px;line-height:1}
@@ -15554,8 +15589,10 @@ body.jw-prem-open #premium #jwPremGift{display:block}
         yes.disabled=false;
         if(d && d.ok===false){ if(n) n.textContent=(d.message||'معرفناش نلغي الاشتراك دلوقتي.'); return }
         if(n) n.textContent='اتلغى — رجعت للنسخة المجانية.';
-        var st=state(); st.premiumActive=false; st.until=''; st.features=[]; save(st);
-        paint(); syncEntitlements(); syncLimits();
+        var st=state(); st.premiumActive=false; st.until=''; st.features=[]; st.owner=false; save(st);
+        document.body.classList.remove('jw-prem-theme','jw-prem-open');
+        try{ localStorage.setItem(THEME_KEY,'off') }catch(e){}
+        paint(); paintHero(); applyTheme(); applySkin(); syncLimits();
       }).catch(function(){ yes.disabled=false; if(n) n.textContent='معرفناش نوصل للسيرفر — جرب تاني.' });
     });
   })();
@@ -15585,10 +15622,25 @@ body.jw-prem-open #premium #jwPremGift{display:block}
   /* ===== أشكال زغلول ===== */
   var ZG_KEY='jadwaly_zaghlool_skin';
   function zgSkin(){ try{ return localStorage.getItem(ZG_KEY)||'orig' }catch(e){ return 'orig' } }
+  function zgOutfit(k){
+    var f=document.getElementById('zaghloolFloat'); if(!f) return;
+    var box=f.querySelector('.zg-outfit');
+    if(!box){ box=document.createElement('span'); box.className='zg-outfit'; f.appendChild(box) }
+    var map={
+      gold:'<i class="zg-hat"></i><i class="zg-scarf"></i>',
+      sky:'<i class="zg-glasses"></i>',
+      mint:'<i class="zg-cap"></i><i class="zg-tassel"></i>',
+      panda:'<i class="zg-ear l"></i><i class="zg-ear r"></i><i class="zg-patch l"></i><i class="zg-patch r"></i>',
+      polar:'<i class="zg-hat"></i><i class="zg-scarf"></i>',
+      orig:''
+    };
+    box.innerHTML = map[k]||'';
+  }
   function applySkin(){
     var on=openNow(), k=zgSkin();
     if(!on) k='orig';
     document.body.setAttribute('data-zg', k);
+    try{ zgOutfit(k) }catch(e){}
     var box=el('jwPremSkins'), lock=el('jwPremSkinsLock');
     if(lock) lock.hidden=on;
     if(box){
