@@ -14278,9 +14278,11 @@ body.jwe-paper-open #zgSoundBtn{display:none!important}
     document.head.appendChild(st);
   }
   function badges(r) {
+    var pre = r && (r.premium === true);
+    var gold = pre ? '<i class="rk-gold" title="بريميوم">★</i>' : '';
     var a = (r && r.achievements) || [];
-    if (!a.length) return '';
-    return '<span class="rk-badges">' + a.slice(0, 3).map(function (x) {
+    if (!a.length) return gold ? ('<span class="rk-badges">' + gold + '</span>') : '';
+    return '<span class="rk-badges">' + gold + a.slice(0, 3).map(function (x) {
       var g = /premium|gold|بريميوم|ذهبي/i.test(String(x.id || '') + ' ' + String(x.title || ''));
       return '<i' + (g ? ' class="rk-gold"' : '') + ' title="' + esc(x.title || x.id) + '">' + esc(x.icon || '🏅') + '</i>';
     }).join('') + '</span>';
@@ -14961,6 +14963,42 @@ body.jw-prem-theme .primary,body.jw-prem-theme .btn-primary{
 }
 body.jw-prem-theme .tab.active,body.jw-prem-theme .bottomnav .active{color:#8a6d1f!important}
 body.jw-prem-theme .page-intro .intro-icon{filter:drop-shadow(0 3px 8px rgba(180,140,20,.35))}
+/* هيدر غامق بلمسة ذهب */
+body.jw-prem-theme header.topbar{
+  background:linear-gradient(135deg,#241c0c 0%,#3a2d13 45%,#4a3a15 100%)!important;
+  border-bottom:1px solid rgba(201,162,39,.55)!important;
+  box-shadow:0 6px 20px rgba(60,45,5,.28)!important;
+}
+body.jw-prem-theme header.topbar *{color:#f6ecd0!important}
+body.jw-prem-theme header.topbar svg{stroke:#f6ecd0!important}
+body.jw-prem-theme header.topbar button,body.jw-prem-theme header.topbar .pill,body.jw-prem-theme header.topbar .lang{
+  background:rgba(255,255,255,.08)!important;border-color:rgba(232,207,138,.45)!important;color:#f6ecd0!important
+}
+/* الأزرار الأساسية */
+body.jw-prem-theme .jw-start-go,body.jw-prem-theme .btn-primary,body.jw-prem-theme .primary,
+body.jw-prem-theme button.jw-start-go{
+  background:linear-gradient(135deg,#f4d97a 0%,#d9b445 45%,#b8912a 100%)!important;
+  color:#2a2100!important;font-weight:900!important;border:1px solid #e6c86a!important;
+  box-shadow:0 10px 24px rgba(160,120,10,.32),inset 0 1px 0 rgba(255,255,255,.7)!important;text-shadow:none!important
+}
+/* التبويب النشط */
+body.jw-prem-theme button.active,body.jw-prem-theme .tab-btn.active,body.jw-prem-theme nav button.active{
+  color:#8a6d1f!important;background:linear-gradient(180deg,#fdf4d8,#f4e3ad)!important;
+  border-color:#e3c979!important;box-shadow:0 4px 12px rgba(170,130,20,.22)!important
+}
+/* الكروت */
+body.jw-prem-theme .panel,body.jw-prem-theme .panel.jw-curve{
+  border:1px solid #e8d6a6!important;box-shadow:0 12px 28px rgba(150,115,25,.12)!important;background:#fffdf7!important
+}
+/* أرقام وأيقونات مهمة */
+body.jw-prem-theme .panel b,body.jw-prem-theme .stat b,body.jw-prem-theme .jw-curve b{color:#8a6d1f}
+/* كارت الترحيب (زغلول) */
+body.jw-prem-theme .jw-hero{
+  background:linear-gradient(135deg,#241c0c 0%,#3d3014 55%,#5a4718 100%)!important;
+  border:1px solid rgba(232,207,138,.45)!important;
+  box-shadow:0 16px 34px rgba(60,45,5,.28)!important
+}
+body.jw-prem-theme .jw-hero *{color:#f7edd2!important}
 /* إطار ذهبي رفيع حوالين الشاشة */
 body.jw-prem-theme::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;
   box-shadow:inset 0 0 0 2px rgba(201,162,39,.30);border-radius:0}
