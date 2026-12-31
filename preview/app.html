@@ -15156,7 +15156,8 @@ body.jw-prem-open #premium #jwPremGift{display:block}
     var p=plan(), st=state();
     if(!sess()){ note('jwPremNote','سجّل دخول الأول عشان تكمل الاشتراك.'); return }
     note('jwPremNote','بنسجّل طلبك…');
-    rpc('lb_queue_add',{p_kind:'subscription', p_payload:{plan:sel, price:p.price, months:p.months, mode:mode||'new', until:st.until||null}})
+    var pr=(st.limits && typeof st.limits.queue_priority==='number') ? st.limits.queue_priority : 0;
+    rpc('lb_queue_add',{p_kind:'subscription', p_priority:pr, p_payload:{plan:sel, price:p.price, months:p.months, mode:mode||'new', until:st.until||null}})
       .then(function(r){
         if(r && r.ok) note('jwPremNote','طلبك اتسجل — رقم '+ar(r.id)+'، ترتيبك في الطابور '+ar(r.position)+'. هنكمّل الدفع معاك.');
         else note('jwPremNote','معرفناش نسجّل الطلب دلوقتي — جرب تاني.');
@@ -15244,13 +15245,10 @@ body.jw-prem-open #premium #jwPremGift{display:block}
   }
 
   function redeem(code, confirm){
-    /* lb_code_redeem هو الاسم الحالي على السيرفر */
+    /* lb_redeem(p_code, p_confirm) — الدالة الرسمية على السيرفر */
     var body={p_code:code};
     if(confirm) body.p_confirm=true;
-    return rpc('lb_code_redeem',body).catch(function(e){
-      if(confirm) throw e;
-      return rpc('lb_redeem',{p_code:code,p_confirm:false});
-    });
+    return rpc('lb_redeem',body);
   }
 
   var r=el('jwPremRedeem');
