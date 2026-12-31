@@ -2600,7 +2600,7 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
       </div>
       <p class="jp-sum" id="jwPremSum">هتدفع <b>300</b> جنيه مرة واحدة في السنة — يعني 25 جنيه في الشهر</p>
 
-      <button class="jp-cta" id="jwPremStart" type="button">ابدأ ٧ أيام مجانًا</button>
+      <button class="jp-cta" id="jwPremStart" type="button">ابدأ ٣ أيام مجانًا</button>
       <div class="jp-btnrow">
         <button class="jp-btn" id="jwPremRenew" type="button">جدد</button>
         <button class="jp-btn" id="jwPremEnterCode" type="button">ادخل كود</button>
@@ -14031,7 +14031,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   width:max(100%,44px);height:max(100%,44px);background:transparent;pointer-events:auto}
 </style>
 
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b32 · 31/12 12:42</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b33 · 31/12 12:36</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
@@ -15224,7 +15224,7 @@ body.jw-prem-open #premium #jwPremGift{display:block}
   'use strict';
   /* ===== حالة البريميوم =====
      السيرفر هو المصدر: lb_entitlements_my (premium_active + الميزات + تاريخ الانتهاء)،
-     lb_redeem(p_code,p_confirm) لتفعيل الكود، lb_trial_start للتجربة، lb_limits لسقف الأسئلة والأولوية.
+     lb_redeem(p_code,p_confirm) لتفعيل الكود، lb_trial_start للتجربة (٣ أيام)، lb_limits لسقف الأسئلة والأولوية.
      بنخزّن آخر نتيجة محليًا للعرض السريع بس — مفيش أي فتح من الكلاينت. */
   var PREM_KEY = 'jadwaly_premium';
   var SB = 'https://yepvyqctkdgwovjsiely.supabase.co';
@@ -15361,7 +15361,7 @@ body.jw-prem-open #premium #jwPremGift{display:block}
     var cta=el('jwPremStart');
     if(cta){
       if(on) cta.textContent='جدد دلوقتي — '+plan().price+' جنيه';
-      else if(!st.trialUsed) cta.textContent='ابدأ ٧ أيام مجانًا';
+      else if(!st.trialUsed) cta.textContent='ابدأ ٣ أيام مجانًا';
       else cta.textContent='اشترك دلوقتي — '+plan().price+' جنيه';
     }
 
@@ -15490,11 +15490,11 @@ body.jw-prem-open #premium #jwPremGift{display:block}
 
   function startTrial(){
     var st=state();
-    if(st.trialUsed){ note('jwPremNote','جربت الأسبوع المجاني قبل كده — الاشتراك هو الخطوة الجاية.'); return }
+    if(st.trialUsed){ note('jwPremNote','جربت الـ٣ أيام المجانية قبل كده — الاشتراك هو الخطوة الجاية.'); return }
     if(!sess()){ note('jwPremNote','سجّل دخول الأول عشان تفعّل الأسبوع المجاني.'); return }
     note('jwPremNote','بنفعّل التجربة…');
     rpc('lb_trial_start',{}).then(function(r){
-      if(r && r.ok){ note('jwPremNote','أسبوع التجربة اتفعّل ✓'); return syncEntitlements() }
+      if(r && r.ok){ note('jwPremNote','٣ أيام التجربة اتفعّلت ✓'); return syncEntitlements() }
       var e=r&&r.error;
       if(e==='trial_used'){ var s2=state(); s2.trialUsed=true; save(s2); paintCard() }
       note('jwPremNote', (r&&r.message) || 'معرفناش نفعّل التجربة دلوقتي — جرب تاني.');
