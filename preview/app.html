@@ -15294,8 +15294,8 @@ body.jw-prem-open #premium #jwPremGift{display:block}
       return syncEntitlements().then(function(){
         note('jwPremNote2', msg || 'الكود اتفعّل ✓');
       });
-    }).catch(function(e){
-      note('jwPremNote2', (e&&e.message)||'معرفناش نفعّل الكود — جرب تاني.');
+    }).catch(function(){
+      note('jwPremNote2','معرفناش نفعّل الكود دلوقتي — جرّب تاني بعد شوية.');
     });
   });
 
