@@ -2532,6 +2532,10 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
     <p><b>مش عايز تثبّت؟</b> استخدم جدولي بلس من المتصفح، وأضفه للشاشة الرئيسية من قائمة المتصفح «إضافة إلى الشاشة الرئيسية». نفس الدروس ونفس المزامنة.</p>
   </div>
 </section>
+<section id="perf" class="tab" aria-labelledby="jwPerfTitle">
+  <div class="page-intro"><div><span class="intro-kicker">بريميوم</span><h2 id="jwPerfTitle">تحليل أداء</h2><p>أقوى وأضعف مادة، والأخطاء اللي بتتكرر — من بياناتك اللي في التطبيق.</p></div><span class="intro-icon">📊</span></div>
+  <div id="jwPerfBody"></div>
+</section>
 <div id="jwPremBackdrop" hidden aria-hidden="true"></div>
 <section id="premium" class="tab" aria-labelledby="jwPremTitle">
 <div class="jp-page">
@@ -2668,6 +2672,7 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
     <button type="button" data-tab="notes"><span>🗒️</span>الملاحظات</button>
     <button type="button" data-tab="tools"><span>🧰</span>الأدوات والنسخ الاحتياطي</button>
     <button type="button" data-tab="helpGuide"><span>❔</span>شرح الموقع</button>
+    <button type="button" data-tab="perf"><span>📊</span>تحليل الأداء</button>
     <button type="button" data-tab="premium"><span>✦</span>الاشتراك · بريميوم</button>
     <button type="button" data-tab="settings"><span>⚙️</span>الإعدادات</button>
     <button type="button" data-tab="download"><span>⬇️</span>تحميل التطبيق</button>
@@ -3256,7 +3261,7 @@ function sendNotice(title,body,key){if(reminderSent.has(key))return;reminderSent
 function checkReminders(){if(!reminderSettings.enabled||!notificationAvailable()||Notification.permission!=='granted')return;let now=new Date(),todayIndex=(now.getDay()+1)%7,nowM=now.getHours()*60+now.getMinutes();lessons.filter(x=>x.day===todayIndex).forEach(x=>{let diff=mins(x.start)-nowM;if(diff>=0&&diff<=Number(reminderSettings.lessonLead)){let key=`lesson-${isoDate(now)}-${x.id}`;sendNotice('موعد درس قريب',`${x.subject} يبدأ بعد ${diff} دقيقة`,key)}});tasks.filter(x=>x.dueDate).forEach(x=>{let target=new Date(x.dueDate+'T09:00:00'),diff=Math.round((target-now)/60000);if(!x.done&&diff>=0&&diff<=Number(reminderSettings.taskLead)){let key=`task-${x.id}-${x.dueDate}`;sendNotice('تذكير بمهمة مذاكرة',`${x.title} · ${x.subject||''}`,key)}})}
 updateNotificationStatus();if(!window.Capacitor)initServiceWorker();setInterval(checkReminders,30000);
 // Search through real records and open the matching section.
-const tabTitles={premium:'الاشتراك · بريميوم',rank:'التصنيف',cards:'بطاقات المراجعة',prayer:'مواقيت الصلاة',download:'تحميل التطبيق',home:'أهلاً بيك 👋',lessons:'دروسك كلها',study:'مهام مذاكرتك',planner:'منظّم يومك الذكي',printStudioPage:'طباعة الجداول',subjects:'خطة المواد',tools:'النسخ الاحتياطي',exams:'الامتحانات',grades:'درجاتي',calendar:'التقويم الشهري',notes:'دفتر الملاحظات',helpGuide:'شرح استخدام الموقع',settings:'الإعدادات'};
+const tabTitles={perf:'تحليل الأداء',premium:'الاشتراك · بريميوم',rank:'التصنيف',cards:'بطاقات المراجعة',prayer:'مواقيت الصلاة',download:'تحميل التطبيق',home:'أهلاً بيك 👋',lessons:'دروسك كلها',study:'مهام مذاكرتك',planner:'منظّم يومك الذكي',printStudioPage:'طباعة الجداول',subjects:'خطة المواد',tools:'النسخ الاحتياطي',exams:'الامتحانات',grades:'درجاتي',calendar:'التقويم الشهري',notes:'دفتر الملاحظات',helpGuide:'شرح استخدام الموقع',settings:'الإعدادات'};
 function openTab(name){
  if(!tabTitles[name]||!$(name))return;
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===name));
@@ -15496,7 +15501,7 @@ body.jw-prem-open #premium #jwPremGift{display:block}
   (function(){
     var ot=window.openTab;
     if(typeof ot==='function' && !ot.__jwPremWrap){
-      window.openTab=function(name){ if(name==='premium'){ openSheet(); return } return ot.apply(this, arguments) };
+      window.openTab=function(name){ if(name==='premium'){ openSheet(); return } var r=ot.apply(this, arguments); if(name==='perf'){ try{ renderPerf() }catch(e){} } return r };
       window.openTab.__jwPremWrap=1;
     }
     var x=el('jwPremSheetClose'); if(x) x.addEventListener('click', closeSheet);
@@ -15603,6 +15608,97 @@ body.jw-prem-open #premium #jwPremGift{display:block}
       applySkin();
     });
   })();
+
+  /* ===== تحليل الأداء (بريميوم) ===== */
+  var PERF_CSS=document.createElement('style'); PERF_CSS.id='jw-perf-css';
+  PERF_CSS.textContent=''+
+   '#perf .jwp-grid{display:grid;gap:12px}'+
+   '#perf .jwp-card{border:1px solid var(--line,#ececf5);border-radius:18px;background:var(--card,#fff);padding:14px;box-shadow:0 8px 22px rgba(20,30,80,.07)}'+
+   '#perf .jwp-card h3{margin:0 0 10px;font-size:14px;font-weight:900;color:var(--text,#202342)}'+
+   '#perf .jwp-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line,#ececf5)}'+
+   '#perf .jwp-row:last-child{border-bottom:0}'+
+   '#perf .jwp-row b{font-size:13px;font-weight:800}'+
+   '#perf .jwp-row small{font-size:11px;color:var(--muted,#777b98)}'+
+   '#perf .jwp-bar{height:7px;border-radius:99px;background:#eee9fb;overflow:hidden;margin-top:5px}'+
+   '#perf .jwp-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8f7bd6,#5a45bd)}'+
+   '#perf .jwp-best i{background:linear-gradient(90deg,#3ec08a,#168b68)}'+
+   '#perf .jwp-worst i{background:linear-gradient(90deg,#f08a8a,#d34c63)}'+
+   '#perf .jwp-empty{font-size:12.5px;color:var(--muted,#777b98);line-height:1.8}'+
+   '#perf .jwp-lock{border:1px solid #e8d6a6;background:linear-gradient(180deg,#fffdf6,#f8efd8);border-radius:18px;padding:16px;display:grid;gap:10px}'+
+   '#perf .jwp-lock b{font-size:14px}'+
+   '#perf .jwp-lock button{font:inherit;font-weight:900;border:0;border-radius:12px;padding:11px;background:linear-gradient(135deg,#f4d97a,#d9b445 55%,#b8912a);color:#2a2100;cursor:pointer}';
+  if(!document.getElementById('jw-perf-css')) document.head.appendChild(PERF_CSS);
+
+  function readArr(k){ try{ var v=JSON.parse(localStorage.getItem(k)||'[]'); return Array.isArray(v)?v:[] }catch(e){ return [] } }
+  function pctOf(r){
+    var sc = (r.score!=null?r.score:(r.correct!=null?r.correct:null));
+    var tot = (r.total!=null?r.total:(r.questions!=null?r.questions:(r.qCount!=null?r.qCount:null)));
+    if(sc==null) return null;
+    if(tot==null && r.wrong!=null) tot = Number(sc)+Number(r.wrong);
+    if(tot==null && r.pct!=null) return Math.round(Number(r.pct)<=1?Number(r.pct)*100:Number(r.pct));
+    if(!tot) return null;
+    return Math.round((Number(sc)/Number(tot))*100);
+  }
+  function subjOf(r){ return String(r.subject||r.subj||r.subjectName||r.name||r.title||'').trim() }
+  function analyze(){
+    var exams=readArr('jadwaly_exams'), grades=readArr('jadwaly_grades'), mistakes=readArr('jadwaly_mistakes_v1');
+    var bySub={}, n=0;
+    exams.concat(grades).forEach(function(r){
+      var sj=subjOf(r), pc=pctOf(r);
+      if(!sj||pc==null||isNaN(pc)) return;
+      bySub[sj]=bySub[sj]||{sum:0,n:0};
+      bySub[sj].sum+=pc; bySub[sj].n++; n++;
+    });
+    var subs=Object.keys(bySub).map(function(k){ return {name:k, avg:Math.round(bySub[k].sum/bySub[k].n), n:bySub[k].n} });
+    subs.sort(function(a,b){ return b.avg-a.avg });
+    var mis={};
+    mistakes.forEach(function(m){
+      var sj=subjOf(m)||'من غير مادة';
+      var topic=String(m.topic||m.lesson||m.q||m.question||'').trim();
+      var key=sj+(topic?' · '+topic:'');
+      mis[key]=(mis[key]||0)+ (Number(m.count||1)||1);
+    });
+    var mlist=Object.keys(mis).map(function(k){ return {k:k,c:mis[k]} }).sort(function(a,b){ return b.c-a.c });
+    return {subs:subs, samples:n, mistakes:mlist, exams:exams.length, grades:grades.length};
+  }
+  function renderPerf(){
+    var box=el('jwPerfBody'); if(!box) return;
+    if(!openNow()){
+      box.innerHTML='<div class="jwp-lock"><b>تحليل الأداء جزء من بريميوم ✦</b>'+
+        '<small>بيحلّل امتحاناتك ودرجاتك وأخطاءك اللي في التطبيق، ويقولك أقوى وأضعف مادة والأخطاء المتكررة.</small>'+
+        '<button type="button" id="jwPerfGo">اعرف بريميوم</button></div>';
+      var b=el('jwPerfGo'); if(b) b.addEventListener('click', function(){ openSheet() });
+      return;
+    }
+    var d=analyze();
+    if(!d.subs.length){
+      box.innerHTML='<div class="jwp-card"><h3>مش كفاية بيانات</h3><div class="jwp-empty">لسه مفيش امتحانات أو درجات مسجّلة بمادة. اعمل امتحان من تاب الامتحانات أو سجّل درجاتك، والتحليل هيظهر هنا أوتوماتيك.<br>الامتحانات المسجّلة: '+ar(d.exams)+' · الدرجات: '+ar(d.grades)+'</div></div>';
+      return;
+    }
+    var best=d.subs[0], worst=d.subs[d.subs.length-1];
+    var html='<div class="jwp-grid">';
+    html+='<div class="jwp-card"><h3>أقوى مادة</h3>'+d.subs.slice(0,2).map(function(x,i){
+      return '<div class="jwp-row '+(i===0?'jwp-best':'')+'"><div style="flex:1"><b>'+esc(x.name)+'</b><div class="jwp-bar"><i style="width:'+x.avg+'%"></i></div></div><small>'+ar(x.avg)+'٪ · '+ar(x.n)+' امتحان</small></div>';
+    }).join('')+'</div>';
+    if(d.subs.length>1){
+      var ws=d.subs.slice(-2).reverse();
+      html+='<div class="jwp-card"><h3>محتاج شغل أكتر</h3>'+ws.map(function(x,i){
+        return '<div class="jwp-row '+(i===0?'jwp-worst':'')+'"><div style="flex:1"><b>'+esc(x.name)+'</b><div class="jwp-bar"><i style="width:'+x.avg+'%"></i></div></div><small>'+ar(x.avg)+'٪ · '+ar(x.n)+' امتحان</small></div>';
+      }).join('')+'</div>';
+    }
+    if(d.mistakes.length){
+      html+='<div class="jwp-card"><h3>أخطاء بتتكرر</h3>'+d.mistakes.slice(0,5).map(function(m){
+        return '<div class="jwp-row"><b>'+esc(m.k)+'</b><small>'+ar(m.c)+' مرة</small></div>';
+      }).join('')+'</div>';
+    } else {
+      html+='<div class="jwp-card"><h3>أخطاء بتتكرر</h3><div class="jwp-empty">مفيش أخطاء مسجّلة لحد دلوقتي. لما تحل امتحان وتغلط، الغلطات بتتجمع هنا وأنا أقولك المتكرر منها.</div></div>';
+    }
+    html+='<div class="jwp-card"><h3>الخلاصة</h3><div class="jwp-empty">أقوى مادة: <b>'+esc(best.name)+'</b> ('+ar(best.avg)+'٪) · '+(d.subs.length>1?('أضعف مادة: <b>'+esc(worst.name)+'</b> ('+ar(worst.avg)+'٪)'):'مادة واحدة مسجّلة لحد دلوقتي')+'<br>اتحللت '+ar(d.samples)+' نتيجة من '+ar(d.exams)+' امتحان و'+ar(d.grades)+' درجة.</div></div>';
+    html+='</div>';
+    box.innerHTML=html;
+  }
+  function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c] }) }
+  window.jwRenderPerf=renderPerf;
 
   var _paint0=paint;
   paint=function(){ _paint0.apply(null,arguments); try{ paintHero(); applyTheme(); applySkin() }catch(e){} };
