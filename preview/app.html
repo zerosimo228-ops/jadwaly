@@ -2036,6 +2036,30 @@ body.dark #premium .jp-redeem p{color:#a9a5c6}
 body.dark #premium .jp-redeem input{background:#101326;border-color:#2b2f4c;color:#eae7fb}
 body.dark #premium #jwPremNote{color:#b9a9ff}
 #jwPremiumOpen{border:1px solid #e6d29a!important;background:linear-gradient(135deg,#fffdf3,#f8eecb)!important;color:#6b4c07!important;font-weight:900!important}
+/* إسلام: ممنوع أي شكل ذهبي يظهر لحساب مجاني — زرار الاشتراك يبقى بالشكل العادي
+   (الذهبي بس للي حسابه بريميوم/مالك) */
+body:not(.jw-plus):not(.jw-owner) #jwPremiumOpen{
+  border:1px solid var(--line,#e6e4f5)!important;
+  background:var(--card,#fff)!important;
+  color:var(--brand,#5a45bd)!important;
+  font-weight:800!important;
+  box-shadow:none!important}
+body.dark:not(.jw-plus):not(.jw-owner) #jwPremiumOpen{
+  background:#1b1f36!important;color:#c3b8ff!important;border-color:#2c3250!important}
+/* كارت التجربة واللافتات: من غير ذهبي للمجاني */
+body:not(.jw-plus):not(.jw-owner) #jwPromo{
+  background:linear-gradient(135deg,#f4f1ff,#ffffff)!important;
+  border:1px solid #e2dcfb!important;color:var(--text,#202342)!important}
+body:not(.jw-plus):not(.jw-owner) #jwPromo .jw-promo-txt,
+body:not(.jw-plus):not(.jw-owner) #jwPromo .jw-promo-txt b{color:#2a2260!important}
+body:not(.jw-plus):not(.jw-owner) #jwPromo .jw-promo-go{
+  background:linear-gradient(135deg,#8a76ff,#5b47c8)!important;color:#fff!important;
+  border:0!important;box-shadow:0 4px 12px #5b47c833!important}
+body:not(.jw-plus):not(.jw-owner) #jwPromo .jw-promo-ico svg{stroke:#5a45bd!important}
+body.dark:not(.jw-plus):not(.jw-owner) #jwPromo{
+  background:linear-gradient(135deg,#1d2340,#171b33)!important;border-color:#2c3260!important}
+body.dark:not(.jw-plus):not(.jw-owner) #jwPromo .jw-promo-txt,
+body.dark:not(.jw-plus):not(.jw-owner) #jwPromo .jw-promo-txt b{color:#eef0ff!important}
 body.dark #jwPremiumOpen{background:linear-gradient(135deg,#2a2440,#3b3018)!important;color:#f2d888!important;border-color:#6b5624!important}
 @media(max-width:520px){#premium .jp-page{padding:14px 12px 22px}#premium .jp-gtitle{font-size:26px}}
 section.tab:not(.active){display:none!important}
@@ -14275,7 +14299,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b91 · 02/01 01:00</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b92 · 02/01 01:14</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
