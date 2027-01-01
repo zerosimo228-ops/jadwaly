@@ -14063,7 +14063,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b37 · 31/12 12:56</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b38 · 01/01 03:38</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
@@ -15412,6 +15412,23 @@ body.jw-prem-open #premium #jwPremGift{display:block}
       });
     });
   }
+  /* تصحيح ورقة مصوّرة: exam-correct */
+  function examCorrect(payload){
+    return token().then(function(t){
+      if(!t) throw new Error('no_session');
+      return fetch(SB+'/functions/v1/exam-correct',{method:'POST',cache:'no-store',
+        headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+t},
+        body:JSON.stringify(payload)});
+    }).then(function(r){
+      return r.text().then(function(tx){
+        var d=null; try{ d=JSON.parse(tx) }catch(e){}
+        if(!r.ok) throw new Error((d&&(d.error||d.message))?String(d.error||d.message):('correct_'+r.status));
+        if(!d) throw new Error('correct_empty');
+        return d;
+      });
+    });
+  }
+  window.jwExamCorrect = examCorrect;
   window.jwAiCall = aiCall;
   window.jwAiHasSession = function(){ return !!sess() };
 

@@ -1326,6 +1326,93 @@
     var go=document.getElementById('jweAiGo');
     if(go) go.addEventListener('click',function(){ aiExam(go) });
   }
+
+  /* ===== تصحيح ورقة مصوّرة (المرحلة التانية) ===== */
+  function scanCss(){
+    if(document.getElementById('jweScanCss')) return;
+    var st=document.createElement('style'); st.id='jweScanCss';
+    st.textContent=
+      '.jwe-scan{border:1px solid #dfe6f5;background:#f7f9ff;border-radius:14px;padding:12px;margin-top:14px}'+
+      '.jwe-scan-h{font-weight:800;font-size:14.5px;color:#1d3f7a;margin-bottom:4px}'+
+      '.jwe-scan-p{font-size:12.5px;color:#4b5b76;line-height:1.7;margin:0 0 8px}'+
+      '.jwe-scan-out{margin-top:10px;font-size:13px}'+
+      '.jwe-scan-row{border:1px solid #e6ebf5;border-radius:10px;padding:8px 10px;margin-bottom:8px;background:#fff}'+
+      '.jwe-scan-row b{font-size:13px}'+
+      '.jwe-scan-ok{color:#1a7f37}.jwe-scan-bad{color:#b3261e}'+
+      '.jwe-scan-note{display:block;font-size:12px;color:#41506a;margin-top:4px;line-height:1.8}'+
+      '.jwe-scan-score{font-weight:900;font-size:16px;color:#1d3f7a;margin:6px 0}';
+    document.head.appendChild(st);
+  }
+  function shrinkImage(file, maxSide, quality){
+    return new Promise(function(res, rej){
+      try{
+        var fr=new FileReader();
+        fr.onload=function(){
+          var img=new Image();
+          img.onload=function(){
+            var w=img.width, h=img.height, k=Math.min(1, maxSide/Math.max(w,h));
+            var cw=Math.round(w*k), ch=Math.round(h*k);
+            var cv=document.createElement('canvas'); cv.width=cw; cv.height=ch;
+            var cx=cv.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,cw,ch); cx.drawImage(img,0,0,cw,ch);
+            res(cv.toDataURL('image/jpeg', quality||0.82));
+          };
+          img.onerror=function(){ rej(new Error('image')) };
+          img.src=fr.result;
+        };
+        fr.onerror=function(){ rej(new Error('read')) };
+        fr.readAsDataURL(file);
+      }catch(e){ rej(e) }
+    });
+  }
+  function scanHtml(){
+    scanCss();
+    return '<div class="jwe-scan"><div class="jwe-scan-h">عندك الورقة محلولة على ورق؟</div>'+
+      '<p class="jwe-scan-p">صوّر ورقتك وارفعها، والذكاء الاصطناعي يقرا إجاباتك ويصححها ويقولك غلطاتك.</p>'+
+      '<input type="file" id="jweScanFile" accept="image/*" capture="environment" hidden>'+
+      '<button type="button" class="secondary" id="jweScanBtn">ارفع صورة الورقة المحلولة</button>'+
+      '<div class="jwe-scan-out" id="jweScanOut"></div></div>';
+  }
+  function scanWire(body){
+    var btn=document.getElementById('jweScanBtn'), file=document.getElementById('jweScanFile'), outBox=document.getElementById('jweScanOut');
+    if(!btn||!file||!outBox) return;
+    btn.addEventListener('click',function(){ file.click() });
+    file.addEventListener('change',function(){
+      var f=file.files&&file.files[0]; if(!f) return;
+      if(!window.jwExamCorrect){ outBox.innerHTML='<span class="jwe-scan-bad">التصحيح مش متاح دلوقتي.</span>'; return }
+      if(window.jwAiHasSession && !window.jwAiHasSession()){ outBox.innerHTML='<span class="jwe-scan-bad">سجّل دخول الأول عشان نصحّح ورقتك.</span>'; return }
+      btn.disabled=true; btn.textContent='بنقرا الورقة…'; outBox.innerHTML='<p class="jwe-scan-p">بنجهّز الصورة ونقراها…</p>';
+      var items=(exam&&exam.items)||[];
+      var qs=items.map(function(it,i){ return {n:i+1, q:it.q, o:it.o, c:Number(it.c)} });
+      shrinkImage(f,1400,0.82).then(function(dataUrl){
+        return window.jwExamCorrect({code:(exam&&exam.code)||'', subject:(exam&&exam.subject)||'', questions:qs, image:dataUrl});
+      }).then(function(d){
+        if(!d||!d.ok||!d.results||!d.results.length) throw new Error((d&&d.error)||'failed');
+        var rows=d.results.map(function(r){
+          var it=items[r.n-1]||{};
+          var your=r.picked==null?'مش محلول':(OPT_LETTERS[r.picked]+') '+(it.o?it.o[r.picked]:''));
+          var right=OPT_LETTERS[r.correct]+') '+(it.o?it.o[r.correct]:'');
+          return '<div class="jwe-scan-row"><b>'+r.n+'. '+esc(it.q||'')+'</b>'+
+            '<div class="'+(r.right?'jwe-scan-ok':'jwe-scan-bad')+'">'+(r.right?'✓ صح':'✗ غلط')+' — إجابتك: '+esc(your)+' · الصح: '+esc(right)+'</div>'+
+            (r.note?'<span class="jwe-scan-note">'+esc(r.note)+'</span>':'')+'</div>';
+        }).join('');
+        outBox.innerHTML='<div class="jwe-scan-score">النتيجة من الورقة: '+d.right+' / '+d.total+'</div>'+rows;
+        btn.disabled=false; btn.textContent='ارفع صورة تانية';
+        try{
+          var wrong=d.results.filter(function(r){ return !r.right }).map(function(r){
+            var it=items[r.n-1]||{}; return {q:it.q, o:it.o, c:Number(it.c), p:(r.picked==null?-1:r.picked), x:(it.x||r.note||''), l:it.l||'', ln:it.lessonName||''};
+          });
+          if(wrong.length && window.jwExamHistory && window.jwExamHistory.add){
+            window.jwExamHistory.add({id:'scan-'+Date.now(), title:'تصحيح ورقة مصوّرة', subject:(exam&&exam.subject)||'',
+              date:today(), at:Date.now(), total:d.total, right:d.right, wrong:wrong, items:items, picks:[]});
+          }
+        }catch(e){}
+      }).catch(function(err){
+        btn.disabled=false; btn.textContent='ارفع صورة الورقة المحلولة';
+        var m=String((err&&err.message)||'');
+        outBox.innerHTML='<span class="jwe-scan-bad">'+(m==='no_session'?'سجّل دخول الأول.':'معرفناش نقرا الصورة — جرّب صورة أوضح.')+'</span>';
+      });
+    });
+  }
   function corrHtml(){
     if(!exam||!exam.items) return '';
     aiCss();
@@ -1824,12 +1911,13 @@ function setInkMode(on){
       (w.length?'<div class="jwe-weak"><b>راجع إيه قبل الامتحان الجاي</b>'+
         w.map(function(x){ return '<span>'+esc(x.name)+' — محتاج مراجعة '+x.wrong+' من '+x.total+'</span>' }).join('')+'</div>'
         :'<p class="jwe-note2">مفيش جزء ضعيف في الامتحان ده — كمّل كده 👌</p>')+
-      paperFoot()+'</div>'+corrHtml()+
+      paperFoot()+'</div>'+corrHtml()+scanHtml()+
       '<div class="jwe-acts"><button type="button" class="primary" id="jweAgain">امتحان تاني</button>'+
       '<button type="button" class="secondary" id="jweBackPick">غيّر الاختيار</button></div>';
     $('jweAgain').addEventListener('click',function(){ startExam() });
     $('jweBackPick').addEventListener('click',function(){ view='pick'; exam=null; paint() });
     wireCorrections(body);
+    scanWire(body);
   }
   function paint(){
     var body=$('jweBody');
