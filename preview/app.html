@@ -14239,7 +14239,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b78 · 01/01 19:20</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b79 · 01/01 19:28</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -14584,7 +14584,7 @@ body.dark .jwe-weak span{color:#dcdff2!important}
 <script id="jw-fix59-js">
 (function(){
   'use strict';
-  function art(){ return (window.__JW_IMG__ && window.__JW_IMG__.char) || 'assets/img-03.png' }
+  function art(){ return (window.__JW_IMG__ && window.__JW_IMG__.char) || 'assets/zaghlool-character.png' }
   function ensure(){
     /* نفس أصل زغلول اللي في النسخة الحية بالحرف */
     var f0 = document.getElementById('zaghloolFloat');
@@ -14598,7 +14598,8 @@ body.dark .jwe-weak span{color:#dcdff2!important}
           f0.insertBefore(im0, f0.firstChild);
         } catch (e) {}
       }
-      if (im0 && im0.getAttribute('src') !== 'assets/zaghlool.png') im0.setAttribute('src', 'assets/zaghlool.png');
+      /* نفس أصل النسخة الحية: zaghlool-character.png (164×264 طولية) مش zaghlool.png (168×119 عرضية) */
+      if (im0 && im0.getAttribute('src') !== 'assets/zaghlool-character.png') im0.setAttribute('src', 'assets/zaghlool-character.png');
       /* دب واحد بس: لو السكربت حطّ صورة تانية بنفسه، صورتي بتتشال */
       var mine = f0.querySelector('img[data-jw-mine]');
       var others = Array.prototype.filter.call(f0.querySelectorAll('img.zaghlool-character'), function (x) {
