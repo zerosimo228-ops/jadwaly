@@ -2125,6 +2125,12 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
     };
   }
   window.jwExamsLoad=make('exams.js');
+  /* فيه امتحان كان مفتوح قبل reload؟ حمّل موديول الامتحانات بدري عشان يرجّع الورقة */
+  try{
+    if(sessionStorage.getItem('jadwaly_exam_session')){
+      (function(){ setTimeout(function(){ try{ window.jwExamsLoad() }catch(e){} }, 400) })();
+    }
+  }catch(e){}
   window.jwPrintLoad=make('print.js');
   document.addEventListener('click',function(e){
     var t=e.target;
@@ -14269,7 +14275,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b89 · 01/01 22:44</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b90 · 01/01 22:56</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">

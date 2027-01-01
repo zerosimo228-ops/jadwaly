@@ -1483,6 +1483,7 @@
     });
   }
   function startExam(){
+    try{ setTimeout(saveSession,60) }catch(e){}
     var p=buildItems();
     if(!p.length) return;
     var ttl='المادة كلها';
@@ -1837,6 +1838,7 @@ function setInkMode(on){
   }
   if(!window.__jwOmrFit){ window.__jwOmrFit=1; window.addEventListener('resize',function(){ if(document.getElementById('jweBody')) fitOmr(); }); }
   function choose(q,k){
+    var __save=true;
     if(!exam||!exam.items||!exam.items[q]) return;
     exam.picks=exam.picks||[];
     var cur=effPick(q);
@@ -1846,6 +1848,7 @@ function setInkMode(on){
     inkReplay();
     exam.picks[q]=next;
     refreshQ(q);
+    saveSession();
   }
   function submit(){
     var items=exam.items||[], picks=[], i, right=0, wrong=0, skipped=0;
@@ -1948,8 +1951,10 @@ function setInkMode(on){
     scanWire(body);
     /* الحفظ بعد ما شاشة النتيجة تترسم فعلًا: قبل كده لو الرسم وقع كانت الدرجة بتتحفظ لوحدها */
     try{ saveGrade() }catch(e){}
+    try{ clearSession() }catch(e){}
   }
   function paint(){
+    try{ setTimeout(saveSession,60) }catch(e){}
     var body=$('jweBody');
     if(!body) return;
     var dlg=body.parentNode;
@@ -1976,6 +1981,31 @@ function setInkMode(on){
     document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&back&&!back.hidden) close() });
     return back;
   }
+  /* لو الصفحة اتعملها reload والطالب في نص امتحان: نرجّع الورقة والإجابات زي ما هي */
+  var SESS_KEY='jadwaly_exam_session';
+  function saveSession(){
+    try{
+      if(!exam || view!=='exam'){ try{ sessionStorage.removeItem(SESS_KEY) }catch(e){}; return }
+      sessionStorage.setItem(SESS_KEY, JSON.stringify({v:1,st:st,exam:exam,at:Date.now()}));
+    }catch(e){}
+  }
+  function clearSession(){ try{ sessionStorage.removeItem(SESS_KEY) }catch(e){} }
+  function restoreSession(){
+    var raw=null;
+    try{ raw=sessionStorage.getItem(SESS_KEY) }catch(e){}
+    if(!raw) return false;
+    var d=null; try{ d=JSON.parse(raw) }catch(e){}
+    if(!d || d.v!==1 || !d.exam || !d.exam.items || !d.exam.items.length){ clearSession(); return false }
+    if(Date.now()-(d.at||0) > 6*3600*1000){ clearSession(); return false }
+    try{
+      ensureModal();
+      st=d.st||st; exam=d.exam; view='exam';
+      back.hidden=false;
+      document.documentElement.style.overflow='hidden';
+      paint();
+      return true;
+    }catch(e){ return false }
+  }
   function open(){
     ensureModal();
     back.hidden=false;
@@ -1997,6 +2027,7 @@ function setInkMode(on){
     back.hidden=true;
     document.documentElement.style.overflow='';
     try{ document.body.classList.remove('jwe-paper-open','jwe-ink-open') }catch(e){}
+    clearSession();
   }
   function renderCard(){
     if(!card) return;
@@ -2033,6 +2064,8 @@ function setInkMode(on){
     proxyButton();
     ensureCard(); renderCard();
     load().then(function(){ renderCard() }).catch(function(){});
+    /* لو الصفحة اتعملها reload والطالب في نص امتحان، رجّع الورقة والإجابات */
+    setTimeout(function(){ try{ restoreSession() }catch(e){} }, 700);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
   else boot();
