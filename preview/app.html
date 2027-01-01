@@ -2204,7 +2204,7 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
           <h2 class="jw-hero-title" id="heroGreeting">أهلًا بيك</h2>
           <p class="jw-hero-sub" id="heroNext">بنحضّر لك يومك…</p>
         </div>
-        <div class="jw-hero-bear" aria-hidden="true"><svg viewBox="0 0 120 120" width="86" height="86" fill="none"><circle cx="60" cy="60" r="46" fill="#ffffff14"/><path d="M60 22l7.4 19.6L87 49l-19.6 7.4L60 76l-7.4-19.6L33 49l19.6-7.4z" fill="#ffd166" opacity=".85"/><path d="M92 74l3.4 9L104 86l-8.6 3L92 98l-3.4-9L80 86l8.6-3z" fill="#b9b2ff" opacity=".9"/><path d="M28 68l2.6 6.8L37 77l-6.4 2.2L28 86l-2.6-6.8L19 77l6.4-2.2z" fill="#8ee6c8" opacity=".9"/></svg></div>
+        <div class="jw-hero-bear" aria-hidden="true"><img src="assets/zaghlool-character.png" alt="زغلول" loading="eager"></div>
       </div>
       <div class="jw-hero-cta">
         <button class="jw-hero-btn" type="button" id="heroOpenToday"><b>افتح دروس النهارده</b><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></button>
@@ -10150,7 +10150,7 @@ function jwCtx(ds){
     }
     if(!b.dataset.edgepeek && saved && (saved.dock==='left'||saved.dock==='right')){ edgePeekSet(saved.dock); edgePeekPlace(); return; }
     if(b.dataset.edgepeek){ edgePeekPlace(); return; }
-    var p=saved?{x:saved.x,y:saved.y,dock:null}:{x:Math.max(8,vRight()-box().w+2),y:Math.max(8,navTop()-box().h-14),dock:null};
+    var p=saved?{x:saved.x,y:saved.y,dock:null}:{x:Math.max(8,INSET),y:Math.max(8,navTop()-box().h-14),dock:null};
     var wantPeek=false;
     setPeek(false);
     var z=box(), hh=headH(), d=dockPos(p), peeked=false;
@@ -14239,7 +14239,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b79 · 01/01 19:28</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b80 · 01/01 19:44</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -14589,17 +14589,8 @@ body.dark .jwe-weak span{color:#dcdff2!important}
     /* نفس أصل زغلول اللي في النسخة الحية بالحرف */
     var f0 = document.getElementById('zaghloolFloat');
     if (f0) {
-      var im0 = f0.querySelector('img.zaghlool-character');
-      if (!im0) {
-        try {
-          im0 = document.createElement('img');
-          im0.className = 'zaghlool-character'; im0.alt = 'زغلول'; im0.decoding = 'async';
-          im0.setAttribute('data-jw-mine', '1');
-          f0.insertBefore(im0, f0.firstChild);
-        } catch (e) {}
-      }
-      /* نفس أصل النسخة الحية: zaghlool-character.png (164×264 طولية) مش zaghlool.png (168×119 عرضية) */
-      if (im0 && im0.getAttribute('src') !== 'assets/zaghlool-character.png') im0.setAttribute('src', 'assets/zaghlool-character.png');
+      /* الصورة مابتتحقنش هنا خالص: الأساس هو canvas الـ3D، ولو الـ3D فشل
+         zg3d.js نفسه هو اللي بيحط الـfallback. كده مفيش PNG بيلمع قبل المجسم. */
       /* دب واحد بس: لو السكربت حطّ صورة تانية بنفسه، صورتي بتتشال */
       var mine = f0.querySelector('img[data-jw-mine]');
       var others = Array.prototype.filter.call(f0.querySelectorAll('img.zaghlool-character'), function (x) {
