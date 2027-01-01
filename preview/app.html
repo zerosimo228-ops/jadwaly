@@ -14196,7 +14196,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b62 · 01/01 17:07</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b63 · 01/01 17:08</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -14235,9 +14235,16 @@ body.jw-ny-decor.jw-ny-prem::after{height:4px;opacity:1;box-shadow:0 2px 14px rg
 body.jw-ny-decor.jw-ny-prem .jw-hero{box-shadow:0 0 0 1px rgba(255,209,102,.55),0 22px 52px -24px rgba(255,209,102,.55)}
 body.jw-ny-decor.jw-ny-prem .panel{box-shadow:0 0 0 1px rgba(108,99,255,.16),0 10px 26px -20px rgba(108,99,255,.5)}
 body.jw-ny-decor.jw-ny-prem .panel-head h2::after{content:" ✦";color:#d9a52a}
-.jw-ny-stars{position:fixed;inset:0;pointer-events:none;z-index:1}
-.jw-ny-stars svg{position:absolute;opacity:.5;animation:jwNyTwinkle 3.6s ease-in-out infinite}
-body.jw-ny-decor.jw-ny-prem .jw-ny-stars svg{opacity:.85}
+.jw-ny-frame{position:fixed;inset:0;pointer-events:none;z-index:1}
+.jw-ny-garland{position:absolute;left:0;top:0;width:100%;height:92px;opacity:.9}
+.jw-ny-corner-a{position:absolute;left:0;bottom:64px;width:104px;height:104px}
+.jw-ny-corner-b{position:absolute;right:0;bottom:64px;width:104px;height:104px;transform:scaleX(-1)}
+.jw-ny-corner{width:100%;height:100%;opacity:.55}
+.jw-ny-flake{position:absolute;animation:jwNyTwinkle 4.2s ease-in-out infinite}
+.jw-ny-frame-line{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);pointer-events:none}
+body.jw-ny-decor.jw-ny-prem .jw-ny-garland{opacity:1}
+body.jw-ny-decor.jw-ny-prem .jw-ny-corner{opacity:.85}
+@media (prefers-reduced-motion:reduce){.jw-ny-flake{animation:none}}
 @keyframes jwNyTwinkle{0%,100%{opacity:.25;transform:scale(.9)}50%{opacity:.85;transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.jw-ny-stars svg{animation:none}}
 #zaghloolFloat .jw-ny-hat{position:absolute;top:-16%;left:50%;margin-left:-14px;width:28px;height:28px;pointer-events:none;z-index:5;transform-origin:50% 95%;animation:jwNyHat 2.8s ease-in-out infinite}
@@ -14362,11 +14369,56 @@ body.jw-ny-decor.jw-ny-prem .jw-ny-stars svg{opacity:.85}
       }catch(e){}
     }
   }
-  var STARS = [
-    {x:'6%',y:'14%',s:16,c:'#ffd166'},{x:'92%',y:'9%',s:13,c:'#b9b2ff'},
-    {x:'84%',y:'38%',s:10,c:'#8ee6c8'},{x:'8%',y:'62%',s:11,c:'#ff8fab'},
-    {x:'95%',y:'72%',s:15,c:'#ffd166'},{x:'16%',y:'88%',s:10,c:'#b9b2ff'}
-  ];
+  /* رسومات رأس السنة — SVG مرسومة بإيد، مش مربعات ولا إيموجي */
+  function ornament(x, kind){
+    var g = 'translate(' + x + ',0)';
+    if (kind === 'lantern') {
+      return '<g transform="' + g + '"><path d="M0 6v10" stroke="#c9b7ff" stroke-width="1.6"/>' +
+        '<path d="M-9 16h18l-2 5h-14z" fill="#d9a52a"/>' +
+        '<path d="M-11 21h22c0 14-4 24-11 24S-11 35-11 21z" fill="#ffd166" stroke="#d9a52a" stroke-width="1.2"/>' +
+        '<path d="M-6 26h12v14h-12z" fill="#fff6dc" opacity=".65"/>' +
+        '<path d="M-4 45h8l-1 4h-6z" fill="#d9a52a"/>' +
+        '<circle cx="0" cy="32" r="7" fill="#fff2c9" opacity=".55"/></g>';
+    }
+    if (kind === 'bauble') {
+      return '<g transform="' + g + '"><path d="M0 6v9" stroke="#c9b7ff" stroke-width="1.6"/>' +
+        '<path d="M-4 15h8v4h-8z" fill="#b9b2ff"/>' +
+        '<circle cx="0" cy="30" r="11" fill="#6c63ff"/>' +
+        '<path d="M-6 24a8 8 0 0 1 7-4" stroke="#ffffff" stroke-width="2" fill="none" opacity=".7" stroke-linecap="round"/>' +
+        '<circle cx="0" cy="30" r="11" fill="none" stroke="#8b83ff" stroke-width="1"/></g>';
+    }
+    if (kind === 'star') {
+      return '<g transform="' + g + '"><path d="M0 6v6" stroke="#c9b7ff" stroke-width="1.6"/>' +
+        '<path d="M0 14l3.6 7.6 8.4 1.1-6.1 5.8 1.5 8.3L0 32.9l-7.4 3.9 1.5-8.3L-12 22.7l8.4-1.1z" fill="#ffd166" stroke="#d9a52a" stroke-width="1"/></g>';
+    }
+    return '<g transform="' + g + '"><path d="M0 6v9" stroke="#c9b7ff" stroke-width="1.6"/>' +
+      '<path d="M-9 15h18l-9 14z" fill="#8ee6c8" stroke="#4fbf9b" stroke-width="1"/>' +
+      '<circle cx="0" cy="16" r="2" fill="#fff"/></g>';
+  }
+  var GARLAND = '<svg class="jw-ny-garland" viewBox="0 0 360 92" preserveAspectRatio="none" aria-hidden="true">' +
+    '<defs><linearGradient id="nyG" x1="0" y1="0" x2="1" y2="0">' +
+    '<stop offset="0" stop-color="#6c63ff"/><stop offset=".45" stop-color="#ffd166"/>' +
+    '<stop offset="1" stop-color="#8ee6c8"/></linearGradient>' +
+    '<radialGradient id="nyGlow"><stop offset="0" stop-color="#fff2c9" stop-opacity=".55"/><stop offset="1" stop-color="#fff2c9" stop-opacity="0"/></radialGradient></defs>' +
+    '<path d="M0 4C56 30 108 34 180 12 252 34 304 30 360 4" fill="none" stroke="url(#nyG)" stroke-width="3" stroke-linecap="round" opacity=".9"/>' +
+    '<path d="M0 12C56 38 108 42 180 20 252 42 304 38 360 12" fill="none" stroke="#c9b7ff" stroke-width="1" stroke-dasharray="3 5" opacity=".65"/>' +
+    '<ellipse cx="52" cy="34" rx="16" ry="12" fill="url(#nyGlow)"/><ellipse cx="180" cy="22" rx="16" ry="12" fill="url(#nyGlow)"/><ellipse cx="308" cy="34" rx="16" ry="12" fill="url(#nyGlow)"/>' +
+    ornament(34,'lantern') + ornament(88,'bauble') + ornament(140,'star') + ornament(222,'lantern') + ornament(272,'bauble') + ornament(326,'star') +
+    '</svg>';
+  var CORNER = '<svg class="jw-ny-corner" viewBox="0 0 120 120" aria-hidden="true">' +
+    '<path d="M4 96C4 52 36 16 96 8" fill="none" stroke="#c9b7ff" stroke-width="1.6" opacity=".8"/>' +
+    '<path d="M12 92C12 58 44 26 92 20" fill="none" stroke="#ffd166" stroke-width="1" stroke-dasharray="4 5" opacity=".8"/>' +
+    '<path d="M14 60c10-2 16 4 14 12-9 2-15-3-14-12z" fill="#6c63ff" opacity=".55"/>' +
+    '<path d="M60 14c2 10-4 16-12 14-2-9 3-15 12-14z" fill="#8ee6c8" opacity=".55"/>' +
+    '<path d="M78 30l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffd166" opacity=".9"/>' +
+    '<circle cx="30" cy="80" r="2.2" fill="#ff8fab" opacity=".9"/><circle cx="46" cy="52" r="1.8" fill="#b9b2ff" opacity=".9"/>' +
+    '</svg>';
+  function snow(x,y,s,o){
+    return '<svg class="jw-ny-flake" style="left:'+x+';top:'+y+';opacity:'+o+'" viewBox="0 0 24 24" width="'+s+'" height="'+s+'" aria-hidden="true">' +
+      '<g stroke="#9fb3ff" stroke-width="1.3" stroke-linecap="round">' +
+      '<path d="M12 2v20M3.4 7l17.2 10M20.6 7L3.4 17"/>' +
+      '<path d="M12 5.6l-2.2-2M12 5.6l2.2-2M12 18.4l-2.2 2M12 18.4l2.2 2"/></g></svg>';
+  }
   function isPremium(){
     try{
       if (window.jwIsOwner && window.jwIsOwner()) return true;
@@ -14386,14 +14438,14 @@ body.jw-ny-decor.jw-ny-prem .jw-ny-stars svg{opacity:.85}
     }
     b.classList.add('jw-ny-decor');
     b.classList[isPremium() ? 'add' : 'remove']('jw-ny-prem');
-    if (!document.querySelector('.jw-ny-stars')) {
+    if (!document.querySelector('.jw-ny-frame')) {
       var box = document.createElement('div');
-      box.className = 'jw-ny-stars';
+      box.className = 'jw-ny-frame';
       box.setAttribute('aria-hidden','true');
-      box.innerHTML = STARS.map(function (t) {
-        return '<svg style="left:' + t.x + ';top:' + t.y + '" viewBox="0 0 24 24" width="' + t.s + '" height="' + t.s + '" fill="' + t.c + '">' +
-          '<path d="M12 2.6l2.4 6.9 6.9 2.4-6.9 2.4L12 21.2l-2.4-6.9L2.7 11.9l6.9-2.4z"/></svg>';
-      }).join('');
+      box.innerHTML = GARLAND +
+        '<div class="jw-ny-corner-a">' + CORNER + '</div><div class="jw-ny-corner-b">' + CORNER + '</div>' +
+        snow('88%','22%',18,'.55') + snow('7%','34%',14,'.45') + snow('80%','58%',12,'.4') + snow('12%','74%',16,'.5') +
+        (isPremium() ? '<svg class="jw-ny-frame-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.2" y="1.2" width="97.6" height="97.6" rx="2.4" fill="none" stroke="#d9a52a" stroke-width="0.35" stroke-dasharray="2 1.4" opacity=".85"/></svg>' : '');
       b.appendChild(box);
     }
     try {
@@ -14436,9 +14488,9 @@ body.dark #jwStart .jw-start-card{background:#1b1f36;border:1px solid #31365a}
 #zaghloolFloat.jw-one-hide{zoom:0.0001!important;pointer-events:none!important;opacity:0!important}
 /* زغلول على الطرف: الراس كاملة ومايلة ناحية المستخدم + راس أصغر */
 #zaghloolFloat.zg-peeking{overflow:visible!important}
-#zaghloolFloat.zg-peeking .zg-peek{transform:scaleX(-1) rotate(14deg)!important;transform-origin:50% 62%}
-#zaghloolFloat.zg-peeking[data-mode="dock-right"] .zg-peek{transform:scaleX(1) rotate(-14deg)!important}
-#zaghloolFloat.zg-peeking[data-mode="dock-left"] .zg-peek{transform:scaleX(-1) rotate(14deg)!important}
+#zaghloolFloat.zg-peeking .zg-peek{transform:rotate(6deg)!important;transform-origin:50% 62%}
+#zaghloolFloat.zg-peeking[data-mode="dock-right"] .zg-peek{transform:rotate(-6deg)!important}
+#zaghloolFloat.zg-peeking[data-mode="dock-left"] .zg-peek{transform:rotate(6deg)!important}
 @media (max-width:900px){
   #zaghloolFloat{width:76px!important;height:114px!important;max-width:76px!important}
 }
