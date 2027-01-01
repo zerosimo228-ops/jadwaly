@@ -707,7 +707,9 @@
       var t=IDX.packs[i].taxonomy||{}, g=t.grade||{}, su=t.subject||{}, sy=t.system||{};
       if(nm(g.stage)!==nm(stage)) continue;
       if(st.year && g.key && g.key!==st.year) continue;
-      if(st.system && sy.key && sy.key!==st.system) continue;
+      /* نظام الطالب (عام/أزهر) بيتطبّق دايمًا، حتى لو شاشة الاختيار مصفّرة st.system */
+      var wantSys=st.system||studentSystem();
+      if(sy.key && wantSys && sy.key!==wantSys) continue;
       if(st.track && t.tracks && t.tracks.length){
         var ok=false;
         for(j=0;j<t.tracks.length;j++) if(t.tracks[j].key===st.track) ok=true;
@@ -753,7 +755,9 @@
       var t=packs[i].taxonomy||{}, g=t.grade||{}, su=t.subject||{}, sy=t.system||{};
       if(nm(g.stage)!==nm(stage) || nm(su.name)!==nm(subj)) continue;
       if(st.year && g.key && g.key!==st.year) continue;
-      if(st.system && sy.key && sy.key!==st.system) continue;
+      /* نظام الطالب (عام/أزهر) بيتطبّق دايمًا، حتى لو شاشة الاختيار مصفّرة st.system */
+      var wantSys=st.system||studentSystem();
+      if(sy.key && wantSys && sy.key!==wantSys) continue;
       if(st.track && t.tracks && t.tracks.length){
         var ok=false;
         for(var j=0;j<t.tracks.length;j++) if(t.tracks[j].key===st.track) ok=true;
@@ -2006,7 +2010,15 @@ function setInkMode(on){
       return true;
     }catch(e){ return false }
   }
+  function studentSystem(){
+    try{
+      var tr=localStorage.getItem('jadwaly_track')||'عام';
+      return String(tr).indexOf('أزهر')>-1?'azhar':'aam';
+    }catch(e){ return 'aam' }
+  }
   function open(){
+    /* الطالب العام ميشوفش مواد الأزهر والعكس: النظام بيجي من نوع دراسته */
+    try{ if(!st.system) st.system=studentSystem(); }catch(e){}
     ensureModal();
     back.hidden=false;
     document.documentElement.style.overflow='hidden';

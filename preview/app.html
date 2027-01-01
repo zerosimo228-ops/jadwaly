@@ -14299,7 +14299,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b92 · 02/01 01:14</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b93 · 02/01 01:28</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -15061,7 +15061,7 @@ body.jwe-paper-open #zgSoundBtn{display:none!important}
     if (!r) {
       return '<div class="rk-pod ' + cls + ' empty"><span class="rk-medal">-</span>' +
         '<span class="rk-av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.2 20c0-4 3.5-6.4 7.8-6.4S19.8 16 19.8 20z"></path></svg></span>' +
-        '<b class="rk-nm">لسه فاضي</b></div>';
+        '<b class="rk-nm">لسه محدش جمع نقاط</b><small class="rk-pod-hint">أول ما حد يجمع نقاط في الفترة دي هيظهر هنا</small></div>';
     }
     return '<div class="rk-pod ' + cls + '">' +
       '<span class="rk-medal">' + (r ? r.pos : '-') + '</span>' +
@@ -15117,7 +15117,7 @@ body.jwe-paper-open #zgSoundBtn{display:none!important}
       out += '<p class="rk-live-note">ترتيب مباشر — الترتيب الرسمي بيتثبت كل يوم ١٢ بالليل</p>';
     }
     out += meCard(data.me, signed, data.live);
-    out += '<p class="rk-note">الترتيب بيتجمّد كل يوم ١٢ بالليل، فاللي بيجمّع نقاط بعد كده بيتحسب تاني يوم. النقاط من سلاسل أسئلة اليوم.</p>';
+    out += '<p class="rk-note">الترتيب بيتجمّد كل يوم ١٢ بالليل، فاللي بيجمّع نقاط بعد كده بيتحسب تاني يوم. النقاط بتيجي من المهام اللي بتخلّصها، وجلسات التركيز، والامتحانات، وأسئلة اليوم.</p>';
     body.innerHTML = out;
     Array.prototype.forEach.call(body.querySelectorAll('[data-period]'), function (b) {
       b.addEventListener('click', function () {
