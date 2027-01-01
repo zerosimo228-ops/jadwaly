@@ -2744,7 +2744,7 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
     <div class="support-status" id="supportStatus" role="status" aria-live="polite"></div>
   </div>
 </div>
-<div class="modal-backdrop" id="jwBackupModal" role="dialog" aria-modal="true" aria-labelledby="jwBackupTitle">
+<div class="modal-backdrop" id="jwBackupModal" role="dialog" aria-modal="true" aria-labelledby="jwBackupTitle" aria-hidden="true">
   <div class="modal jw-backup-modal">
     <div class="modal-head"><h2 id="jwBackupTitle">نسخة احتياطية</h2><button class="close" id="jwBackupClose" type="button" aria-label="إغلاق">✕</button></div>
     <div id="jwBackupBody"></div>
@@ -3352,7 +3352,7 @@ function jwBackupFileName(){return 'jadwaly-plus-backup-'+new Date().toISOString
 function jwBackupData(){return {version:6,createdAt:new Date().toISOString(),cards:jwSafeRead('jadwaly_cards',[],Array.isArray),lessons,tasks,subjects,plans:generatedPlans,datedPlans:jwSafeRead('jadwaly_print_date_plans',{},jwIsObj),plannerSettings,planPeriod:localStorage.getItem('jadwaly_plan_period')||'weekly',planStartDate:localStorage.getItem('jadwaly_plan_start_date')||'',track:localStorage.getItem('jadwaly_track')||'عام',examDate:localStorage.getItem('jadwaly_exam_date')||'',exams,grades,notes,focusSessions,reminderSettings,theme:localStorage.getItem('jadwaly_theme')||'light',profile:jwReadLS('jadwaly_profile',null),xp:jwReadLS('jadwaly_xp_v1',null),ladderDays:jwReadLS('jadwaly_ladder_days',null),storage:jwBackupStorage()};}
 function jwBackupText(){return JSON.stringify(jwBackupData(),null,2)}
 function jwIsApp(){try{const c=window.Capacitor;if(c&&typeof c.isNativePlatform==='function'&&c.isNativePlatform())return true;if(c&&c.platform&&c.platform!=='web')return true;}catch(e){}return /wv\)|; wv/i.test(navigator.userAgent||'')}
-function jwBackupClose(){const b=jwBackupEl('jwBackupModal');if(b)b.classList.remove('show')}
+function jwBackupClose(){const b=jwBackupEl('jwBackupModal');if(b){b.classList.remove('show');b.setAttribute('aria-hidden','true')}}
 function jwBackupDialog(title,html,actions){
   const back=jwBackupEl('jwBackupModal');
   if(!back)return null;
@@ -3367,7 +3367,8 @@ function jwBackupDialog(title,html,actions){
     box.appendChild(b);
   });
   back.classList.add('show');
-  return {close:function(){back.classList.remove('show')},box:box};
+  back.setAttribute('aria-hidden','false');
+  return {close:function(){back.classList.remove('show');back.setAttribute('aria-hidden','true')},box:box};
 }
 async function jwCopyText(text){
   try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);return true}}catch(e){}
@@ -14238,7 +14239,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b77 · 01/01 19:10</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b78 · 01/01 19:20</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -14562,9 +14563,14 @@ img[data-jw-img="char"]:not(#zaghloolFloat img),img[data-jw-img="zg"]:not(#zaghl
 }
 /* ممر آمن تحت كل تاب: مساحة محجوزة عشان زغلول يقف فيها من غير ما يغطي نص (مقاسه زي ما هو) */
 @media (max-width:650px){
-  /* ممر آمن تحت كل تاب: مساحة محجوزة في آخر التاب عشان زغلول يقف فيها
-     لما الصفحة توصل لآخرها — من غير أي تغيير في مقاسه */
-  section.tab.active{padding-bottom:168px!important}
+  /* (اتشال) الممر المحجوز: قرار إسلام إن التغطية البسيطة مقبولة ويسحبه بنفسه */
+}
+/* هيدر 360: سويتش اللغة وشريحة المعاينة يبقوا أصغر ومايركبوش على العنوان */
+@media (max-width:430px){
+  .jw-top-lang button{min-width:44px!important;height:26px!important;line-height:26px!important;padding:0 9px!important;font-size:11.5px!important}
+  .jw-top-lang{padding:2px!important}
+  #jwPreviewBadge{font-size:9px!important;padding:2px 6px!important;top:5px!important;inset-inline-start:auto!important;right:6px!important;left:auto!important}
+  .topbar .eyebrow{font-size:10.5px!important}
 }
 /* «راجع إيه قبل الامتحان الجاي» في شاشة النتيجة: سطر لكل جزء بدل ما يتكسّر */
 .jwe-weak{display:grid!important;gap:6px!important;margin:12px 0!important;padding:12px 14px!important;
@@ -15630,9 +15636,16 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
     var box = document.createElement('div');
     box.id='jwPromo';
     box.innerHTML = '<span class="jw-promo-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#8a6212" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9.5" width="17" height="11" rx="2"/><path d="M2.5 9.5h19M12 9.5V21"/><path d="M12 9.5S9.6 4 7.2 5.4c-2 1.2.3 4.1 4.8 4.1Zm0 0S14.4 4 16.8 5.4c2 1.2-.3 4.1-4.8 4.1Z"/></svg></span>'+
-      '<div class="jw-promo-txt">جرّب جدولي بلس النسخة الكاملة <b>٣ أيام مجانًا</b><small>كل الميزات مفتوحة — من غير أي دفع.</small></div>'+
-      '<button class="jw-promo-go" type="button">ابدأ التجربة</button>'+
-      '<button class="jw-promo-x" type="button" aria-label="إغلاق">✕</button>';
+      (function(){
+        var en=false; try{ en=(localStorage.getItem('jadwaly_lang')||'')==='en' || document.documentElement.lang==='en'; }catch(e){}
+        return en
+          ? '<div class="jw-promo-txt">Try Jadwaly Plus full version <b>3 days free</b><small>Every feature unlocked — no payment.</small></div>'+
+            '<button class="jw-promo-go" type="button">Start trial</button>'+
+            '<button class="jw-promo-x" type="button" aria-label="Close">✕</button>'
+          : '<div class="jw-promo-txt">جرّب جدولي بلس النسخة الكاملة <b>٣ أيام مجانًا</b><small>كل الميزات مفتوحة — من غير أي دفع.</small></div>'+
+            '<button class="jw-promo-go" type="button">ابدأ التجربة</button>'+
+            '<button class="jw-promo-x" type="button" aria-label="إغلاق">✕</button>';
+      })();
     if(hero && hero.parentNode===home) home.insertBefore(box, hero); else home.insertBefore(box, home.firstChild);
     box.querySelector('.jw-promo-go').addEventListener('click', function(){
       try{ if(typeof window.jwOpenPremSheet==='function') window.jwOpenPremSheet(); else openTab('premium') }catch(e){}
