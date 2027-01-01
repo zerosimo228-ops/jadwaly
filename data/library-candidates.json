@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-12-31T12:07:57Z",
+ "generated_at": "2027-01-01T12:31:03Z",
  "school_year": "2026/2027",
  "policy": "قايمة الجديد بس: كل ملف مش موجود في library_files ولا في فهرس الوزارة ولا في سجل تيليجرام. الإضافة بتتم بموافقة من لوحة الإدارة.",
  "counts": {
-  "total": 41,
+  "total": 42,
   "by_kind": {
    "book": 6,
    "assessment": 0,
    "guide": 0,
-   "exam": 6,
+   "exam": 7,
    "summary": 29
   }
  },
@@ -112,7 +112,7 @@
    "name": "مستر مصطفى محمود (فيلسوف مصر)",
    "url": "https://t.me/s/FilasofMasr",
    "status": "ok",
-   "found": 0
+   "found": 1
   },
   {
    "id": "tg:GharabawyOnlineChemistry",
@@ -147,7 +147,7 @@
    "name": "د. أحمد الجوهري",
    "url": "https://t.me/s/biogohary26",
    "status": "ok",
-   "found": 1
+   "found": 0
   },
   {
    "id": "tg:biologyfayed",
@@ -350,7 +350,7 @@
    "name": "معًا نتعلم - الثالث الثانوي",
    "url": "https://t.me/s/togetherwelearn2",
    "status": "ok",
-   "found": 3
+   "found": 0
   },
   {
    "id": "tg:togtherwelcomprep3",
@@ -548,6 +548,25 @@
    "grade_label": "الأول الثانوي",
    "found_at": "2026-12-28",
    "first_seen": "2026-12-28",
+   "status": "new"
+  },
+  {
+   "title": "ليلة_الامتحان_فلسفة_ومنطق_فيلسوف_مصر.pdf",
+   "kind": "exam",
+   "grade": "sec2",
+   "subject": "فلسفة، منطق",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/FilasofMasr/367",
+   "source": "مستر مصطفى محمود (فيلسوف مصر) (قناة تلجرام)",
+   "source_page": "https://t.me/FilasofMasr",
+   "source_kind": "teacher",
+   "published_at": "2027-01-01T09:50:44+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "7eea987f1d46",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2027-01-01",
+   "first_seen": "2027-01-01",
    "status": "new"
   },
   {
