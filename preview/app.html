@@ -14237,7 +14237,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b73 · 01/01 18:27</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b74 · 01/01 18:27</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -14567,14 +14567,20 @@ img[data-jw-img="char"]:not(#zaghloolFloat img),img[data-jw-img="zg"]:not(#zaghl
         try {
           im0 = document.createElement('img');
           im0.className = 'zaghlool-character'; im0.alt = 'زغلول'; im0.decoding = 'async';
+          im0.setAttribute('data-jw-mine', '1');
           f0.insertBefore(im0, f0.firstChild);
         } catch (e) {}
       }
       if (im0 && im0.getAttribute('src') !== 'assets/zaghlool.png') im0.setAttribute('src', 'assets/zaghlool.png');
-      /* دب واحد بس: لما الـ3D يرسم فريم، الصورة الثابتة تختفي */
-      if (im0) {
+      /* دب واحد بس: لو السكربت حطّ صورة تانية بنفسه، صورتي بتتشال */
+      var mine = f0.querySelector('img[data-jw-mine]');
+      var others = Array.prototype.filter.call(f0.querySelectorAll('img.zaghlool-character'), function (x) {
+        return x !== mine;
+      });
+      if (mine) {
         var live3d = (window.__zgFrames || 0) > 0 && !window.__zgFallback;
-        im0.style.display = live3d ? 'none' : '';
+        if (others.length || live3d) { try { mine.parentNode.removeChild(mine) } catch (e) { mine.style.display = 'none' } }
+        else mine.style.display = '';
       }
     }
     var bs = document.querySelectorAll('#zgSoundBtn');
