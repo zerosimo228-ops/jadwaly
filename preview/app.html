@@ -14147,7 +14147,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b52 · 01/01 13:26</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b53 · 01/01 13:06</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
@@ -15072,6 +15072,19 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
 #jweBody .jwp-ans .jwp-ans-foot .who b{display:block;font-size:11pt;color:#2a2550}
 @media screen and (max-width:520px){#jweBody .jwp-opts{grid-template-columns:repeat(2,1fr)!important}}
 @media screen{#jweBody .jwp-page.jwp-ans{height:auto!important;min-height:0!important;padding:0!important}#jweBody .jwp-omr{min-height:0!important}}
+</style>
+<style id="jw-narrow-360">
+/* ٣٦٠px: الشريط العلوي كان بيتراكب والتاريخ بيتكسر ٤ سطور */
+@media (max-width:430px){
+  .topbar{gap:8px!important}
+  .topbar>div,.topbar .top-actions{min-width:0!important}
+  .topbar #globalSearch,.topbar .searchbox,.topbar input[type=search]{width:100%!important;flex:1 1 100%!important;min-width:0!important}
+  .topbar .secondary{flex:1 1 calc(50% - 4px)!important;min-width:0!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+  #jwHelpBtn,#jwPremiumOpen,#topThemeToggle,#desktopAskJadwaly{flex:1 1 calc(50% - 4px)!important;min-width:0!important}
+  .topbar .date,.topbar time,.topbar h1{white-space:nowrap!important;font-size:13px!important}
+  .topbar h1{overflow:hidden;text-overflow:ellipsis}
+  #jwTopLang{max-width:100%}
+}
 </style>
 <script id="jw-promo-js">
 (function(){
