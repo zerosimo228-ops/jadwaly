@@ -12514,7 +12514,8 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   function soundOn() { return ls(SOUND_KEY) !== 'off'; }
   var AC = null, buf = null, loading = null, node = null, playing = false, lastPath = '', gen = 0;
   var ELS = {}, unlocked = false, lastFile = '', realPlay = false, lastErr = '', owner = '', lastHits = -1;
-  var REMOTE = 'https://raw.githubusercontent.com/zerosimo228-ops/jadwaly/review/zaghloul-daily-voice/';
+  var REMOTE = (typeof window.JW_BASE === 'string' ? window.JW_BASE : './');  /* الأصوات بتتحمّل من نفس الموقع (مجلد التطبيق) بدل فرع مراجعة على raw.githubusercontent:
+     الفرع ممكن يتمسح، والمستضيف ده بيتحجب على شبكات كتير، ولما يفشل الصوت بيفضل معلّق. */
   function ctx() {
     if (AC) return AC;
     var C = window.AudioContext || window.webkitAudioContext;
@@ -12716,7 +12717,12 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     for (var k in ELS) { if (ELS[k]) { try { ELS[k].pause(); } catch (e) { } } }
     var c = ctx();
     if (!c) return Promise.resolve(false);
-    var ready = c.state === 'running' ? Promise.resolve(true) : c.resume().then(function () { return true; }).catch(function () { return false; });
+    var ready = c.state === 'running' ? Promise.resolve(true) : new Promise(function (res) {
+      var done = false;
+      function fin(v) { if (!done) { done = true; res(v); } }
+      try { c.resume().then(function () { fin(true); }, function () { fin(false); }); } catch (e) { fin(false); }
+      setTimeout(function () { fin(c.state === 'running'); }, 3000);
+    });
     return ready.then(function (running) {
       if (!running || c.state !== 'running') return false;
       return loadSprite(item.f).then(function (b) {
@@ -13098,6 +13104,14 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     clearTimeout(voiceTimer);
     voiceArmed = true;
     voiceState('loading', T('بحمّل الصوت…', 'Loading the sound…'));
+    /* شبكة أمان: أي خطوة في تشغيل الصوت ممكن تتعلّق (فك التشفير، fetch، resume معلّق)،
+       فلو الصوت ما اشتغلش خلال ١٢ ثانية بنخفي المؤشر بدل ما يفضل فوق الشاشة للأبد. */
+    voiceTimer = setTimeout(function () {
+      if (!voiceArmed) return;
+      voiceArmed = false;
+      lastErr = lastErr || 'voice-timeout';
+      voiceHide();
+    }, 12000);
   }
   function voiceStarted() {
     if (!voiceArmed) return;
