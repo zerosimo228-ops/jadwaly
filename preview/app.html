@@ -16945,7 +16945,7 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
         '<input type="file" id="pcFile" accept="image/*" capture="environment" style="display:none">' +
         '<div class="pc-err" id="pcErr"></div>' +
         '<div class="pc-busy" id="pcBusy">بصحّح الورقة… استنى شوية</div>' +
-        '<div class="pc-score" id="pcScore"><b id="pcScoreVal"></b><small id="pcScoreSub"></small></div>' +
+        '<div class="pc-score" id="pcScore"><b id="pcScoreVal" dir="ltr" style="unicode-bidi:isolate"></b><small id="pcScoreSub"></small></div>' +
         '<div class="pc-items" id="pcItems"></div>' +
         '<div class="pc-actions"><button type="button" class="pc-go" id="pcGo" disabled>صحّح دلوقتي</button>' +
         '<button type="button" class="pc-x" id="pcClose">إغلاق</button></div>' +
@@ -17036,8 +17036,8 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
       var mine = it.student_answer ? esc(it.student_answer) : 'مفيش إجابة واضحة';
       var right = q.options && q.options[Number(q.correct)];
       return '<div class="pc-row">' +
-        '<div class="pc-q">' + (i + 1) + '. ' + esc(q.text || '') + '</div>' +
-        '<div class="pc-ans ' + (it.correct ? 'pc-ok' : 'pc-no') + '">' +
+        '<div class="pc-q" dir="auto">' + (i + 1) + '. ' + esc(q.text || '') + '</div>' +
+        '<div class="pc-ans ' + (it.correct ? 'pc-ok' : 'pc-no') + '" dir="auto">' +
           (it.correct ? '✔ إجابتك: ' : '✘ إجابتك: ') + mine +
           (!it.correct && right ? ' · الصح: ' + esc(right) : '') + '</div>' +
         (it.note ? '<div class="pc-note">' + esc(it.note) + '</div>' : '') +
