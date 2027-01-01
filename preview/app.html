@@ -2202,7 +2202,7 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
           <h2 class="jw-hero-title" id="heroGreeting">أهلًا بيك</h2>
           <p class="jw-hero-sub" id="heroNext">بنحضّر لك يومك…</p>
         </div>
-        <div class="jw-hero-bear"><img data-jw-img="char" alt="زغلول" loading="eager"></div>
+        <div class="jw-hero-bear" aria-hidden="true"><svg viewBox="0 0 120 120" width="86" height="86" fill="none"><circle cx="60" cy="60" r="46" fill="#ffffff14"/><path d="M60 22l7.4 19.6L87 49l-19.6 7.4L60 76l-7.4-19.6L33 49l19.6-7.4z" fill="#ffd166" opacity=".85"/><path d="M92 74l3.4 9L104 86l-8.6 3L92 98l-3.4-9L80 86l8.6-3z" fill="#b9b2ff" opacity=".9"/><path d="M28 68l2.6 6.8L37 77l-6.4 2.2L28 86l-2.6-6.8L19 77l6.4-2.2z" fill="#8ee6c8" opacity=".9"/></svg></div>
       </div>
       <div class="jw-hero-cta">
         <button class="jw-hero-btn" type="button" id="heroOpenToday"><b>افتح دروس النهارده</b><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></button>
@@ -14196,7 +14196,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b61 · 01/01 17:05</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b62 · 01/01 17:07</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -14220,6 +14220,26 @@ body.dark #jwNY .jw-ny-zg{color:#a9a3e8}
 #jwNY .jw-ny-foot{display:block;margin-top:10px;font-size:10.5px;color:#9694ae}
 .jw-ny-hat-img{position:absolute;top:-3%;left:50%;width:42%;max-width:70px;transform:translateX(-50%) rotate(-9deg);pointer-events:none;z-index:3;filter:drop-shadow(0 2px 3px rgba(30,25,80,.18))}
 #jwNYfx{position:fixed;inset:0;z-index:2147483550;pointer-events:none}
+/* زينة رأس السنة في كل الصفحات — خفيفة وبصفر لمس */
+body.jw-ny-decor{--jw-ny-glow:1}
+body.jw-ny-decor::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 10% 6%,rgba(108,99,255,.10),transparent 26%),
+             radial-gradient(circle at 90% 12%,rgba(255,209,102,.12),transparent 24%),
+             radial-gradient(circle at 50% 102%,rgba(255,143,171,.10),transparent 30%)}
+body.jw-ny-decor::after{content:"";position:fixed;left:0;right:0;top:0;height:3px;pointer-events:none;z-index:2;
+  background:linear-gradient(90deg,#6c63ff,#ffd166,#ff8fab,#8ee6c8,#6c63ff);opacity:.75}
+body.jw-ny-decor #home,body.jw-ny-decor .tab,body.jw-ny-decor .panel{position:relative}
+body.jw-ny-decor .jw-hero{box-shadow:0 18px 44px -26px rgba(108,99,255,.55)}
+/* نسخة البريميوم: زينة أزيد وأفخم */
+body.jw-ny-decor.jw-ny-prem::after{height:4px;opacity:1;box-shadow:0 2px 14px rgba(255,209,102,.55)}
+body.jw-ny-decor.jw-ny-prem .jw-hero{box-shadow:0 0 0 1px rgba(255,209,102,.55),0 22px 52px -24px rgba(255,209,102,.55)}
+body.jw-ny-decor.jw-ny-prem .panel{box-shadow:0 0 0 1px rgba(108,99,255,.16),0 10px 26px -20px rgba(108,99,255,.5)}
+body.jw-ny-decor.jw-ny-prem .panel-head h2::after{content:" ✦";color:#d9a52a}
+.jw-ny-stars{position:fixed;inset:0;pointer-events:none;z-index:1}
+.jw-ny-stars svg{position:absolute;opacity:.5;animation:jwNyTwinkle 3.6s ease-in-out infinite}
+body.jw-ny-decor.jw-ny-prem .jw-ny-stars svg{opacity:.85}
+@keyframes jwNyTwinkle{0%,100%{opacity:.25;transform:scale(.9)}50%{opacity:.85;transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.jw-ny-stars svg{animation:none}}
 #zaghloolFloat .jw-ny-hat{position:absolute;top:-16%;left:50%;margin-left:-14px;width:28px;height:28px;pointer-events:none;z-index:5;transform-origin:50% 95%;animation:jwNyHat 2.8s ease-in-out infinite}
 #zaghloolFloat.zg-peeking .jw-ny-hat{top:-15px;margin-left:-11px;width:22px;height:22px}
 @keyframes jwNyHat{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(7deg)}}
@@ -14321,7 +14341,6 @@ body.dark #jwNY .jw-ny-zg{color:#a9a3e8}
     var g=box.querySelector('.jw-ny-go'); if(g) g.addEventListener('click', go);
     box.addEventListener('click', function(e){ if(e.target===box) close() });
     document.addEventListener('keydown', function(e){ if(e.key==='Escape') close() }, {once:true});
-    confetti();
   }
   function hat(){
     if(!alive()) return;
@@ -14343,7 +14362,48 @@ body.dark #jwNY .jw-ny-zg{color:#a9a3e8}
       }catch(e){}
     }
   }
+  var STARS = [
+    {x:'6%',y:'14%',s:16,c:'#ffd166'},{x:'92%',y:'9%',s:13,c:'#b9b2ff'},
+    {x:'84%',y:'38%',s:10,c:'#8ee6c8'},{x:'8%',y:'62%',s:11,c:'#ff8fab'},
+    {x:'95%',y:'72%',s:15,c:'#ffd166'},{x:'16%',y:'88%',s:10,c:'#b9b2ff'}
+  ];
+  function isPremium(){
+    try{
+      if (window.jwIsOwner && window.jwIsOwner()) return true;
+      var p = JSON.parse(localStorage.getItem('jadwaly_premium') || '{}') || {};
+      if (p.owner === true) return true;
+      var until = p.until ? new Date(p.until).getTime() : 0;
+      return !!(until && until > Date.now());
+    }catch(e){ return false }
+  }
+  function decorate(){
+    var b = document.body;
+    if (!b) return;
+    if (!alive()) {
+      b.classList.remove('jw-ny-decor','jw-ny-prem');
+      var old = document.querySelector('.jw-ny-stars'); if (old) old.remove();
+      return;
+    }
+    b.classList.add('jw-ny-decor');
+    b.classList[isPremium() ? 'add' : 'remove']('jw-ny-prem');
+    if (!document.querySelector('.jw-ny-stars')) {
+      var box = document.createElement('div');
+      box.className = 'jw-ny-stars';
+      box.setAttribute('aria-hidden','true');
+      box.innerHTML = STARS.map(function (t) {
+        return '<svg style="left:' + t.x + ';top:' + t.y + '" viewBox="0 0 24 24" width="' + t.s + '" height="' + t.s + '" fill="' + t.c + '">' +
+          '<path d="M12 2.6l2.4 6.9 6.9 2.4-6.9 2.4L12 21.2l-2.4-6.9L2.7 11.9l6.9-2.4z"/></svg>';
+      }).join('');
+      b.appendChild(box);
+    }
+    try {
+      var k = 'jadwaly_ny_fx';
+      if (localStorage.getItem(k) !== dayKey()) { localStorage.setItem(k, dayKey()); confetti(); }
+    } catch (e) {}
+  }
   function boot(){
+    decorate();
+    setTimeout(decorate, 1500);
     setTimeout(mount, 900);
     hat();
     setTimeout(hat, 1200); setTimeout(hat, 4000); setTimeout(hat, 12000);
@@ -14353,6 +14413,8 @@ body.dark #jwNY .jw-ny-zg{color:#a9a3e8}
     document.addEventListener('visibilitychange', function(){ if(!document.hidden) setTimeout(hat, 600) });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  document.addEventListener('click', function(){ setTimeout(decorate, 500) }, true);
+  window.addEventListener('focus', function(){ setTimeout(decorate, 400) });
 })();
 </script>
 
@@ -14380,6 +14442,8 @@ body.dark #jwStart .jw-start-card{background:#1b1f36;border:1px solid #31365a}
 @media (max-width:900px){
   #zaghloolFloat{width:76px!important;height:114px!important;max-width:76px!important}
 }
+/* دب واحد بس في الشاشة: العايم هو زغلول، وأي رسمة تانية بتتشال */
+img[data-jw-img="char"]:not(#zaghloolFloat img),img[data-jw-img="zg"]:not(#zaghloolFloat img){display:none!important}
 /* زغلول واحد بس: الرسم الثابت بدل نسخة الـ3D اللي كانت بتطلع بشكل تاني */
 #zaghloolFloat canvas.zaghlool-character{display:none!important}
 #zaghloolFloat .jw-zg-img{display:block;width:100%;height:100%;object-fit:contain;
