@@ -9969,7 +9969,7 @@ function jwCtx(ds){
   }
   function naturalSize(){
     if(natSize) return natSize;
-    var w=(vw()<=340)?62:((vw()<=650)?78:96);           /* راس أصغر شوية: نفس الرسم بمقاس أهدى */
+    var w=(vw()<=340)?72:((vw()<=650)?88:108);          /* نفس مقاس النسخة الحية */
     natSize=[w,Math.round(w*1.5)];
     return natSize;
   }
@@ -14196,7 +14196,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b67 · 01/01 18:06</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b68 · 01/01 18:10</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -14486,9 +14486,6 @@ body.dark #jwStart .jw-start-card{background:#1b1f36;border:1px solid #31365a}
 /* على الطرف: جسم زغلول بيطل من حد الشاشة — راس كاملة + كتف + جزء من الجسم، ووشه للطالب */
 #zaghloolFloat.zg-peeking .zg-peek{display:block!important;transform:rotate(6deg)!important;transform-origin:50% 62%}
 #zaghloolFloat.zg-peeking[data-mode="dock-right"] .zg-peek{transform:rotate(-6deg)!important}
-@media (max-width:900px){
-  #zaghloolFloat{width:76px!important;height:114px!important;max-width:76px!important}
-}
 /* فقاعة الكلام تحت زغلول دايماً: راسه ما تتغطاش ولا تتقص */
 #jwZagSpeech{z-index:90!important}
 #zaghloolFloat{z-index:95!important}
@@ -14503,6 +14500,19 @@ body.dark #jwStart .jw-start-card{background:#1b1f36;border:1px solid #31365a}
   'use strict';
   function art(){ return (window.__JW_IMG__ && window.__JW_IMG__.char) || 'assets/img-03.png' }
   function ensure(){
+    /* نفس أصل زغلول اللي في النسخة الحية بالحرف */
+    var f0 = document.getElementById('zaghloolFloat');
+    if (f0) {
+      var im0 = f0.querySelector('img.zaghlool-character');
+      if (!im0) {
+        try {
+          im0 = document.createElement('img');
+          im0.className = 'zaghlool-character'; im0.alt = 'زغلول'; im0.decoding = 'async';
+          f0.insertBefore(im0, f0.firstChild);
+        } catch (e) {}
+      }
+      if (im0 && im0.getAttribute('src') !== 'assets/zaghlool.png') im0.setAttribute('src', 'assets/zaghlool.png');
+    }
     var bs = document.querySelectorAll('#zgSoundBtn');
     for (var i = 0; i < bs.length; i++) { try { bs[i].parentNode.removeChild(bs[i]) } catch (e) {} }
   }
