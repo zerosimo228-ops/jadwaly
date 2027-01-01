@@ -9656,7 +9656,7 @@ function jwCtx(ds){
   b.setAttribute('aria-label','زغلول: اضغط لعرض نصيحة أو اسحب لتحريكه');
   var PEEKSRC_L='assets/img-01.png';
   var PEEKSRC_R='assets/img-02.png';
-  var PEEKW=54, PEEKH=40, TUCK=3, INSET=6;
+  var PEEKW=64, PEEKH=96, TUCK=3, INSET=6;
   var PEEK_PAD=34, PEEK_IN_R=14, PEEK_IN_L=14, SNAP=48;
   var EDGEPX=10, EPW=108, EPH=72;
   function edgePeekSet(side){
@@ -9679,7 +9679,7 @@ function jwCtx(ds){
     b.style.setProperty('width',PEEKW+'px','important');
     b.style.setProperty('height',PEEKH+'px','important');
     /* الراس كلها جوه الشاشة: من غير ما تتقص عند الطرف */
-    var _x = (side==='left') ? 2 : Math.max(2, Math.round(vw()-PEEKW-2));
+    var _x = (side==='left') ? -12 : Math.round(vw()-PEEKW+12);
     b.style.setProperty('left', _x+'px','important');
     b.style.setProperty('right','auto','important');
   }
@@ -9693,7 +9693,7 @@ function jwCtx(ds){
     var _edgeR=Math.min(vRight(),Math.max(0,ceEdge().r));
     var _m=(vw()>=901)?24:(vw()>=651?24:11);   /* على الشاشة الكبيرة مسافة أكبر عن الشريط الجانبي */
     /* الراس على الطرف: كلها جوه الشاشة، مفيش جزء مقصوص */
-    var _l=(side==='left')?2:Math.max(2,Math.round(vw()-PEEKW-2));
+    var _l=(side==='left')?-12:Math.round(vw()-PEEKW+12);
     b.style.setProperty('right','auto','important');
     b.style.setProperty('bottom','auto','important');
     b.style.setProperty('left',_l+'px','important');
@@ -14196,7 +14196,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b63 · 01/01 17:08</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b64 · 01/01 17:09</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -14488,9 +14488,12 @@ body.dark #jwStart .jw-start-card{background:#1b1f36;border:1px solid #31365a}
 #zaghloolFloat.jw-one-hide{zoom:0.0001!important;pointer-events:none!important;opacity:0!important}
 /* زغلول على الطرف: الراس كاملة ومايلة ناحية المستخدم + راس أصغر */
 #zaghloolFloat.zg-peeking{overflow:visible!important}
-#zaghloolFloat.zg-peeking .zg-peek{transform:rotate(6deg)!important;transform-origin:50% 62%}
-#zaghloolFloat.zg-peeking[data-mode="dock-right"] .zg-peek{transform:rotate(-6deg)!important}
-#zaghloolFloat.zg-peeking[data-mode="dock-left"] .zg-peek{transform:rotate(6deg)!important}
+/* على الطرف: جسم زغلول بيطل من حد الشاشة — راس كاملة + كتف + جزء من الجسم، ووشه للطالب */
+#zaghloolFloat.zg-peeking .zg-peek{display:none!important}
+#zaghloolFloat.zg-peeking .jw-zg-img{display:block!important;visibility:visible!important;opacity:1!important;
+  transform:rotate(6deg)!important;transform-origin:50% 88%}
+#zaghloolFloat.zg-peeking[data-mode="dock-right"] .jw-zg-img{transform:rotate(-6deg)!important}
+#zaghloolFloat.zg-peeking[data-mode="dock-left"] .jw-zg-img{transform:rotate(6deg)!important}
 @media (max-width:900px){
   #zaghloolFloat{width:76px!important;height:114px!important;max-width:76px!important}
 }
