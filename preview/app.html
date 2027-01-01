@@ -14196,7 +14196,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b59 · 01/01 17:02</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b60 · 01/01 17:04</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -14220,7 +14220,8 @@ body.dark #jwNY .jw-ny-zg{color:#a9a3e8}
 #jwNY .jw-ny-foot{display:block;margin-top:10px;font-size:10.5px;color:#9694ae}
 .jw-ny-hat-img{position:absolute;top:-3%;left:50%;width:42%;max-width:70px;transform:translateX(-50%) rotate(-9deg);pointer-events:none;z-index:3;filter:drop-shadow(0 2px 3px rgba(30,25,80,.18))}
 #jwNYfx{position:fixed;inset:0;z-index:2147483550;pointer-events:none}
-#zaghloolFloat .jw-ny-hat{position:absolute;top:-4px;left:50%;margin-left:-19px;width:38px;height:38px;pointer-events:none;z-index:5;transform-origin:50% 92%;animation:jwNyHat 2.8s ease-in-out infinite}
+#zaghloolFloat .jw-ny-hat{position:absolute;top:-16%;left:50%;margin-left:-14px;width:28px;height:28px;pointer-events:none;z-index:5;transform-origin:50% 95%;animation:jwNyHat 2.8s ease-in-out infinite}
+#zaghloolFloat.zg-peeking .jw-ny-hat{top:-15px;margin-left:-11px;width:22px;height:22px}
 @keyframes jwNyHat{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(7deg)}}
 @media (prefers-reduced-motion:reduce){#jwNY .jw-ny-card{animation:none}#zaghloolFloat .jw-ny-hat{animation:none}}
 </style>
@@ -14413,7 +14414,8 @@ body.dark #jwStart .jw-start-card{background:#1b1f36;border:1px solid #31365a}
       if (r.width < 24 || r.height < 24) continue;
       if (r.top < (window.innerHeight || 0) - 20 && r.bottom > 20) { seen = true; break; }
     }
-    f.classList.toggle('jw-one-hide', seen);
+    /* إسلام طلب إن زغلول يفضل ظاهر دايمًا، فمفيش إخفاء تلقائي */
+    f.classList.remove('jw-one-hide');
   }
   var t = 0;
   function soon(){ if (t) return; t = setTimeout(function(){ t = 0; ensure(); oneMascot() }, 400) }
