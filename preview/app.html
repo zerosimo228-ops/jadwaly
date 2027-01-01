@@ -1402,7 +1402,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
 <style id="jw-zaghlool-3d">
 /* 3D زغلول: the canvas replaces the cutout image inside the existing widget */
 #zaghloolFloat img.zaghlool-character{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;pointer-events:none!important}
-#zaghloolFloat canvas.zaghlool-character{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill!important;filter:none!important;animation:none!important;transform:none!important;clip-path:none!important;transition:none!important;pointer-events:none}
+#zaghloolFloat canvas.zaghlool-character{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill!important;filter:none!important;animation:none!important;transform:none!important;clip-path:none!important;transition:none!important;pointer-events:none}
 #zaghloolFloat .zaghlool-wave-hand{display:none!important}
 /* bigger زغلول on phones: the widget grows, and the shelf and the tab padding grow with it
    so he still stands in his own empty band and never sits over page text */
@@ -2183,7 +2183,7 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
 <main>
   <header class="topbar">
     <div><div class="eyebrow">مساحتك لتنظيم يومك</div><h1 id="pageTitle">أهلاً بيك 👋</h1><div class="date" id="todayDate"></div></div>
-    <div class="top-actions"><button class="secondary" id="jwPremiumOpen" type="button" onclick="openTab('premium')">✦ الاشتراك · بريميوم</button><input id="globalSearch" class="global-search" type="search" maxlength="80" placeholder="بحث عن مادة أو درس أو مهمة..." aria-label="بحث"><button class="secondary" id="topThemeToggle" type="button" aria-label="تبديل الوضع"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="vertical-align:-2px;margin-inline-end:4px"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>الوضع الليلي</button><button class="secondary" id="desktopAskJadwaly" type="button">🤖 اسأل جدولي</button><button class="secondary support-trigger" id="supportOpen" type="button" hidden>دعم المطوّر</button></div>
+    <div class="top-actions"><button class="secondary" id="jwPremiumOpen" type="button" onclick="openTab('premium')">✦ الاشتراك · بريميوم</button><input id="globalSearch" class="global-search" type="search" maxlength="80" placeholder="بحث عن مادة أو درس أو مهمة..." aria-label="بحث" spellcheck="false"><button class="secondary" id="topThemeToggle" type="button" aria-label="تبديل الوضع"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="vertical-align:-2px;margin-inline-end:4px"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>الوضع الليلي</button><button class="secondary" id="desktopAskJadwaly" type="button">🤖 اسأل جدولي</button><button class="secondary support-trigger" id="supportOpen" type="button" hidden>دعم المطوّر</button></div>
   </header>
 
   <div id="jadwalyCloudWidget"><button id="jadwalyCloudOpen" type="button">👤 دخول</button></div>
@@ -2348,7 +2348,7 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
   <section id="calendar" class="tab">
     <div class="page-intro"><div><span class="intro-kicker">نظرة شهرية</span><h2>شوف الشهر كله من مكان واحد</h2><p>تنقّل بين الشهور واضغط على أي يوم لمراجعة الدروس والامتحانات والمهام المرتبطة به.</p></div><span class="intro-icon">📅</span></div><div class="panel"><div class="panel-head"><div><h2>التقويم الشهري 📅</h2><p>الدروس المتكررة أسبوعيًا والامتحانات والمهام ذات المواعيد.</p></div><div class="tool-row"><button class="mini" id="calendarPrev">‹ السابق</button><b id="calendarLabel"></b><button class="mini" id="calendarNext">التالي ›</button></div></div><div id="calendarGrid" class="calendar-grid"></div><div id="calendarDetails" class="notice" style="margin-top:14px">اضغط على يوم لعرض تفاصيله.</div></div></section>
   <section id="notes" class="tab">
-    <div class="page-intro"><div><span class="intro-kicker">دفتر أفكارك</span><h2>اكتب المعلومة قبل ما تنساها</h2><p>أضف عنوانًا ومادة ومحتوى واضحًا؛ تُحفظ ملاحظاتك تلقائيًا على نفس الجهاز والمتصفح.</p></div><span class="intro-icon">🗒️</span></div><div class="panel"><div class="panel-head"><div><h2>دفتر الملاحظات 🗒️</h2><p>اكتب ملاحظاتك واربط كل ملاحظة بمادة. يتم حفظ التعديل تلقائيًا على هذا الجهاز.</p></div></div><form id="noteForm"><input type="hidden" id="noteId"><div class="form-grid"><div class="field"><label for="noteTitle">عنوان الملاحظة</label><input id="noteTitle" maxlength="70" placeholder="عنوان مختصر" required></div><div class="field"><label for="noteSubject">المادة</label><input id="noteSubject" maxlength="50" placeholder="اختياري"></div><div class="field full"><label for="noteBody">الملاحظة</label><textarea id="noteBody" rows="5" maxlength="5000" placeholder="اكتب ملاحظتك هنا..." required></textarea></div></div><div class="tool-row"><button class="primary" type="submit">حفظ الملاحظة</button><button class="secondary" type="button" id="clearNote">ملاحظة جديدة</button></div></form></div><div class="panel"><div class="panel-head"><div><h2>ملاحظاتي المحفوظة</h2></div></div><div id="noteList" class="list"></div></div></section>
+    <div class="page-intro"><div><span class="intro-kicker">دفتر أفكارك</span><h2>اكتب المعلومة قبل ما تنساها</h2><p>أضف عنوانًا ومادة ومحتوى واضحًا؛ تُحفظ ملاحظاتك تلقائيًا على نفس الجهاز والمتصفح.</p></div><span class="intro-icon">🗒️</span></div><div class="panel"><div class="panel-head"><div><h2>دفتر الملاحظات 🗒️</h2><p>اكتب ملاحظاتك واربط كل ملاحظة بمادة. يتم حفظ التعديل تلقائيًا على هذا الجهاز.</p></div></div><form id="noteForm"><input type="hidden" id="noteId"><div class="form-grid"><div class="field"><label for="noteTitle">عنوان الملاحظة</label><input id="noteTitle" maxlength="70" placeholder="عنوان مختصر" required></div><div class="field"><label for="noteSubject">المادة</label><input id="noteSubject" maxlength="50" placeholder="اختياري"></div><div class="field full"><label for="noteBody">الملاحظة</label><textarea id="noteBody" rows="5" maxlength="5000" placeholder="اكتب ملاحظتك هنا..." required spellcheck="false"></textarea></div></div><div class="tool-row"><button class="primary" type="submit">حفظ الملاحظة</button><button class="secondary" type="button" id="clearNote">ملاحظة جديدة</button></div></form></div><div class="panel"><div class="panel-head"><div><h2>ملاحظاتي المحفوظة</h2></div></div><div id="noteList" class="list"></div></div></section>
 
 
 
@@ -2394,8 +2394,8 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
       <div class="panel-head"><div><h2>بطاقة جديدة ✍️</h2><p>سؤال قصير من درس، وإجابة في سطرين. متكتبش فقرة كاملة.</p></div></div>
       <form id="jwCardForm" class="jw-cards-form">
         <input type="hidden" id="jwCardId">
-        <div class="field"><label for="jwCardQ">السؤال</label><textarea id="jwCardQ" maxlength="300" required placeholder="مثلاً: إيه الفرق بين الخلية النباتية والحيوانية؟"></textarea></div>
-        <div class="field"><label for="jwCardA">الإجابة</label><textarea id="jwCardA" maxlength="600" required placeholder="مثلاً: النباتية فيها جدار خلوي وبلاستيدات خضراء، والحيوانية مفيش فيها الاتنين."></textarea></div>
+        <div class="field"><label for="jwCardQ">السؤال</label><textarea id="jwCardQ" maxlength="300" required placeholder="مثلاً: إيه الفرق بين الخلية النباتية والحيوانية؟" spellcheck="false"></textarea></div>
+        <div class="field"><label for="jwCardA">الإجابة</label><textarea id="jwCardA" maxlength="600" required placeholder="مثلاً: النباتية فيها جدار خلوي وبلاستيدات خضراء، والحيوانية مفيش فيها الاتنين." spellcheck="false"></textarea></div>
         <div class="field"><label for="jwCardSub">المادة (اختياري)</label><input id="jwCardSub" maxlength="40" list="jwCardSubjects" placeholder="مثلاً: الأحياء"><datalist id="jwCardSubjects"></datalist></div>
         <div class="tool-row"><button class="primary" type="submit" id="jwCardSave">حفظ البطاقة</button><button class="secondary" type="button" id="jwCardCancel" hidden>إلغاء التعديل</button></div>
       </form>
@@ -2478,7 +2478,7 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
             <option>إعدادي</option>
           </select></div>
         <div class="field full"><label for="developerContactSubject">موضوع الرسالة</label><input id="developerContactSubject" maxlength="80" placeholder="سطر قصير يلخّص الرسالة"></div>
-        <div class="field full"><label for="developerContactMessage">اكتب رسالتك</label><textarea id="developerContactMessage" rows="5" maxlength="2000" required placeholder="اكتب المشكلة أو الاقتراح أو السؤال بالتفصيل..."></textarea></div>
+        <div class="field full"><label for="developerContactMessage">اكتب رسالتك</label><textarea id="developerContactMessage" rows="5" maxlength="2000" required placeholder="اكتب المشكلة أو الاقتراح أو السؤال بالتفصيل..." spellcheck="false"></textarea></div>
         <div class="field full"><button class="primary" type="submit">إرسال الرسالة</button><small id="developerContactStatus" role="status" style="display:block;margin-top:8px;color:var(--muted)">الرسالة بتوصل للمطوّر على طول من غير ما تفتح واتساب أو أي تطبيق تاني.</small></div>
       </form>
     </div>
@@ -3387,7 +3387,7 @@ function jwShowBackupPanel(text,name){
   const kb=Math.max(1,Math.round(text.length/1024));
   const canShare=jwBackupCanShare(text,name);
   const html='<p class="notice">التطبيق على أندرويد مابيسيبنا نحفظ ملف على الجهاز، فانسخ النص اللي تحت واحفظه في Notes أو ابعته لنفسك على واتساب. النص ده هو نسختك الاحتياطية كاملة.</p>'+
-    '<div class="field"><label>نص النسخة ('+kb+' كيلوبايت)</label><textarea id="jwBackupText" class="jw-backup-text" readonly dir="ltr" rows="7"></textarea></div>'+
+    '<div class="field"><label>نص النسخة ('+kb+' كيلوبايت)</label><textarea id="jwBackupText" class="jw-backup-text" readonly dir="ltr" rows="7" spellcheck="false"></textarea></div>'+
     '<div class="notice good" id="jwBackupState" hidden></div>';
   let dlg=null;
   const acts=[];
@@ -3557,7 +3557,7 @@ function jwImportBackupText(text){
 }
 function jwShowPasteBackup(){
   const html='<p class="muted-note">لو معاك نسخة على شكل نص (من Notes أو من رسالة واتساب لنفسك)، الصقها هنا. ولو معاك ملف، استخدم «استرجاع نسخة» من صفحة الأدوات.</p>'+
-    '<div class="field"><label>نص النسخة</label><textarea id="jwPasteBackupText" class="jw-backup-text" dir="ltr" rows="8"></textarea></div>'+
+    '<div class="field"><label>نص النسخة</label><textarea id="jwPasteBackupText" class="jw-backup-text" dir="ltr" rows="8" spellcheck="false"></textarea></div>'+
     '<div class="notice bad" id="jwPasteState" hidden></div>';
   jwBackupDialog('لصق نسخة احتياطية',html,[
     {label:'استرجع النسخة',cls:'primary',onClick:function(){
@@ -6175,7 +6175,7 @@ function jwCtx(ds){
       <p class="jw-code-hint">بعتنالك إيميل على <span class="jw-code-mail" id="jwCodeMail">—</span>. جواه زرار أزرق مكتوب عليه <b>Sign in</b> — دوس عليه من نفس المتصفح وهتكون جوّه.</p>
       <p class="jw-acct-note" id="jwCodeNote">مهم: افتح الرابط من نفس المتصفح اللي فتحت منه التطبيق، وإلا الحساب هيتفتح في مكان تاني.</p>
       <p class="jw-acct-note">لو الإيميل جواه كود ٦ أرقام كمان، اكتبه تحت.</p>
-      <input class="jw-code-input" id="jwCodeInput" type="text" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------" aria-label="كود الدخول">
+      <input class="jw-code-input" id="jwCodeInput" type="text" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------" aria-label="كود الدخول" spellcheck="false">
       <button class="jw-acct-secondary" id="jwCodeVerify" type="button">دخول بالكود</button>
       <button class="jw-acct-link" id="jwCodeResend" type="button">مبعتش؟ ابعت الإيميل تاني</button>
       <button class="jw-acct-link" id="jwCodeBack" type="button">غيّر الإيميل</button>
@@ -8372,9 +8372,9 @@ function jwCtx(ds){
       '<p class="fw-sub">الاسم والمرحلة بس، والباقي بيتظبط لوحده. تقدر تعدّلها في أي وقت من الإعدادات.</p>' +
       '<div class="fw-pair">' +
       '<div class="fw-field fw-grow"><label>اسمك</label>' +
-      '<div class="fw-box"><input id="fwName" type="text" placeholder="اسمك" value="' + (state.name || '').replace(/"/g, '&quot;') + '" maxlength="40"></div></div>' +
+      '<div class="fw-box"><input id="fwName" type="text" placeholder="اسمك" value="' + (state.name || '').replace(/"/g, '&quot;') + '" maxlength="40" spellcheck="false"></div></div>' +
       '<div class="fw-field fw-age"><label>السن</label>' +
-      '<div class="fw-box"><input id="fwAge" type="text" inputmode="numeric" placeholder="16" value="' + (state.age || '') + '" maxlength="2"></div></div>' +
+      '<div class="fw-box"><input id="fwAge" type="text" inputmode="numeric" placeholder="16" value="' + (state.age || '') + '" maxlength="2" spellcheck="false"></div></div>' +
       '</div>' +
       '<div class="fw-field"><label>نوع التعليم</label><div class="fw-chips">' + chips(systems, state.system, 'system') + '</div></div>' +
       (higher
@@ -14237,7 +14237,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b70 · 01/01 18:22</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b71 · 01/01 18:25</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -14539,6 +14539,15 @@ body.dark #jwStart .jw-start-card{background:#1b1f36;border:1px solid #31365a}
 /* فقاعة الكلام تحت زغلول دايماً: راسه ما تتغطاش ولا تتقص */
 #jwZagSpeech{z-index:90!important}
 #zaghloolFloat{z-index:95!important}
+/* مقاسات مقروءة على الموبايل */
+@media (max-width:430px){
+  body{font-size:15px}
+  small,.muted,.hint,.list-item small,.panel-head p,.jw-hero-sub,.date{font-size:12px!important}
+  label,.label,.chip,.mini,.tab{font-size:12px!important}
+  #pageTitle{font-size:18px!important}
+}
+/* دب واحد بس في الشاشة: العايم هو زغلول، وأي رسمة تانية جوه الكروت بتتشال */
+img[data-jw-img="char"]:not(#zaghloolFloat img),img[data-jw-img="zg"]:not(#zaghloolFloat img){display:none!important}
 /* دب واحد بس في الشاشة: العايم هو زغلول، وأي رسمة تانية بتتشال */
 
 /* زغلول واحد بس: الرسم الثابت بدل نسخة الـ3D اللي كانت بتطلع بشكل تاني */
@@ -14562,6 +14571,11 @@ body.dark #jwStart .jw-start-card{background:#1b1f36;border:1px solid #31365a}
         } catch (e) {}
       }
       if (im0 && im0.getAttribute('src') !== 'assets/zaghlool.png') im0.setAttribute('src', 'assets/zaghlool.png');
+      /* دب واحد بس: لما الـ3D يرسم فريم، الصورة الثابتة تختفي */
+      if (im0) {
+        var live3d = (window.__zgFrames || 0) > 0 && !window.__zgFallback;
+        im0.style.display = live3d ? 'none' : '';
+      }
     }
     var bs = document.querySelectorAll('#zgSoundBtn');
     for (var i = 0; i < bs.length; i++) { try { bs[i].parentNode.removeChild(bs[i]) } catch (e) {} }
@@ -14581,13 +14595,39 @@ body.dark #jwStart .jw-start-card{background:#1b1f36;border:1px solid #31365a}
     /* إسلام طلب إن زغلول يفضل ظاهر دايمًا، فمفيش إخفاء تلقائي */
     f.classList.remove('jw-one-hide');
   }
+  /* زغلول يتdock فوق الشريط السفلي بدل ما يقف على نص الكروت */
+  var userMoved = false;
+  function dockSafe(){
+    var f = document.getElementById('zaghloolFloat');
+    if (!f || userMoved) return;
+    var nav = document.querySelector('.mobile-nav');
+    var navH = (nav && nav.offsetHeight) || 64;
+    var h = f.offsetHeight || 117;
+    var vh = window.innerHeight || 640;
+    var top = Math.max(8, Math.min(vh - navH - h - 8, vh - navH - h - 8));
+    f.style.setProperty('top', Math.round(top) + 'px', 'important');
+    f.style.setProperty('bottom', 'auto', 'important');
+    f.style.setProperty('left', '2px', 'important');
+    f.style.setProperty('right', 'auto', 'important');
+  }
+  function watchDrag(){
+    var f = document.getElementById('zaghloolFloat');
+    if (!f || f.__jwDockWatch) return;
+    f.__jwDockWatch = 1;
+    ['pointerdown','touchstart','mousedown'].forEach(function (ev) {
+      f.addEventListener(ev, function () { userMoved = true; }, { passive: true });
+    });
+  }
   var t = 0;
   function soon(){ if (t) return; t = setTimeout(function(){ t = 0; ensure(); oneMascot() }, 400) }
-  ensure(); oneMascot();
+  ensure(); oneMascot(); dockSafe(); watchDrag();
   setTimeout(function(){ ensure(); oneMascot() }, 700);
   setTimeout(function(){ ensure(); oneMascot() }, 2500);
   setTimeout(function(){ ensure(); oneMascot() }, 7000);
   setInterval(oneMascot, 1500);
+  setInterval(function(){ dockSafe(); watchDrag(); }, 2000);
+  setInterval(ensure, 2000);
+  setTimeout(function(){ clearInterval(0); }, 20000);
   window.addEventListener('scroll', soon, {passive:true});
   window.addEventListener('resize', soon);
   document.addEventListener('click', soon, true);
