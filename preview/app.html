@@ -2457,6 +2457,16 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
           </div>
         </div>
         <div class="field"><label for="developerContactName">اسمك</label><input id="developerContactName" maxlength="60" placeholder="اسمك"></div>
+        <div class="field"><label for="developerContactGrade">السنة الدراسية <small>(اختياري)</small></label>
+          <select id="developerContactGrade">
+            <option value="">— اختياري —</option>
+            <option>أولى ثانوي</option>
+            <option>تانية ثانوي</option>
+            <option>تالتة ثانوي</option>
+            <option>ثانية بكالوريا</option>
+            <option>إعدادي</option>
+          </select></div>
+        <div class="field full"><label for="developerContactSubject">موضوع الرسالة</label><input id="developerContactSubject" maxlength="80" placeholder="سطر قصير يلخّص الرسالة"></div>
         <div class="field full"><label for="developerContactMessage">اكتب رسالتك</label><textarea id="developerContactMessage" rows="5" maxlength="2000" required placeholder="اكتب المشكلة أو الاقتراح أو السؤال بالتفصيل..."></textarea></div>
         <div class="field full"><button class="primary" type="submit">إرسال الرسالة</button><small id="developerContactStatus" role="status" style="display:block;margin-top:8px;color:var(--muted)">الرسالة بتوصل للمطوّر على طول من غير ما تفتح واتساب أو أي تطبيق تاني.</small></div>
       </form>
@@ -4973,7 +4983,9 @@ body.dark .jw2-chip[data-act^="done"],.dark .jw2-chip[data-act^="done"]{backgrou
     var s=sess();
     if(!s){ say('سجّل دخول الأول عشان نقدر نرد عليك على إيميلك.'); return }
     var name=nameIn||myName()||'طالب';
-    var payload={type:kind,name:name,email:myEmail(),premium:premium(),body:body,at:new Date().toISOString()};
+    var grade=String((document.getElementById('developerContactGrade')||{}).value||'').trim();
+    var subject=String((document.getElementById('developerContactSubject')||{}).value||'').trim();
+    var payload={type:kind,name:name,email:myEmail(),premium:premium(),grade:grade,subject:subject,body:body,at:new Date().toISOString()};
     say('بنبعت رسالتك…');
     var btn=f.querySelector('button[type="submit"]'); if(btn) btn.disabled=true;
     fetch(SB+'/rest/v1/rpc/lb_queue_add',{method:'POST',cache:'no-store',
@@ -14068,7 +14080,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b40 · 01/01 10:11</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b41 · 01/01 10:19</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
