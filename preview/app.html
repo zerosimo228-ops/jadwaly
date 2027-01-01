@@ -3509,7 +3509,7 @@ function jwApplyBackup(data){
     if(Array.isArray(data.focusSessions))setJSON('jadwaly_focus_sessions',data.focusSessions);
     if(data.reminderSettings&&typeof data.reminderSettings==='object')setJSON('jadwaly_reminders',data.reminderSettings);
     if(Array.isArray(data.cards))setJSON('jadwaly_cards',data.cards);
-    if(typeof data.theme==='string'&&data.theme)localStorage.setItem('jadwaly_theme',data.theme);
+    /* الثيم بيتغيّر بضغطة الطالب بس — مش بنسترجعه من نسخة احتياطية عشان ما يتقلبش لوحده */
     if(data.profile&&typeof data.profile==='object')setJSON('jadwaly_profile',data.profile);
     if(data.xp&&typeof data.xp==='object')setJSON('jadwaly_xp_v1',data.xp);
     if(data.ladderDays)setJSON('jadwaly_ladder_days',data.ladderDays);
@@ -9656,7 +9656,7 @@ function jwCtx(ds){
   b.setAttribute('aria-label','زغلول: اضغط لعرض نصيحة أو اسحب لتحريكه');
   var PEEKSRC_L='assets/img-01.png';
   var PEEKSRC_R='assets/img-02.png';
-  var PEEKW=56, PEEKH=40, TUCK=3, INSET=6;
+  var PEEKW=54, PEEKH=40, TUCK=3, INSET=6;
   var PEEK_PAD=34, PEEK_IN_R=14, PEEK_IN_L=14, SNAP=48;
   var EDGEPX=10, EPW=108, EPH=72;
   function edgePeekSet(side){
@@ -9665,11 +9665,23 @@ function jwCtx(ds){
       delete b.dataset.edgepeek;
       b.style.removeProperty('clip-path');
       b.style.setProperty('transition','none','important');
+      b.classList.remove('zg-peeking');
+      var ns=naturalSize();
+      b.style.setProperty('width',ns[0]+'px','important');
+      b.style.setProperty('height',ns[1]+'px','important');
       return;
     }
     b.dataset.edgepeek=side;
     b.style.setProperty('transition','none','important');
-    b.style.setProperty('clip-path','inset(25% -'+PEEK_PAD+'px 39% -'+PEEK_PAD+'px)','important');
+    /* مفيش قصّ: بنصغّر الصندوق على مقاس الراس بدل ما نقصّ الجسم */
+    b.style.removeProperty('clip-path');
+    b.classList.add('zg-peeking');
+    b.style.setProperty('width',PEEKW+'px','important');
+    b.style.setProperty('height',PEEKH+'px','important');
+    /* الراس كلها جوه الشاشة: من غير ما تتقص عند الطرف */
+    var _x = (side==='left') ? 2 : Math.max(2, Math.round(vw()-PEEKW-2));
+    b.style.setProperty('left', _x+'px','important');
+    b.style.setProperty('right','auto','important');
   }
   function edgePeekPlace(){
     var side=b.dataset.edgepeek; if(!side) return;
@@ -9680,7 +9692,8 @@ function jwCtx(ds){
     var _bw=nat[0];
     var _edgeR=Math.min(vRight(),Math.max(0,ceEdge().r));
     var _m=(vw()>=901)?24:(vw()>=651?24:11);   /* على الشاشة الكبيرة مسافة أكبر عن الشريط الجانبي */
-    var _l=(side==='left')?Math.round(11-0.32*_bw):Math.max(0,Math.round(_edgeR-_m-0.75*_bw));
+    /* الراس على الطرف: كلها جوه الشاشة، مفيش جزء مقصوص */
+    var _l=(side==='left')?2:Math.max(2,Math.round(vw()-PEEKW-2));
     b.style.setProperty('right','auto','important');
     b.style.setProperty('bottom','auto','important');
     b.style.setProperty('left',_l+'px','important');
@@ -9956,7 +9969,7 @@ function jwCtx(ds){
   }
   function naturalSize(){
     if(natSize) return natSize;
-    var w=(vw()<=340)?72:((vw()<=650)?88:108);          /* نفس مقاس التصميم على الموبايل والديسكتوب */
+    var w=(vw()<=340)?62:((vw()<=650)?78:96);           /* راس أصغر شوية: نفس الرسم بمقاس أهدى */
     natSize=[w,Math.round(w*1.5)];
     return natSize;
   }
@@ -10951,7 +10964,7 @@ function jwCtx(ds){
   window.jwUpdate={check:function(){check(true);},state:function(){return {run:runningCode(),known:known()};},open:openUpdate};
 })();
 </script>
-<script>window.__JW_IMG__={"char": "assets/img-03.png", "zg": "assets/img-04.png", "icon": "assets/img-05.png"};</script>
+<script>window.__JW_IMG__={"char": "assets/img-03.png", "zg": "assets/img-03.png", "icon": "assets/img-05.png"};</script>
 <script>(function(){var M=window.__JW_IMG__||{};function fix(r){try{(r.querySelectorAll?r.querySelectorAll("[data-jw-img]"):[]).forEach(function(el){var k=el.getAttribute("data-jw-img");if(k&&M[k]&&el.getAttribute("src")!==M[k])el.setAttribute("src",M[k]);});}catch(e){}}document.addEventListener("DOMContentLoaded",function(){fix(document)});try{new MutationObserver(function(ms){ms.forEach(function(m){var ns=m.addedNodes||[];for(var i=0;i<ns.length;i++){var n=ns[i];if(n.nodeType===1){if(n.tagName==="IMG"&&n.getAttribute("data-jw-img"))fix(n.parentNode||document);fix(n);}}});}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}setTimeout(function(){fix(document)},1200);setTimeout(function(){fix(document)},3000);})();</script>
 <script>/* inline: jw-runtime.js */
 (function() {
@@ -12625,6 +12638,14 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     var c = ctx();
     if (c && c.state !== 'running') { try { c.resume(); } catch (e) { } }
     if (c && c.state === 'running') unlocked = true;
+    if (unlocked && pendingItem && !pendingTimer) {
+      var it = pendingItem;
+      pendingItem = null;
+      pendingTimer = setTimeout(function () {
+        pendingTimer = 0;
+        try { playClip(it, false); } catch (e) { }
+      }, 350);
+    }
   }
   (function () {
     var evs = ['pointerdown', 'touchstart', 'touchend', 'mousedown', 'click', 'keydown'];
@@ -12753,8 +12774,11 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     }
     return run(0).then(function (ok) {
       paintSpeaking(false);
-      if (ok) voiceStarted();
-      else voiceFailed();
+      if (ok) { pendingItem = null; voiceStarted(); }
+      else {
+        if (!unlocked && auto) { pendingItem = item; }
+        voiceFailed();
+      }
       if (ok && auto) markSpoken();
       return ok;
     });
@@ -13083,7 +13107,7 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     }
     return out.slice(0, 3);
   }
-  var voiceBox = null, voiceBtn = null, voiceTimer = 0, voiceArmed = false, tapMode = false;
+  var voiceBox = null, voiceBtn = null, voiceTimer = 0, voiceArmed = false, tapMode = false, pendingItem = null, pendingTimer = 0;
   function voiceEl() {
     if (voiceBox) return voiceBox;
     var d = document.createElement('div');
@@ -13147,34 +13171,40 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     clearTimeout(voiceTimer);
     if (voiceBox) voiceBox.className = '';
   }
+  var voiceWatch = 0;
   function voiceLoading() {
-    clearTimeout(voiceTimer);
     voiceArmed = true;
     voiceState('loading', T('بحمّل الصوت…', 'Loading the sound…'));
-    /* شبكة أمان: أي خطوة في تشغيل الصوت ممكن تتعلّق (فك التشفير، fetch، resume معلّق)،
-       فلو الصوت ما اشتغلش خلال ١٢ ثانية بنخفي المؤشر بدل ما يفضل فوق الشاشة للأبد. */
-    voiceTimer = setTimeout(function () {
-      if (!voiceArmed) return;
-      voiceArmed = false;
-      lastErr = lastErr || 'voice-timeout';
-      voiceHide();
-    }, 12000);
+    /* شبكة أمان مطلقة: أول ما نبدأ نحاول نشغّل الصوت بنسلّح مؤقّت ١٢ ثانية
+       ومش بنعيد تصفيره لو حاولنا تاني، عشان المؤشر ما يعلّقش فوق الشاشة للأبد. */
+    if (!voiceWatch) {
+      voiceWatch = setTimeout(function () {
+        voiceWatch = 0;
+        voiceArmed = false;
+        lastErr = lastErr || 'voice-timeout';
+        voiceHide();
+        paintSpeaking(false);
+      }, 12000);
+    }
   }
   function voiceStarted() {
-    if (!voiceArmed) return;
     voiceArmed = false;
     clearTimeout(voiceTimer);
+    clearTimeout(voiceWatch); voiceWatch = 0;
     voiceState('on', T('الصوت شغال ✓', 'Sound is on ✓'));
-    voiceTimer = setTimeout(voiceHide, 3400);
+    voiceTimer = setTimeout(voiceHide, 2400);
     if (voiceBtn) voiceBtn.hidden = true;
   }
   function voiceFailed() {
     voiceArmed = false;
-    if (!tapMode) { voiceHide(); return; }   /* only a real tap promises a sound */
     clearTimeout(voiceTimer);
-    voiceState('off', T('المتصفح رفض يشغل الصوت', 'The browser refused to play the sound'));
-    voiceTimer = setTimeout(voiceHide, 14000);
-    voiceBtnShow();
+    clearTimeout(voiceWatch); voiceWatch = 0;
+    /* المتصفح بيمنع الصوت التلقائي قبل أي لمسة — ده مش خطأ نعلنه للطالب،
+       فبنخفي المؤشر بهدوء، والصوت بيتشغّل أول ما يلمس الشاشة. */
+    lastErr = lastErr || 'blocked-until-tap';
+    pendingItem = pendingItem || null;
+    voiceHide();
+    paintSpeaking(false);
   }
   function retryVoice() {
     var st = loadDay();
@@ -13751,6 +13781,10 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   var HIDE_KEY = 'jadwaly_start_hidden';
   var box = document.getElementById('jwStart');
   if (!box) return;
+  var skipUntil = 0;   /* بعد ما الطالب يضغط «يلا نعملها» بنسيب الشاشة لوحدها شوية */
+  /* الكارت لازم يكون ابن مباشر للـbody: جوه #home فيه transform بيكسر position:fixed
+     فكان بيطلع في وسط الصفحة ويغطي اللي تحته بدل ما يبقى modal. */
+  try { if (box.parentNode !== document.body) document.body.appendChild(box); } catch (e) {}
   function read(key, fallback) {
     try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
     catch (e) { return fallback; }
@@ -13799,18 +13833,23 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
       }
     }
   ];
+  function lock(on) {
+    try { document.body.classList[on ? 'add' : 'remove']('jw-start-open'); } catch (e) {}
+  }
   function render() {
-    if (hidden()) { box.hidden = true; return; }
+    if (hidden()) { box.hidden = true; lock(false); return; }
+    if (Date.now() < skipUntil) { box.hidden = true; lock(false); return; }
     var next = -1;
     for (var i = 0; i < STEPS.length; i++) {
       if (!STEPS[i].done()) { next = i; break; }
     }
-    if (next < 0) { box.hidden = true; return; }
+    if (next < 0) { box.hidden = true; lock(false); return; }
     var st = STEPS[next];
     box.hidden = false;
+    lock(true);
     box.setAttribute('data-step', st.id);
     box.innerHTML =
-      '<div class="jw-start-head">' +
+      '<div class="jw-start-card"><div class="jw-start-head">' +
         '<span class="jw-start-kicker">خطوة ' + (next + 1) + ' من ٣</span>' +
         '<button class="jw-start-x" type="button" id="jwStartHide" aria-label="مش دلوقتي">✕</button>' +
       '</div>' +
@@ -13818,13 +13857,21 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
         '<b class="jw-start-title">' + st.title + '</b>' +
         '<small class="jw-start-note">' + st.note + '</small>' +
       '</div>' +
-      '<button class="jw-start-go" type="button" id="jwStartGo">يلا نعملها</button>';
+      '<button class="jw-start-go" type="button" id="jwStartGo">يلا نعملها</button>' +
+      '</div>';
     var go = document.getElementById('jwStartGo');
-    if (go) go.addEventListener('click', function () { st.go(); });
+    if (go) go.addEventListener('click', function () {
+      skipUntil = Date.now() + 90000;
+      box.hidden = true; lock(false);
+      st.go();
+    });
     var hide = document.getElementById('jwStartHide');
     if (hide) hide.addEventListener('click', function () {
       try { localStorage.setItem(HIDE_KEY, '1'); } catch (e) {}
-      box.hidden = true;
+      box.hidden = true; lock(false);
+    });
+    box.addEventListener('click', function (e) {
+      if (e.target === box) { skipUntil = Date.now() + 600000; box.hidden = true; lock(false); }
     });
   }
   render();
@@ -14149,7 +14196,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b58 · 01/01 16:56</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b59 · 01/01 17:02</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -14173,7 +14220,7 @@ body.dark #jwNY .jw-ny-zg{color:#a9a3e8}
 #jwNY .jw-ny-foot{display:block;margin-top:10px;font-size:10.5px;color:#9694ae}
 .jw-ny-hat-img{position:absolute;top:-3%;left:50%;width:42%;max-width:70px;transform:translateX(-50%) rotate(-9deg);pointer-events:none;z-index:3;filter:drop-shadow(0 2px 3px rgba(30,25,80,.18))}
 #jwNYfx{position:fixed;inset:0;z-index:2147483550;pointer-events:none}
-#zaghloolFloat .jw-ny-hat{position:absolute;top:-4px;left:50%;margin-left:-22px;width:44px;height:44px;pointer-events:none;z-index:5;transform-origin:50% 92%;animation:jwNyHat 2.8s ease-in-out infinite}
+#zaghloolFloat .jw-ny-hat{position:absolute;top:-4px;left:50%;margin-left:-19px;width:38px;height:38px;pointer-events:none;z-index:5;transform-origin:50% 92%;animation:jwNyHat 2.8s ease-in-out infinite}
 @keyframes jwNyHat{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(7deg)}}
 @media (prefers-reduced-motion:reduce){#jwNY .jw-ny-card{animation:none}#zaghloolFloat .jw-ny-hat{animation:none}}
 </style>
@@ -14308,6 +14355,79 @@ body.dark #jwNY .jw-ny-zg{color:#a9a3e8}
 })();
 </script>
 
+<style id="jw-fix59">
+/* b59 — نافذة «خطوة البداية» بقت modal حقيقي: خلفية معتمة، في النص، وتمنع التمرير تحتها */
+body.jw-start-open{overflow:hidden}
+#jwStart{position:fixed!important;inset:0!important;z-index:2147483400!important;display:grid!important;place-items:center;
+  padding:18px;margin:0!important;background:rgba(9,12,28,.66)!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#jwStart[hidden]{display:none!important}
+#jwStart .jw-start-card{width:100%;max-width:330px;background:#fff;border-radius:20px;padding:16px 16px 14px;direction:rtl;
+  box-shadow:0 24px 60px -18px rgba(10,12,40,.65)}
+body.dark #jwStart .jw-start-card{background:#1b1f36;border:1px solid #31365a}
+#jwStart .jw-start-head{margin-bottom:10px}
+/* ممنوع أي تحكم صوت عايم على الصفحة — التحكم مكانه الإعدادات */
+#zgSoundBtn{display:none!important}
+.zg-voice-retry{display:none!important}
+#zgVoice{display:none!important}
+/* زغلول واحد في الشاشة: لو فيه رسمة زغلول ظاهرة في كارت، العايم يستخبى */
+#zaghloolFloat.jw-one-hide{zoom:0.0001!important;pointer-events:none!important;opacity:0!important}
+/* زغلول على الطرف: الراس كاملة ومايلة ناحية المستخدم + راس أصغر */
+#zaghloolFloat.zg-peeking{overflow:visible!important}
+#zaghloolFloat.zg-peeking .zg-peek{transform:rotate(14deg)!important;transform-origin:50% 62%}
+#zaghloolFloat.zg-peeking[data-mode="dock-right"] .zg-peek{transform:rotate(-14deg)!important}
+#zaghloolFloat.zg-peeking[data-mode="dock-left"] .zg-peek{transform:rotate(14deg)!important}
+@media (max-width:900px){
+  #zaghloolFloat{width:76px!important;height:114px!important;max-width:76px!important}
+}
+/* زغلول واحد بس: الرسم الثابت بدل نسخة الـ3D اللي كانت بتطلع بشكل تاني */
+#zaghloolFloat canvas.zaghlool-character{display:none!important}
+#zaghloolFloat .jw-zg-img{display:block;width:100%;height:100%;object-fit:contain;
+  filter:drop-shadow(0 5px 7px #171b3b35);pointer-events:none}
+</style>
+<script id="jw-fix59-js">
+(function(){
+  'use strict';
+  function art(){ return (window.__JW_IMG__ && window.__JW_IMG__.char) || 'assets/img-03.png' }
+  function ensure(){
+    var f = document.getElementById('zaghloolFloat');
+    if (f && !f.querySelector('img.jw-zg-img')) {
+      try {
+        var im = document.createElement('img');
+        im.className = 'jw-zg-img zaghlool-character';
+        im.alt = 'زغلول'; im.decoding = 'async'; im.src = art();
+        f.insertBefore(im, f.firstChild);
+      } catch (e) {}
+    }
+    var bs = document.querySelectorAll('#zgSoundBtn');
+    for (var i = 0; i < bs.length; i++) { try { bs[i].parentNode.removeChild(bs[i]) } catch (e) {} }
+  }
+  function oneMascot(){
+    var f = document.getElementById('zaghloolFloat');
+    if (!f) return;
+    var imgs = document.querySelectorAll('img[data-jw-img="char"],img[data-jw-img="zg"]');
+    var seen = false;
+    for (var i = 0; i < imgs.length; i++) {
+      var im = imgs[i];
+      if (f.contains(im)) continue;
+      var r = im.getBoundingClientRect();
+      if (r.width < 24 || r.height < 24) continue;
+      if (r.top < (window.innerHeight || 0) - 20 && r.bottom > 20) { seen = true; break; }
+    }
+    f.classList.toggle('jw-one-hide', seen);
+  }
+  var t = 0;
+  function soon(){ if (t) return; t = setTimeout(function(){ t = 0; ensure(); oneMascot() }, 400) }
+  ensure(); oneMascot();
+  setTimeout(function(){ ensure(); oneMascot() }, 700);
+  setTimeout(function(){ ensure(); oneMascot() }, 2500);
+  setTimeout(function(){ ensure(); oneMascot() }, 7000);
+  setInterval(oneMascot, 1500);
+  window.addEventListener('scroll', soon, {passive:true});
+  window.addEventListener('resize', soon);
+  document.addEventListener('click', soon, true);
+  try { new MutationObserver(soon).observe(document.body, { childList: true }); } catch (e) {}
+})();
+</script>
 </body>
 <script id="jw-header-tidy-js">
 (function(){
