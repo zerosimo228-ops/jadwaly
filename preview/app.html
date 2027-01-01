@@ -2327,7 +2327,7 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
   </section>
 
   <section id="exams" class="tab">
-    <div class="page-intro"><div><span class="intro-kicker">الامتحانات</span><h2>امتحن نفسك في أي جزء</h2><p>اختار «إنشاء امتحان» تجيب أسئلة من فصل أو درس معيّن، أو «غلطاتي» تمتحن على الأسئلة اللي غلطت فيها.</p></div><span class="intro-icon">📝</span></div>
+    <div class="page-intro"><div><span class="intro-kicker">الامتحانات</span><h2>امتحن نفسك في أي جزء</h2><p>اختار «إنشاء امتحان» تجيب أسئلة من فصل أو درس معيّن، أو «غلطاتي» تمتحن على الأسئلة اللي غلطت فيها.</p></div><span class="intro-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4.5" y="2.8" width="15" height="18.4" rx="3"/><path d="M8.6 8.4h6.8M8.6 12h6.8M8.6 15.6h4.4"/></svg></span></div>
     <div class="panel" id="customExamPanel"><div class="panel-head"><div><h2>خصّص موعد امتحانك ⏳</h2><p>أضف موعد الميدتيرم أو نهاية العام أو موعدًا مخصصًا، وسيظهر أقرب موعد في الرئيسية.</p></div></div><form id="customExamForm" class="form-grid"><div class="field"><label for="customExamType">نوع الامتحان</label><select id="customExamType"><option>امتحان الميدتيرم</option><option>امتحانات نهاية العام</option><option>موعد امتحان مخصص</option></select></div><div class="field"><label for="customExamTitle">اسم الموعد</label><input id="customExamTitle" maxlength="60" placeholder="مثلاً: امتحان الفيزياء"></div><div class="field"><label for="customExamDate">التاريخ</label><input id="customExamDate" type="date" required></div><div class="field"><label for="customExamTime">الساعة</label><input id="customExamTime" type="time" value="09:00" required></div><div class="full"><button class="primary" type="submit">＋ حفظ الموعد</button></div></form><div id="customExamList" class="list" style="margin-top:14px"></div></div>
     <div class="panel"><div class="panel-head"><div><h2>الامتحانات والمراجعة 📝</h2><p>سجّل امتحاناتك وتابع الأيام المتبقية، وأنشئ مهام مراجعة مقترحة قبل كل امتحان.</p></div></div>
       <form id="examForm" class="form-grid"><div class="field"><label for="examSubject">المادة</label><input id="examSubject" maxlength="50" required placeholder="اسم المادة"></div><div class="field"><label for="examName">اسم الامتحان</label><input id="examName" maxlength="70" placeholder="امتحان شامل / شهري"></div><div class="field"><label for="examWhen">تاريخ الامتحان</label><input id="examWhen" type="date" required></div><div class="field"><label for="examNotes">ملاحظات</label><input id="examNotes" maxlength="120" placeholder="اختياري"></div><div class="full"><button class="primary" type="submit">＋ إضافة امتحان</button></div></form>
@@ -10074,7 +10074,8 @@ function jwCtx(ds){
       clearTimeout(t);
       t=setTimeout(function(){
         if(dragging||userPinned||document.hidden) return;
-        if(Date.now()-(window.__zgScrollTs||0)<1600) return;
+        var sinceScroll=Date.now()-(window.__zgScrollTs||0);
+        if(sinceScroll<1600){ clearTimeout(t); t=setTimeout(bump,(1600-sinceScroll)+120); return; }
         if(Date.now()-last<300) return;
         last=Date.now(); obstaclesAt=0;
         try{ draw(); }catch(e){}
@@ -10166,7 +10167,7 @@ function jwCtx(ds){
     if(p.dock!=='left'&&p.dock!=='right') d.y=Math.min(d.y,Math.max(8,navTop()-z.h-6));
     if(!p.dock) d.x=Math.min(Math.max(d.x,4),Math.max(4,ceEdge().r-z.w-4));
     else if(wantPeek) d.x=Math.min(Math.max(d.x,INSET),Math.max(INSET,ceEdge().r-PEEKW-INSET));
-    if(!peeked&&p.dock!=='left'&&p.dock!=='right'&&!window.__zgScrollTs){
+    if(!peeked&&p.dock!=='left'&&p.dock!=='right'&&!(window.__zgScrollTs&&Date.now()-window.__zgScrollTs<1200)){
       var ctr=controlRects();
       if(hitsControl(d.x,d.y,z.w,z.h,ctr)){
         var best=null,steps=[0,-14,-28,-42,-56,-70,-84,-98,-112,14,28,42];
@@ -10181,7 +10182,7 @@ function jwCtx(ds){
       }
     }
     var noTextRoom=false;
-    if(!peeked && !p.dock && !userPinned && !dragging && !wandering && !window.__zgScrollTs && Date.now()-lastScrollAt>180){
+    if(!peeked && !p.dock && !userPinned && !dragging && !wandering && !(window.__zgScrollTs&&Date.now()-window.__zgScrollTs<900) && Date.now()-lastScrollAt>180){
       var fit=fitToClearSpace(d.x,d.y);
       if(fit){ d.x=fit.x; d.y=fit.y; save(d.x,d.y,null,edgeArm); }
       z=box();
@@ -10499,7 +10500,7 @@ function jwCtx(ds){
   window.__zgRefit=function(){
     try{
       if(dragging) return false;
-      if(window.__zgScrollTs) return false;
+      if(window.__zgScrollTs&&Date.now()-window.__zgScrollTs<900) return false;
       if((b.dataset.mode||'').indexOf('dock')===0) return false;
       var c=cur(), f=fitToClearSpace(c.x,c.y);
       if(!f) return false;
@@ -14237,7 +14238,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b74 · 01/01 18:27</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b75 · 01/01 18:44</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -14606,6 +14607,8 @@ img[data-jw-img="char"]:not(#zaghloolFloat img),img[data-jw-img="zg"]:not(#zaghl
   function dockSafe(){
     var f = document.getElementById('zaghloolFloat');
     if (!f || userMoved) return;
+    /* المحرّك الأصلي هو اللي بيحدد المكان وبيتفادى النص؛ dockSafe كان بيكتب فوقه كل ثانيتين */
+    if (f.style.getPropertyValue('top')) return;
     var nav = document.querySelector('.mobile-nav');
     var navH = (nav && nav.offsetHeight) || 64;
     var h = f.offsetHeight || 117;
@@ -16250,7 +16253,9 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
     '#exams .jw-xcard:active{transform:scale(.985)}' +
     '#exams .jw-xcard b{font-size:13.5px;font-weight:800}' +
     '#exams .jw-xcard small{font-size:10.5px;color:var(--muted,#6b7080);line-height:1.5}' +
-    '#exams .jw-xico{font-size:22px;line-height:1.2}' +
+    '#exams .jw-xico{font-size:22px;line-height:1.2;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--brand-soft,#f0edff);color:var(--brand,#5a45bd);margin-bottom:2px}' +
+    '#exams .jw-xico svg{display:block}' +
+    '#exams .intro-icon svg{display:block;color:var(--brand,#5a45bd)}' +
     '#exams .jw-xcard.on{border-color:var(--brand,#5a45bd);background:var(--brand-soft,#f4f1ff);box-shadow:0 8px 20px -18px #5a45bd}' +
     '#exams .jw-xold{margin:6px 0 18px;border:1px solid var(--line,#e6e4f5);border-radius:14px;padding:10px 12px;background:var(--surface-2,#faf9ff)}' +
     '#exams .jw-xold>summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--muted,#6b7080)}' +
@@ -16263,6 +16268,8 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
     '#jwExamsHome p{margin:0;font-size:12px;color:var(--muted,#6b7080);line-height:1.7}' +
     '#jwExamsHome button{margin-top:12px;width:100%;border:0;border-radius:12px;padding:11px;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer;background:var(--brand,#5a45bd);color:#fff}' +
     'body.dark #exams .jw-xcard,body.dark #jwExamsHome{background:var(--card,#1b1f36)}' +
+    'body.dark #exams .jw-xico{background:#252b4d;color:#c3b8ff}' +
+    'body.dark #exams .intro-icon svg{color:#c3b8ff}' +
     'body.dark #exams .jw-xold{background:#191d30}';
 
   function css() {
@@ -16278,8 +16285,8 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
     var bar = document.createElement('div');
     bar.id = 'jwExamChoices'; bar.className = 'jw-xchoice';
     bar.innerHTML =
-      '<button type="button" class="jw-xcard" id="jwXCreate"><span class="jw-xico">📝</span><b>إنشاء امتحان</b><small>من سنة ومادة وفصل ودرس</small></button>' +
-      '<button type="button" class="jw-xcard" id="jwXMistakes"><span class="jw-xico">🧩</span><b>غلطاتي</b><small>امتحان على اللي غلطت فيه</small></button>';
+      '<button type="button" class="jw-xcard" id="jwXCreate"><span class="jw-xico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="2.8" width="15" height="18.4" rx="3"/><path d="M12 8.4v7.2M8.4 12h7.2"/></svg></span><b>إنشاء امتحان</b><small>من سنة ومادة وفصل ودرس</small></button>' +
+      '<button type="button" class="jw-xcard" id="jwXMistakes"><span class="jw-xico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="2.8" width="15" height="18.4" rx="3"/><path d="M9.4 9.4l5.2 5.2M14.6 9.4l-5.2 5.2"/></svg></span><b>غلطاتي</b><small>امتحان على اللي غلطت فيه</small></button>';
     var intro = exams.querySelector('.page-intro');
     if (intro && intro.parentNode === exams) exams.insertBefore(bar, intro.nextSibling);
     else exams.insertBefore(bar, exams.firstChild);

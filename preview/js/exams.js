@@ -610,6 +610,10 @@
   'use strict';
   function $(id){ return document.getElementById(id) }
   function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] }) }
+  /* ltrNum و today كانوا معرّفين في IIFE تانية (فوق عند سطر 117)، فكانوا بيترموا
+     ReferenceError وقت «سلّم الامتحان» (paperHead) والدرجة كانت بتتحفظ من غير شاشة نتيجة. */
+  function ltrNum(s){ return '<span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">'+s+'</span>' }
+  function today(){ var d=new Date(); return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear() }
   function isLatin(t){ t=String(t||''); return /[A-Za-z]/.test(t) && !/[\u0600-\u06FF]/.test(t) }
   function dirOf(t){ return isLatin(t)?' dir="ltr" style="text-align:left"':' dir="auto"' }
   var LVNAME={easy:'سهل',medium:'متوسط',hard:'صعب'};
@@ -1909,7 +1913,6 @@ function setInkMode(on){
     var total=exam.items.length, right=exam.right;
     var wrong=(exam.wrong==null?Math.max(0,total-right):exam.wrong);
     var skipped=exam.skipped||0;
-    saveGrade();
     var pct=total?Math.round(right/total*100):0;
     var grade=pct>=90?'ممتاز':pct>=80?'جيد جدًا':pct>=65?'جيد':pct>=50?'مقبول':'محتاج مراجعة';
     var msg=(right===total)?'كلهم صح، عاش 👏'
@@ -1943,6 +1946,8 @@ function setInkMode(on){
     $('jweBackPick').addEventListener('click',function(){ view='pick'; exam=null; paint() });
     wireCorrections(body);
     scanWire(body);
+    /* الحفظ بعد ما شاشة النتيجة تترسم فعلًا: قبل كده لو الرسم وقع كانت الدرجة بتتحفظ لوحدها */
+    try{ saveGrade() }catch(e){}
   }
   function paint(){
     var body=$('jweBody');
