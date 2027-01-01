@@ -10167,8 +10167,6 @@ function jwCtx(ds){
     d.y=Math.min(Math.max(d.y,8),Math.max(8,vh()-dockH-8));
     if(p.dock!=='left'&&p.dock!=='right') d.y=Math.min(d.y,Math.max(8,navTop()-z.h-6));
     if(!p.dock) d.x=Math.min(Math.max(d.x,4),Math.max(4,ceEdge().r-z.w-4));
-    /* البداية على الشمال زي النسخة الحية (لو المستخدم سحبه، بنحترم مكانه) */
-    if(!userPinned && !dragging) d.x=Math.max(4,INSET);
     else if(wantPeek) d.x=Math.min(Math.max(d.x,INSET),Math.max(INSET,ceEdge().r-PEEKW-INSET));
     if(!peeked&&p.dock!=='left'&&p.dock!=='right'&&!(window.__zgScrollTs&&Date.now()-window.__zgScrollTs<1200)){
       var ctr=controlRects();
@@ -10184,6 +10182,9 @@ function jwCtx(ds){
         if(best)d=best;
       }
     }
+    /* البداية على الشمال زي النسخة الحية — قبل البحث عن مكان فاضي،
+       عشان المحرّك يدوّر قريب من الشمال (ولو المستخدم سحبه بنحترم مكانه) */
+    if(!p.dock && !userPinned && !dragging) d.x=Math.max(4,INSET);
     var noTextRoom=false;
     if(!peeked && !p.dock && !userPinned && !dragging && !wandering && !(window.__zgScrollTs&&Date.now()-window.__zgScrollTs<900) && Date.now()-lastScrollAt>180){
       var fit=fitToClearSpace(d.x,d.y);
@@ -14241,7 +14242,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b82 · 01/01 19:56</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b83 · 01/01 20:02</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
