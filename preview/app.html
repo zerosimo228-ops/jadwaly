@@ -14150,6 +14150,199 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
 <div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b53 · 01/01 13:06</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
+<script id="jw-exam-correct-ui">
+/* تصحيح الورقة المصوّرة: زرار جوه ورقة الامتحان + شاشة نتيجة.
+   بيبعت الصورة + أسئلة الورقة لـexam-correct-v2 وبيرجّع الدرجة وتصحيح كل سؤال. */
+(function () {
+  'use strict';
+  var LAST = null, BUSY = false;
+  var ERR = {
+    missing_file: 'مفيش صورة مرفوعة — اختار صورة الورقة الأول.',
+    bad_type: 'الملف لازم يكون صورة (JPG أو PNG أو WEBP أو HEIC).',
+    too_large: 'الصورة كبيرة أوي — صوّرها بجودة أقل أو صغّرها وجرب تاني.',
+    no_questions: 'مفيش أسئلة في الورقة — افتح ورقة امتحان الأول.',
+    provider_failed: 'الذكاء الاصطناعي مش راضي يصحّح دلوقتي — جرب تاني بعد شوية.',
+    timeout: 'التصحيح خد وقت طويل — جرب تاني.',
+    no_session: 'لازم تسجّل دخول الأول عشان تصحّح ورقتك.',
+    bad_json: 'حصلت مشكلة في تجهيز الأسئلة — جرب تاني.',
+    bad_body: 'الطلب مش مظبوط — جرب تاني.',
+    unauth: 'لازم تسجّل دخول الأول عشان تصحّح ورقتك.'
+  };
+  var CSS =
+    '#jwpc{position:fixed;inset:0;z-index:2147483004;background:#0f1222cc;display:none;align-items:flex-start;justify-content:center;padding:14px;overflow:auto;font-family:Tajawal,Tahoma,Arial,sans-serif}' +
+    '#jwpc.show{display:flex}' +
+    '#jwpc .pc{width:min(620px,100%);background:var(--card,#fff);border-radius:20px;padding:16px;margin:10px 0;box-shadow:0 20px 50px -30px #000}' +
+    '#jwpc h3{margin:0 0 4px;font-size:17px}' +
+    '#jwpc .pc-sub{font-size:11.5px;color:var(--muted,#6b7080);margin:0 0 12px;line-height:1.7}' +
+    '#jwpc .pc-drop{border:2px dashed #cfc9ee;border-radius:16px;padding:18px;text-align:center;cursor:pointer;background:var(--surface-2,#f8f7fd)}' +
+    '#jwpc .pc-drop b{display:block;font-size:13px;margin-bottom:4px}' +
+    '#jwpc .pc-drop small{font-size:11px;color:var(--muted,#6b7080)}' +
+    '#jwpc .pc-drop img{max-width:100%;max-height:220px;border-radius:12px;margin-top:10px;display:none}' +
+    '#jwpc .pc-actions{display:flex;gap:8px;margin-top:12px}' +
+    '#jwpc .pc-actions button{flex:1;border:0;border-radius:14px;padding:12px;font:800 13px Tajawal,Tahoma,Arial,sans-serif;cursor:pointer}' +
+    '#jwpc .pc-go{background:var(--brand,#5a45bd);color:#fff}' +
+    '#jwpc .pc-go[disabled]{opacity:.55;cursor:default}' +
+    '#jwpc .pc-x{background:var(--surface-2,#f0eff8);color:#3c3f5c}' +
+    '#jwpc .pc-err{display:none;margin-top:10px;background:#fdecef;color:#a3243b;border-radius:12px;padding:10px;font-size:12px;line-height:1.7}' +
+    '#jwpc .pc-score{display:none;margin-top:14px;text-align:center;background:linear-gradient(180deg,#f4f1ff,#fff);border-radius:16px;padding:14px}' +
+    '#jwpc .pc-score b{display:block;font-size:30px;color:#5a45bd;line-height:1.1}' +
+    '#jwpc .pc-score small{font-size:11.5px;color:#6b7080}' +
+    '#jwpc .pc-items{display:none;margin-top:10px}' +
+    '#jwpc .pc-row{border:1px solid var(--line,#e6e4f5);border-radius:14px;padding:10px 12px;margin-bottom:8px}' +
+    '#jwpc .pc-q{font-size:12.5px;font-weight:800;line-height:1.8}' +
+    '#jwpc .pc-ans{font-size:11.5px;line-height:1.9;margin-top:4px}' +
+    '#jwpc .pc-ok{color:#1f7a4d}' + '#jwpc .pc-no{color:#a3243b}' +
+    '#jwpc .pc-note{font-size:11px;background:var(--surface-2,#f7f6fd);border-radius:9px;padding:6px 9px;margin-top:6px;line-height:1.8;color:#4c5070}' +
+    '#jwpc .pc-busy{display:none;margin-top:10px;font-size:12px;color:#5a45bd;text-align:center}';
+  var AR = ['أ', 'ب', 'ج', 'د'];
+
+  function el() { return document.getElementById('jwpc') }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function ensure() {
+    var h = el();
+    if (h) return h;
+    var st = document.createElement('style'); st.id = 'jwpc-css'; st.textContent = CSS;
+    document.head.appendChild(st);
+    h = document.createElement('div'); h.id = 'jwpc'; h.setAttribute('dir', 'rtl');
+    h.innerHTML =
+      '<div class="pc">' +
+        '<h3>📷 صحّح ورقتك المصوّرة</h3>' +
+        '<p class="pc-sub">صوّر ورقة الإجابة اللي حلّتها (أو اختار صورة من جهازك)، والذكاء الاصطناعي هيقرا إجاباتك ويطلعلك الدرجة وتصحيح كل سؤال.</p>' +
+        '<div class="pc-drop" id="pcDrop"><b>اضغط لاختيار صورة الورقة</b><small>JPG · PNG · WEBP · HEIC — حتى ٨ ميجا</small><img id="pcPrev" alt=""></div>' +
+        '<input type="file" id="pcFile" accept="image/*" capture="environment" style="display:none">' +
+        '<div class="pc-err" id="pcErr"></div>' +
+        '<div class="pc-busy" id="pcBusy">بصحّح الورقة… استنى شوية</div>' +
+        '<div class="pc-score" id="pcScore"><b id="pcScoreVal"></b><small id="pcScoreSub"></small></div>' +
+        '<div class="pc-items" id="pcItems"></div>' +
+        '<div class="pc-actions"><button type="button" class="pc-go" id="pcGo" disabled>صحّح دلوقتي</button>' +
+        '<button type="button" class="pc-x" id="pcClose">إغلاق</button></div>' +
+      '</div>';
+    document.body.appendChild(h);
+    var file = h.querySelector('#pcFile'), drop = h.querySelector('#pcDrop'),
+      prev = h.querySelector('#pcPrev'), err = h.querySelector('#pcErr'),
+      busy = h.querySelector('#pcBusy'), go = h.querySelector('#pcGo'),
+      score = h.querySelector('#pcScore'), items = h.querySelector('#pcItems');
+    drop.addEventListener('click', function () { file.click() });
+    file.addEventListener('change', function () {
+      var f = file.files && file.files[0];
+      err.style.display = 'none'; score.style.display = 'none'; items.style.display = 'none';
+      if (!f) { go.disabled = true; return }
+      if (!/^image\//.test(f.type || '')) { showErr(ERR.bad_type); go.disabled = true; return }
+      if (f.size > 8 * 1024 * 1024) { showErr(ERR.too_large); go.disabled = true; return }
+      try { prev.src = URL.createObjectURL(f); prev.style.display = 'block' } catch (e) {}
+      go.disabled = false;
+    });
+    go.addEventListener('click', send);
+    h.querySelector('#pcClose').addEventListener('click', close);
+    h.addEventListener('click', function (e) { if (e.target === h) close() });
+    return h;
+  }
+  function showErr(msg) {
+    var h = ensure(), err = h.querySelector('#pcErr');
+    err.textContent = msg; err.style.display = 'block';
+  }
+  function close() {
+    var h = el(); if (h) h.classList.remove('show');
+    document.documentElement.style.overflow = '';
+  }
+  function open(data) {
+    LAST = data || LAST;
+    var h = ensure();
+    h.querySelector('#pcFile').value = '';
+    h.querySelector('#pcPrev').style.display = 'none';
+    h.querySelector('#pcErr').style.display = 'none';
+    h.querySelector('#pcScore').style.display = 'none';
+    h.querySelector('#pcItems').style.display = 'none';
+    h.querySelector('#pcBusy').style.display = 'none';
+    var go = h.querySelector('#pcGo'); go.disabled = true; go.textContent = 'صحّح دلوقتي';
+    h.classList.add('show');
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function payload(data) {
+    var its = (data && data.items) || [];
+    return {
+      subject: (data && data.subject) || '',
+      title: (data && data.title) || '',
+      questions: its.map(function (it, i) {
+        return { id: 'q' + (i + 1), text: it.q || '', options: it.o || [], correct: Number(it.c) || 0 };
+      })
+    };
+  }
+  function send() {
+    if (BUSY) return;
+    var h = ensure(), f = h.querySelector('#pcFile').files && h.querySelector('#pcFile').files[0];
+    if (!f) { showErr(ERR.missing_file); return }
+    var ex = payload(LAST);
+    if (!ex.questions.length) { showErr(ERR.no_questions); return }
+    if (!window.jwExamCorrectV2) { showErr('التصحيح مش متاح دلوقتي — حدّث الصفحة وجرب تاني.'); return }
+    BUSY = true;
+    var go = h.querySelector('#pcGo'); go.disabled = true; go.textContent = 'بصحّح…';
+    h.querySelector('#pcErr').style.display = 'none';
+    h.querySelector('#pcBusy').style.display = 'block';
+    window.jwExamCorrectV2(ex, f).then(function (d) {
+      render(d);
+    }).catch(function (e) {
+      var code = (e && e.code) || (e && e.message) || '';
+      var msg = ERR[code] || (e && e.ar) || ('حصلت مشكلة في التصحيح (' + code + '). جرب تاني.');
+      showErr(msg);
+    }).then(function () {
+      BUSY = false; go.disabled = false; go.textContent = 'صحّح تاني';
+      h.querySelector('#pcBusy').style.display = 'none';
+    });
+  }
+  function render(d) {
+    var h = ensure(), items = h.querySelector('#pcItems'), score = h.querySelector('#pcScore');
+    var s = Number(d.score) || 0, t = Number(d.total) || 0;
+    h.querySelector('#pcScoreVal').textContent = s + ' / ' + t;
+    var pct = t ? Math.round(s * 100 / t) : 0;
+    h.querySelector('#pcScoreSub').textContent = 'يعني ' + pct + '% — ' + (pct >= 85 ? 'ممتاز، كمّل كده!' : pct >= 60 ? 'كويس، محتاج مراجعة بسيطة.' : 'محتاج تراجع الدرس تاني.');
+    score.style.display = 'block';
+    var qs = payload(LAST).questions;
+    var rows = (d.items || []).map(function (it, i) {
+      var q = qs[i] || {};
+      var mine = it.student_answer ? esc(it.student_answer) : 'مفيش إجابة واضحة';
+      var right = q.options && q.options[Number(q.correct)];
+      return '<div class="pc-row">' +
+        '<div class="pc-q">' + (i + 1) + '. ' + esc(q.text || '') + '</div>' +
+        '<div class="pc-ans ' + (it.correct ? 'pc-ok' : 'pc-no') + '">' +
+          (it.correct ? '✔ إجابتك: ' : '✘ إجابتك: ') + mine +
+          (!it.correct && right ? ' · الصح: ' + esc(right) : '') + '</div>' +
+        (it.note ? '<div class="pc-note">' + esc(it.note) + '</div>' : '') +
+      '</div>';
+    }).join('');
+    items.innerHTML = rows || '<div class="pc-note">مفيش تفاصيل لكل سؤال.</div>';
+    items.style.display = 'block';
+    try { items.scrollIntoView({ block: 'nearest' }) } catch (e) {}
+  }
+
+  /* نربط الزرار بكل ورقة امتحان بتتعرض */
+  var orig = window.jwExamPaper;
+  if (typeof orig === 'function') {
+    window.jwExamPaper = function (data) {
+      var r = orig.apply(this, arguments);
+      try {
+        LAST = data;
+        var host = document.getElementById('jwPaper'), bar = host && host.querySelector('.jwp-bar');
+        if (bar && !bar.querySelector('#jwpShot')) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'go'; b.id = 'jwpShot';
+          b.style.background = '#1f7a4d';
+          b.textContent = '📷 صحّح ورقتك المصوّرة';
+          b.addEventListener('click', function () { open(data) });
+          bar.insertBefore(b, bar.firstChild);
+        }
+      } catch (e) {}
+      return r;
+    };
+  }
+  window.jwExamCorrectOpen = function () { open(LAST) };
+})();
+</script>
+
 </body>
 <script id="jw-header-tidy-js">
 (function(){
@@ -17270,6 +17463,27 @@ body.jw-prem-open #premium #jwPremGift{display:block}
     });
   }
   window.jwExamCorrect = examCorrect;
+  /* تصحيح ورقة مصوّرة — exam-correct-v2 */
+  function examCorrectV2(exam, file){
+    return token().then(function(t){
+      if(!t) throw new Error('no_session');
+      var fd=new FormData();
+      fd.append('file',file,file.name||'paper.jpg');
+      fd.append('exam',JSON.stringify(exam));
+      return fetch(SB+'/functions/v1/exam-correct-v2',{method:'POST',cache:'no-store',
+        headers:{'apikey':SB_KEY,'Authorization':'Bearer '+t},body:fd});
+    }).then(function(r){
+      return r.text().then(function(tx){
+        var d=null; try{ d=JSON.parse(tx) }catch(e){}
+        if(!r.ok||!d||d.ok===false){
+          var code=(d&&(d.error||d.message))?String(d.error||d.message):('correct_'+r.status);
+          var e=new Error(code); e.code=code; e.ar=(d&&(d.message_ar||d.message))||''; throw e;
+        }
+        return d;
+      });
+    });
+  }
+  window.jwExamCorrectV2 = examCorrectV2;
   window.jwAiCall = aiCall;
   window.jwAiHasSession = function(){ return !!sess() };
 
