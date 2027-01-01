@@ -12271,7 +12271,7 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     translateAll(document.body);
     document.title = tr(document.title);
     notice(document.getElementById('home'));
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   }
   function css() {
     var s = document.createElement('style');
@@ -12371,6 +12371,15 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   function boot() {
     css();
     if (getLang() === 'en') applyEn();
+    /* التطبيق بيرسم واجهته بعد التحميل (وكل تاب بيتبني من جديد)، فالترجمة لازم
+       تتعاد بعد الرسم مش مرة واحدة. من غير كده زرار English كان بيحفظ اللغة
+       ويفتح الصفحة تاني وهي لسه عربي بالكامل. */
+    if (getLang() === 'en') {
+      var reapply = function () { try { translateAll(document.body) } catch (e) {} };
+      [250, 700, 1500, 3000, 5000, 8000].forEach(function (t) { setTimeout(reapply, t); });
+      document.addEventListener('click', function () { setTimeout(reapply, 120); setTimeout(reapply, 500); }, true);
+      document.addEventListener('keydown', function () { setTimeout(reapply, 150); }, true);
+    }
     panel();
     topSwitch();
     [300, 800, 1500, 3000].forEach(function (t) { setTimeout(topSwitch, t); });
@@ -14102,7 +14111,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b47 · 01/01 12:50</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b48 · 01/01 12:56</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
