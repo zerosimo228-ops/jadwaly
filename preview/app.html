@@ -6353,9 +6353,19 @@ function jwCtx(ds){
   function setOwner(id) {
     try { ls().setItem(OWNER_KEY, String(id || '')); } catch (e) {}
   }
+  // الأسماء الحقيقية للمفاتيح: Object.keys على الـshim بيرجّع دوال الـshim نفسها
+  // مش مفاتيح التخزين، فاللي كان بيعتمد عليها كان بيشوف جهاز فاضي.
+  function storageKeys(store) {
+    var st = store || ls(), out = [];
+    try {
+      var n = st.length;
+      for (var i = 0; i < n; i++) { var k = st.key(i); if (k != null) out.push(k); }
+    } catch (e) {}
+    return out;
+  }
   function studyKeys() {
     var out = [];
-    var keys = Object.keys(ls());
+    var keys = storageKeys();
     for (var i = 0; i < keys.length; i++) {
       var k = keys[i];
       if (k.indexOf('jadwaly_') !== 0) continue;
@@ -7014,7 +7024,7 @@ function jwCtx(ds){
     var now = serverNow() || Date.now();
     var ts = readJSON(TS_KEY, {});
     var m = { v: SYNC_SCHEMA, base: {}, keyStamp: {}, upgradedAt: now };
-    var keys = Object.keys(ls());
+    var keys = storageKeys();
     var wrote = false;
     for (var i = 0; i < keys.length; i++) {
       var k = keys[i];
@@ -7252,7 +7262,7 @@ function jwCtx(ds){
   }
   function collect() {
     var out = {};
-    var keys = Object.keys(ls());
+    var keys = storageKeys();
     for (var i = 0; i < keys.length; i++) {
       var k = keys[i];
       if (!syncable(k)) continue;
@@ -14137,7 +14147,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b51 · 01/01 13:18</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b52 · 01/01 13:26</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
