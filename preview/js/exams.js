@@ -261,7 +261,7 @@
       '<p class="jwp-sub">' + esc(data.title || '') + ' · ' + totalQ + ' سؤال' + (essays.length ? (' · فيهم ' + essays.length + ' مقالي') : '') + '</p></div>' +
       '<div style="width:34px"></div></div>' +
       '<div class="jwp-fields"><span>الاسم: </span><span>الفصل: </span>' +
-      '<span>التاريخ: ' + today() + '</span><span>الدرجة: ......... / ' + totalQ + '</span></div>' +
+      '<span>التاريخ: ' + today() + '</span><span>الدرجة: ......... / ' + items.length + '</span></div>' +
       (data.code ? ('<div class="jwp-code">' + ((window.jwExamQr && window.jwExamQr('JADWALY:EXAM:' + data.code, 78)) || '') +
         '<div><b>كود الامتحان</b><span dir="ltr">' + esc(data.code) + '</span></div></div>') : '');
   }

@@ -7408,6 +7408,14 @@ function jwCtx(ds){
         return st.display !== 'none' && st.visibility !== 'hidden' && el.offsetParent !== null;
       };
       if (vis(document.getElementById('jwAcctSheet'))) return true;
+      /* ورقة الامتحان مش .modal-backdrop — كانت بتقفل لوحدها لما السيرفر يعمل sync */
+      var ex = document.getElementById('jwExamModal');
+      if (ex && !ex.hidden) return true;
+      if (document.body.classList.contains('jwe-paper-open')) return true;
+      var ny = document.getElementById('jwNY');
+      if (ny && !ny.hidden) return true;
+      var ppr = document.getElementById('jwPaper');
+      if (ppr && ppr.classList.contains('show')) return true;
       var modals = document.querySelectorAll('.modal-backdrop');
       for (var i = 0; i < modals.length; i++) { if (vis(modals[i])) return true; }
       var ae = document.activeElement;
@@ -10144,6 +10152,16 @@ function jwCtx(ds){
   }
   function draw(){
     if(dragging||popping)return;
+    /* ورقة الامتحان مفتوحة؟ زغلول يفضل في مكانه بالظبط وميتحركش */
+    try{
+      var exm=document.getElementById('jwExamModal');
+      if((exm && !exm.hidden) || document.body.classList.contains('jwe-paper-open')){
+        /* ثابت على اليمين زي باقي الشاشات، مش بيقفز للشمال */
+        var rx=Math.max(4,ceEdge().r-box().w-4);
+        var ry=lastDraw?lastDraw.y:Math.max(8,navTop()-box().h-14);
+        put(rx,ry,false); lastDraw={x:rx,y:ry}; placeSpeech(); return;
+      }
+    }catch(e){}
     if(lastDraw && Date.now()-(window.__zgScrollTs||0)<1200){
       if(b.dataset.edgepeek){ edgePeekPlace(); return; }
       put(lastDraw.x,lastDraw.y,false); placeSpeech(); return;
@@ -14251,7 +14269,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b88 · 01/01 22:30</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b89 · 01/01 22:44</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -14883,6 +14901,16 @@ body.jwe-ink-open #jweBody .jwe-paper{margin-bottom:72px}
 #jwExamModal .jwe-result-score span{font-size:15px;font-weight:800;color:#6b6349;margin-inline-start:5px}
 #jwExamModal .jwe-result-lbl{font-size:11px;font-weight:800;color:#5b5233;margin-top:6px}
 #jwExamModal .jwe-paper .jwe-note2{color:#5b5233}
+/* ألوان مقروءة: الشرائح غير المختارة ونصوص شاشة النتيجة (كانت أبيض على أبيض/باهتة) */
+#jwExamModal .jwe-chip:not(.on){background:#fff!important;color:#202342!important;border-color:#d9d7ea!important}
+#jwExamModal .jwe-chip:not(.on) small{color:#5a5f7d!important;opacity:1!important}
+#jwExamModal .jwe-chip.on{background:#6c63ff!important;border-color:#6c63ff!important;color:#fff!important}
+body.dark #jwExamModal .jwe-chip:not(.on){background:#232a49!important;color:#eef0ff!important;border-color:#39406a!important}
+body.dark #jwExamModal .jwe-chip:not(.on) small{color:#b9bedd!important}
+#jwExamModal .jwe-paper .jwe-result-lbl,#jwExamModal .jwe-on-paper .jwe-result-lbl{color:#3a3520!important}
+#jwExamModal .jwe-paper .jwe-note2,#jwExamModal .jwe-on-paper .jwe-note2{color:#3a3520!important}
+#jwExamModal .jwe-paper .jwe-fields,#jwExamModal .jwe-paper .jwe-fields span,#jwExamModal .jwe-on-paper .jwe-fields span{color:#2f2b18!important}
+#jwExamModal .jwe-pending,#jwExamModal .jwe-pending *{color:#3a3520!important}
 #jwExamModal .jwe-weak{margin:12px 0 2px;border:1px solid #ded0a3;border-radius:11px;padding:10px 11px;background:#fffdf0}
 #jwExamModal .jwe-weak b{display:block;font-size:11.5px;margin-bottom:5px;color:#4a3aa8}
 #jwExamModal .jwe-weak span{display:block;font-size:11px;line-height:1.9;color:#333}
