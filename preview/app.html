@@ -4970,7 +4970,7 @@ body.dark .jw2-chip[data-act^="done"],.dark .jw2-chip[data-act^="done"]{backgrou
   function rd(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)); return v==null?d:v }catch(e){ return d } }
   function sess(){ var s=rd(SESS,null); return (s&&s.access_token)?s:null }
   function myName(){ var n=String((rd(PROFILE,{})||{}).name||'').trim(); return n.slice(0,40) }
-  function myEmail(){ var s=sess(); return s&&s.user?String(s.user.email||''):'' }
+  function myEmail(){ var s=sess(); if(!s) return ''; if(s.user&&s.user.email) return String(s.user.email); return String(s.email||'') }
   function premium(){
     try{ if(window.jwIsOwner&&window.jwIsOwner()) return 'بريميوم';
          if(window.jwPremiumOpen&&window.jwPremiumOpen()) return 'بريميوم'; }catch(e){}
