@@ -16860,5 +16860,68 @@ body.jwe-paper-open #zgSoundBtn{display:none!important}
   window.jwExamOpen=open;
 })();
 </script>
+<script id="jw-paper-draft">
+/* مسودة ورقة الامتحان: كل اختيار بيتحفظ في sessionStorage، ولو الطالب عمل
+   refresh أو قفل الشاشة الإجابات ترجع. وقبل ما يقفل، بنحذّره إن فيه إجابات. */
+(function () {
+  'use strict';
+  var KEY = 'jadwaly_paper_draft_v1';
+  var SKIP = /search|globalSearch|color/i;
+  function fields() {
+    return Array.prototype.filter.call(
+      document.querySelectorAll('input, select, textarea'),
+      function (el) {
+        if (!el || el.disabled) return false;
+        if (el.type === 'button' || el.type === 'submit' || el.type === 'reset') return false;
+        if (el.type === 'file' || el.type === 'password') return false;
+        if (el.id && SKIP.test(el.id)) return false;
+        return !!(el.id || el.name);
+      });
+  }
+  function keyOf(el, i) { return (el.id || el.name || ('f' + i)) + '|' + (el.type || el.tagName); }
+  function save() {
+    try {
+      var out = {}, any = false, list = fields();
+      for (var i = 0; i < list.length; i++) {
+        var el = list[i];
+        if (el.type === 'checkbox' || el.type === 'radio') {
+          if (el.checked) { out[keyOf(el, i)] = el.value || '1'; any = true; }
+        } else if (el.value !== '' && el.value != null) {
+          out[keyOf(el, i)] = el.value; any = true;
+        }
+      }
+      if (any) sessionStorage.setItem(KEY, JSON.stringify(out));
+      else sessionStorage.removeItem(KEY);
+      dirty = any;
+    } catch (e) {}
+  }
+  function restore() {
+    try {
+      var raw = sessionStorage.getItem(KEY); if (!raw) return;
+      var data = JSON.parse(raw) || {}, list = fields();
+      for (var i = 0; i < list.length; i++) {
+        var el = list[i], v = data[keyOf(el, i)];
+        if (v === undefined) continue;
+        if (el.type === 'checkbox' || el.type === 'radio') el.checked = (String(el.value) === String(v) || v === '1');
+        else el.value = v;
+        try { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+      }
+      dirty = true;
+    } catch (e) {}
+  }
+  var dirty = false, t = 0;
+  function soon() { if (t) return; t = setTimeout(function () { t = 0; save(); }, 400); }
+  document.addEventListener('input', soon, true);
+  document.addEventListener('change', soon, true);
+  window.addEventListener('beforeunload', function (e) {
+    save();
+    if (!dirty) return;
+    e.preventDefault(); e.returnValue = 'فيه إجابات لسه متحفظتش — متأكد إنك عايز تقفل؟';
+    return e.returnValue;
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(restore, 300); });
+  else setTimeout(restore, 300);
+})();
+</script>
 </body>
 </html>
