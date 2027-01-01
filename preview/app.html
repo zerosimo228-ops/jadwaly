@@ -14089,7 +14089,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b42 · 01/01 10:24</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b43 · 01/01 10:26</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
@@ -15116,7 +15116,8 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
 #jwPromo .jw-promo-txt small{display:block;font-weight:700;color:#7a5c12;margin-top:2px}
 #jwPromo .jw-promo-go{flex:0 0 auto;border:0;border-radius:11px;padding:8px 12px;font:800 12px/1 Tahoma,Arial,sans-serif;
   background:linear-gradient(135deg,#f7d97a,#d9a92c);color:#3a2c06;cursor:pointer}
-#jwPromo .jw-promo-x{flex:0 0 auto;border:0;background:#00000010;color:#6b5416;border-radius:9px;width:26px;height:26px;font-size:14px;cursor:pointer}
+#jwPromo .jw-promo-x{position:relative;flex:0 0 auto;border:0;background:#00000010;color:#6b5416;border-radius:9px;width:26px;height:26px;font-size:14px;cursor:pointer}
+#jwPromo .jw-promo-x::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
 body.dark #jwPromo{background:linear-gradient(135deg,#2a2415,#3a3016);border-color:#5c4a1c;color:#f0e0b0}
 body.dark #jwPromo .jw-promo-txt small{color:#c9b378}
 </style>
