@@ -13879,7 +13879,19 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   function lock(on) {
     try { document.body.classList[on ? 'add' : 'remove']('jw-start-open'); } catch (e) {}
   }
+  /* شاشة تانية مفتوحة (ترحيب/مودال/شيت دخول/ورقة امتحان)؟ الكارت يقف بعيد خالص */
+  function blocked() {
+    try {
+      if (document.documentElement.classList.contains('jw-welcome')) return true;
+      if (document.body.classList.contains('auth-open')) return true;
+      if (document.body.classList.contains('jwe-paper-open')) return true;
+      if (document.body.classList.contains('jw-chat-open')) return true;
+      var ov = document.querySelector('.modal-backdrop.show,#welcomeScreen:not([hidden]),#jwOnboard:not([hidden]),#jwFlow:not([hidden]),#jwExamModal:not([hidden]),#jwAcctBackdrop[style*="display: block"],.jw3-drawer');
+      return !!ov;
+    } catch (e) { return false; }
+  }
   function render() {
+    if (blocked()) { box.hidden = true; lock(false); return; }
     if (hidden()) { box.hidden = true; lock(false); return; }
     if (Date.now() < skipUntil) { box.hidden = true; lock(false); return; }
     var next = -1;
@@ -14239,7 +14251,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b86 · 01/01 20:24</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b87 · 01/01 22:20</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -14369,10 +14381,24 @@ body.jw-ny-decor.jw-ny-prem .jw-ny-corner{opacity:.85}
       window.scrollTo({top:0,behavior:'smooth'});
     }catch(e){}
   }
+  /* مش بنطلع كارت السنة الجديدة فوق شاشة ترحيب أو مودال أو شيت دخول —
+     بنستنى لحد ما المستخدم يخلص اللي هو فيه (ده كان بيقفل شاشة الترحيب) */
+  function busy(){
+    try{
+      if(document.documentElement.classList.contains('jw-welcome')) return true;
+      var w=document.getElementById('welcomeScreen');
+      if(w && !w.hidden && getComputedStyle(w).display!=='none') return true;
+      if(document.body.classList.contains('auth-open')) return true;
+      if(document.body.classList.contains('jwe-paper-open')) return true;
+      if(document.querySelector('.modal-backdrop.show')) return true;
+    }catch(e){}
+    return false;
+  }
   function mount(){
     if(!alive()) return;
     try{ if(localStorage.getItem(KEY)===dayKey()) return }catch(e){}
     if(document.getElementById('jwNY')) return;
+    if(busy()){ setTimeout(mount,2500); return; }
     var box=document.createElement('div');
     box.id='jwNY'; box.setAttribute('dir','rtl'); box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true');
     box.innerHTML='<div class="jw-ny-card">'+
@@ -14520,7 +14546,7 @@ body.jw-ny-decor.jw-ny-prem .jw-ny-corner{opacity:.85}
 <style id="jw-fix59">
 /* b59 — نافذة «خطوة البداية» بقت modal حقيقي: خلفية معتمة، في النص، وتمنع التمرير تحتها */
 body.jw-start-open{overflow:hidden}
-#jwStart{position:fixed!important;inset:0!important;z-index:2147483400!important;display:grid!important;place-items:center;
+#jwStart{position:fixed!important;inset:0!important;z-index:340!important;display:grid!important;place-items:center;
   padding:18px;margin:0!important;background:rgba(9,12,28,.66)!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 #jwStart[hidden]{display:none!important}
 #jwStart .jw-start-card{width:100%;max-width:330px;background:#fff;border-radius:20px;padding:16px 16px 14px;direction:rtl;
