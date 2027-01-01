@@ -114,6 +114,7 @@
   var SIGN = 'assets/img-07.png';
   var STAMP = 'assets/img-08.png';
   window.jwExamBrand = { sign: SIGN, stamp: STAMP };
+  function ltrNum(s){ return '<span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">'+s+'</span>' }
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
   function today() { var d = new Date(); return d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear() }
   var CSS =
@@ -778,6 +779,7 @@
       var _ls=(p.taxonomy||{}).lessons||[];
       for(var li=0;li<_ls.length;li++){ if(Number(_ls[li].no)===Number(x.lesson)) lsn=_ls[li].name }
       out.push({
+        rev:(x.rev===false?false:true),
         q:String(x.q||''),
         o:(x.options||[]).map(function(v){ return String(v==null?'':v) }),
         c:Number(x.answer),
@@ -853,6 +855,12 @@
   }
   function pool(skipLevel){
     var a=pool0(skipLevel)||[], m=seenMap(), fresh=[], old=[], i;
+    /* الأسئلة غير المراجَعة مش بتدخل الامتحان إلا لو الطالب طلب «الكل» */
+    if(st.revOnly!==false){
+      var rv=[];
+      for(i=0;i<a.length;i++) if(a[i].rev!==false) rv.push(a[i]);
+      a=rv;
+    }
     for(i=0;i<a.length;i++){ var k=String(a[i].q); (m[k]!=null?old:fresh).push(a[i]) }
     old.sort(function(x,y){ return (m[String(x.q)]||0)-(m[String(y.q)]||0) });
     return fresh.concat(old);
@@ -1013,6 +1021,10 @@
       html+='<div class="jwe-step"><span class="jwe-steplbl">المستوى</span><div class="jwe-chips">';
       for(i=0;i<lv.length;i++) html+=chip(LN[i],null,(st.level===lv[i]),'data-level="'+esc(lv[i])+'"');
       html+='</div></div>';
+      html+='<div class="jwe-step"><span class="jwe-steplbl">حالة المراجعة</span><div class="jwe-chips">'+
+        chip('المراجَعة بس',null,(st.revOnly!==false),'data-rev="1"')+
+        chip('كل الأسئلة',null,(st.revOnly===false),'data-rev="0"')+
+        '</div><p class="jwe-note" id="jweRevNote"></p></div>';
       html+=aiStepHtml();
       var n=pool().length, avail=availCount();
       if(st.size) st.size=0;
@@ -1099,6 +1111,19 @@
         renderPick(body);
       });
     });
+    Array.prototype.forEach.call(body.querySelectorAll('[data-rev]'),function(b){
+      b.addEventListener('click',function(){
+        st.revOnly=b.getAttribute('data-rev')==='1';
+        renderPick(body);
+      });
+    });
+    (function(){
+      var note=document.getElementById('jweRevNote');
+      if(!note) return;
+      var all=pool0(false)||[], un=0, i;
+      for(i=0;i<all.length;i++) if(all[i].rev===false) un++;
+      note.innerHTML=(un?('فيه <b>'+un+'</b> سؤال غير مراجَع في الجزء ده — مش بيظهر في الامتحان غير لما تختار «كل الأسئلة».'):'كل أسئلة الجزء ده مراجَعة.')+' <span style="opacity:.6">('+all.length+' سؤال في الجزء)</span>';
+    })();
     Array.prototype.forEach.call(body.querySelectorAll('[data-size]'),function(b){
       b.addEventListener('click',function(){
         if(b.disabled) return;
@@ -1395,7 +1420,7 @@
             '<div class="'+(r.right?'jwe-scan-ok':'jwe-scan-bad')+'">'+(r.right?'✓ صح':'✗ غلط')+' — إجابتك: '+esc(your)+' · الصح: '+esc(right)+'</div>'+
             (r.note?'<span class="jwe-scan-note">'+esc(r.note)+'</span>':'')+'</div>';
         }).join('');
-        outBox.innerHTML='<div class="jwe-scan-score">النتيجة من الورقة: '+d.right+' / '+d.total+'</div>'+rows;
+        outBox.innerHTML='<div class="jwe-scan-score">النتيجة من الورقة: '+ltrNum(d.right+' / '+d.total)+'</div>'+rows;
         btn.disabled=false; btn.textContent='ارفع صورة تانية';
         try{
           var wrong=d.results.filter(function(r){ return !r.right }).map(function(r){
@@ -1517,7 +1542,7 @@
       '<p class="jwe-paper-sub">'+esc(sub.join(' · '))+'</p>'+
       '<div class="jwe-fields"><span>الاسم: </span><span>الفصل: </span>'+
         '<span>التاريخ: '+todayText()+'</span>'+
-        '<span>الدرجة: '+(exam.showMark?(exam.right+' / '+n):('......... / '+n))+'</span></div>';
+        '<span>الدرجة: '+(exam.showMark?ltrNum(exam.right+' / '+n):ltrNum('......... / '+n))+'</span></div>';
   }
   function paperFoot(){
     return '<div class="jwe-paper-foot">'+
