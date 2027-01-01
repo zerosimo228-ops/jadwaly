@@ -6621,7 +6621,7 @@ function jwCtx(ds){
     var t = String(raw || '');
     var low = t.toLowerCase();
     if (!t) return '';
-    if (low.indexOf('is invalid') >= 0 || low.indexOf('invalid email') >= 0 || low.indexOf('invalid format') >= 0) return 'الإيميل ده مش مظبوط. راجع الكتابة وجرّب تاني.';
+    if (low.indexOf('email_address_invalid') >= 0 || low.indexOf('is invalid') >= 0 || low.indexOf('invalid email') >= 0 || low.indexOf('invalid format') >= 0) return 'السيرفر رفض الإيميل ده. لو مكتوب صح، جرّب إيميل تاني (مثل جيميل) — بعض الدومينات مش مسموحة.';
     if (low.indexOf('user not found') >= 0) return 'الإيميل ده مش مسجّل عندنا. اعمله حساب جديد من نفس الشاشة.';
     if (low.indexOf('already registered') >= 0 || low.indexOf('already exists') >= 0) return 'الإيميل ده عليه حساب بالفعل. سجّل دخولك بيه.';
     if (low.indexOf('rate limit') >= 0 || low.indexOf('too many') >= 0) return 'بعتنالك رسائل كتير في وقت قصير. استنى دقيقة وجرّب تاني.';
@@ -15045,6 +15045,14 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
   function mount(){
     if(!alive()) { var old=document.getElementById('jwPromo'); if(old) old.remove(); return }
     try{ if(localStorage.getItem(KEY)==='1') return }catch(e){}
+    /* لو الطالب استخدم التجربة أو بقى بريميوم، اللافتة ما تظهرش تاني —
+       قبل كده كانت بتفضل ظاهرة وزرارها ميّت بعد إلغاء التجربة. */
+    try{
+      var prem = JSON.parse(localStorage.getItem('jadwaly_premium') || '{}') || {};
+      if(prem.trialUsed === true) return;
+      var until = prem.until ? new Date(prem.until).getTime() : 0;
+      if(prem.owner === true || (until && until > Date.now())) return;
+    }catch(e){}
     var home = document.getElementById('home'); if(!home) return;
     if(document.getElementById('jwPromo')) return;
     var hero = home.querySelector('.jw-hero');
