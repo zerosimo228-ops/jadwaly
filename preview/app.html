@@ -3263,10 +3263,15 @@ async function initServiceWorker(){return null;if(!window.isSecureContext||!('se
   for(const r of existing){
     const u=(r.active&&r.active.scriptURL)||(r.waiting&&r.waiting.scriptURL)||(r.installing&&r.installing.scriptURL)||'';
     if(/jadwaly-sw\.js$/.test(u)){ try{ await r.unregister(); }catch(e){} }
-    else if(/\/sw\.js$/.test(u)){ keep=r; }
+    else if(/\/sw\.js$/.test(u)){
+      /* لازم نسخة الـSW بتاعة نفس المجلد (preview)، مش SW الموقع الأساسي */
+      var want=new URL('./sw.js',location.href).href;
+      if(u===want){ keep=r; }
+      else { try{ await r.unregister(); }catch(e){} }
+    }
   }
   if(keep){swRegistration=keep;updateNotificationStatus();return keep}
-  swRegistration=await navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'});
+  swRegistration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
   await navigator.serviceWorker.ready;updateNotificationStatus();return swRegistration}catch(err){swRegistration=null;updateNotificationStatus();return null}}
 function showInAppReminder(title,body){let toast=document.createElement('div');toast.className='reminder-toast';toast.innerHTML=`<b>${esc(title)}</b>${esc(body)}`;document.body.appendChild(toast);setTimeout(()=>toast.remove(),7000)}
 $('enableNotifications').onclick=async()=>{if(!notificationAvailable()){alert('المتصفح لا يدعم الإشعارات؛ ستظهر التذكيرات داخل الموقع فقط.');return}if(!window.isSecureContext){alert('افتح الموقع من عنوان HTTPS أو localhost لمنح إذن الإشعارات.');updateNotificationStatus();return}try{let p=await Notification.requestPermission();if(p==='granted')await initServiceWorker();updateNotificationStatus();if(p==='granted')alert('تم منح الإذن. سإشعارات الموبايل بتشتغل لما يكون ملف التنبيهات موجود جانب الصفحة.')}catch(e){alert('تعذر طلب إذن الإشعارات من المتصفح.')}};
@@ -5511,7 +5516,7 @@ body.dark .jw2-chip[data-act^="done"],.dark .jw2-chip[data-act^="done"]{backgrou
       }
       return Promise.all(kill.map(function(r){return r.unregister().catch(function(){})})).then(function(){
         if(keep){ try{ keep.update(); }catch(e){} return keep; }
-        return navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'});
+        return navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
       });
     }).catch(function(e){ try{console.warn('sw register failed',e);}catch(_){} });
   });
@@ -14063,7 +14068,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b39 · 01/01 03:43</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b40 · 01/01 10:11</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
