@@ -6271,6 +6271,7 @@ function jwCtx(ds){
   var SESS_KEY = 'jadwaly_sb_session';
   var FP_KEY = 'jadwaly_sync_fp';
   var TS_KEY = 'jadwaly_sync_ts';
+  var lastSkip = '';   /* سبب تخطّي آخر مزامنة — عشان الطالب ما يشوفش «متزامن» كدابة */
   var OWNER_KEY = 'jadwaly_sync_owner';
   var BACKUP_KEY = 'jadwaly_prev_owner_backup';
   var EXCLUDE = [
@@ -6442,13 +6443,11 @@ function jwCtx(ds){
         return DEVICE_KEYS.indexOf(k) < 0 && k !== OWNER_KEY && k !== BACKUP_KEY;
       }).length);
     } catch (e) { serverHasData = false; }
-    // Work that has never been on an account belongs to whoever is holding the
-    // phone, and putting it on this account is their call: ask before it is
-    // uploaded, and before it is removed.
-    var keepDevice = await askDeviceData(serverHasData);
-    if (keepDevice) { setOwner(s.user_id); return 'device'; }
-    wipeLocal(serverHasData ? 'account_not_empty' : 'new_account');
+    // قرار إسلام (١ يناير ٢٠٢٧): بيانات الجهاز اللي لسه ما اترفعتش لحساب
+    // بتاعة اللي ماسك التليفون، وبتترفع لحسابه تلقائي من غير سؤال —
+    // الطالب مش هيفهم سؤال زي ده، والسؤال كان بيوقف المزامنة كلها.
     setOwner(s.user_id);
+    return 'device';
   }
   function sbHeaders(token) {
     var h = { apikey: SB_KEY, 'Content-Type': 'application/json' };
@@ -7310,16 +7309,16 @@ function jwCtx(ds){
     return { records: (data && data.records) || {}, now: now };
   }
   async function pull() {
-    if (!session()) return false;
-    if (editingNow()) return false;
+    if (!session()) { lastSkip = 'no_session'; return false; }
+    if (editingNow()) { lastSkip = 'editing'; return false; }
     var data = await fetchAll();
     return mergeAll(data.records, data.now);
   }
   async function push(force) {
-    if (pushing || !session()) return false;
+    if (pushing || !session()) { lastSkip = lastSkip || 'no_session'; return false; }
     // Never upload this device's data into an account it does not belong to.
-    if (currentOwner() !== session().user_id) return false;
-    if (!force && editingNow()) return false;
+    if (currentOwner() !== session().user_id) { lastSkip = 'unbound'; return false; }
+    if (!force && editingNow()) { lastSkip = 'editing'; return false; }
     if (!worthSyncing(force)) return false;
     pushing = true;
     try {
@@ -7402,6 +7401,7 @@ function jwCtx(ds){
       var bound = await bindAccount(session());
       // الطالب اختار بيانات الجهاز: تترفع قبل السحب عشان السحب مايمسحهاش
       if (bound === 'device') { try { await push(true); } catch (e) {} }
+      lastSkip = '';
       var changed = await pull();
       var hadEmptyServer = false;
       if (opts.importLegacyIfEmpty) {
@@ -7413,6 +7413,15 @@ function jwCtx(ds){
         if (serverEmpty && localEmpty) hadEmptyServer = await importLegacy(true);
       }
       await push(false);
+      /* «متزامن» مش معناها إن حاجة اتحركت: لو أي خطوة اتخطّت لازم الطالب يعرف. */
+      if (currentOwner() !== session().user_id) {
+        status('الحساب مش مربوط بالجهاز لسه، فمفيش حاجة اترفعت. اقفل أي شاشة مفتوحة واضغط «مزامنة الآن» تاني.', 'error');
+        return;
+      }
+      if (lastSkip === 'editing') {
+        status('فيه شاشة أو حقل مفتوح، فالمزامنة ما اشتغلتش. اقفله وجرب تاني.', 'error');
+        return;
+      }
       status(opts.quiet ? '' : 'متزامن. آخر مزامنة: ' + timeText(lastSync), 'ok');
       render();
       if (hadEmptyServer || changed) maybeReload(opts.reloadOnChange !== false);
@@ -14125,7 +14134,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b49 · 01/01 13:02</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b50 · 01/01 13:10</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
