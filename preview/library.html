@@ -1918,7 +1918,9 @@ html body #zgSoundBtn{left:0!important;top:14px!important}
     box.className = 'subjects';
     box.innerHTML = list.map(function(s){
       var sk = subjKey(s);
-      var nS = summaryMode ? allRows().filter(function(r){ return r.kind === 'summary' && subjKey(r.subject) === sk; }).length : (counts[sk] || 0);
+      /* العدّاد لازم يعدّ نفس اللي الليستة هتعرضه: نفس فلتر الصف/الشعبة/المذهب،
+         مش كل صفوف المكتبة. قبل كده كان بيقول 19 ملف وجوّه ملف واحد. */
+      var nS = summaryMode ? gradePool().filter(function(r){ return r.kind === 'summary' && subjKey(r.subject) === sk; }).length : (counts[sk] || 0);
       var soon = (summaryMode && !nS) ? '<span class="s-soon">لسه مفيش ملخصات للمادة دي</span>' : '';
       return '<button class="subject-btn' + (soon ? ' has-soon' : '') + '" type="button" data-subject="' + esc(s) + '">'
         + '<span class="s-n">' + esc(s) + soon + '</span>'
