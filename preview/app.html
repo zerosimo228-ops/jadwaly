@@ -14238,7 +14238,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b75 · 01/01 18:44</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b76 · 01/01 18:56</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -14554,6 +14554,20 @@ img[data-jw-img="char"]:not(#zaghloolFloat img),img[data-jw-img="zg"]:not(#zaghl
 /* زغلول واحد بس: الرسم الثابت بدل نسخة الـ3D اللي كانت بتطلع بشكل تاني */
 #zaghloolFloat .jw-zg-img{display:block;width:100%;height:100%;object-fit:contain;
   filter:drop-shadow(0 5px 7px #171b3b35);pointer-events:none}
+/* مودال الدرس يتمرّر على الموبايل وزرار الحفظ يفضل ظاهر */
+@media (max-width:520px){
+  #lessonModal{overflow-y:auto!important;align-items:flex-start!important;padding:10px 8px calc(10px + env(safe-area-inset-bottom))!important}
+  #lessonModal .modal{max-height:calc(100dvh - 20px)!important;overflow-y:auto!important;overscroll-behavior:contain;margin:auto}
+  #lessonModal .modal-actions{position:sticky;bottom:0;background:var(--card,#fff);padding:10px 0 4px;z-index:3;box-shadow:0 -8px 14px -10px #171b3b40}
+}
+/* «راجع إيه قبل الامتحان الجاي» في شاشة النتيجة: سطر لكل جزء بدل ما يتكسّر */
+.jwe-weak{display:grid!important;gap:6px!important;margin:12px 0!important;padding:12px 14px!important;
+  border:1px solid var(--line,#e6e4f5)!important;border-radius:14px!important;background:var(--surface-2,#faf9ff)!important;text-align:start}
+.jwe-weak>b{display:block!important;font-size:13px!important;font-weight:800!important;margin:0 0 4px!important}
+.jwe-weak>span{display:block!important;font-size:12.5px!important;line-height:1.9!important;color:var(--text,#2a2f4a)!important;white-space:normal!important}
+.jwe-weak>span span,.jwe-weak>span b{display:inline!important;font-size:inherit!important;line-height:inherit!important;margin:0!important;white-space:nowrap!important}
+body.dark .jwe-weak{background:#191d30!important;border-color:#2c3250!important}
+body.dark .jwe-weak span{color:#dcdff2!important}
 </style>
 <script id="jw-fix59-js">
 (function(){
