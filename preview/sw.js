@@ -5,7 +5,7 @@
    - أي طلب نفس-الأصل: من الكاش الأول، ولو مش موجود يجيبه من الشبكة ويخزنه.
    - صفحات التنقل لو النت واقف: بترجع نسخة الكاش، ولو مفيش، صفحة عربية بسيطة. */
 
-var VERSION = 'jw-preview-2027-01-01a';
+var VERSION = 'jw-preview-2027-01-01b';
 var SHELL_CACHE = VERSION + '-shell';
 var RUNTIME_CACHE = VERSION + '-runtime';
 var SHELL = [
