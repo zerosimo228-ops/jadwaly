@@ -55,7 +55,7 @@ main{flex:1;min-width:0;padding:30px 34px 50px;max-width:1500px;margin:auto}.top
 .plan-time{min-width:105px;font-size:12px;font-weight:bold;color:var(--navy);padding-top:2px}
 .plan-kind{font-size:10px;color:var(--muted);margin-top:4px}.plan-row.study{border-right-color:#7564dc;background:#faf9ff}.plan-row.lesson{border-right-color:#238caa;background:#f4fbfd}.plan-row.meal{border-right-color:#d58a35;background:#fffaf2}.plan-row.break{border-right-color:#329b78;background:#f3fbf7}.plan-title{font-size:13px;font-weight:bold}.plan-desc{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.6}
 @media(max-width:900px){.sidebar{width:205px}main{padding:24px 20px}.bottom-grid{grid-template-columns:1fr}.week{grid-template-columns:repeat(7,130px)}}
-@media(max-width:650px){.app{display:block}.sidebar{display:none}main{padding:20px 14px 90px}.topbar h1{font-size:22px}.topbar{align-items:flex-start}.primary{padding:10px 12px;font-size:12px}.stats{gap:8px}.stat{padding:12px 9px;gap:8px}.stat-icon{width:35px;height:35px;font-size:17px}.stat strong{font-size:20px}.stat span{font-size:10px}.panel{padding:15px}.mobile-nav{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:4}.mobile-nav button{background:transparent;color:#8889a4;font-size:10px;display:grid;gap:3px;justify-items:center;padding:5px 10px}.mobile-nav button.active{color:var(--purple);font-weight:bold}.mobile-nav span{font-size:18px}.study-form{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}}
+@media(max-width:650px){.app{display:block}.sidebar{display:none}main{padding:20px 14px 90px}.topbar h1{font-size:22px}.topbar{align-items:flex-start}.primary{padding:10px 12px;font-size:12px}.stats{gap:8px}.stat{padding:12px 9px;gap:8px}.stat-icon{width:35px;height:35px;font-size:17px}.stat strong{font-size:20px}.stat span{font-size:10px}.panel{padding:15px}.mobile-nav{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:4}.mobile-nav button{background:transparent;color:#8889a4;font-size:11.5px;display:grid;gap:3px;justify-items:center;padding:6px 10px;min-height:44px;min-width:44px}.mobile-nav button.active{color:var(--purple);font-weight:bold}.mobile-nav span{font-size:18px}.study-form{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}}
 
 .subject-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.subject-card{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff}.subject-card strong{display:block;color:var(--navy);margin-bottom:5px}.subject-card small{color:var(--muted)}.progress-track{height:8px;background:#eeedf6;border-radius:20px;overflow:hidden;margin-top:9px}.progress-fill{height:100%;background:linear-gradient(90deg,#7564dc,#9b8df0);border-radius:20px}.tool-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.tool-row input,.tool-row select{border:1px solid #e3e3ef;border-radius:10px;padding:10px;background:#fff;min-width:0}.timer{font-size:36px;font-weight:bold;color:var(--navy);letter-spacing:1px;text-align:center;padding:8px}.muted-note{font-size:11px;color:var(--muted);line-height:1.8}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#f0edff;color:#6254c4;font-size:11px;font-weight:bold}
 @media(max-width:650px){.subject-grid{grid-template-columns:1fr}.tool-row>*{flex:1}}
@@ -1741,7 +1741,7 @@ body.dark #jwMistakesModal .jwm-link{color:#c9bfff}
 .jw-start[hidden]{display:none!important}
 .jw-start-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .jw-start-kicker{font-size:11px;font-weight:800;color:#5B68D8;background:#EFEDFE;border-radius:999px;padding:4px 9px}
-.jw-start-x{border:0;background:#F3F2FA;color:#7A80A0;width:26px;height:26px;border-radius:50%;font-size:12px;line-height:1;cursor:pointer}
+.jw-start-x{border:0;background:#F3F2FA;color:#7A80A0;width:44px;height:44px;border-radius:50%;font-size:14px;line-height:1;cursor:pointer}
 .jw-start-title{display:block;font-size:16px;font-weight:800;color:#12162B;margin-bottom:3px}
 .jw-start-note{display:block;font-size:12px;line-height:1.7;color:#6C7294}
 .jw-start-go{width:100%;border:0;border-radius:14px;padding:13px;margin-top:12px;background:linear-gradient(100deg,#5f4bd0,#8a6ce8);color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 10px 22px -14px rgba(95,75,208,.9)}
@@ -1796,6 +1796,15 @@ body.welcome-open{overflow:hidden}
 #welcomeScreen .welcome-points span{padding:7px 11px;border:1px solid #ffffff25;background:#ffffff12;border-radius:30px;color:#e4e0ff;font-size:11px}
 #welcomeScreen .welcome-enter{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:15px 18px;border-radius:14px;color:#221d4f;background:linear-gradient(100deg,#c6bcff,#eeeaff);font-weight:bold;font-size:15px;cursor:pointer}
 #welcomeScreen .welcome-foot{display:block;margin-top:14px;color:#c2bee8;font-size:10px}
+</style>
+<style id="jw-touch-floor">
+/* أصغر مساحة لمس ٤٤×٤٤ لأي زر إغلاق أو زر أيقوني */
+.jwe-x,.jp-sheet-x,.modal-close,.jw3-x,.jw-start-x,[id*="Close"],[class*="sheet-x"],[class*="-close"]{min-width:44px;min-height:44px}
+@media (max-width:430px){
+  .mini,.chip,.tab{min-height:38px}
+  body{font-size:15px}
+  .jwe-note,.jwe-p,.list-item small,.panel-head p{font-size:12.5px}
+}
 </style>
 <style id="jw-touch-targets">
 /* توسيع مساحة اللمس بدون تغيير الشكل */
@@ -1853,7 +1862,7 @@ body.welcome-open{overflow:hidden}
 .nav button{min-height:44px!important;padding-block:9px!important}
 .nav button .ico{font-size:15px}
 @media(max-width:650px){
-  .mobile-nav button{font-size:11px!important;line-height:1.3}
+  .mobile-nav button{font-size:12px!important;line-height:1.35}
   .jw3-brand small{font-size:11.5px!important}
 }
 </style>
@@ -14080,7 +14089,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b41 · 01/01 10:19</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b42 · 01/01 10:24</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 </body>
