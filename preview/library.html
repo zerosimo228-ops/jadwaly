@@ -2079,11 +2079,15 @@ html body #zgSoundBtn{left:0!important;top:14px!important}
     $('fCountRow').classList.toggle('hidden', !rows.length);
     if (!rows.length){
       list.className = '';
+      /* لو فيه كلمة بحث مكتوبة، الرسالة لازم تقول «مفيش نتائج للبحث» مش «مفيش ملخصات للمادة» */
+      var searching = !!(state.q && String(state.q).trim());
       list.innerHTML = !state.loaded
         ? '<div class="state"><b>المكتبة لسه مش محمّلة</b>استنى التحميل يخلص، أو جرّب تحمّلها تاني من فوق.</div>'
-        : (state.kind === 'summary'
-            ? '<div class="list-note">مفيش ملخصات للمادة دي لسه — جرّب مادة أو ترم تاني.</div>'
-            : '<div class="state"><b>مفيش ملفات هنا لسه</b>جرّب تغيّر الصف أو المادة، أو ارجع واختار نوع تاني.</div>');
+        : (searching
+            ? '<div class="list-note">مفيش نتائج لكلمة البحث دي — جرّب كلمة تانية أو شيل الفلاتر.</div>'
+            : (state.kind === 'summary'
+                ? '<div class="list-note">مفيش ملخصات للمادة دي لسه — جرّب مادة أو ترم تاني.</div>'
+                : '<div class="state"><b>مفيش ملفات هنا لسه</b>جرّب تغيّر الصف أو المادة، أو ارجع واختار نوع تاني.</div>'));
       return;
     }
     var names = {}, out = [];
