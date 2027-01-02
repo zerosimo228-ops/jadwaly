@@ -14417,7 +14417,7 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   var OUTFIT_SPECS = {
     worker: { cloth: [0.88, 0.97, 0.16], bands: 2, waist: true, belt: DARKB, pouch: true },
     doctor: { cloth: [0.95, 0.96, 0.99], collar: 0x3D5570, disc: 0x9AA7B8 },
-    police: { cloth: [0.10, 0.16, 0.33], badge: 0xDCE3EE, belt: 0x14181F, pouch: true }
+    police: { cloth: [0.13, 0.23, 0.52], badge: 0xF2F5FA, belt: 0x0E1116, pouch: true }
   };
 
   function hoodieMesh(){
@@ -14505,7 +14505,7 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
       piece('jw-disc', new w.CylinderGeometry(W * 0.075, W * 0.075, 0.03, 16), spec.disc, cx - W * 0.16, torsoBot + th * 0.62, cz + D * 0.50, 0.3).rotation.x = Math.PI / 2;
     }
     if (spec.badge){
-      piece('jw-badge', new w.BoxGeometry(W * 0.11, 0.085, 0.02), spec.badge, cx + W * 0.26, torsoBot + th * 0.74, cz + D * 0.50, 0.25);
+      piece('jw-badge', new w.BoxGeometry(W * 0.15, 0.11, 0.03), spec.badge, cx + W * 0.24, torsoBot + th * 0.70, cz + D * 0.50, 0.2);
     }
   }
 
@@ -15026,7 +15026,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b178 · 02/01 12:34</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b179 · 02/01 12:33</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
