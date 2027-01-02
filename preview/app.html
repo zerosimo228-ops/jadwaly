@@ -3342,6 +3342,45 @@ $('notificationsEnabled').onchange=e=>{reminderSettings.enabled=e.target.checked
 function sendNotice(title,body,key){if(reminderSent.has(key))return;reminderSent.add(key);sessionStorage.setItem('jadwaly_reminder_sent',JSON.stringify([...reminderSent]));if(!notificationAvailable()||Notification.permission!=='granted'){showInAppReminder(title,body);return}const options={body,tag:key,dir:'rtl',lang:'ar',icon:'',badge:'',silent:false,vibrate:[200,100,200],renotify:true};(async()=>{try{if(!swRegistration&&window.isSecureContext&&('serviceWorker' in navigator))swRegistration=await navigator.serviceWorker.getRegistration();if(swRegistration&&swRegistration.showNotification){await swRegistration.showNotification(title,options)}else{new Notification(title,options)}}catch(err){showInAppReminder(title,body)}})()}
 function checkReminders(){if(!reminderSettings.enabled||!notificationAvailable()||Notification.permission!=='granted')return;let now=new Date(),todayIndex=(now.getDay()+1)%7,nowM=now.getHours()*60+now.getMinutes();lessons.filter(x=>x.day===todayIndex).forEach(x=>{let diff=mins(x.start)-nowM;if(diff>=0&&diff<=Number(reminderSettings.lessonLead)){let key=`lesson-${isoDate(now)}-${x.id}`;sendNotice('موعد درس قريب',`${x.subject} يبدأ بعد ${diff} دقيقة`,key)}});tasks.filter(x=>x.dueDate).forEach(x=>{let target=new Date(x.dueDate+'T09:00:00'),diff=Math.round((target-now)/60000);if(!x.done&&diff>=0&&diff<=Number(reminderSettings.taskLead)){let key=`task-${x.id}-${x.dueDate}`;sendNotice('تذكير بمهمة مذاكرة',`${x.title} · ${x.subject||''}`,key)}})}
 updateNotificationStatus();if(!window.Capacitor)initServiceWorker();setInterval(checkReminders,30000);
+/* Web Push: تسجيل المتصفح في إشعارات النظام (جدول jw_push_subs على السيرفر).
+   كل خطوة ملفوفة: أي فشل = رجوع صامت لفحص التذكيرات المحلي، مفيش أي رسالة للطالب. */
+(function(){
+  var SBU='https://yepvyqctkdgwovjsiely.supabase.co', SBPUB='sb_publishable_pzpqGxg4IvftFdb4YvQwDw_8nwqftE4';
+  var VAPID='BCwyaBMn4zVtH8s-dgNfYbGgZ7lBJNz9YP6hLAPoFl1PFTfUQIp8lMrcdqfPMtRJS_Ws53MR7nNfYbveJnr6dMs';
+  function b64uToBytes(x){var p='='.repeat((4-x.length%4)%4);var b=atob((x+p).replace(/-/g,'+').replace(/_/g,'/'));var o=new Uint8Array(b.length);for(var i=0;i<b.length;i++)o[i]=b.charCodeAt(i);return o}
+  function sess(){try{var s=JSON.parse(localStorage.getItem('jadwaly_sb_session')||'null');return s&&s.access_token?s:null}catch(e){return null}}
+  function remindersOn(){try{var r=JSON.parse(localStorage.getItem('jadwaly_reminders')||'null');return !!(r&&r.enabled)}catch(e){return false}}
+  window.jwPushRegister=function(){
+    return Promise.resolve().then(function(){
+      if(!('serviceWorker' in navigator)||!('PushManager' in window))return 'no-support';
+      if(!window.isSecureContext)return 'no-secure';
+      if(typeof Notification==='undefined'||Notification.permission!=='granted')return 'no-permission';
+      var s=sess(); if(!s)return 'no-session';
+      if(!remindersOn())return 'disabled';
+      return navigator.serviceWorker.ready.then(function(reg){
+        return reg.pushManager.getSubscription().then(function(sub){
+          if(sub)return sub;
+          return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToBytes(VAPID)});
+        });
+      }).then(function(sub){
+        var j=(sub&&sub.toJSON)?sub.toJSON():{}, k=(j&&j.keys)||{};
+        if(!k.p256dh||!k.auth)return 'no-keys';
+        return fetch(SBU+'/rest/v1/rpc/jw_push_subscribe',{method:'POST',cache:'no-store',
+          headers:{'apikey':SBPUB,'Authorization':'Bearer '+s.access_token,'content-type':'application/json'},
+          body:JSON.stringify({p_endpoint:sub.endpoint,p_p256dh:k.p256dh,p_auth:k.auth,p_tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||'Africa/Cairo')})
+        }).then(function(r){return r.ok?'ok':('rpc-'+r.status)});
+      });
+    }).catch(function(){return 'error'});
+  };
+  var lastTry=0;
+  function tick(){var t=Date.now();if(t-lastTry<21600000)return;lastTry=t;try{jwPushRegister()}catch(e){}}
+  window.addEventListener('load',function(){setTimeout(tick,5000)});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});
+  var nt=document.getElementById('notificationsEnabled');
+  if(nt)nt.addEventListener('change',function(){lastTry=0;setTimeout(tick,1200)});
+  var eb=document.getElementById('enableNotifications');
+  if(eb)eb.addEventListener('click',function(){lastTry=0;setTimeout(tick,2000)});
+})();
 // Search through real records and open the matching section.
 const tabTitles={perf:'تحليل الأداء',premium:'الاشتراك · بريميوم',rank:'التصنيف',cards:'بطاقات المراجعة',prayer:'مواقيت الصلاة',download:'تحميل التطبيق',home:'أهلاً بيك 👋',lessons:'دروسك كلها',study:'مهام مذاكرتك',planner:'منظّم يومك الذكي',printStudioPage:'طباعة الجداول',subjects:'خطة المواد',tools:'النسخ الاحتياطي',exams:'الامتحانات',grades:'درجاتي',calendar:'التقويم الشهري',notes:'دفتر الملاحظات',helpGuide:'شرح استخدام الموقع',settings:'الإعدادات'};
 function openTab(name){
@@ -9749,7 +9788,7 @@ function jwCtx(ds){
   var PEEKSRC_L='zaghlool-character.png';
   var PEEKSRC_R='zaghlool-character.png';
   var PEEKW=88, PEEKH=132, TUCK=32, INSET=6, PEEKVIS=75;
-  var PEEK_PAD=34, PEEK_IN_R=14, PEEK_IN_L=14, SNAP=48;
+  var PEEK_PAD=34, PEEK_IN_R=14, PEEK_IN_L=14, SNAP=5;
   var EDGEPX=10, EPW=108, EPH=72;
   function edgePeekSet(side){
     if(!side){
@@ -14595,7 +14634,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b144 · 02/01 09:35</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b146 · 02/01 09:39</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
