@@ -9959,6 +9959,7 @@ function jwCtx(ds){
   /* أقرب مكان في العمود اليمين مفيهوش نص ولا زرار (على الموبايل) */
   function rightLaneSpot(x,y){
     var z=box(), laneX=Math.max(4,Math.round(vw()-z.w-12)), maxY=Math.max(8, navTop()-z.h-6);
+    try{ document.body.classList.add('jw-zg-lane'); document.body.style.setProperty('--zg-gutter', Math.round(z.w+16)+'px'); }catch(e){}
     var rects=textRects(), ctr=controlRects(), best=null, bestD=Infinity;
     function clear(cy){ return coverArea(laneX,cy,rects)===0 && !hitsControl(laneX,cy,z.w,z.h,ctr); }
     if(clear(y)) return {x:laneX,y:Math.round(y)};
@@ -10299,6 +10300,7 @@ function jwCtx(ds){
       z=box();
     }
     /* على الموبايل: ناحية اليمين زي الأصل، وفي سطر مفيهوش نص */
+    try{ document.body.classList.toggle('jw-zg-lane', vw()<=650 && !userPinned); }catch(e){}
     if(!peeked && !p.dock && !userPinned && vw()<=650){
       var rl=rightLaneSpot(d.x,d.y);
       if(rl){ d.x=rl.x; d.y=rl.y; }
@@ -14366,7 +14368,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b101 · 02/01 05:00</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b104 · 02/01 05:35</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -17832,6 +17834,18 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
 })();
 </script>
 
+<style id="jw-zg-gutter">
+/* ممر فاضي على اليمين لمجسم زغلول: النص مابيوصلش لطرف الشاشة على الموبايل */
+@media (max-width:650px){
+  body.jw-zg-lane .tab.active :is(p,li,small,figcaption,blockquote){ padding-right:var(--zg-gutter,104px)!important }
+  body.jw-zg-lane .tab.active :is(.empty,.notice,.muted-note,.panel-head p){ padding-right:var(--zg-gutter,104px)!important }
+  body.jw-zg-lane .tab.active :is(.panel-head h2,.panel-head h3,.panel-head h4){ padding-right:var(--zg-gutter,104px)!important }
+}
+@media (max-width:370px){
+  body.jw-zg-lane{--zg-gutter:90px}
+  body.jw-zg-lane #zaghloolFloat{width:75px!important;height:112px!important;max-width:75px!important}
+}
+</style>
 </body>
 </html>
 
