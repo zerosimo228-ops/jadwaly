@@ -1930,7 +1930,7 @@ function setInkMode(on){
     var w=analyse();
     body.innerHTML='<div class="jwe-paper">'+paperHead()+
       '<div class="jwe-result">'+
-        '<div class="jwe-result-score">'+right+'<span>/ '+total+'</span></div>'+
+        '<div class="jwe-result-score" dir="ltr" style="unicode-bidi:isolate">'+right+'<span> / '+total+'</span></div>'+
         '<div class="jwe-result-lbl">جاوبت '+(total-skipped)+' من '+total+' · محلوش '+skipped+' · غلط '+wrong+'</div>'+
         '<div class="jwe-result-lbl">صح '+right+' من '+total+' · '+pct+'% · التقدير: '+grade+'</div>'+
         '<p class="jwe-note2">'+esc(msg)+'</p>'+
