@@ -1544,6 +1544,17 @@ html.jw-welcome #jwUpdateNotice,body:has(.modal-backdrop.show,#jwAchBack.show) #
 <style id="zg-big-mascot2">/* مقاس زغلول زي النسخة الحية بالظبط: 88x132 على الموبايل، و85% منها (75x112) تحت 371px، و108x162 على الديسكتوب */@media(min-width:651px){#zaghloolFloat{width:108px!important;height:162px!important;max-width:108px!important;max-height:none!important}}@media(max-width:650px){#zaghloolFloat{width:88px!important;height:132px!important;max-width:88px!important;max-height:none!important}}@media(max-width:370px){#zaghloolFloat{width:75px!important;height:112px!important;max-width:75px!important;max-height:none!important}}
 #zaghloolFloat .zaghlool-bubble{bottom:calc(100% + 6px)!important}
 </style>
+<style id="zg-rank-lane">/* ممر التصنيف: العنوان والشرح اللي تحته بس، عشان يبقى في سطر فاضي في العمود اليمين لزغلول */
+@media(max-width:650px){
+ #rank .rk-top{padding-right:104px;min-height:132px;align-items:flex-start}
+ #rank .rk-top>div{min-width:0}
+ #rank .rk-title{font-size:14px;line-height:1.5}
+ #rank .rk-sub{line-height:1.6}
+}
+@media(max-width:370px){
+ #rank .rk-top{padding-right:92px;min-height:118px}
+}
+</style>
 <style id="zg-z20">#zaghloolFloat{z-index:20!important}</style>
 <style id="zg-anim-on">@media (prefers-reduced-motion: reduce){#zaghloolFloat,#zaghloolFloat *,#zg-floor{animation-duration:2.4s!important;animation-iteration-count:infinite!important;transition-duration:.3s!important}#zaghloolFloat .zaghlool-character{animation:none!important}#zaghloolFloat.wave .zaghlool-wave-hand{animation-duration:.9s!important}}</style>
 <style id="zg-light">#zaghloolFloat:not(.zg-peeking)::after{content:"";position:absolute;left:15%;right:15%;bottom:0;height:10px;background:radial-gradient(ellipse at center,rgba(5,7,18,.55) 0%,rgba(5,7,18,.26) 46%,rgba(5,7,18,0) 74%);border-radius:50%;pointer-events:none;z-index:0}</style>
@@ -14416,7 +14427,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b121 · 02/01 05:35</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b122 · 02/01 05:41</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
