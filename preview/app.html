@@ -2798,7 +2798,7 @@ body.jw-plus:not(.jw-owner) #rank .rk-me>b::after{content:" ★";color:#c9a24a}
     <div class="quick-subjects" id="quickSubjects"><span>مواد أساسية:</span><button type="button" data-quick-subject="الكيمياء">الكيمياء</button><button type="button" data-quick-subject="الفيزياء">الفيزياء</button><button type="button" data-quick-subject="الأحياء">الأحياء</button><button type="button" data-quick-subject="اللغة العربية">اللغة العربية</button><button type="button" data-quick-subject="اللغة الإنجليزية">اللغة الإنجليزية</button><button type="button" id="otherSubjectsToggle">＋ إضافة مادة أخرى</button></div>
     <div id="otherSubjectChoices" class="quick-subjects hidden"></div>
     <div class="form-grid">
-      <div class="field"><label for="subject">اسم المادة</label><input id="subject" required maxlength="40" placeholder="مثلاً: الرياضيات"></div>
+      <div class="field"><label for="subject">اسم المادة</label><input id="subject" required maxlength="60" placeholder="مثلاً: الرياضيات"></div>
       <div class="field"><label for="teacher">اسم المدرس</label><input id="teacher" maxlength="50" placeholder="اسم المدرس"></div>
       <div class="field legacy-lesson-field"><label for="day">اليوم</label><select id="day"><option value="0">السبت</option><option value="1">الأحد</option><option value="2">الإثنين</option><option value="3">الثلاثاء</option><option value="4">الأربعاء</option><option value="5">الخميس</option><option value="6">الجمعة</option></select></div>
       <div class="field"><label for="location">مكان الدرس</label><input id="location" maxlength="60" placeholder="اسم المكان أو أونلاين"></div>
@@ -14299,7 +14299,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b95 · 02/01 04:30</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b96 · 02/01 04:25</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -14736,6 +14736,83 @@ body.dark .jwe-weak span{color:#dcdff2!important}
   window.addEventListener('resize', soon);
   document.addEventListener('click', soon, true);
   try { new MutationObserver(soon).observe(document.body, { childList: true }); } catch (e) {}
+})();
+</script>
+<style id="jw-b96-form">
+@media (max-width:560px){
+  #lessonModal .form-grid{grid-template-columns:1fr!important;gap:10px!important}
+  #lessonModal .field input,#lessonModal .field select{min-height:46px!important;font-size:14px!important;padding:12px!important}
+  #lessonModal .modal{padding:16px!important}
+}
+</style>
+<script id="jw-focus-trap">
+(function(){
+  'use strict';
+  function dialogs(){
+    var out=[], n=document.querySelectorAll('.modal-backdrop.show,#jwAchBack.show');
+    for(var i=0;i<n.length;i++){ var el=n[i]; if(el.getClientRects().length) out.push(el); }
+    return out;
+  }
+  function focusables(root){
+    var q=root.querySelectorAll('a[href],button:not([disabled]),input:not([type=hidden]):not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
+    return Array.prototype.filter.call(q,function(el){ return el.getClientRects().length>0; });
+  }
+  function firstField(root){
+    var f=focusables(root);
+    for(var i=0;i<f.length;i++){ if(/^(INPUT|SELECT|TEXTAREA)$/.test(f[i].tagName)) return f[i]; }
+    return f[0]||null;
+  }
+  var current=null;
+  function sync(){
+    var d=dialogs(), top=d.length?d[d.length-1]:null;
+    if(!top){ current=null; return; }
+    if(top===current) return;
+    current=top;
+    var a=document.activeElement;
+    if(a && top.contains(a)) return;
+    var t=firstField(top);
+    if(t){ try{ t.focus({preventScroll:true}); }catch(e){ try{ t.focus(); }catch(e2){} } }
+  }
+  try{
+    new MutationObserver(function(){ sync(); }).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class']});
+  }catch(e){}
+  document.addEventListener('transitionend',sync,true);
+  setInterval(sync,500);
+
+  document.addEventListener('keydown',function(e){
+    var d=dialogs(); if(!d.length) return;
+    var top=d[d.length-1];
+    var a=document.activeElement;
+    var inside = a && top.contains(a);
+    if(inside){
+      if(e.key==='Tab'){
+        var f=focusables(top); if(!f.length) return;
+        var first=f[0], last=f[f.length-1];
+        if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+      }
+      return;
+    }
+    /* الفوكس برّه المودال: نرجّعه جوّه، والكتابة تروح للفورم مش للصفحة اللي ورا */
+    var t=firstField(top);
+    if(!t) return;
+    if(e.key==='Tab'||e.key==='Enter'||e.key==='Backspace'||e.key===' '||(e.key&&e.key.length===1)){
+      e.preventDefault(); e.stopPropagation();
+      try{ t.focus({preventScroll:true}); }catch(err){ try{ t.focus(); }catch(e2){} }
+      var typeable = /^(INPUT|TEXTAREA)$/.test(t.tagName) && t.type!=='checkbox' && t.type!=='radio' && t.type!=='color';
+      if(e.key && e.key.length===1 && typeable && typeof t.setSelectionRange==='function'){
+        var v=t.value||'', s0=(t.selectionStart==null?v.length:t.selectionStart), e0=(t.selectionEnd==null?v.length:t.selectionEnd);
+        var mx=(t.maxLength&&t.maxLength>0)?t.maxLength:-1;
+        var nv=v.slice(0,s0)+e.key+v.slice(e0);
+        if(mx<0||nv.length<=mx){ t.value=nv; var p=s0+e.key.length; try{ t.setSelectionRange(p,p); }catch(e3){} t.dispatchEvent(new Event('input',{bubbles:true})); }
+      }
+    }
+  },true);
+  window.addEventListener('focusin',function(e){
+    var d=dialogs(); if(!d.length) return;
+    var top=d[d.length-1];
+    if(e.target && !top.contains(e.target)){ var t=firstField(top); if(t){ try{ t.focus({preventScroll:true}); }catch(err){} } }
+  },true);
 })();
 </script>
 </body>
