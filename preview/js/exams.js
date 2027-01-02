@@ -1865,7 +1865,7 @@ function setInkMode(on){
       recordMistake(items[i], (skip?-1:picks[i]), ok, skip);
     }
     exam.right=right; exam.wrong=wrong; exam.skipped=skipped;
-    try{ if(window.jwLbAward&&exam.code) window.jwLbAward('exam_score', exam.code, {correct:right, total:items.length}) }catch(e){}
+    try{ if(exam.code&&window.jwPoints) window.jwPoints.award('exam_score', exam.code, {correct:right, total:items.length}) }catch(e){}
     view='done';
     paint();
   }
