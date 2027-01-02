@@ -14928,7 +14928,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b158 · 02/01 11:04</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b159 · 02/01 11:05</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -18724,6 +18724,94 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
   }catch(e){}
 })();
 </script>
+<script id="jw-zg-skin-ui">
+/* اختيار شكل زغلول (نوع + لبس) — بيظهر لأصحاب بريميوم بس.
+   المجاني بيفضل زي ما هو بالحرف: مفيش أي حاجة جديدة في واجهته. */
+(function(){
+  'use strict';
+  var KEY = 'jadwaly_zg_skin';
+  var TYPES = [['brown', 'بني'], ['polar', 'قطبي'], ['panda', 'باندا']];
+  var OUTFITS = [['normal', 'اللبس العادي'], ['worker', 'عامل']];
+
+  function premium(){
+    try{
+      if (window.jwIsOwner && window.jwIsOwner()) return true;
+      var p = JSON.parse(localStorage.getItem('jadwaly_premium') || '{}') || {};
+      if (p.owner === true) return true;
+      var until = p.until ? new Date(p.until).getTime() : 0;
+      return !!(until && until > Date.now());
+    }catch(e){ return false }
+  }
+  function current(){
+    try{
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (s && s.type) return { type: s.type, outfit: s.outfit || 'normal' };
+    }catch(e){}
+    return { type: 'brown', outfit: 'normal' };
+  }
+  function paint(row){
+    var cur = current();
+    row.querySelectorAll('[data-zg-type]').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-zg-type') === cur.type);
+      b.setAttribute('aria-pressed', b.getAttribute('data-zg-type') === cur.type ? 'true' : 'false');
+    });
+    row.querySelectorAll('[data-zg-outfit]').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-zg-outfit') === cur.outfit);
+      b.setAttribute('aria-pressed', b.getAttribute('data-zg-outfit') === cur.outfit ? 'true' : 'false');
+    });
+  }
+  function build(){
+    if (!premium()) return;
+    var anchor = document.getElementById('zaghloolVisible');
+    var panel = anchor && anchor.closest('.panel');
+    if (!panel || document.getElementById('zgSkinRow')) return;
+
+    var css = document.createElement('style');
+    css.textContent =
+      '#zgSkinRow{display:block}' +
+      '#zgSkinRow .zgs-lab{display:block;font-size:11.5px;color:var(--muted,#6b7080);margin:2px 0 6px}' +
+      '#zgSkinRow .zgs-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}' +
+      '#zgSkinRow .zgs-chip{border:1px solid var(--line,#e3e1f0);background:var(--card,#fff);color:var(--text,#22243a);border-radius:999px;padding:8px 14px;font:800 12px Tajawal,Tahoma,sans-serif;cursor:pointer}' +
+      '#zgSkinRow .zgs-chip.active{background:var(--brand,#5a45bd);border-color:var(--brand,#5a45bd);color:#fff}' +
+      '#zgSkinRow .zgs-note{font-size:10.5px;color:var(--muted,#8a8fa8);line-height:1.7;margin:0}';
+    document.head.appendChild(css);
+
+    var row = document.createElement('div');
+    row.className = 'settings-option';
+    row.id = 'zgSkinRow';
+    var typeChips = TYPES.map(function(t){ return '<button type="button" class="zgs-chip" data-zg-type="' + t[0] + '">' + t[1] + '</button>' }).join('');
+    var outfitChips = OUTFITS.map(function(o){ return '<button type="button" class="zgs-chip" data-zg-outfit="' + o[0] + '">' + o[1] + '</button>' }).join('');
+    row.innerHTML =
+      '<div><b>شكل زغلول</b><small>اختار نوعه، وبعدين لبسه. بيتحفظ على جهازك.</small></div>' +
+      '<div class="zgs-lab">النوع</div><div class="zgs-chips">' + typeChips + '</div>' +
+      '<div class="zgs-lab">اللبس</div><div class="zgs-chips">' + outfitChips + '</div>' +
+      '<p class="zgs-note">الميزة دي جزء من بريميوم.</p>';
+    panel.appendChild(row);
+
+    row.querySelectorAll('[data-zg-type]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var cur = current();
+        var next = { type: b.getAttribute('data-zg-type'), outfit: cur.outfit };
+        if (window.jwSkin) window.jwSkin.set(next.type, next.outfit);
+        paint(row);
+      });
+    });
+    row.querySelectorAll('[data-zg-outfit]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var cur = current();
+        var next = { type: cur.type, outfit: b.getAttribute('data-zg-outfit') };
+        if (window.jwSkin) window.jwSkin.set(next.type, next.outfit);
+        paint(row);
+      });
+    });
+    paint(row);
+  }
+  var n = 0;
+  var t = setInterval(function(){ build(); if (document.getElementById('zgSkinRow') || ++n > 80) clearInterval(t); }, 500);
+  document.addEventListener('click', function(){ setTimeout(build, 400); }, true);
+})();
+</script>
+
 </body>
 </html>
 
