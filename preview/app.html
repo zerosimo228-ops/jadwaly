@@ -14586,7 +14586,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b128 · 02/01 08:50</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b129 · 02/01 09:10</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -17386,6 +17386,33 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
     if(c>=5) return c;
     return examPrem()?60:30;
   }
+  /* منع تكرار الأسئلة لنفس الطالب: بنحفظ اللي اتحلّ محليًا، مربوط بالحساب لو فيه جلسة */
+  var SEEN_KEY='jadwaly_seen_q';
+  function seenWho(){
+    try{ var ss=sess&&sess(); if(ss&&ss.user&&ss.user.id) return 'u:'+ss.user.id }catch(e){}
+    try{ var s2=JSON.parse(localStorage.getItem('jadwaly_sb_session')||'null'); if(s2&&s2.user&&s2.user.id) return 'u:'+s2.user.id }catch(e){}
+    return 'guest';
+  }
+  function seenAll(){ try{ var v=JSON.parse(localStorage.getItem(SEEN_KEY)||'{}'); return (v&&typeof v==='object')?v:{} }catch(e){ return {} } }
+  function seenMap(){
+    var all=seenAll(), arr=all[seenWho()]||[], m={}, i;
+    for(i=0;i<arr.length;i++) m[arr[i]]=1;
+    return m;
+  }
+  function markSeen(items){
+    try{
+      var all=seenAll(), who=seenWho(), arr=all[who]||[], have={}, i;
+      for(i=0;i<arr.length;i++) have[arr[i]]=1;
+      for(i=0;i<(items||[]).length;i++){
+        var q=String((items[i]&&items[i].q)||'');
+        if(q&&!have[q]){ have[q]=1; arr.push(q) }
+      }
+      if(arr.length>4000) arr=arr.slice(arr.length-4000);
+      all[who]=arr;
+      localStorage.setItem(SEEN_KEY, JSON.stringify(all));
+      return arr.length;
+    }catch(e){ return 0 }
+  }
   function pathText(){
     var p=[];
     if(st.year){ var yo2=yearObj(st.year); p.push((yo2&&yo2.name)||st.year) }
@@ -17669,7 +17696,11 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
     var n=need?Math.min(need,p.length):p.length;
     n=Math.min(n,examCap());            /* ٣٠ مجاني / ٦٠ بريميوم */
     if(n<5) return [];   /* مفيش امتحان أقل من ٥ أسئلة */
-    return shuffle(p).slice(0,n);
+    /* الأسئلة اللي الطالب حلها قبل كده تبقى آخر الاختيارات، وترجع بس لما البنك يخلص */
+    var seenM=seenMap(), fresh=[], rep=[], i2;
+    for(i2=0;i2<p.length;i2++){ (seenM[String(p[i2].q)]?rep:fresh).push(p[i2]); }
+    var ordered=shuffle(fresh).concat(shuffle(rep));
+    return ordered.slice(0,n);
   }
   function paperTitle(){
     if(st.pack<0) return 'المادة كلها';
@@ -17840,6 +17871,7 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
   };
   function paintDone(body){
     var total=exam.items.length, right=exam.right;
+    try{ markSeen(exam.items) }catch(e){}
     saveGrade();
     var msg=(right===total)?'كلهم صح، عاش 👏'
       :(right>=Math.round(total*0.6)?'تمام، والباقي راح لـ«غلطاتي» وترجع له تاني.'
