@@ -14221,6 +14221,19 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     });
     return best;
   }
+  /* الفرو الحقيقي = اللون الأكتر في راس الدب (بيستثني الوش والعينين والنضارة) */
+  function furFromHead(){
+    var head = bone('head'); if (!head) return null;
+    var count = {}, best = null, n = 0;
+    try { head.traverse(function(o){
+      if (o && o.isMesh && o.material && o.material.color){
+        var h = o.material.color.getHex();
+        count[h] = (count[h] || 0) + 1;
+        if (count[h] > n){ n = count[h]; best = h; }
+      }
+    }); } catch(e){ return null; }
+    return best;
+  }
   function bone(name){
     if (!cap.group) return null;
     try { return cap.group.getObjectByName(name); } catch(e){ return null; }
@@ -14249,7 +14262,7 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     resetColors();
     var target = TYPES[type];
     if (target == null) return;              /* البني = زي ما هو بالحرف */
-    var fur = palette();
+    var fur = furFromHead(); if (fur == null) fur = palette();
     cap.mats.forEach(function(m){ if (hexOf(m) === fur) setHex(m, target); });
     if (type === 'panda'){
       var w = window.THREE, head = bone('head');
@@ -14285,7 +14298,11 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     },
     get: function(){ return current; },
     ready: function(){ return !!(ensureGroup() && cap.mats.length); },
-    debug: function(){ return { mats: cap.mats.length, group: !!ensureGroup(), fur: palette() }; }
+    debug: function(){
+      var head = bone('head'), cols = {};
+      try { if (head) head.traverse(function(o){ if (o && o.isMesh && o.material && o.material.color){ var h = o.material.color.getHex().toString(16); cols[h] = (cols[h]||0)+1; } }); } catch(e){}
+      return { mats: cap.mats.length, group: !!ensureGroup(), fur: furFromHead(), headColors: cols, type: current.type };
+    }
   };
   /* أول ما المجسم يتبني، نطبّق النوع المختار (لو المستخدم اختار حاجة) */
   var tries = 0;
@@ -14759,7 +14776,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b147 · 02/01 10:51</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b148 · 02/01 10:52</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
