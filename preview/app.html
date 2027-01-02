@@ -9872,6 +9872,80 @@ function jwCtx(ds){
     if(y+sh>limT)y=Math.max(8,limT-sh);
     if(tailSide==='bottom'&&y+sh>r.top-GAP+1) y=Math.round(r.top-sh-GAP);
     if(y<8)y=8;
+    /* ما تقعدش فوق أي نص أو زرار أو صورة: فوق/تحت/جنب زغلول، وبعدين مسح للصفحة،
+       ولو مفيش فراغ بالعرض الكامل بنجرّب عرض أضيق بدل ما نغطي نص */
+    try{
+      var _rs=[], _range=document.createRange(), _walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT), _tn;
+      while((_tn=_walk.nextNode())){
+        if(!_tn.textContent||!_tn.textContent.trim())continue;
+        var _pe=_tn.parentElement;
+        if(!_pe||speech.contains(_pe))continue;
+        if(_pe.closest('#zaghloolFloat,#zgBubble,script,style,textarea,select,option,[aria-hidden="true"],.mobile-nav'))continue;
+        var _cs=getComputedStyle(_pe);
+        if(_cs.visibility==='hidden'||_cs.display==='none'||+_cs.opacity<0.06)continue;
+        _range.selectNodeContents(_tn);
+        var _rr=_range.getClientRects();
+        for(var _q=0;_q<_rr.length;_q++) if(_rr[_q].width>1&&_rr[_q].height>1) _rs.push(_rr[_q]);
+      }
+      var _cs2=document.querySelectorAll('button,a[href],input,select,textarea,img,svg');
+      for(var _q2=0;_q2<_cs2.length;_q2++){
+        if(speech.contains(_cs2[_q2]))continue;
+        if(_cs2[_q2].closest&&_cs2[_q2].closest('#zaghloolFloat,#zgBubble'))continue;
+        var _cr=_cs2[_q2].getBoundingClientRect();
+        if(_cr.width>1&&_cr.height>1) _rs.push(_cr);
+      }
+      var _ov=function(l,t,wq,hq){
+        var a=0;
+        for(var i=0;i<_rs.length;i++){ var q=_rs[i];
+          var ix=Math.min(l+wq-2,q.right)-Math.max(l+2,q.left); if(ix<=0)continue;
+          var iy=Math.min(t+hq-2,q.bottom)-Math.max(t+2,q.top); if(iy>0)a+=ix*iy; }
+        return a;
+      };
+      var _minT=8;
+      try{ var _hd=document.querySelector('.topbar')||document.querySelector('.jw3-top'); if(_hd){var _hr=_hd.getBoundingClientRect(); if(_hr.height) _minT=Math.max(8,Math.round(_hr.bottom+6));} }catch(e2){}
+      /* لو مكانها الحالي نضيف خلاص، ما نحرّكهاش كل فريم */
+      var _keep=false;
+      var _cur=speech.getBoundingClientRect();
+      if(_cur.width>1&&_cur.height>1&&_cur.left>=6&&_cur.top>=_minT-1&&_cur.top+_cur.height<=limT+1&&_ov(_cur.left,_cur.top,_cur.width,_cur.height)===0){
+        _keep=true; x=Math.round(_cur.left); y=Math.round(_cur.top); sw=Math.round(_cur.width); sh=Math.round(_cur.height);
+        window.__zgSpeechHits=0;
+      }
+      var _search=function(wq,hq){
+        var cands=[[Math.round((r.left+r.right-wq)/2),Math.round(r.top-hq-GAP)],
+                   [Math.round((r.left+r.right-wq)/2),Math.round(r.bottom+GAP)],
+                   [Math.round(r.left-wq-GAP),Math.round(r.top+r.height/2-hq/2)],
+                   [Math.round(r.right+GAP),Math.round(r.top+r.height/2-hq/2)]];
+        var frac=[1,0.66,0.5,0.34,0];
+        for(var gy=_minT;gy<=limT-hq;gy+=24){
+          for(var ci=0;ci<frac.length;ci++){
+            cands.push([Math.max(8,Math.min(Math.round((w-wq)*frac[ci]),w-wq-8)),gy]);
+          }
+        }
+        var best=null,least=null,leastA=1e9;
+        for(var k=0;k<cands.length;k++){
+          var lx=Math.max(8,Math.min(cands[k][0],w-wq-8)), ly=Math.max(8,Math.min(cands[k][1],limT-hq));
+          var a=_ov(lx,ly,wq,hq);
+          if(a===0){ best=[lx,ly]; leastA=0; break; }
+          if(a<leastA){ leastA=a; least=[lx,ly]; }
+        }
+        return {best:best,least:least,leastA:leastA};
+      };
+      var _pick=null,_least=null,_leastA=1e9,_ws=[sw,180,150,120];
+      for(var _wi=0;_wi<_ws.length&&!_keep;_wi++){
+        var _wq=Math.max(96,Math.min(_ws[_wi],w-16));
+        speech.style.width=_wq+'px';
+        var _hq=speech.offsetHeight||sh;
+        var _res=_search(_wq,_hq);
+        if(_res.best){ _pick={x:_res.best[0],y:_res.best[1],w:_wq,h:_hq}; break; }
+        if(_res.leastA<_leastA){ _leastA=_res.leastA; _least={x:_res.least[0],y:_res.least[1],w:_wq,h:_hq}; }
+      }
+      if(!_keep){
+        var _use=_pick||_least;
+        if(_use){ x=_use.x; y=_use.y; sw=_use.w; sh=_use.h; }
+        window.__zgSpeechHits=_pick?0:_leastA;
+      }
+      speech.style.width=sw+'px';
+    }catch(e){}
     try{
       window.__zgSpeechClear=!hitsControl(x,y,sw,sh,controlRects());
     }catch(e){window.__zgSpeechClear=false;}
@@ -9898,9 +9972,10 @@ function jwCtx(ds){
     lastTip=t;return t;
   }
   function say(kind){var tip=pick(kind||'tap'); speech.setAttribute('data-tip',tip); speech.textContent=tip; speech.hidden=false;placeSpeech();
+    try{ var _zb=document.getElementById('zgBubble'); if(_zb){ _zb.classList.remove('zg-on'); _zb.style.pointerEvents='none'; } }catch(e){}
     var followT0=Date.now();
     (function follow(){ if(speech.hidden)return; placeSpeech(); if(Date.now()-followT0<5200) requestAnimationFrame(follow); })();
-    clearTimeout(speechTimer);speechTimer=setTimeout(closeSpeech,4500);}
+    clearTimeout(speechTimer);speechTimer=setTimeout(closeSpeech,5000);}
   b.removeAttribute('style');
   b.classList.remove('peek-left','peek-right','dragging');
   b.style.setProperty('position','fixed','important');
@@ -13218,6 +13293,7 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   }
   function showBubble(el, text) {
     if (bubbleSeen[text]) return;                 /* اتقفلت مرة في الجلسة دي، مش هتظهر تاني */
+    try { var sp = document.getElementById('jwZagSpeech'); if (sp) sp.hidden = true; } catch (e) { }
     el.textContent = text;
     el.style.pointerEvents = 'auto';
     el.classList.add('zg-on');
@@ -14510,7 +14586,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b124 · 02/01 05:52</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b126 · 02/01 07:24</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
