@@ -14591,7 +14591,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b131 · 02/01 09:20</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b132 · 02/01 09:32</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -15312,6 +15312,18 @@ body.jwe-ink-open #jweBody .jwe-paper{margin-bottom:72px}
 #jwExamModal .jwe-sign img{width:86px;display:block;margin:0 auto}
 #jwExamModal .jwe-sign span{font-size:8.5px;color:#6b6349}
 #jwExamModal .jwe-stamp img{width:60px;display:block}
+#jwExamModal .jwe-essay-in{width:100%;box-sizing:border-box;border:1px solid var(--line,#e6e4f5);border-radius:12px;padding:10px 12px;font:400 13px/1.8 Tajawal,Tahoma,Arial,sans-serif;min-height:120px;resize:vertical;background:#fff}
+#jwExamModal .jwe-essays{gap:10px!important}
+#jwExamModal .jwe-essay{border:1px solid #e6e4f5;border-radius:12px;padding:10px;background:#fff;display:grid;gap:6px}
+#jwExamModal .jwe-essay-q{font-size:12.5px;font-weight:800;line-height:1.9;color:#202342}
+#jwExamModal .jwe-essay-a,#jwExamModal .jwe-essay-m{font-size:11.5px;line-height:1.9;color:#4c5070;overflow-wrap:anywhere;direction:rtl;text-align:right;unicode-bidi:plaintext;white-space:pre-wrap}
+#jwExamModal .jwe-essay-m{background:#f7f4ff;border-radius:9px;padding:7px 9px}
+#jwExamModal .jwe-essay-r{margin:0;padding-inline-start:18px;font-size:11.5px;line-height:1.9;color:#4c5070;direction:rtl;text-align:right;unicode-bidi:plaintext}
+#jwExamModal .jwe-essay-r span{color:#5a45bd;font-weight:800}
+#jwExamModal .jwe-essay-g{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:#4c5070}
+#jwExamModal .jwe-g{border:1px solid #d9d5ef;background:#fff;border-radius:999px;padding:5px 12px;font:800 11.5px Tajawal,Tahoma,Arial,sans-serif;color:#4a3aa8;cursor:pointer}
+#jwExamModal .jwe-g.on{background:#5a45bd;border-color:#5a45bd;color:#fff}
+#jwExamModal .jwe-send{justify-self:start;border:0;background:#f0eff8;color:#3c3f5c;border-radius:10px;padding:6px 11px;font:800 11px Tajawal,Tahoma,Arial,sans-serif;cursor:pointer}
 #jwExamModal .jwe-cert{margin:14px auto 4px;max-width:420px;border:3px double #5a45bd;border-radius:16px;background:linear-gradient(180deg,#fffdf8,#f7f4ff);padding:16px 14px 14px;text-align:center}
 #jwExamModal .jwe-cert-t{display:block;font-size:19px;font-weight:900;color:#4a3aa8;letter-spacing:.4px}
 #jwExamModal .jwe-cert-l{margin:6px 0 0;font-size:12.5px;color:#4c5070;line-height:1.8}
@@ -17329,6 +17341,33 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
     }
     return out;
   }
+  /* الأسئلة المقالية من نفس الباكج: السؤال + الإجابة النموذجية + بنود التصحيح */
+  function packEssays(pi,lesson,level){
+    var p=packs[pi]||{}, src=p.essays||[], out=[], i, x;
+    for(i=0;i<src.length;i++){
+      x=src[i]||{};
+      if(!x.q) continue;
+      if(lesson && Number(x.lesson)!==Number(lesson)) continue;
+      var lv=(x.level==='easy')?'سهل':(x.level==='hard')?'صعب':'متوسط';
+      if(level && lv!==level) continue;
+      var lsn='';
+      var _ls=(p.taxonomy||{}).lessons||[];
+      for(var li=0;li<_ls.length;li++){ if(Number(_ls[li].no)===Number(x.lesson)) lsn=_ls[li].name }
+      out.push({
+        essay:true,
+        eid:String(x.id||''),
+        q:String(x.q||''),
+        model:String(x.model_answer||''),
+        rubric:Array.isArray(x.rubric)?x.rubric:[],
+        marks:Number(x.marks)||0,
+        st:String(st.stage||((p.taxonomy||{}).grade||{}).stage||''),
+        s:String(st.subj||((p.taxonomy||{}).subject||{}).name||''),
+        l:lv,
+        lessonName:lsn
+      });
+    }
+    return out;
+  }
   function packQuestions(pi,lesson,level){
     var p=packs[pi], out=[], i, x;
     for(i=0;i<p.questions.length;i++){
@@ -17706,7 +17745,26 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
     var seenM=seenMap(), fresh=[], rep=[], i2;
     for(i2=0;i2<p.length;i2++){ (seenM[String(p[i2].q)]?rep:fresh).push(p[i2]); }
     var ordered=shuffle(fresh).concat(shuffle(rep));
-    return ordered.slice(0,n);
+    var picked=ordered.slice(0,n);
+    /* مقالي: واحد أو اتنين من نفس الباكج، على آخر الامتحان زي الورقة الحقيقية */
+    try{
+      var pis=[], pi2;
+      if(st.pack>=0) pis=[st.pack];
+      else{
+        for(pi2=0;pi2<packs.length;pi2++){
+          var _t=packs[pi2].taxonomy||{}, _su=_t.subject||{}, _g=_t.grade||{};
+          if(nm(_su.name)!==nm(st.subj)) continue;
+          if(st.year && _g.key && _g.key!==st.year) continue;
+          pis.push(pi2);
+        }
+      }
+      var es=[], k2;
+      for(k2=0;k2<pis.length;k2++) es=es.concat(packEssays(pis[k2], st.lesson>0?st.lesson:0, st.level));
+      if(!es.length) for(k2=0;k2<pis.length;k2++) es=es.concat(packEssays(pis[k2],0,''));
+      es=shuffle(es).slice(0,Math.min(2,es.length));
+      for(var ei=0;ei<es.length;ei++) picked.push(es[ei]);
+    }catch(e){}
+    return picked;
   }
   function paperTitle(){
     if(st.pack<0) return 'المادة كلها';
@@ -17743,6 +17801,24 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
     var it=exam.items[exam.i];
     if(!it){ view='done'; paint(); return }
     var total=exam.items.length, idx=exam.i;
+    if(it.essay){
+      var prev=(exam.answers&&exam.answers[idx])||'';
+      body.innerHTML='<div class="jwe-prog"><span>سؤال مقالي <b>'+(idx+1)+'</b> / '+total+'</span>'+
+        '<span class="jwe-rscore">اكتب إجابتك</span></div>'+
+        '<div class="jwe-bar"><i style="width:'+Math.round((idx/total)*100)+'%"></i></div>'+
+        '<div><span class="jwe-tag"><span>'+esc(it.s||'')+'</span>'+(it.lessonName?' · <span>'+esc(it.lessonName)+'</span>':'')+'</span></div>'+
+        '<div class="jwe-qq"'+dirOf(it.q)+'>'+esc(it.q)+'</div>'+
+        '<textarea class="jwe-essay-in" id="jweEssayIn" rows="7" placeholder="اكتب إجابتك هنا…">'+esc(prev)+'</textarea>'+
+        '<div class="jwe-row"><button type="button" class="primary" id="jweNext">'+(idx+1>=total?'شوف النتيجة':'السؤال اللي بعده')+'</button></div>';
+      $('jweNext').addEventListener('click',function(){
+        exam.answers=exam.answers||[];
+        exam.answers[idx]=String(($('jweEssayIn')||{}).value||'');
+        exam.i++;
+        if(exam.i>=exam.items.length){ view='done'; paint(); return }
+        paint();
+      });
+      return;
+    }
     body.innerHTML='<div class="jwe-prog"><span>السؤال <b>'+(idx+1)+'</b> / '+total+'</span>'+
       '<span class="jwe-rscore"><b>'+exam.right+'</b> صح</span></div>'+
       '<div class="jwe-bar"><i style="width:'+Math.round((idx/total)*100)+'%"></i></div>'+
@@ -17878,12 +17954,22 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
   function paintDone(body){
     var total=exam.items.length, right=exam.right;
     try{ markSeen(exam.items) }catch(e){}
+    var essays=exam.items.filter(function(x){ return x && x.essay });
+    var eg=exam.egrades||(exam.egrades={});
+    var credit=0, essaysOK=true, i3;
+    for(i3=0;i3<essays.length;i3++){
+      var gk=essays[i3].eid||('i'+i3), gv=eg[gk];
+      if(gv==='ok') credit+=1; else if(gv==='half') credit+=0.5;
+      if(gv!=='ok') essaysOK=false;
+    }
+    var pctAll=total?Math.round((right+credit)/total*100):0;
     saveGrade();
     var msg=(right===total)?'كلهم صح، عاش 👏'
       :(right>=Math.round(total*0.6)?'تمام، والباقي راح لـ«غلطاتي» وترجع له تاني.'
       :'خد وقتك في اللي فاتك، وهو محفوظ في «غلطاتي».');
     body.innerHTML='<div class="jwe-done"><b>خلصت الامتحان</b>'+
-      '<p class="jwe-score">'+right+' من '+total+' صح</p>'+
+      '<p class="jwe-score">'+right+' من '+(total-essays.length)+' صح'+(essays.length?(' · مقالي '+credit+' من '+essays.length):'')+'</p>'+
+      '<p class="jwe-note2">التقدير: '+pctAll+'%</p>'+
       '<p class="jwe-note2">'+esc(msg)+'</p>'+
       (function(){
         var w=analyse();
@@ -17891,9 +17977,45 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
         return '<div class="jwe-weak"><b>راجع إيه قبل الامتحان الجاي</b>'+
           w.map(function(x){ return '<span>'+esc(x.name)+' — غلطت في '+x.wrong+' من '+x.total+'</span>' }).join('')+'</div>';
       })()+
-      certHtml(total?Math.round(right/total*100):0, right, total)+
+      (essays.length?('<div class="jwe-weak jwe-essays"><b>الأسئلة المقالية — قيّم إجابتك</b>'+essays.map(function(e,k){
+        var gid=e.eid||('i'+k), gv=eg[gid]||'';
+        return '<div class="jwe-essay" data-gid="'+esc(gid)+'">'+
+          '<div class="jwe-essay-q">'+esc(e.q)+'</div>'+
+          '<div class="jwe-essay-a"><b>إجابتك:</b> '+esc(((exam.answers||[])[exam.items.indexOf(e)]||'').trim()||'— مفيش إجابة')+'</div>'+
+          '<div class="jwe-essay-m"><b>الإجابة النموذجية:</b> '+esc(e.model||'')+'</div>'+
+          (e.rubric&&e.rubric.length?('<ul class="jwe-essay-r">'+e.rubric.map(function(r){ return '<li>'+esc(r.point||'')+(r.marks?(' <span>'+r.marks+'</span>'):'')+'</li>' }).join('')+'</ul>'):'')+
+          '<div class="jwe-essay-g"><span>قيّم نفسك:</span>'+
+            '<button type="button" class="jwe-g'+(gv==='ok'?' on':'')+'" data-g="ok">صح</button>'+
+            '<button type="button" class="jwe-g'+(gv==='half'?' on':'')+'" data-g="half">نص</button>'+
+            '<button type="button" class="jwe-g'+(gv==='bad'?' on':'')+'" data-g="bad">غلط</button>'+
+          '</div>'+
+          '<button type="button" class="jwe-send" data-gid="'+esc(gid)+'">ابعت إجابتك للمستر</button>'+
+        '</div>';
+      }).join('')+'</div>'):'')+
+      certHtml((essays.length&&!essaysOK)?0:pctAll, Math.round(right+credit), total)+
       '<div class="jwe-row"><button type="button" class="primary" id="jweAgain">امتحان تاني</button></div>'+
       '<div class="jwe-row"><button type="button" class="secondary" id="jweBackPick">غيّر الاختيار</button></div></div>';
+    Array.prototype.forEach.call(body.querySelectorAll('.jwe-g'),function(b){
+      b.addEventListener('click',function(){
+        var wrap=b.closest?b.closest('.jwe-essay'):null;
+        if(!wrap) return;
+        exam.egrades=exam.egrades||{};
+        exam.egrades[wrap.getAttribute('data-gid')]=b.getAttribute('data-g');
+        paintDone(body);
+      });
+    });
+    Array.prototype.forEach.call(body.querySelectorAll('.jwe-send'),function(b){
+      b.addEventListener('click',function(){
+        var wrap=b.closest?b.closest('.jwe-essay'):null; if(!wrap) return;
+        var q=wrap.querySelector('.jwe-essay-q'), a=wrap.querySelector('.jwe-essay-a');
+        var txt='سؤال مقالي — جدولي بلس\n'+((q&&q.textContent)||'')+'\n\nإجابتي:\n'+((a&&a.textContent)||'').replace('إجابتك:','').trim();
+        var done=function(){ b.textContent='اتنسخت — ابعتا للمستر' };
+        try{
+          if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){ b.textContent='مش قدرنا ننسخ' }); }
+          else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+        }catch(e){ b.textContent='مش قدرنا ننسخ' }
+      });
+    });
     var cb=$('jweCertPrint');
     if(cb) cb.addEventListener('click',function(){ document.body.classList.add('jwe-cert-print'); setTimeout(function(){ try{ window.print() }catch(e){} setTimeout(function(){ document.body.classList.remove('jwe-cert-print') },400) },60) });
     $('jweAgain').addEventListener('click',function(){ startExam() });
