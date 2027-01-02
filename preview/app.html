@@ -14586,7 +14586,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b126 · 02/01 07:24</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b127 · 02/01 08:40</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -17357,6 +17357,23 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
   }
   /* كل أسئلة الجزء المختار بغض النظر عن المستوى */
   function availCount(){ return pool(true).length }
+  /* حد عدد الأسئلة: ٣٠ مجاني / ٦٠ بريميوم */
+  function examPrem(){
+    try{
+      if(typeof isPremium==='function'&&isPremium()) return true;
+      if(window.jwPremiumOpen&&window.jwPremiumOpen()) return true;
+      if(window.jwIsOwner&&window.jwIsOwner()) return true;
+      if(window.jwFeatureOn&&window.jwFeatureOn('cap60')) return true;
+    }catch(e){}
+    return false;
+  }
+  /* السقف من السيرفر لو موجود (jwExamCap)، وإلا ٣٠ مجاني / ٦٠ بريميوم */
+  function examCap(){
+    var c=0;
+    try{ c=Number(window.jwExamCap)||0 }catch(e){}
+    if(c>=5) return c;
+    return examPrem()?60:30;
+  }
   function pathText(){
     var p=[];
     if(st.year){ var yo2=yearObj(st.year); p.push((yo2&&yo2.name)||st.year) }
@@ -17496,16 +17513,21 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
       for(i=0;i<lv.length;i++) html+=chip(LN[i],null,(st.level===lv[i]),'data-level="'+esc(lv[i])+'"');
       html+='</div></div>';
 
-      var n=pool().length, avail=availCount();
+      var n=pool().length, avail=availCount(), cap=examCap(), prem=examPrem();
       if(st.size && st.size>avail) st.size=0;
       html+='<div class="jwe-step"><span class="jwe-steplbl">عدد الأسئلة</span><div class="jwe-chips">';
-      var sizes=[5,10,20,0];
+      var sizes=[5,10,20,30];
+      if(cap>=60) sizes.push(60);
+      sizes.push(0);
       for(i=0;i<sizes.length;i++){
         var sz=sizes[i], lbl=sz?sz+' أسئلة':'الكل', dis=(sz&&sz>avail);
         html+=chip(lbl,null,(st.size===sz),'data-size="'+sz+'"',dis);
       }
       html+='</div><p class="jwe-note">متاح في الاختيار ده: <b>'+avail+' سؤال</b>'+
-        (avail>n?' (فيهم <b>'+n+'</b> على المستوى المختار، والباقي من مستويات تانية)':'')+'.</p></div>';
+        (avail>n?' (فيهم <b>'+n+'</b> على المستوى المختار، والباقي من مستويات تانية)':'')+'.</p>';
+      html+='<p class="jwe-note" id="jweCapNote">'+(prem
+        ? 'البريميوم بياخد لحد <b>٦٠ سؤال</b> في الامتحان.'
+        : 'النسخة المجانية بتاخد لحد <b>٣٠ سؤال</b> في الامتحان'+(avail>30?' — عشان كده «الكل» هنا هيقف عند ٣٠':'')+'. بريميوم بيوصل ٦٠.')+'</p></div>';
       if(avail<5){
         var wideLbl=st.lesson>0?'وسّع للفصل كله':(st.pack>=0?'وسّع للمادة كلها':'');
         html+='<button type="button" class="primary jwe-go" id="jweGo" disabled>الجزء ده فيه '+avail+' سؤال بس</button>';
@@ -17513,7 +17535,7 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
           (wideLbl?('تحب '+wideLbl+'؟'):'اختار جزء أكبر.')+'</p>';
         if(wideLbl) html+='<div class="jwe-chips" style="margin-top:8px"><button type="button" class="jwe-chip" id="jweWiden">'+wideLbl+'</button></div>';
       }else{
-        html+='<button type="button" class="primary jwe-go" id="jweGo">ابدأ الامتحان ('+Math.min(st.size||avail,avail)+' سؤال)</button>';
+        html+='<button type="button" class="primary jwe-go" id="jweGo">ابدأ الامتحان ('+Math.min(st.size||avail,avail,cap)+' سؤال)</button>';
         html+='<button type="button" class="secondary jwe-go" id="jwePaper" style="margin-top:8px">نزّل ورقة الامتحان (PDF)</button>';
       }
     }
@@ -17633,6 +17655,7 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
       for(i=0;i<extra.length && p.length<need;i++) p.push(extra[i].it);
     }
     var n=need?Math.min(need,p.length):p.length;
+    n=Math.min(n,examCap());            /* ٣٠ مجاني / ٦٠ بريميوم */
     if(n<5) return [];   /* مفيش امتحان أقل من ٥ أسئلة */
     return shuffle(p).slice(0,n);
   }
