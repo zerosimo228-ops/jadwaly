@@ -13055,6 +13055,7 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
       el.setAttribute('role', 'status');
       el.setAttribute('aria-live', 'polite');
       el.setAttribute('dir', 'rtl');
+      el.addEventListener('click', function () { try { hideBubble(el.textContent, true); } catch (e) { } });
       document.body.appendChild(el);
     } catch (e) { return null; }
     return el;
@@ -13155,6 +13156,37 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
       renderCard();
     }, (ms || 5200) + 60);
   }
+  /* فقاعة زغلول: ما تقعدش فوق كارت أو نص، وتتقفل بالدوس أو بعد ٥ ثواني،
+     وما ترجعش تاني في نفس الجلسة، ومن غير ما تزحزح أي حاجة. */
+  var bubbleTimer = 0, bubbleSeen = {};
+  try { bubbleSeen = JSON.parse(sessionStorage.getItem('zgBubbleSeen') || '{}') || {}; } catch (e) { bubbleSeen = {}; }
+  function bubbleRemember(text) {
+    try { bubbleSeen[text] = 1; sessionStorage.setItem('zgBubbleSeen', JSON.stringify(bubbleSeen)); } catch (e) { }
+  }
+  function hideBubble(text, remember) {
+    clearTimeout(bubbleTimer); bubbleTimer = 0;
+    var el = document.getElementById('zgBubble');
+    if (!el) return;
+    el.classList.remove('zg-on');
+    el.style.pointerEvents = 'none';
+    lastHits = 0;
+    if (remember && text) bubbleRemember(text);
+  }
+  function showBubble(el, text) {
+    if (bubbleSeen[text]) return;                 /* اتقفلت مرة في الجلسة دي، مش هتظهر تاني */
+    el.textContent = text;
+    el.style.pointerEvents = 'auto';
+    el.classList.add('zg-on');
+    try { lastHits = placeBubble(el); } catch (e) { lastHits = 1; }
+    if (lastHits > 0) {                            /* مفيش مكان فاضي: مش هنغطي نص ولا كارت */
+      el.classList.remove('zg-on');
+      el.style.pointerEvents = 'none';
+      lastHits = 0;
+      return;
+    }
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(function () { hideBubble(text, true); }, 5000);
+  }
   function mascotTalk(on, text) {
     var b = mascotEl();
     if (b) b.classList.toggle('zg-talking', !!on);
@@ -13162,17 +13194,15 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     if (!el) return;
     if (!on && holdBubble) return;          /* a written line is still on screen */
     if (on && text && cardOnScreen()) {
-      el.classList.remove('zg-on');
+      hideBubble(el.textContent, false);
       sayInCard(text);
       return;
     }
     if (on && text) {
-      if (cardShows(text)) { el.classList.remove('zg-on'); lastHits = 0; return; }
-      el.textContent = text;
-      el.classList.add('zg-on');
-      try { lastHits = placeBubble(el); } catch (e) { }
+      if (cardShows(text)) { hideBubble(el.textContent, false); return; }
+      showBubble(el, text);
     } else {
-      el.classList.remove('zg-on');
+      hideBubble(el.textContent, false);
     }
   }
   var currentLine = '';
@@ -14427,7 +14457,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b122 · 02/01 05:41</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b123 · 02/01 05:45</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
