@@ -14252,7 +14252,7 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     return cap.group;
   }
 
-  var TYPES = { brown: null, polar: 0xF3F1EC, panda: 0xF7F7F5 };
+  var TYPES = { brown: null, polar: 0xFBF9F4, panda: 0xFDFDFB };
   var current = { type: 'brown', outfit: 'normal' };
 
   function resetColors(){
@@ -14295,7 +14295,7 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
       if (isFurRGB(r, g, b)){
         /* بنحافظ على الظل والنور: بنضرب نسبة الإضاءة الأصلية */
         var lum = (r * 0.30 + g * 0.59 + b * 0.11) / 0.45;
-        var f = Math.max(0.55, Math.min(1.45, lum));
+        var f = Math.max(0.55, Math.min(1.85, lum));
         dst[k]     = Math.min(1, tr * f);
         dst[k + 1] = Math.min(1, tg * f);
         dst[k + 2] = Math.min(1, tb * f);
@@ -14336,8 +14336,8 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
         head.add(mesh);
         return mesh;
       }
-      ball('jw-panda-l', 0.20, 0.10, 0.34, 1.05);
-      ball('jw-panda-r', -0.20, 0.10, 0.34, 1.05);
+      ball('jw-panda-l', 0.15, 0.24, 0.32, 0.85);
+      ball('jw-panda-r', -0.15, 0.24, 0.32, 0.85);
       [['jw-panda-ear-l', bone('earL')], ['jw-panda-ear-r', bone('earR')]].forEach(function(pair){
         if (!pair[1]) return;
         var g = new w.SphereGeometry(0.155, 14, 10);
@@ -14356,6 +14356,16 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
       return current;
     },
     get: function(){ return current; },
+    /* ضبط مكان بقع الباندا (تشخيص) */
+    patchPos: function(x, y, z, sx, sy, sz){
+      var head = bone('head'); if (!head) return 'no-head';
+      ['jw-panda-l','jw-panda-r'].forEach(function(n, i){
+        var o = head.getObjectByName(n); if (!o) return;
+        o.position.set(i === 0 ? x : -x, y, z);
+        o.scale.set(sx, sy, sz);
+      });
+      return 'ok';
+    },
     ready: function(){ return !!(ensureGroup() && cap.mats.length); },
     meshes: function(){
       var g = ensureGroup(); if (!g) return [];
@@ -14848,7 +14858,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b150 · 02/01 10:56</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b151 · 02/01 10:57</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
