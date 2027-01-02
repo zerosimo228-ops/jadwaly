@@ -9750,7 +9750,7 @@ function jwCtx(ds){
   b.setAttribute('aria-label','زغلول: اضغط لعرض نصيحة أو اسحب لتحريكه');
   var PEEKSRC_L='zaghlool-character.png';
   var PEEKSRC_R='zaghlool-character.png';
-  var PEEKW=88, PEEKH=132, TUCK=32, INSET=6, PEEKVIS=88;
+  var PEEKW=88, PEEKH=132, TUCK=32, INSET=6, PEEKVIS=105;
   var PEEK_PAD=34, PEEK_IN_R=14, PEEK_IN_L=14, SNAP=48;
   var EDGEPX=10, EPW=108, EPH=72;
   function edgePeekSet(side){
@@ -9782,7 +9782,7 @@ function jwCtx(ds){
     var side=b.dataset.edgepeek; if(!side) return;
     b.dataset.mode='dock-'+side;
     var nat=naturalSize();
-    var y=Math.max(8, Math.round(vh()-PEEKVIS));   /* الجزء الظاهر: راس + كتف + حتة صغيرة من الجسم، والباقي تحت الشاشة */
+    var y=Math.max(8, Math.round(navTop()-PEEKVIS));   /* قاعدته على شريط التابات: ١٠٥ بكسل ظاهرة (راس + كتف + نص الجسم) والرجلين ورا الشريط */
     var _bw=nat[0];
     var _edgeR=Math.min(vRight(),Math.max(0,ceEdge().r));
     var _m=(vw()>=901)?24:(vw()>=651?24:11);   /* على الشاشة الكبيرة مسافة أكبر عن الشريط الجانبي */
@@ -10368,7 +10368,7 @@ function jwCtx(ds){
       if(edge!=null){
         var ce=ceEdge(); d.x=(p.dock==='left')?(ce.l+INSET):(ce.r-PEEKW-INSET);
         d.x=Math.min(Math.max(d.x,INSET),Math.max(INSET,ceEdge().r-PEEKW-INSET));
-        d.y=Math.max(8,Math.round(vh()-PEEKVIS));
+        d.y=Math.max(8,Math.round(navTop()-PEEKVIS));
         peeked=true;
       }
     }
@@ -14594,7 +14594,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b135 · 02/01 09:46</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b136 · 02/01 09:52</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
