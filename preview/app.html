@@ -14172,6 +14172,131 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
       return h.getBoundingClientRect().width > 0;
     }catch(e){ return false; }
   }
+/* ---------- طبقة أنواع/لبس زغلول (بدون أي تعديل على zg3d.js) ----------
+   بنلف window.THREE قبل ما ملف المجسم يتحمّل، فنسجّل الماتيريال والمشهد
+   من غير ما نلمس كود الشخصية نفسه. */
+(function(){
+  var cap = { mats: [], scene: null, group: null, orig: new WeakMap() };
+  var wrapped = null, sceneP = null, matP = null;
+  function wrap(T){
+    return new Proxy(T, { get: function(t, k){
+      if (k === 'Scene' && typeof t[k] === 'function'){
+        if (!sceneP) sceneP = new Proxy(t[k], { construct: function(tg, args){
+          var inst = Reflect.construct(tg, args);
+          if (!cap.scene) cap.scene = inst;
+          return inst;
+        }});
+        return sceneP;
+      }
+      if (k === 'MeshStandardMaterial' && typeof t[k] === 'function'){
+        if (!matP) matP = new Proxy(t[k], { construct: function(tg, args){
+          var inst = Reflect.construct(tg, args);
+          try { if (inst && inst.color && !cap.orig.has(inst)) cap.orig.set(inst, inst.color.getHex()); } catch(e){}
+          cap.mats.push(inst);
+          return inst;
+        }});
+        return matP;
+      }
+      return t[k];
+    }});
+  }
+  try {
+    Object.defineProperty(window, 'THREE', {
+      configurable: true,
+      get: function(){ return wrapped; },
+      set: function(v){ wrapped = v ? wrap(v) : v; }
+    });
+  } catch(e){ /* لو فشل، الشخصية بتشتغل عادي من غير الطبقة دي */ }
+
+  function hexOf(m){ try { return m.color.getHex(); } catch(e){ return null; } }
+  function setHex(m, h){ try { m.color.setHex(h); } catch(e){} }
+
+  /* الفرو = اللون الأكتر تكراراً في ماتيريال الجسم */
+  function palette(){
+    var count = {}, best = null, n = 0;
+    cap.mats.forEach(function(m){
+      var h = hexOf(m); if (h == null) return;
+      count[h] = (count[h] || 0) + 1;
+      if (count[h] > n){ n = count[h]; best = h; }
+    });
+    return best;
+  }
+  function bone(name){
+    if (!cap.group) return null;
+    try { return cap.group.getObjectByName(name); } catch(e){ return null; }
+  }
+  function ensureGroup(){
+    if (cap.group || !cap.scene) return cap.group;
+    for (var i = 0; i < cap.scene.children.length; i++){
+      var c = cap.scene.children[i];
+      if (c && c.type === 'Group'){ cap.group = c; break; }
+    }
+    return cap.group;
+  }
+
+  var TYPES = { brown: null, polar: 0xF3F1EC, panda: 0xF7F7F5 };
+  var current = { type: 'brown', outfit: 'normal' };
+
+  function resetColors(){
+    cap.mats.forEach(function(m){ var o = cap.orig.get(m); if (o != null) setHex(m, o); });
+    var p = ensureGroup();
+    if (p){ ['jw-panda-l','jw-panda-r','jw-panda-ear-l','jw-panda-ear-r'].forEach(function(n){
+      var o = p.getObjectByName(n); if (o && o.parent) o.parent.remove(o);
+    }); }
+  }
+
+  function applyType(type){
+    resetColors();
+    var target = TYPES[type];
+    if (target == null) return;              /* البني = زي ما هو بالحرف */
+    var fur = palette();
+    cap.mats.forEach(function(m){ if (hexOf(m) === fur) setHex(m, target); });
+    if (type === 'panda'){
+      var w = window.THREE, head = bone('head');
+      if (!w || !head) return;
+      var dark = 0x23201f;
+      function ball(name, x, y, z, s){
+        var g = new w.SphereGeometry(0.115, 16, 12);
+        var mm = new w.MeshStandardMaterial({ color: dark, roughness: 0.72, metalness: 0.02 });
+        var mesh = new w.Mesh(g, mm);
+        mesh.name = name; mesh.position.set(x, y, z); mesh.scale.set(s, s * 0.86, s * 0.5);
+        head.add(mesh);
+        return mesh;
+      }
+      ball('jw-panda-l', 0.20, 0.10, 0.34, 1.05);
+      ball('jw-panda-r', -0.20, 0.10, 0.34, 1.05);
+      var earL = bone('earL'), earR = bone('earR');
+      [['jw-panda-ear-l', earL], ['jw-panda-ear-r', earR]].forEach(function(pair){
+        if (!pair[1]) return;
+        var g = new w.SphereGeometry(0.155, 14, 10);
+        var mm = new w.MeshStandardMaterial({ color: dark, roughness: 0.7, metalness: 0.02 });
+        var mesh = new w.Mesh(g, mm); mesh.name = pair[0];
+        pair[1].add(mesh);
+      });
+    }
+  }
+
+  window.jwSkin = {
+    set: function(type, outfit){
+      current.type = TYPES.hasOwnProperty(type) ? type : 'brown';
+      current.outfit = outfit || 'normal';
+      try { applyType(current.type); } catch(e){ window.__zgSkinErr = String(e && e.message); }
+      return current;
+    },
+    get: function(){ return current; },
+    ready: function(){ return !!(ensureGroup() && cap.mats.length); },
+    debug: function(){ return { mats: cap.mats.length, group: !!ensureGroup(), fur: palette() }; }
+  };
+  /* أول ما المجسم يتبني، نطبّق النوع المختار (لو المستخدم اختار حاجة) */
+  var tries = 0;
+  var t = setInterval(function(){
+    if (window.jwSkin.ready() || ++tries > 120){
+      clearInterval(t);
+      if (current.type !== 'brown') { try { applyType(current.type); } catch(e){} }
+    }
+  }, 250);
+})();
+
   function go(){
     if (started) return; started = true;
     var s = document.createElement('script');
@@ -14634,7 +14759,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b146 · 02/01 09:39</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b147 · 02/01 10:51</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
