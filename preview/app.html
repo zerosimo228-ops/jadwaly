@@ -6203,7 +6203,7 @@ function jwCtx(ds){
 
     <div class="jw-acct-view" data-view="code" hidden>
       <h4 class="jw-acct-h">افتح الإيميل</h4>
-      <p class="jw-code-hint">بعتنالك إيميل على <span class="jw-code-mail" id="jwCodeMail">—</span>. جواه زرار أزرق مكتوب عليه <b>Sign in</b> — دوس عليه من نفس المتصفح وهتكون جوّه.</p>
+      <p class="jw-code-hint">بعتنالك إيميل على <span class="jw-code-mail" id="jwCodeMail">—</span>. جواه زرار أزرق مكتوب عليه <b dir="ltr" style="unicode-bidi:isolate">Sign in</b> (يعني «دخول») — دوس عليه من نفس المتصفح وهتكون جوّه.</p>
       <p class="jw-acct-note" id="jwCodeNote">مهم: افتح الرابط من نفس المتصفح اللي فتحت منه التطبيق، وإلا الحساب هيتفتح في مكان تاني.</p>
       <p class="jw-acct-note">لو الإيميل جواه كود ٦ أرقام كمان، اكتبه تحت.</p>
       <input class="jw-code-input" id="jwCodeInput" type="text" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------" aria-label="كود الدخول" spellcheck="false">
@@ -14299,7 +14299,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b93 · 02/01 01:28</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b94 · 02/01 04:12</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -15550,7 +15550,9 @@ body.jwe-paper-open #zgSoundBtn{display:none!important}
       '#jwCurvePanel .jw-cv-area{fill:url(#jwCvGrad)}'+
       '#jwCurvePanel .jw-cv-line{fill:none;stroke:#6b57c9;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}'+
       '#jwCurvePanel .jw-cv-dot{fill:#6b57c9;stroke:#fff;stroke-width:2}'+
-      '#jwCurvePanel .jw-cv-x{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted,#6b7080);margin-top:2px}'+
+      '#jwCurvePanel .jw-cv-x{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--muted,#5b5f7d);margin-top:6px}'+
+      '#jwCurvePanel .jw-cv-x b{font-size:12.5px;font-weight:800;color:var(--text,#202342)}'+
+      '@media(max-width:430px){#jwCurvePanel .jw-cv-x{font-size:12.5px}#jwCurvePanel .jw-cv-x b{font-size:13px}}'+
       '#jwCurvePanel .jw-cv-empty{font-size:12px;color:var(--muted,#6b7080);margin:0;line-height:1.8}'+
       '#jwCurvePanel .jw-cv-cta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted,#6b7080);line-height:1.8}'+
       '#jwCurvePanel .jw-cv-cta button{border:0;border-radius:12px;padding:9px 14px;font:800 12.5px Tahoma,Arial,sans-serif;background:var(--brand,#5a45bd);color:#fff;cursor:pointer}';
@@ -15577,14 +15579,19 @@ body.jwe-paper-open #zgSoundBtn{display:none!important}
       '</linearGradient></defs>'+
       '<path d="'+area+'" class="jw-cv-area"/><path d="'+line+'" class="jw-cv-line"/>'+
       '<circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="3.2" class="jw-cv-dot"/></svg>'+
-      '<div class="jw-cv-x" style="padding:0 '+PAD+'px"><span>'+esc(dm(ser[0].day))+'</span><span>'+esc(dm(ser[n-1].day))+'</span></div>';
+      '<div class="jw-cv-x" style="padding:0 '+PAD+'px"><span>من <b dir="ltr" style="unicode-bidi:isolate">'+esc(dm(ser[0].day))+'</b></span><span>لـ <b dir="ltr" style="unicode-bidi:isolate">'+esc(dm(ser[n-1].day))+'</b></span></div>';
   }
   function html(d){
     var lab='', i;
     for(i=0;i<M.length;i++) if(M[i][0]===metric) lab=M[i][1];
     var total=Number(d.total)||0, delta=Number(d.delta)||0, days=Number(d.days)||30;
+    var prevTotal=Number(d.prev_total)||0;
     var cls=delta>0?'up':(delta<0?'down':'flat');
-    var txt=delta>0?('+'+delta+' عن الـ'+days+' يوم اللي فاتوا'):(delta<0?(delta+' عن الـ'+days+' يوم اللي فاتوا'):'زي الـ'+days+' يوم اللي فاتوا');
+    /* مفيش فترة سابقة؟ مانقولش «+3 عن الـ30 يوم» لحساب لسه بيبدأ */
+    var txt = prevTotal<=0
+      ? 'لسه بتبدأ — النشاط بيتراكم يوم ورا يوم'
+      : (delta>0?('+'+delta+' عن الـ'+days+' يوم اللي فاتوا'):(delta<0?(delta+' عن الـ'+days+' يوم اللي فاتوا'):'زي الـ'+days+' يوم اللي فاتوا'));
+    if(prevTotal<=0) cls='flat';
     var tabs='<div class="jw-cv-tabs">'+M.map(function(m){
       return '<button type="button" class="jw-cv-tab'+(m[0]===metric?' on':'')+'" data-metric="'+m[0]+'">'+m[1]+'</button>';
     }).join('')+'</div>';
