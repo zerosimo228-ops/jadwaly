@@ -10467,7 +10467,8 @@ function jwCtx(ds){
   }
   try{ setInterval(laneWatch,700); window.addEventListener('load',function(){ setTimeout(laneWatch,900); }); }catch(e){}
   function show(){ b.style.setProperty('z-index','95','important'); }
-  function laneX(){ try{ if(userPinned||b.dataset.edgepeek||vw()>650) return null; return Math.max(4,Math.round(vw()-box().w-12)); }catch(e){ return null } }
+  /* زي اللايف: مفيش عمود يمين مفروض — بيقعد في أول مكان فاضي (والمراقب بيمنع أي تغطية لنص) */
+  function laneX(){ return null }
   function assert(){ if(dragging||!lastDraw) return; var lx=laneX(); b.style.setProperty('left',Math.round(lx==null?lastDraw.x:lx)+'px','important'); b.style.setProperty('top',Math.round(lastDraw.y)+'px','important'); }
   function assertLater(){ [60,250,600,1200,2400].forEach(function(t){ setTimeout(assert,t); }); }
   (function hold(){
@@ -14594,7 +14595,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b138 · 02/01 10:04</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b139 · 02/01 10:12</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
