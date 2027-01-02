@@ -9899,11 +9899,11 @@ function jwCtx(ds){
   b.style.setProperty('transition','left .35s ease, top .35s ease, opacity .2s ease','important');
   b.style.setProperty('z-index','20','important');   /* تحت الكروت: ده اللي بيخليه يستخبى */
   b.style.setProperty('cursor','grab','important');
-  var saved=null, edgeArm=false, firstDraw=true, userPlaced=false;   /* وضع الراس بس: بس لما المستخدم يسحبه للطرف */
+  var saved=null, edgeArm=false, firstDraw=true;   /* وضع الراس بس: بس لما المستخدم يسحبه للطرف */
   try{ var s=JSON.parse(localStorage.getItem(POS)||'null');
     /* موضع محفوظ من بيلد قديم كان بيحطّه على الشمال خالص (x=4) — بنتجاهله عشان يرجع يمين زي الأصل */
     if(s&&!s.v&&!s.dock&&typeof s.x==='number'&&vw()<=650&&s.x<=12){ s=null; try{localStorage.removeItem(POS)}catch(_e){} }
-    if(s&&typeof s.x==='number'){ if(s.dock) s.dock=null; saved=s; if(s.arm) edgeArm=true; if(s.u) userPlaced=true; } }catch(e){}
+    if(s&&typeof s.x==='number'){ if(s.dock) s.dock=null; saved=s; if(s.arm) edgeArm=true; if(s.u) userPinned=true; } }catch(e){}
   function vw(){return document.documentElement.clientWidth||innerWidth}
   function vRight(){
     var w=vw();
@@ -9919,27 +9919,64 @@ function jwCtx(ds){
   function navTop(){var n=document.querySelector('.mobile-nav');var t=n?n.getBoundingClientRect().top:vh();return Math.min(t||vh(),vh())}
   function bounds(){var z=box();return {minX:0,maxX:Math.max(0,Math.min(ceEdge().r,vRight())-z.w),minY:8,maxY:Math.max(8,vh()-12)}}
   function clamp(x,y){var g=bounds();return {x:Math.min(Math.max(x,g.minX),g.maxX),y:Math.min(Math.max(y,g.minY),g.maxY)}}
-  /* على الموبايل: المكان الافتراضي ناحية اليمين زي الأصل — إلا لو إسلام سحبه بنفسه */
-  function lane(x){
+  /* مستطيلات كل نص ظاهر + كل زر/حقل — قياس حقيقي مش متوسط الصفحة */
+  function textRects(){
+    var out=[], area=document.querySelector('.tab.active')||document.body, t, range=document.createRange();
     try{
-      if(userPlaced||b.dataset.edgepeek||vw()>650) return x;
-      var z=box(), mx=Math.round(vw()-z.w-12), mn=Math.max(0,mx);
-      return Math.min(Math.max(x,mn),mx);
-    }catch(e){ return x }
-  }
-  /* لو قعد على نص: نزحزحه فوق أو تحت لحد ما يبقى في فراغ */
-  function nudgeY(x,y){
-    var z=box(), maxY=navTop()-z.h-8;
-    if(!textAt(x,y)) return y;
-    for(var d=24; d<=280; d+=24){
-      if(y+d<=maxY && !textAt(x,y+d)) return y+d;
-      if(y-d>=8 && !textAt(x,y-d)) return y-d;
+      var walk=document.createTreeWalker(area,NodeFilter.SHOW_TEXT);
+      while((t=walk.nextNode())){
+        if(!t.textContent||!t.textContent.trim()) continue;
+        var pe=t.parentElement;
+        if(!pe||b.contains(pe)) continue;
+        if(pe.closest('script,style,textarea,select,option,[aria-hidden="true"]')) continue;
+        var cs=getComputedStyle(pe);
+        if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity<0.06) continue;
+        range.selectNodeContents(t);
+        var rs=range.getClientRects();
+        for(var i=0;i<rs.length;i++){ var r=rs[i]; if(r.width>1&&r.height>1) out.push(r); }
+      }
+    }catch(e){}
+    var q=document.querySelectorAll('button,a[href],input,select,textarea,summary');
+    for(var k=0;k<q.length;k++){
+      var e=q[k]; if(e===b||b.contains(e)) continue;
+      var c2=getComputedStyle(e);
+      if(c2.visibility==='hidden'||c2.display==='none'||+c2.opacity<0.06) continue;
+      var rr=e.getBoundingClientRect(); if(rr.width>2&&rr.height>2) out.push(rr);
     }
-    return y;
+    return out;
+  }
+  function coverArea(x,y,rects){
+    var z=box(), m=2, a=0;
+    for(var i=0;i<rects.length;i++){
+      var r=rects[i];
+      var ix=Math.min(x+z.w-m,r.right)-Math.max(x+m,r.left);
+      if(ix<=0) continue;
+      var iy=Math.min(y+z.h-m,r.bottom)-Math.max(y+m,r.top);
+      if(iy>0) a+=ix*iy;
+    }
+    return a;
+  }
+  /* أقرب مكان في العمود اليمين مفيهوش نص ولا زرار (على الموبايل) */
+  function rightLaneSpot(x,y){
+    var z=box(), laneX=Math.max(4,Math.round(vw()-z.w-12)), maxY=Math.max(8, navTop()-z.h-6);
+    var rects=textRects(), ctr=controlRects(), best=null, bestD=Infinity;
+    function clear(cy){ return coverArea(laneX,cy,rects)===0 && !hitsControl(laneX,cy,z.w,z.h,ctr); }
+    if(clear(y)) return {x:laneX,y:Math.round(y)};
+    for(var cy=8; cy<=maxY; cy+=8){
+      if(!clear(cy)) continue;
+      var d=Math.abs(cy-y);
+      if(d<bestD){ bestD=d; best={x:laneX,y:cy}; }
+    }
+    if(best) return best;
+    /* مفيش سطر فاضي خالص: أقل تغطية ممكنة في نفس العمود */
+    var least=null, leastA=Infinity;
+    for(var cy2=8; cy2<=maxY; cy2+=8){
+      var a=coverArea(laneX,cy2,rects);
+      if(a<leastA){ leastA=a; least={x:laneX,y:cy2}; }
+    }
+    return least;
   }
   function put(x,y,anim){
-    x=lane(x);
-    try{ if(!userPlaced&&!b.dataset.edgepeek&&vw()<=650){ y=nudgeY(x,y); } }catch(e){}
     b.style.setProperty('transition',anim?'left .32s ease, top .32s ease, width .32s ease, height .32s ease':'none','important');
     b.style.setProperty('right','auto','important');
     b.style.setProperty('bottom','auto','important');
@@ -10062,6 +10099,8 @@ function jwCtx(ds){
   }
   var SIZES=[[108,162],[88,132],[72,108],[56,84]];
   var lastScrollAt=0, obstaclesAt=0, userPinned=false, settleTimer=0, natSize=null, lastTabId='';
+  /* موضع سحبه إسلام بنفسه بيتحفظ ويفضل زي ما هو بعد إعادة التحميل */
+  try{ var _up=JSON.parse(localStorage.getItem(POS)||'null'); if(_up&&_up.u) userPinned=true; }catch(_e){}
   function applySize(w,h){
     var f=document.getElementById('zg-floor');
     b.style.setProperty('width',w+'px','important');
@@ -10259,6 +10298,11 @@ function jwCtx(ds){
       if(fit){ d.x=fit.x; d.y=fit.y; save(d.x,d.y,null,edgeArm); }
       z=box();
     }
+    /* على الموبايل: ناحية اليمين زي الأصل، وفي سطر مفيهوش نص */
+    if(!peeked && !p.dock && !userPinned && vw()<=650){
+      var rl=rightLaneSpot(d.x,d.y);
+      if(rl){ d.x=rl.x; d.y=rl.y; }
+    }
     b.classList.remove('jw-mascot-no-space');
     b.classList.remove('jw-mascot-soft');
     firstDraw=false;
@@ -10282,7 +10326,7 @@ function jwCtx(ds){
     assertLater();
   }
   function show(){ b.style.setProperty('z-index','95','important'); }
-  function assert(){ if(dragging||!lastDraw) return; b.style.setProperty('left',Math.round(lane(lastDraw.x))+'px','important'); b.style.setProperty('top',Math.round(lastDraw.y)+'px','important'); }
+  function assert(){ if(dragging||!lastDraw) return; b.style.setProperty('left',Math.round(lastDraw.x)+'px','important'); b.style.setProperty('top',Math.round(lastDraw.y)+'px','important'); }
   function assertLater(){ [60,250,600,1200,2400].forEach(function(t){ setTimeout(assert,t); }); }
   (function hold(){
     if(window.__zgAwake&&!window.__zgAwake()){ setTimeout(hold,400); return; }
@@ -10295,7 +10339,7 @@ function jwCtx(ds){
     try{ if(b.style.getPropertyValue('right')&&b.style.getPropertyValue('right')!=='auto') b.style.setProperty('right','auto','important'); }catch(e){}
     try{ if(getComputedStyle(b).transform!=='none') b.style.setProperty('transform','none','important'); }catch(e){}
     var c=cur();
-    if(Math.abs(c.x-lane(lastDraw.x))>1||Math.abs(c.y-lastDraw.y)>1) assert();
+    if(Math.abs(c.x-lastDraw.x)>1||Math.abs(c.y-lastDraw.y)>1) assert();
     try{
       var av=document.querySelector('.zg-daily-bear');
       if(av){
@@ -10306,7 +10350,7 @@ function jwCtx(ds){
       }
     }catch(e){}
   })();
-  function save(x,y,dock,arm){ saved={x:x,y:y,dock:dock||null,arm:!!arm,v:3,u:userPlaced?'1':''}; try{localStorage.setItem(POS,JSON.stringify(saved))}catch(e){} }
+  function save(x,y,dock,arm){ saved={x:x,y:y,dock:dock||null,arm:!!arm,v:3,u:userPinned?'1':''}; try{localStorage.setItem(POS,JSON.stringify(saved))}catch(e){} }
   var lastDraw=null;
   var lastTouch=Date.now(), dragging=false, wanderTimer=null, wandering=false, revealTimer=null;
   function touched(){ lastTouch=Date.now(); if(wandering) stopWander(); }
@@ -10320,7 +10364,7 @@ function jwCtx(ds){
   }
   var start=null, dragMoved=false, suppressTap=false;
   b.addEventListener('pointerdown',function(e){
-    touched(); dragging=true; dragMoved=false; userPlaced=true; clearTimeout(revealTimer);
+    touched(); dragging=true; dragMoved=false; clearTimeout(revealTimer);
     show();
     var c=cur(); start={px:e.clientX,py:e.clientY,x:c.x,y:c.y};
     b.style.setProperty('transition','none','important');
@@ -10582,7 +10626,7 @@ function jwCtx(ds){
     }catch(e){ return false; }
   };
   window.jadwalyMascot={dock:function(side,x,y){save(x==null?cur().x:x,y==null?cur().y:y,side);draw();},save:save,pos:function(){return cur()},draw:draw,wander:wander,reveal:reveal,react:react,celebrate:function(){react('celebrate')},reducedMotion:function(){return RM},
-    reset:function(){try{localStorage.removeItem(POS)}catch(e){}saved=null;userPlaced=false;draw()}};
+    reset:function(){try{localStorage.removeItem(POS)}catch(e){}saved=null;userPinned=false;draw()}};
 })();
 </script>
 <!-- بيانات بنك الأسئلة وأسئلة اليوم اتنقلت لملفات في data/ بتتحمّل بعد أول رسم -->
@@ -14322,7 +14366,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b98 · 02/01 04:30</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b101 · 02/01 05:00</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
