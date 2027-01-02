@@ -10084,7 +10084,7 @@ function jwCtx(ds){
   }
   /* أقرب مكان في العمود اليمين مفيهوش نص ولا زرار (على الموبايل) */
   function rightLaneSpot(x,y){
-    var z=box(), laneX=Math.max(4,Math.round(vw()-z.w-12)), maxY=Math.max(8, navTop()-z.h-6);
+    var z=box(), laneX=Math.max(3,Math.round(vw()-z.w-4)), maxY=Math.max(8, navTop()-z.h-6);
     try{ document.body.classList.add('jw-zg-lane'); document.body.style.setProperty('--zg-gutter', Math.round(z.w+16)+'px'); }catch(e){}
     /* مش فوق الهيدر: الهيدر فيه العنوان وزر القائمة */
     var minY=8;
@@ -10625,7 +10625,7 @@ function jwCtx(ds){
     lastTouch=Date.now();
     var origin=cur(), z=box(), pts=[], i;
     var laneY=origin.y;
-    var EDGEKEEP=Math.min(Math.round(vw()*0.22),96);
+    var EDGEKEEP=Math.min(Math.round(vw()*0.06),20);
     var span=Math.max(70,Math.round(vw()*0.42));
     var dir=Math.random()<0.5?-1:1;
     function busyAt(x,y){
@@ -14258,7 +14258,9 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   function resetColors(){
     cap.mats.forEach(function(m){ var o = cap.orig.get(m); if (o != null) setHex(m, o); });
     var p = ensureGroup();
-    if (p){ ['jw-panda-l','jw-panda-r','jw-panda-ear-l','jw-panda-ear-r'].forEach(function(n){
+    if (p){ ['jw-panda-l','jw-panda-r','jw-panda-ear-l','jw-panda-ear-r',
+      'jw-panda-a1','jw-panda-a2','jw-panda-f1','jw-panda-f2','jw-panda-h1','jw-panda-h2',
+      'jw-panda-t1','jw-panda-t2','jw-panda-s1','jw-panda-s2','jw-panda-ft1','jw-panda-ft2'].forEach(function(n){
       var o = p.getObjectByName(n); if (o && o.parent) o.parent.remove(o);
     }); }
   }
@@ -14290,8 +14292,29 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     var arr = col.array;
     for (var i = 0; i < pos.count; i++){
       var x = pos.getX(i), y = pos.getY(i);
-      if (y > 1.88 && Math.abs(x) > 0.20){
+      if (y > 1.98 && Math.abs(x) > 0.30){
         arr[i * 3] = 0.07; arr[i * 3 + 1] = 0.07; arr[i * 3 + 2] = 0.07;
+      }
+    }
+    col.needsUpdate = true;
+    return true;
+  }
+  /* أطراف الباندا السودا: الرجلين تحت الوسط، والدراعات على الجناب */
+  function darkenLimbs(){
+    var m = bodyMesh(); if (!m) return false;
+    var g = m.geometry, pos = g.attributes.position, col = g.attributes.color;
+    if (!pos || !col) return false;
+    var arr = col.array;
+    for (var i = 0; i < pos.count; i++){
+      var x = pos.getX(i), y = pos.getY(i);
+      var legs = y < 0.62;
+      var arms = Math.abs(x) > 0.58 && y > 0.55 && y < 1.62;
+      if (legs || arms){
+        var r = arr[i * 3], gg = arr[i * 3 + 1], b = arr[i * 3 + 2];
+        if (r > gg && gg > b && r > 0.16 && r < 0.9){
+          var f = Math.min(1.15, Math.max(0.55, (r * 0.3 + gg * 0.59 + b * 0.11) / 0.45));
+          arr[i * 3] = 0.09 * f; arr[i * 3 + 1] = 0.09 * f; arr[i * 3 + 2] = 0.10 * f;
+        }
       }
     }
     col.needsUpdate = true;
@@ -14350,7 +14373,6 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
       });
     }
     if (type === 'panda'){
-      darkenEars();
       var w = window.THREE, head = bone('head');
       if (!w || !head) return;
       var dark = 0x121212;
@@ -14362,14 +14384,25 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
         head.add(mesh);
         return mesh;
       }
-      ball('jw-panda-l', 0.2, 0.26, 0.33, 1.35);
-      ball('jw-panda-r', -0.2, 0.26, 0.33, 1.35);
-      [['jw-panda-ear-l', bone('earL')], ['jw-panda-ear-r', bone('earR')]].forEach(function(pair){
-        if (!pair[1]) return;
-        var g = new w.SphereGeometry(0.155, 14, 10);
-        var mm = new w.MeshStandardMaterial({ color: dark, roughness: 0.7, metalness: 0.02 });
-        var mesh = new w.Mesh(g, mm); mesh.name = pair[0];
-        pair[1].add(mesh);
+      ball('jw-panda-l', 0.21, 0.25, 0.33, 1.6);
+      ball('jw-panda-r', -0.21, 0.25, 0.33, 1.6);
+      /* أطراف سودا: دراعات ورجلين — مجسمات على البونز فبتتحرك معاه */
+      [['handL', 'jw-panda-h1', 0.175], ['handR', 'jw-panda-h2', 0.175],
+       ['thighL', 'jw-panda-t1', 0.225], ['thighR', 'jw-panda-t2', 0.225],
+       ['shinL', 'jw-panda-s1', 0.215], ['shinR', 'jw-panda-s2', 0.215],
+       ['footL', 'jw-panda-ft1', 0.205], ['footR', 'jw-panda-ft2', 0.205]].forEach(function(L){
+        var bn = bone(L[0]); if (!bn) return;
+        var mesh = new w.Mesh(new w.SphereGeometry(L[2], 14, 10), new w.MeshStandardMaterial({ color: 0x121212, roughness: 0.75, metalness: 0.02 }));
+        mesh.name = L[1]; mesh.scale.set(1, 1.6, 1);
+        bn.add(mesh);
+      });
+      darkenEars();
+      /* الودن: أي مجسم فوق قمة الراس بيتلوّن أسود بالكامل (مفيش ودن جوانية فاتحة) */
+      var hw2 = new w.Vector3(); head.getWorldPosition(hw2);
+      head.traverse(function(o){
+        if (!o.isMesh || !o.material || !o.material.color) return;
+        var p2 = new w.Vector3(); o.getWorldPosition(p2);
+        if (p2.y > hw2.y + 0.26) o.material.color.setHex(0x141414);
       });
     }
   }
@@ -14377,11 +14410,16 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   /* ---------- اللبس: بنشتغل على الهدوم اللي في المجسم نفسه ----------
      مفيش قشرة حوالين الجسم: بنغيّر لون قماش الهودي نفسه، وبنضيف
      شرايط عاكسة وحزام جيب. مفيش أي تغيير في مقاس أو مكان زغلول. */
-  var OUTFITS = ['normal', 'worker'];
+  var OUTFITS = ['normal', 'worker', 'doctor', 'police'];
   var hoodieSaved = null;      /* { mesh, arr } */
-  var HOODIE_COLOR = [0.88, 0.97, 0.16];   /* hi-vis أصفر-أخضر */
+  var SILVER = 0xC9CDD4, DARKB = 0x3B3026;
+  /* كل لبس = لون قماش جديد + إضافات صغيرة بتتركب على الجسم */
+  var OUTFIT_SPECS = {
+    worker: { cloth: [0.88, 0.97, 0.16], bands: 2, waist: true, belt: DARKB, pouch: true },
+    doctor: { cloth: [0.95, 0.96, 0.99], collar: 0x3D5570, disc: 0x9AA7B8 },
+    police: { cloth: [0.10, 0.16, 0.33], badge: 0xDCE3EE, belt: 0x14181F, pouch: true }
+  };
 
-  /* الهودي = المجسم التاني اللي شايل ألوان رؤوس (الجسم الكبير هو الأول) */
   function hoodieMesh(){
     var g = ensureGroup(); if (!g) return null;
     var found = null;
@@ -14389,23 +14427,21 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
       if (found || !o.isMesh || !o.geometry || !o.geometry.attributes) return;
       var col = o.geometry.attributes.color, pos = o.geometry.attributes.position;
       if (!col || !pos) return;
-      /* الجسم الكبير بيوصل لحد الراس (y > 2)، الهودي بيفضل في نص الجسم */
       var ymax = -9;
       for (var i = 0; i < pos.count; i += 7) ymax = Math.max(ymax, pos.getY(i));
       if (ymax < 2.1 && pos.count > 1000) found = o;
     });
     return found;
   }
-  /* القماش الغامق المايل للأزرق (الهودي) — من غير الوش الأبيض ولا الشعار */
   function isCloth(r, g, b){
     var mx = Math.max(r, g, b), mn = Math.min(r, g, b);
-    if (mx > 0.55) return false;                 /* الأبيض والشعار مش قماش */
-    if (mx - mn < 0.02) return false;            /* رمادي محايد */
-    return b >= r && b >= g * 0.95;              /* مايل للأزرق */
+    if (mx > 0.55) return false;
+    if (mx - mn < 0.02) return false;
+    return b >= r && b >= g * 0.95;
   }
   function clearOutfit(){
     var g = ensureGroup(); if (!g) return;
-    ['jw-band-1', 'jw-band-2', 'jw-band-w', 'jw-belt', 'jw-pouch'].forEach(function(n){
+    ['jw-band-1', 'jw-band-2', 'jw-band-w', 'jw-belt', 'jw-pouch', 'jw-badge', 'jw-collar', 'jw-disc'].forEach(function(n){
       var o = g.getObjectByName(n); if (o && o.parent) o.parent.remove(o);
     });
     if (hoodieSaved && hoodieSaved.mesh && hoodieSaved.mesh.geometry && hoodieSaved.mesh.geometry.attributes.color){
@@ -14416,54 +14452,61 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   }
   function applyOutfit(name){
     clearOutfit();
-    if (name !== 'worker') return;
+    var spec = OUTFIT_SPECS[name];
+    if (!spec) return;
     var w = window.THREE; if (!w) return;
     var hood = hoodieMesh(); if (!hood) return;
-    var col = hood.geometry.attributes.color, pos = hood.geometry.attributes.position;
+    var col = hood.geometry.attributes.color;
     if (!hoodieSaved || hoodieSaved.mesh !== hood){
       hoodieSaved = { mesh: hood, arr: Float32Array.from(col.array) };
     }
     var src = hoodieSaved.arr, dst = col.array;
-    var mn = [9, 9, 9], mx = [-9, -9, -9];
     for (var k = 0; k < src.length; k += 3){
       var r = src[k], gg = src[k + 1], b = src[k + 2];
       if (isCloth(r, gg, b)){
-        /* بنحافظ على الظل: نسبة الإضاءة الأصلية × اللون الجديد */
-        var lum = Math.min(1.25, Math.max(0.72, (r * 0.3 + gg * 0.59 + b * 0.11) / 0.20));
-        dst[k] = Math.min(1, HOODIE_COLOR[0] * lum);
-        dst[k + 1] = Math.min(1, HOODIE_COLOR[1] * lum);
-        dst[k + 2] = Math.min(1, HOODIE_COLOR[2] * lum);
+        var lum = Math.min(1.22, Math.max(0.74, (r * 0.3 + gg * 0.59 + b * 0.11) / 0.20));
+        dst[k] = Math.min(1, spec.cloth[0] * lum);
+        dst[k + 1] = Math.min(1, spec.cloth[1] * lum);
+        dst[k + 2] = Math.min(1, spec.cloth[2] * lum);
       } else {
         dst[k] = r; dst[k + 1] = gg; dst[k + 2] = b;
       }
     }
     col.needsUpdate = true;
-    /* البونز هي المساحة الحقيقية للمجسم بعد التحميل — الشرايط بتتحط بالنسبة لهم */
+    /* الشرايط والإضافات بتتحط بالنسبة للبونز (المساحة الحقيقية للمجسم) */
     var g = ensureGroup(); if (!g) return;
     var wv = new w.Vector3();
-    function wp(name){ var o = bone(name); if (!o) return null; o.updateWorldMatrix(true, false); o.getWorldPosition(wv); return { x: wv.x, y: wv.y, z: wv.z }; }
+    function wp(nm){ var o = bone(nm); if (!o) return null; o.updateWorldMatrix(true, false); o.getWorldPosition(wv); return { x: wv.x, y: wv.y, z: wv.z }; }
     var hipP = wp('hips'), chP = wp('chest'), hdP = wp('head');
     if (!hipP || !chP || !hdP) return;
-    var SILVER = 0xC9CDD4, DARKB = 0x3B3026;
     var W = 1.12, D = 1.08;
-    function bar(nm, y, h, wf, df, color){
-      var mesh = new w.Mesh(new w.BoxGeometry(W * wf, h, D * df), new w.MeshStandardMaterial({ color: color, roughness: 0.35, metalness: 0.12 }));
-      mesh.name = nm;
-      mesh.position.set((hipP.x + hdP.x) / 2, y, (hipP.z + hdP.z) / 2);
-      g.add(mesh);
-      return mesh;
+    var cx = (hipP.x + hdP.x) / 2, cz = (hipP.z + hdP.z) / 2;
+    var torsoTop = hdP.y - 0.10, torsoBot = hipP.y - 0.06, th = torsoTop - torsoBot;
+    function piece(nm, geo, color, x, y, z, rough){
+      var mesh = new w.Mesh(geo, new w.MeshStandardMaterial({ color: color, roughness: rough || 0.4, metalness: 0.10 }));
+      mesh.name = nm; mesh.position.set(x, y, z); g.add(mesh); return mesh;
     }
-    var torsoTop = hdP.y - 0.10;                 /* تحت الراس */
-    var torsoBot = hipP.y - 0.06;
-    var th = torsoTop - torsoBot;
-    bar('jw-band-1', torsoTop - th * 0.22, 0.055, 1.0, 1.0, SILVER);
-    bar('jw-band-2', torsoTop - th * 0.42, 0.055, 1.0, 1.0, SILVER);
-    bar('jw-band-w', torsoBot + th * 0.30, 0.058, 0.97, 0.99, SILVER);
-    bar('jw-belt', torsoBot + th * 0.16, 0.048, 0.96, 0.98, DARKB);
-    var pouch = new w.Mesh(new w.BoxGeometry(W * 0.20, th * 0.16, D * 0.24), new w.MeshStandardMaterial({ color: 0x55432F, roughness: 0.8, metalness: 0.05 }));
-    pouch.name = 'jw-pouch';
-    pouch.position.set((hipP.x + hdP.x) / 2 + W * 0.42, torsoBot + th * 0.13, (hipP.z + hdP.z) / 2 + D * 0.34);
-    g.add(pouch);
+    function bar(nm, fy, h, wf, df, color){
+      return piece(nm, new w.BoxGeometry(W * wf, h, D * df), color, cx, torsoBot + th * fy, cz);
+    }
+    if (spec.bands){
+      bar('jw-band-1', 0.78, 0.055, 1.0, 1.0, SILVER);
+      bar('jw-band-2', 0.58, 0.055, 1.0, 1.0, SILVER);
+    }
+    if (spec.waist) bar('jw-band-w', 0.30, 0.058, 0.97, 0.99, SILVER);
+    if (spec.belt){
+      bar('jw-belt', 0.16, 0.048, 0.96, 0.98, spec.belt);
+      if (spec.pouch){
+        piece('jw-pouch', new w.BoxGeometry(W * 0.20, th * 0.16, D * 0.24), 0x55432F, cx + W * 0.42, torsoBot + th * 0.13, cz + D * 0.34, 0.8);
+      }
+    }
+    if (spec.collar){                       /* ياقة/سماعة الطبيب */
+      piece('jw-collar', new w.TorusGeometry(W * 0.30, 0.030, 8, 22), spec.collar, cx, torsoTop + 0.02, cz, 0.5).rotation.x = -Math.PI / 2;
+      piece('jw-disc', new w.CylinderGeometry(W * 0.075, W * 0.075, 0.03, 16), spec.disc, cx - W * 0.16, torsoBot + th * 0.62, cz + D * 0.50, 0.3).rotation.x = Math.PI / 2;
+    }
+    if (spec.badge){
+      piece('jw-badge', new w.BoxGeometry(W * 0.11, 0.085, 0.02), spec.badge, cx + W * 0.26, torsoBot + th * 0.74, cz + D * 0.50, 0.25);
+    }
   }
 
   window.jwSkin = {
@@ -14983,7 +15026,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b166 · 02/01 11:25</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b178 · 02/01 12:34</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -18786,7 +18829,7 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
   'use strict';
   var KEY = 'jadwaly_zg_skin';
   var TYPES = [['brown', 'بني'], ['polar', 'قطبي'], ['panda', 'باندا']];
-  var OUTFITS = [['normal', 'اللبس العادي'], ['worker', 'عامل']];
+  var OUTFITS = [['normal', 'اللبس العادي'], ['worker', 'عامل'], ['doctor', 'دكتور'], ['police', 'بوليس']];
 
   function premium(){
     try{
