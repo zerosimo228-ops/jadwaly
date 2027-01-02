@@ -9899,8 +9899,11 @@ function jwCtx(ds){
   b.style.setProperty('transition','left .35s ease, top .35s ease, opacity .2s ease','important');
   b.style.setProperty('z-index','20','important');   /* تحت الكروت: ده اللي بيخليه يستخبى */
   b.style.setProperty('cursor','grab','important');
-  var saved=null, edgeArm=false, firstDraw=true;   /* وضع الراس بس: بس لما المستخدم يسحبه للطرف */
-  try{ var s=JSON.parse(localStorage.getItem(POS)||'null'); if(s&&typeof s.x==='number'){ if(s.dock) s.dock=null; saved=s; if(s.arm) edgeArm=true; } }catch(e){}
+  var saved=null, edgeArm=false, firstDraw=true, userPlaced=false;   /* وضع الراس بس: بس لما المستخدم يسحبه للطرف */
+  try{ var s=JSON.parse(localStorage.getItem(POS)||'null');
+    /* موضع محفوظ من بيلد قديم كان بيحطّه على الشمال خالص (x=4) — بنتجاهله عشان يرجع يمين زي الأصل */
+    if(s&&!s.v&&!s.dock&&typeof s.x==='number'&&vw()<=650&&s.x<=12){ s=null; try{localStorage.removeItem(POS)}catch(_e){} }
+    if(s&&typeof s.x==='number'){ if(s.dock) s.dock=null; saved=s; if(s.arm) edgeArm=true; if(s.u) userPlaced=true; } }catch(e){}
   function vw(){return document.documentElement.clientWidth||innerWidth}
   function vRight(){
     var w=vw();
@@ -9916,7 +9919,16 @@ function jwCtx(ds){
   function navTop(){var n=document.querySelector('.mobile-nav');var t=n?n.getBoundingClientRect().top:vh();return Math.min(t||vh(),vh())}
   function bounds(){var z=box();return {minX:0,maxX:Math.max(0,Math.min(ceEdge().r,vRight())-z.w),minY:8,maxY:Math.max(8,vh()-12)}}
   function clamp(x,y){var g=bounds();return {x:Math.min(Math.max(x,g.minX),g.maxX),y:Math.min(Math.max(y,g.minY),g.maxY)}}
+  /* على الموبايل: المكان الافتراضي ناحية اليمين زي الأصل — إلا لو إسلام سحبه بنفسه */
+  function lane(x){
+    try{
+      if(userPlaced||b.dataset.edgepeek||vw()>650) return x;
+      var z=box(), mx=Math.round(vw()-z.w-12), mn=Math.max(0,mx);
+      return Math.min(Math.max(x,mn),mx);
+    }catch(e){ return x }
+  }
   function put(x,y,anim){
+    x=lane(x);
     b.style.setProperty('transition',anim?'left .32s ease, top .32s ease, width .32s ease, height .32s ease':'none','important');
     b.style.setProperty('right','auto','important');
     b.style.setProperty('bottom','auto','important');
@@ -10259,7 +10271,7 @@ function jwCtx(ds){
     assertLater();
   }
   function show(){ b.style.setProperty('z-index','95','important'); }
-  function assert(){ if(dragging||!lastDraw) return; b.style.setProperty('left',Math.round(lastDraw.x)+'px','important'); b.style.setProperty('top',Math.round(lastDraw.y)+'px','important'); }
+  function assert(){ if(dragging||!lastDraw) return; b.style.setProperty('left',Math.round(lane(lastDraw.x))+'px','important'); b.style.setProperty('top',Math.round(lastDraw.y)+'px','important'); }
   function assertLater(){ [60,250,600,1200,2400].forEach(function(t){ setTimeout(assert,t); }); }
   (function hold(){
     if(window.__zgAwake&&!window.__zgAwake()){ setTimeout(hold,400); return; }
@@ -10272,7 +10284,7 @@ function jwCtx(ds){
     try{ if(b.style.getPropertyValue('right')&&b.style.getPropertyValue('right')!=='auto') b.style.setProperty('right','auto','important'); }catch(e){}
     try{ if(getComputedStyle(b).transform!=='none') b.style.setProperty('transform','none','important'); }catch(e){}
     var c=cur();
-    if(Math.abs(c.x-lastDraw.x)>1||Math.abs(c.y-lastDraw.y)>1) assert();
+    if(Math.abs(c.x-lane(lastDraw.x))>1||Math.abs(c.y-lastDraw.y)>1) assert();
     try{
       var av=document.querySelector('.zg-daily-bear');
       if(av){
@@ -10283,7 +10295,7 @@ function jwCtx(ds){
       }
     }catch(e){}
   })();
-  function save(x,y,dock,arm){ saved={x:x,y:y,dock:dock||null,arm:!!arm}; try{localStorage.setItem(POS,JSON.stringify(saved))}catch(e){} }
+  function save(x,y,dock,arm){ saved={x:x,y:y,dock:dock||null,arm:!!arm,v:3,u:userPlaced?'1':''}; try{localStorage.setItem(POS,JSON.stringify(saved))}catch(e){} }
   var lastDraw=null;
   var lastTouch=Date.now(), dragging=false, wanderTimer=null, wandering=false, revealTimer=null;
   function touched(){ lastTouch=Date.now(); if(wandering) stopWander(); }
@@ -10297,7 +10309,7 @@ function jwCtx(ds){
   }
   var start=null, dragMoved=false, suppressTap=false;
   b.addEventListener('pointerdown',function(e){
-    touched(); dragging=true; dragMoved=false; clearTimeout(revealTimer);
+    touched(); dragging=true; dragMoved=false; userPlaced=true; clearTimeout(revealTimer);
     show();
     var c=cur(); start={px:e.clientX,py:e.clientY,x:c.x,y:c.y};
     b.style.setProperty('transition','none','important');
@@ -10559,7 +10571,7 @@ function jwCtx(ds){
     }catch(e){ return false; }
   };
   window.jadwalyMascot={dock:function(side,x,y){save(x==null?cur().x:x,y==null?cur().y:y,side);draw();},save:save,pos:function(){return cur()},draw:draw,wander:wander,reveal:reveal,react:react,celebrate:function(){react('celebrate')},reducedMotion:function(){return RM},
-    reset:function(){try{localStorage.removeItem(POS)}catch(e){}saved=null;draw()}};
+    reset:function(){try{localStorage.removeItem(POS)}catch(e){}saved=null;userPlaced=false;draw()}};
 })();
 </script>
 <!-- بيانات بنك الأسئلة وأسئلة اليوم اتنقلت لملفات في data/ بتتحمّل بعد أول رسم -->
@@ -14299,7 +14311,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b96 · 02/01 04:25</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b97 · 02/01 04:20</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
