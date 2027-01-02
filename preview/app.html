@@ -9929,6 +9929,7 @@ function jwCtx(ds){
         var pe=t.parentElement;
         if(!pe||b.contains(pe)) continue;
         if(pe.closest('script,style,textarea,select,option,[aria-hidden="true"]')) continue;
+        if(pe.closest('.panel,.card,.list-item,button,a[href],.mobile-nav')) continue;
         var cs=getComputedStyle(pe);
         if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity<0.06) continue;
         range.selectNodeContents(t);
@@ -10340,6 +10341,7 @@ function jwCtx(ds){
         var pe=t.parentElement;
         if(!pe||b.contains(pe)) continue;
         if(pe.closest('script,style,textarea,select,option')) continue;
+        if(pe.closest('.panel,.card,.list-item,button,a[href],.mobile-nav')) continue;
         var cs=getComputedStyle(pe);
         if(cs.visibility==='hidden'||cs.display==='none') continue;
         range.selectNodeContents(t);
@@ -14409,7 +14411,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b109 · 02/01 06:25</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b110 · 02/01 06:40</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -17878,11 +17880,10 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
 <style id="jw-zg-gutter">
 /* ممر فاضي على اليمين لمجسم زغلول: النص مابيوصلش لطرف الشاشة على الموبايل */
 @media (max-width:650px){
-  body.jw-zg-lane .tab.active :is(p,li,small,figcaption,blockquote){ padding-right:var(--zg-gutter,104px)!important }
-  body.jw-zg-lane .tab.active :is(.empty,.notice,.muted-note,.panel-head p){ padding-right:var(--zg-gutter,104px)!important }
-  body.jw-zg-lane .tab.active :is(.panel-head h2,.panel-head h3,.panel-head h4){ padding-right:var(--zg-gutter,104px)!important }
-  body.jw-zg-lane .tab.active :is(.intro-kicker){ margin-right:var(--zg-gutter,104px)!important }
-  body.jw-zg-lane .tab.active .page-intro :is(h1,h2){ padding-right:var(--zg-gutter,104px)!important }
+  /* الممر لعنوان الصفحة والشرح والفقرات اللي على مستوى الصفحة بس — الكروت والأزرار بعرضها الطبيعي */
+  body.jw-zg-lane .tab.active .page-intro :is(h1,h2,h3){ padding-right:var(--zg-gutter,104px)!important }
+  body.jw-zg-lane .tab.active :is(p,.page-intro p,blockquote):not(.panel *):not(.card *):not(button *):not(.list-item *){ padding-right:var(--zg-gutter,104px)!important }
+  body.jw-zg-lane .tab.active .intro-kicker{ margin-right:var(--zg-gutter,104px)!important }
 }
 @media (max-width:370px){
   body.jw-zg-lane{--zg-gutter:90px}
