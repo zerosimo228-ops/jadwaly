@@ -14299,7 +14299,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b94 · 02/01 04:12</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b95 · 02/01 04:30</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -14331,7 +14331,10 @@ body.jw-ny-decor::before{content:"";position:fixed;inset:0;pointer-events:none;z
              radial-gradient(80% 44% at 0% 96%,rgba(74,59,208,.07),transparent 60%)}
 body.jw-ny-decor::after{content:"";position:fixed;left:0;right:0;top:0;height:2px;pointer-events:none;z-index:2;
   background:linear-gradient(90deg,transparent,#d8b36a 18%,#f0d9a4 50%,#d8b36a 82%,transparent);opacity:.8}
-body.jw-ny-decor #home,body.jw-ny-decor .tab,body.jw-ny-decor .panel{position:relative}
+body.jw-ny-decor #home,body.jw-ny-decor .tab,body.jw-ny-decor .panel,body.jw-ny-decor .topbar,body.jw-ny-decor main{position:relative;z-index:3}
+/* الزينة (الخط الذهبي والكرات) تحت المحتوى — كانت بتعدّي فوق عناوين الصفحات */
+body.jw-ny-decor .jw-ny-frame{pointer-events:none}
+body.jw-ny-decor .jw-ny-garland,body.jw-ny-decor .jw-ny-frame,body.jw-ny-decor .jw-ny-corner-a,body.jw-ny-decor .jw-ny-corner-b{z-index:1!important}
 body.jw-ny-decor .jw-hero{box-shadow:0 18px 44px -26px rgba(108,99,255,.55)}
 /* نسخة البريميوم: زينة أزيد وأفخم */
 body.jw-ny-decor.jw-ny-prem::after{height:4px;opacity:1;box-shadow:0 2px 14px rgba(255,209,102,.55)}
