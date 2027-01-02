@@ -9960,10 +9960,13 @@ function jwCtx(ds){
   function rightLaneSpot(x,y){
     var z=box(), laneX=Math.max(4,Math.round(vw()-z.w-12)), maxY=Math.max(8, navTop()-z.h-6);
     try{ document.body.classList.add('jw-zg-lane'); document.body.style.setProperty('--zg-gutter', Math.round(z.w+16)+'px'); }catch(e){}
+    /* مش فوق الهيدر: الهيدر فيه العنوان وزر القائمة */
+    var minY=8;
+    try{ var hd=document.querySelector('.topbar')||document.querySelector('.jw3-top'); if(hd){ var hr=hd.getBoundingClientRect(); if(hr.height) minY=Math.max(8, Math.round(hr.bottom+6)); } }catch(e){}
     var rects=textRects(), ctr=controlRects(), best=null, bestD=Infinity;
     function clear(cy){ return coverArea(laneX,cy,rects)===0 && !hitsControl(laneX,cy,z.w,z.h,ctr); }
-    if(clear(y)) return {x:laneX,y:Math.round(y)};
-    for(var cy=8; cy<=maxY; cy+=8){
+    if(y>=minY && clear(y)) return {x:laneX,y:Math.round(y)};
+    for(var cy=minY; cy<=maxY; cy+=8){
       if(!clear(cy)) continue;
       var d=Math.abs(cy-y);
       if(d<bestD){ bestD=d; best={x:laneX,y:cy}; }
@@ -9971,11 +9974,11 @@ function jwCtx(ds){
     if(best) return best;
     /* مفيش سطر فاضي خالص: أقل تغطية ممكنة في نفس العمود */
     var least=null, leastA=Infinity;
-    for(var cy2=8; cy2<=maxY; cy2+=8){
+    for(var cy2=minY; cy2<=maxY; cy2+=8){
       var a=coverArea(laneX,cy2,rects);
       if(a<leastA){ leastA=a; least={x:laneX,y:cy2}; }
     }
-    return least;
+    return least || {x:laneX, y:Math.min(Math.max(y,minY),maxY)};
   }
   function put(x,y,anim){
     b.style.setProperty('transition',anim?'left .32s ease, top .32s ease, width .32s ease, height .32s ease':'none','important');
@@ -10327,6 +10330,44 @@ function jwCtx(ds){
     placeSpeech();
     assertLater();
   }
+  /* مراقب الممر: بعد ما الصفحة تستقر، لو لسه على نص بينقله لأقرب سطر فاضي على اليمين */
+  function allTextRects(){
+    var out=[], range=document.createRange(), t;
+    try{
+      var walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+      while((t=walk.nextNode())){
+        if(!t.textContent||!t.textContent.trim()) continue;
+        var pe=t.parentElement;
+        if(!pe||b.contains(pe)) continue;
+        if(pe.closest('script,style,textarea,select,option')) continue;
+        var cs=getComputedStyle(pe);
+        if(cs.visibility==='hidden'||cs.display==='none') continue;
+        range.selectNodeContents(t);
+        var rs=range.getClientRects();
+        for(var i=0;i<rs.length;i++){ var q=rs[i]; if(q.width>1&&q.height>1) out.push(q); }
+      }
+    }catch(e){}
+    return out;
+  }
+  function laneWatch(){
+    try{
+      if(dragging||userPinned||b.dataset.edgepeek||vw()>650) return;
+      if(document.body.classList.contains('auth-open')) return;
+      var c=cur(), z=box();
+      var _tr=allTextRects();
+      if(coverArea(c.x,c.y,_tr)===0) return;
+      var z2=box(), laneX=Math.max(4,Math.round(vw()-z2.w-12)), maxY=Math.max(8,navTop()-z2.h-6), minY=8;
+      try{ var hd=document.querySelector('.topbar')||document.querySelector('.jw3-top'); if(hd){var hr=hd.getBoundingClientRect(); if(hr.height) minY=Math.max(8,Math.round(hr.bottom+6));} }catch(e){}
+      var best=null, bestD=Infinity;
+      for(var cy=minY; cy<=maxY; cy+=6){
+        if(coverArea(laneX,cy,_tr)>0) continue;
+        var dd=Math.abs(cy-c.y);
+        if(dd<bestD){ bestD=dd; best=cy; }
+      }
+      if(best!==null && (Math.abs(laneX-c.x)>1||Math.abs(best-c.y)>1)){ put(laneX,best,true); lastDraw={x:laneX,y:best}; }
+    }catch(e){}
+  }
+  try{ setInterval(laneWatch,700); window.addEventListener('load',function(){ setTimeout(laneWatch,900); }); }catch(e){}
   function show(){ b.style.setProperty('z-index','95','important'); }
   function assert(){ if(dragging||!lastDraw) return; b.style.setProperty('left',Math.round(lastDraw.x)+'px','important'); b.style.setProperty('top',Math.round(lastDraw.y)+'px','important'); }
   function assertLater(){ [60,250,600,1200,2400].forEach(function(t){ setTimeout(assert,t); }); }
@@ -14368,7 +14409,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b104 · 02/01 05:35</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b109 · 02/01 06:25</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -17840,6 +17881,8 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
   body.jw-zg-lane .tab.active :is(p,li,small,figcaption,blockquote){ padding-right:var(--zg-gutter,104px)!important }
   body.jw-zg-lane .tab.active :is(.empty,.notice,.muted-note,.panel-head p){ padding-right:var(--zg-gutter,104px)!important }
   body.jw-zg-lane .tab.active :is(.panel-head h2,.panel-head h3,.panel-head h4){ padding-right:var(--zg-gutter,104px)!important }
+  body.jw-zg-lane .tab.active :is(.intro-kicker){ margin-right:var(--zg-gutter,104px)!important }
+  body.jw-zg-lane .tab.active .page-intro :is(h1,h2){ padding-right:var(--zg-gutter,104px)!important }
 }
 @media (max-width:370px){
   body.jw-zg-lane{--zg-gutter:90px}
