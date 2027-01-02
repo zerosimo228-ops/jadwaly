@@ -14586,7 +14586,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b127 · 02/01 08:40</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b128 · 02/01 08:50</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -15306,6 +15306,18 @@ body.jwe-ink-open #jweBody .jwe-paper{margin-bottom:72px}
 #jwExamModal .jwe-sign img{width:86px;display:block;margin:0 auto}
 #jwExamModal .jwe-sign span{font-size:8.5px;color:#6b6349}
 #jwExamModal .jwe-stamp img{width:60px;display:block}
+#jwExamModal .jwe-cert{margin:14px auto 4px;max-width:420px;border:3px double #5a45bd;border-radius:16px;background:linear-gradient(180deg,#fffdf8,#f7f4ff);padding:16px 14px 14px;text-align:center}
+#jwExamModal .jwe-cert-t{display:block;font-size:19px;font-weight:900;color:#4a3aa8;letter-spacing:.4px}
+#jwExamModal .jwe-cert-l{margin:6px 0 0;font-size:12.5px;color:#4c5070;line-height:1.8}
+#jwExamModal .jwe-cert-n{display:block;margin:6px 0 2px;font-size:17px;font-weight:900;color:#1d1f33}
+#jwExamModal .jwe-cert-s{margin:8px 0 0;font-size:11.5px;font-weight:800;color:#5a45bd}
+#jwExamModal .jwe-cert-ft{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:10px 0 12px;direction:rtl}
+#jwExamModal .jwe-cert-ft .jwe-stamp svg{width:64px;height:64px;display:block}
+#jwExamModal .jwe-cert-seal{width:64px;height:64px;display:block;flex:0 0 auto}
+#jwExamModal .jwe-cert-sg{font-size:10.5px;color:#6b6f8c;border-top:1px dotted #b9bdd4;padding-top:4px}
+#jwExamModal .jwe-cert-ft .jwe-sign img{width:96px;display:block}
+#jwExamModal .jwe-cert-ft .jwe-sign span{font-size:9px;color:#6b6f8c}
+@media print{body.jwe-cert-print>*{display:none!important}body.jwe-cert-print #jwExamModal,body.jwe-cert-print #jwExamModal *{display:revert!important}body.jwe-cert-print #jwExamModal{position:static!important;inset:auto!important;background:#fff!important;overflow:visible!important;padding:0!important}body.jwe-cert-print #jwExamModal .jwe-result,body.jwe-cert-print #jwExamModal .jwe-weak,body.jwe-cert-print #jwExamModal .jwe-paper-head,body.jwe-cert-print #jwExamModal .jwe-paper-foot,body.jwe-cert-print #jwExamModal .jwe-acts,body.jwe-cert-print #jwExamModal .jwe-pending{display:none!important}body.jwe-cert-print #jweCert{display:block!important;border-color:#5a45bd}}
 #jwExamModal .jwe-result{text-align:center;padding:6px 0 2px}
 #jwExamModal .jwe-result-score{font-size:34px;font-weight:900;color:#4a3aa8;line-height:1.1}
 #jwExamModal .jwe-result-score span{font-size:15px;font-weight:800;color:#6b6349;margin-inline-start:5px}
@@ -17791,6 +17803,41 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
     for(i=0;i<order.length;i++){ if(by[order[i]].wrong>0 && weak.length<2) weak.push(by[order[i]]) }
     return weak;
   }
+  /* شهادة تقدير للدرجة الممتازة (٩٠٪ وأكثر) */
+  function certSeal(){
+    return '<svg class="jwe-cert-seal" viewBox="0 0 100 100" aria-hidden="true">'+
+      '<circle cx="50" cy="50" r="46" fill="none" stroke="#5a45bd" stroke-width="2.6"/>'+
+      '<circle cx="50" cy="50" r="38" fill="none" stroke="#5a45bd" stroke-width="1.4" stroke-dasharray="3 2.4"/>'+
+      '<text x="50" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="#4a3aa8">جدولي بلس</text>'+
+      '<text x="50" y="60" text-anchor="middle" font-size="7.5" font-weight="700" fill="#6b6349">ختم رسمي</text>'+
+      '</svg>';
+  }
+  function certHtml(pct,right,total){
+    if(!(pct>=90)) return '';
+    var nm='';
+    try{ nm=(window.jwStudentName&&window.jwStudentName())||(window.myName&&window.myName())||'' }catch(e){}
+    if(!nm){ try{ nm=(JSON.parse(localStorage.getItem('jadwaly_profile')||'{}').name)||'' }catch(e){} }
+    if(!nm) nm='الطالب';
+    var d=new Date(), ds=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
+    var subj=(exam&&exam.subject)||'', ttl=(exam&&exam.title)||'';
+    return '<div class="jwe-cert" id="jweCert">'+
+      '<b class="jwe-cert-t">شهادة تقدير</b>'+
+      '<p class="jwe-cert-l">تشهد منصة جدولي بلس بأن</p>'+
+      '<b class="jwe-cert-n">'+esc(nm)+'</b>'+
+      '<p class="jwe-cert-l">حصل على تقدير <b>ممتاز</b> في امتحان '+esc(subj)+(ttl?' — '+esc(ttl):'')+'</p>'+
+      '<p class="jwe-cert-s" dir="ltr" style="unicode-bidi:isolate">'+right+' / '+total+' · '+pct+'% · '+ds+'</p>'+
+      '<div class="jwe-cert-ft">'+certSeal()+'<div class="jwe-cert-sg"><span>توقيع إدارة جدولي بلس</span></div></div>'+
+      '<button type="button" class="primary" id="jweCertPrint">اطبع الشهادة</button>'+
+    '</div>';
+  }
+  window.jwCertPreview=function(pct,right,total,host){
+    var h=host||document.getElementById('jweBody')||document.body;
+    if(!h) return false;
+    h.innerHTML=certHtml(pct==null?95:pct, right==null?19:right, total==null?20:total);
+    var b=document.getElementById('jweCertPrint');
+    if(b) b.addEventListener('click',function(){ document.body.classList.add('jwe-cert-print'); setTimeout(function(){ try{ window.print() }catch(e){} setTimeout(function(){ document.body.classList.remove('jwe-cert-print') },400) },60) });
+    return !!document.getElementById('jweCert');
+  };
   function paintDone(body){
     var total=exam.items.length, right=exam.right;
     saveGrade();
@@ -17806,8 +17853,11 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
         return '<div class="jwe-weak"><b>راجع إيه قبل الامتحان الجاي</b>'+
           w.map(function(x){ return '<span>'+esc(x.name)+' — غلطت في '+x.wrong+' من '+x.total+'</span>' }).join('')+'</div>';
       })()+
+      certHtml(total?Math.round(right/total*100):0, right, total)+
       '<div class="jwe-row"><button type="button" class="primary" id="jweAgain">امتحان تاني</button></div>'+
       '<div class="jwe-row"><button type="button" class="secondary" id="jweBackPick">غيّر الاختيار</button></div></div>';
+    var cb=$('jweCertPrint');
+    if(cb) cb.addEventListener('click',function(){ document.body.classList.add('jwe-cert-print'); setTimeout(function(){ try{ window.print() }catch(e){} setTimeout(function(){ document.body.classList.remove('jwe-cert-print') },400) },60) });
     $('jweAgain').addEventListener('click',function(){ startExam() });
     $('jweBackPick').addEventListener('click',function(){ view='pick'; exam=null; paint() });
   }
