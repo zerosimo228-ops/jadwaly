@@ -14374,11 +14374,50 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     }
   }
 
+  /* ---------- اللبس: مجسمات حقيقية متربوطة بالبونز ---------- */
+  var OUTFITS = ['normal', 'worker'];
+  function clearOutfit(){
+    var g = ensureGroup(); if (!g) return;
+    ['jw-hat', 'jw-hat-brim', 'jw-vest', 'jw-belt', 'jw-vest-strap-1', 'jw-vest-strap1'].forEach(function(n){
+      var o = g.getObjectByName(n); if (o && o.parent) o.parent.remove(o);
+    });
+  }
+  function applyOutfit(name){
+    clearOutfit();
+    if (name !== 'worker') return;
+    var w = window.THREE; if (!w) return;
+    var head = bone('head'), chest = bone('chest'), hips = bone('hips');
+    if (!head || !chest || !hips) return;
+    function add(parent, geo, color, pos, rot, nm, rough){
+      var mat = new w.MeshStandardMaterial({ color: color, roughness: rough || 0.7, metalness: 0.04 });
+      var mesh = new w.Mesh(geo, mat);
+      mesh.name = nm;
+      if (pos) mesh.position.set(pos[0], pos[1], pos[2]);
+      if (rot) mesh.rotation.set(rot[0], rot[1], rot[2]);
+      parent.add(mesh);
+      return mesh;
+    }
+    /* خوذة عامل: قبة فوق الراس + حرف */
+    add(head, new w.SphereGeometry(0.40, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.58), 0xF2C230, [0, 0.60, 0], null, 'jw-hat', 0.55);
+    add(head, new w.CylinderGeometry(0.52, 0.52, 0.055, 26), 0xDFA81E, [0, 0.58, 0.06], null, 'jw-hat-brim', 0.5);
+    /* سترة فسفورية + شرايط كتف */
+    var v = add(chest, new w.CylinderGeometry(0.52, 0.55, 0.66, 22, 1, true), 0xD9F03C, [0, 0.02, 0], null, 'jw-vest', 0.9);
+    v.material.side = w.DoubleSide;
+    [-1, 1].forEach(function(sd){
+      var st = add(chest, new w.BoxGeometry(0.16, 0.62, 0.06), 0xC9E02F, [sd * 0.30, 0.30, 0.20], [0, 0, sd * 0.16], 'jw-vest-strap' + sd, 0.9);
+      st.material.side = w.DoubleSide;
+    });
+    /* حزام عُدّة */
+    add(hips, new w.TorusGeometry(0.44, 0.07, 10, 24), 0x5B3A1E, [0, 0.12, 0], [Math.PI / 2, 0, 0], 'jw-belt');
+  }
+
   window.jwSkin = {
     set: function(type, outfit){
       current.type = TYPES.hasOwnProperty(type) ? type : 'brown';
       current.outfit = outfit || 'normal';
       try { applyType(current.type); } catch(e){ window.__zgSkinErr = String(e && e.message); }
+      try { applyOutfit(current.outfit); } catch(e){ window.__zgSkinErr = String(e && e.message); }
+      try { localStorage.setItem('jadwaly_zg_skin', JSON.stringify(current)); } catch(e){}
       return current;
     },
     get: function(){ return current; },
@@ -14413,11 +14452,16 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     }
   };
   /* أول ما المجسم يتبني، نطبّق النوع المختار (لو المستخدم اختار حاجة) */
+  try {
+    var savedSkin = JSON.parse(localStorage.getItem('jadwaly_zg_skin') || 'null');
+    if (savedSkin && savedSkin.type) current = { type: savedSkin.type, outfit: savedSkin.outfit || 'normal' };
+  } catch(e){}
   var tries = 0;
   var t = setInterval(function(){
     if (window.jwSkin.ready() || ++tries > 120){
       clearInterval(t);
       if (current.type !== 'brown') { try { applyType(current.type); } catch(e){} }
+      if (current.outfit && current.outfit !== 'normal') { try { applyOutfit(current.outfit); } catch(e){} }
     }
   }, 250);
 })();
@@ -14884,7 +14928,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b155 · 02/01 11:01</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b158 · 02/01 11:04</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
