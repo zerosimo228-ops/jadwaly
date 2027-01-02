@@ -14263,12 +14263,67 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     }); }
   }
 
+  /* الجسم كله مجسّم واحد بألوان رؤوس (vertex colors) — بنغيّر الفرو من الرؤوس،
+     والوش/الودن/النضارة ماتيريال منفصلة فبنغيّر لونها لوحدها. */
+  var bodySaved = null;
+  function bodyMesh(){
+    var g = ensureGroup(); if (!g) return null;
+    var found = null;
+    g.traverse(function(o){
+      if (found) return;
+      if (o && o.isMesh && o.geometry && o.geometry.attributes && o.geometry.attributes.color) found = o;
+    });
+    return found;
+  }
+  function isFurRGB(r, g, b){
+    /* بني الفرو: أحمر > أخضر > أزرق، ودرجة متوسطة (مش أبيض ولا أسود ولا بنفسجي) */
+    if (!(r > g && g > b)) return false;
+    if (r < 0.16 || r > 0.85) return false;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    return (mx - mn) > 0.06;
+  }
+  function recolorBody(targetHex){
+    var m = bodyMesh(); if (!m) return false;
+    var attr = m.geometry.attributes.color;
+    if (!bodySaved || bodySaved.mesh !== m){
+      bodySaved = { mesh: m, arr: Float32Array.from(attr.array) };
+    }
+    var src = bodySaved.arr, dst = attr.array;
+    var tr = ((targetHex >> 16) & 255) / 255, tg = ((targetHex >> 8) & 255) / 255, tb = (targetHex & 255) / 255;
+    for (var k = 0; k < src.length; k += 3){
+      var r = src[k], g = src[k + 1], b = src[k + 2];
+      if (isFurRGB(r, g, b)){
+        /* بنحافظ على الظل والنور: بنضرب نسبة الإضاءة الأصلية */
+        var lum = (r * 0.30 + g * 0.59 + b * 0.11) / 0.45;
+        var f = Math.max(0.55, Math.min(1.45, lum));
+        dst[k]     = Math.min(1, tr * f);
+        dst[k + 1] = Math.min(1, tg * f);
+        dst[k + 2] = Math.min(1, tb * f);
+      } else {
+        dst[k] = r; dst[k + 1] = g; dst[k + 2] = b;
+      }
+    }
+    attr.needsUpdate = true;
+    return true;
+  }
+  function restoreBody(){
+    var m = bodyMesh();
+    if (!m || !bodySaved || bodySaved.mesh !== m) return;
+    var attr = m.geometry.attributes.color;
+    attr.array.set(bodySaved.arr);
+    attr.needsUpdate = true;
+  }
   function applyType(type){
+    restoreBody();
     resetColors();
     var target = TYPES[type];
     if (target == null) return;              /* البني = زي ما هو بالحرف */
-    var fur = furFromHead(); if (fur == null) fur = palette();
-    cap.mats.forEach(function(m){ if (hexOf(m) === fur) setHex(m, target); });
+    recolorBody(target);
+    /* راس الدب: الفرو الغامق/الفاتح بيتغيّر، والوش الكريمي والعينين والنضارة بيفضلوا */
+    cap.mats.forEach(function(mm){
+      var h = hexOf(mm);
+      if (h === 0x7b4a22 || h === 0xb26c36) setHex(mm, target);
+    });
     if (type === 'panda'){
       var w = window.THREE, head = bone('head');
       if (!w || !head) return;
@@ -14283,8 +14338,7 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
       }
       ball('jw-panda-l', 0.20, 0.10, 0.34, 1.05);
       ball('jw-panda-r', -0.20, 0.10, 0.34, 1.05);
-      var earL = bone('earL'), earR = bone('earR');
-      [['jw-panda-ear-l', earL], ['jw-panda-ear-r', earR]].forEach(function(pair){
+      [['jw-panda-ear-l', bone('earL')], ['jw-panda-ear-r', bone('earR')]].forEach(function(pair){
         if (!pair[1]) return;
         var g = new w.SphereGeometry(0.155, 14, 10);
         var mm = new w.MeshStandardMaterial({ color: dark, roughness: 0.7, metalness: 0.02 });
@@ -14303,6 +14357,19 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     },
     get: function(){ return current; },
     ready: function(){ return !!(ensureGroup() && cap.mats.length); },
+    meshes: function(){
+      var g = ensureGroup(); if (!g) return [];
+      var out = [];
+      g.traverse(function(o){
+        if (!o || !o.isMesh || !o.material || !o.material.color) return;
+        var par = '', q = o.parent, guard = 0;
+        while (q && guard++ < 8){ if (q.name){ par = q.name; break; } q = q.parent; }
+        var r = 0;
+        try { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); r = o.geometry.boundingSphere ? o.geometry.boundingSphere.radius : 0; } catch(e){}
+        out.push({ n: o.name || '', bone: par, c: o.material.color.getHex().toString(16), r: Math.round(r * 1000) / 1000 });
+      });
+      return out;
+    },
     debug: function(){
       var head = bone('head'), cols = {};
       try { if (head) head.traverse(function(o){ if (o && o.isMesh && o.material && o.material.color){ var h = o.material.color.getHex().toString(16); cols[h] = (cols[h]||0)+1; } }); } catch(e){}
@@ -14781,7 +14848,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b149 · 02/01 10:53</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b150 · 02/01 10:56</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
