@@ -13106,6 +13106,39 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
   function placeBubble(el) {
     var m = mascotEl(), vw = window.innerWidth, vh = window.innerHeight;
     var w = el.offsetWidth, h = el.offsetHeight;
+    /* كل مستطيلات النص والأزرار والصور الظاهرة: الفقاعة ما تقعدش فوق ولا واحد منها */
+    var rects = [];
+    try {
+      var range = document.createRange(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), tn;
+      while ((tn = walk.nextNode())) {
+        if (!tn.textContent || !tn.textContent.trim()) continue;
+        var pe = tn.parentElement;
+        if (!pe || el.contains(pe) || (pe.closest && pe.closest('#zaghloolFloat'))) continue;
+        if (pe.closest('script,style,textarea,select,option,[aria-hidden="true"],.mobile-nav')) continue;
+        var cs = getComputedStyle(pe);
+        if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity < 0.06) continue;
+        range.selectNodeContents(tn);
+        var rs = range.getClientRects();
+        for (var k = 0; k < rs.length; k++) if (rs[k].width > 1 && rs[k].height > 1) rects.push(rs[k]);
+      }
+      var ctrls = document.querySelectorAll('button,a[href],input,select,textarea,img,svg');
+      for (var q = 0; q < ctrls.length; q++) {
+        if (el.contains(ctrls[q]) || (ctrls[q].closest && ctrls[q].closest('#zaghloolFloat,#zgBubble'))) continue;
+        var cr = ctrls[q].getBoundingClientRect();
+        if (cr.width > 1 && cr.height > 1) rects.push(cr);
+      }
+    } catch (e) { }
+    function busyOf(r) {
+      var a = 0;
+      for (var i = 0; i < rects.length; i++) {
+        var t = rects[i];
+        var ix = Math.min(r.right - 2, t.right) - Math.max(r.left + 2, t.left);
+        if (ix <= 0) continue;
+        var iy = Math.min(r.bottom - 2, t.bottom) - Math.max(r.top + 2, t.top);
+        if (iy > 0) a += ix * iy;
+      }
+      return a;
+    }
     var cands = [];
     function add(l, t) { cands.push({left: l, top: t}); }
     if (m) {
@@ -13115,7 +13148,7 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
       add(r.left - w - 10, r.top + (r.height - h) / 2);
       add(r.right + 10, r.top + (r.height - h) / 2);
       add(r.right - w, r.bottom + 8);
-      for (var k = 1; k <= 60; k++) add(r.right - w, r.top - h - 8 - k * 14);
+      for (var k1 = 1; k1 <= 60; k1++) add(r.right - w, r.top - h - 8 - k1 * 14);
       for (var k2 = 1; k2 <= 40; k2++) add(Math.max(8, r.left - w - 10), r.top - h - 8 - k2 * 20);
     }
     for (var k3 = 0; k3 <= 12; k3++) add(12, vh - h - 92 - k3 * 40);
@@ -13124,9 +13157,20 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
       var c = cands[i];
       var left = Math.max(8, Math.min(c.left, vw - w - 8));
       var top = Math.max(8, Math.min(c.top, vh - h - 8));
-      var hits = rectBusy({left: left, right: left + w, top: top, bottom: top + h});
+      var hits = busyOf({left: left, right: left + w, top: top, bottom: top + h});
       if (hits < bestHits) { bestHits = hits; best = {left: left, top: top}; }
       if (hits === 0) break;
+    }
+    /* لو الأماكن جنب زغلول كلها مشغولة: ندور في الصفحة على خلفية فاضية (كارت من غير نص) */
+    if (bestHits > 0) {
+      var cols = [vw - w - 8, Math.round((vw - w) * 0.66), Math.round((vw - w) / 2), Math.round((vw - w) * 0.34), 8], found = null;
+      for (var gy = 64; gy <= vh - h - 8 && !found; gy += 32) {
+        for (var ci = 0; ci < cols.length && !found; ci++) {
+          var cx = Math.max(8, Math.min(cols[ci], vw - w - 8));
+          if (busyOf({left: cx, right: cx + w, top: gy, bottom: gy + h}) === 0) found = {left: cx, top: gy};
+        }
+      }
+      if (found) { best = found; bestHits = 0; }
     }
     if (best) { el.style.left = best.left + 'px'; el.style.top = best.top + 'px'; }
     return bestHits;
@@ -13178,11 +13222,18 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     el.style.pointerEvents = 'auto';
     el.classList.add('zg-on');
     try { lastHits = placeBubble(el); } catch (e) { lastHits = 1; }
-    if (lastHits > 0) {                            /* مفيش مكان فاضي: مش هنغطي نص ولا كارت */
-      el.classList.remove('zg-on');
-      el.style.pointerEvents = 'none';
+    if (lastHits > 0) {                            /* مفيش مكان فاضي خالص: فوق راس زغلول في العمود اليمين */
+      var m = mascotEl(), minTop = 8;
+      try {
+        var hd = document.querySelector('.topbar') || document.querySelector('.jw3-top');
+        if (hd) { var hr = hd.getBoundingClientRect(); if (hr.height) minTop = Math.max(8, Math.round(hr.bottom + 6)); }
+      } catch (e) { }
+      if (m) {
+        var mr = m.getBoundingClientRect();
+        el.style.left = Math.max(8, Math.min(mr.right - el.offsetWidth, window.innerWidth - el.offsetWidth - 8)) + 'px';
+        el.style.top = Math.max(minTop, Math.min(mr.top - el.offsetHeight - 8, window.innerHeight - el.offsetHeight - 8)) + 'px';
+      }
       lastHits = 0;
-      return;
     }
     clearTimeout(bubbleTimer);
     bubbleTimer = setTimeout(function () { hideBubble(text, true); }, 5000);
@@ -13607,6 +13658,8 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     return head + '<ul class="zg-plan-list">' + lis + '</ul>' + nudge;
   }
   var speechTimer = 0, holdBubble = false, liveText = '', liveUntil = 0;
+  /* أي جزء في التطبيق يقدر يخلي زغلول يقول سطر */
+  window.zgSay = function (text, ms) { try { speakText(text, ms || 5200); } catch (e) { } };
   function speakText(text, ms) {
     if (!text) return;
     holdBubble = true;
@@ -14457,7 +14510,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b123 · 02/01 05:45</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b124 · 02/01 05:52</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
