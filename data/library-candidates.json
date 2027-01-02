@@ -1,15 +1,15 @@
 {
- "generated_at": "2027-01-01T12:31:03Z",
+ "generated_at": "2027-01-02T11:17:33Z",
  "school_year": "2026/2027",
  "policy": "قايمة الجديد بس: كل ملف مش موجود في library_files ولا في فهرس الوزارة ولا في سجل تيليجرام. الإضافة بتتم بموافقة من لوحة الإدارة.",
  "counts": {
-  "total": 42,
+  "total": 52,
   "by_kind": {
    "book": 6,
    "assessment": 0,
    "guide": 0,
-   "exam": 7,
-   "summary": 29
+   "exam": 10,
+   "summary": 36
   }
  },
  "sources": [
@@ -112,7 +112,7 @@
    "name": "مستر مصطفى محمود (فيلسوف مصر)",
    "url": "https://t.me/s/FilasofMasr",
    "status": "ok",
-   "found": 1
+   "found": 2
   },
   {
    "id": "tg:GharabawyOnlineChemistry",
@@ -210,7 +210,7 @@
    "name": "مستر فوزي الصعيدي",
    "url": "https://t.me/s/fawzi_elsaedi",
    "status": "ok",
-   "found": 1
+   "found": 4
   },
   {
    "id": "tg:frechawy",
@@ -245,14 +245,14 @@
    "name": "مستر كريم فؤاد (العرّاب)",
    "url": "https://t.me/s/kareemfouad1",
    "status": "ok",
-   "found": 0
+   "found": 1
   },
   {
    "id": "tg:learn_togetherprep2",
    "name": "معًا نتعلم - الأول الثانوي",
    "url": "https://t.me/s/learn_togetherprep2",
    "status": "ok",
-   "found": 3
+   "found": 5
   },
   {
    "id": "tg:magfullmarkg3",
@@ -357,7 +357,7 @@
    "name": "معًا نتعلم - الثاني الثانوي",
    "url": "https://t.me/s/togtherwelcomprep3",
    "status": "ok",
-   "found": 0
+   "found": 1
   }
  ],
  "items": [
@@ -456,6 +456,25 @@
    "status": "new"
   },
   {
+   "title": "نماذج_جبر_وحساب_مثلثات_1ث_أزهر_2027_مشروح.pdf",
+   "kind": "exam",
+   "grade": "sec1",
+   "subject": "مناهج الأزهر الشرعية",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/learn_togetherprep2/5746",
+   "source": "معًا نتعلم - الأول الثانوي (قناة تلجرام)",
+   "source_page": "https://t.me/learn_togetherprep2",
+   "source_kind": "teacher",
+   "published_at": "2026-12-30T18:29:00+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "1ec6357ce862",
+   "grade_label": "الأول الثانوي",
+   "found_at": "2026-12-31",
+   "first_seen": "2026-12-31",
+   "status": "new"
+  },
+  {
    "title": "إجابة نماذج الفقه المالكي.pdf",
    "kind": "exam",
    "grade": "sec1",
@@ -488,25 +507,6 @@
    "published_at": "2026-12-30T15:34:25+00:00",
    "note": "بوست في قناة المدرس — الملف جوه البوست",
    "id": "92dee2baaa3f",
-   "grade_label": "الأول الثانوي",
-   "found_at": "2026-12-31",
-   "first_seen": "2026-12-31",
-   "status": "new"
-  },
-  {
-   "title": "نماذج_جبر_وحساب_مثلثات_1ث_أزهر_2027_مشروح.pdf",
-   "kind": "exam",
-   "grade": "sec1",
-   "subject": "مناهج الأزهر الشرعية",
-   "term": null,
-   "year": null,
-   "url": "https://t.me/learn_togetherprep2/5746",
-   "source": "معًا نتعلم - الأول الثانوي (قناة تلجرام)",
-   "source_page": "https://t.me/learn_togetherprep2",
-   "source_kind": "teacher",
-   "published_at": "2026-12-30T18:29:00+00:00",
-   "note": "بوست في قناة المدرس — الملف جوه البوست",
-   "id": "1ec6357ce862",
    "grade_label": "الأول الثانوي",
    "found_at": "2026-12-31",
    "first_seen": "2026-12-31",
@@ -548,6 +548,63 @@
    "grade_label": "الأول الثانوي",
    "found_at": "2026-12-28",
    "first_seen": "2026-12-28",
+   "status": "new"
+  },
+  {
+   "title": "امتحان_علم_النفس.pdf",
+   "kind": "exam",
+   "grade": "sec2",
+   "subject": "فلسفة، علم نفس",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/fawzi_elsaedi/2064",
+   "source": "مستر فوزي الصعيدي (قناة تلجرام)",
+   "source_page": "https://t.me/fawzi_elsaedi",
+   "source_kind": "teacher",
+   "published_at": "2027-01-01T12:56:38+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "7cc47c8689bf",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2027-01-02",
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "title": "امتحان_علم_النفس_بالإجابات.pdf",
+   "kind": "exam",
+   "grade": "sec2",
+   "subject": "فلسفة، علم نفس",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/fawzi_elsaedi/2065",
+   "source": "مستر فوزي الصعيدي (قناة تلجرام)",
+   "source_page": "https://t.me/fawzi_elsaedi",
+   "source_kind": "teacher",
+   "published_at": "2027-01-01T12:56:56+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "6a655f272137",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2027-01-02",
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "title": "حل_امتحان_الأزهر_علم_النفس.pdf",
+   "kind": "exam",
+   "grade": "sec2",
+   "subject": "فلسفة، علم نفس",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/fawzi_elsaedi/2076",
+   "source": "مستر فوزي الصعيدي (قناة تلجرام)",
+   "source_page": "https://t.me/fawzi_elsaedi",
+   "source_kind": "teacher",
+   "published_at": "2027-01-02T10:14:42+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "15470d900ad3",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2027-01-02",
+   "first_seen": "2027-01-02",
    "status": "new"
   },
   {
@@ -605,6 +662,82 @@
    "grade_label": "الأول الثانوي",
    "found_at": "2026-12-28",
    "first_seen": "2026-12-28",
+   "status": "new"
+  },
+  {
+   "title": "final revision2026-2027 first term O.pdf",
+   "kind": "summary",
+   "grade": "sec1",
+   "subject": "مناهج الأزهر الشرعية",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/learn_togetherprep2/5751",
+   "source": "معًا نتعلم - الأول الثانوي (قناة تلجرام)",
+   "source_page": "https://t.me/learn_togetherprep2",
+   "source_kind": "teacher",
+   "published_at": "2027-01-01T15:58:26+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "19962392659c",
+   "grade_label": "الأول الثانوي",
+   "found_at": "2027-01-02",
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "title": "DOC-20261208-WA0018.pdf",
+   "kind": "summary",
+   "grade": "sec1",
+   "subject": "مناهج الأزهر الشرعية",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/learn_togetherprep2/5753",
+   "source": "معًا نتعلم - الأول الثانوي (قناة تلجرام)",
+   "source_page": "https://t.me/learn_togetherprep2",
+   "source_kind": "teacher",
+   "published_at": "2027-01-01T18:06:46+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "87423c73b83a",
+   "grade_label": "الأول الثانوي",
+   "found_at": "2027-01-02",
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "title": "final revision2026-2027 first term O.pdf",
+   "kind": "summary",
+   "grade": "sec1",
+   "subject": "مناهج الأزهر الشرعية",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/learn_togetherprep2/5761",
+   "source": "معًا نتعلم - الأول الثانوي (قناة تلجرام)",
+   "source_page": "https://t.me/learn_togetherprep2",
+   "source_kind": "teacher",
+   "published_at": "2027-01-01T18:09:18+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "192b0d6a6ee6",
+   "grade_label": "الأول الثانوي",
+   "found_at": "2027-01-02",
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "title": "الاختبارات التجريبية وملف الحل",
+   "kind": "summary",
+   "grade": "sec1",
+   "subject": "مناهج الأزهر الشرعية",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/learn_togetherprep2/5762",
+   "source": "معًا نتعلم - الأول الثانوي (قناة تلجرام)",
+   "source_page": "https://t.me/learn_togetherprep2",
+   "source_kind": "teacher",
+   "published_at": "2027-01-01T18:10:57+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "c176f8cb2e84",
+   "grade_label": "الأول الثانوي",
+   "found_at": "2027-01-02",
+   "first_seen": "2027-01-02",
    "status": "new"
   },
   {
@@ -852,6 +985,63 @@
    "grade_label": "الثاني الثانوي",
    "found_at": "2026-12-25",
    "first_seen": "2026-12-25",
+   "status": "new"
+  },
+  {
+   "title": "كل_تقييمات_الفلسفة_والمنطق_فيلسوف_مصر.pdf",
+   "kind": "summary",
+   "grade": "sec2",
+   "subject": "فلسفة، منطق",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/FilasofMasr/370",
+   "source": "مستر مصطفى محمود (فيلسوف مصر) (قناة تلجرام)",
+   "source_page": "https://t.me/FilasofMasr",
+   "source_kind": "teacher",
+   "published_at": "2027-01-02T09:22:26+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "931a60b189fe",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2027-01-02",
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "title": "ملخص التربية الدينية العرَّاب 1ث .pdf",
+   "kind": "summary",
+   "grade": "sec2",
+   "subject": "لغة عربية",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/kareemfouad1/514",
+   "source": "مستر كريم فؤاد (العرّاب) (قناة تلجرام)",
+   "source_page": "https://t.me/kareemfouad1",
+   "source_kind": "teacher",
+   "published_at": "2027-01-01T18:13:13+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "0ab80153fa1e",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2027-01-02",
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "title": "DOC-20270101-WA0021.pdf",
+   "kind": "summary",
+   "grade": "sec2",
+   "subject": "مناهج الأزهر الشرعية",
+   "term": null,
+   "year": null,
+   "url": "https://t.me/togtherwelcomprep3/4823",
+   "source": "معًا نتعلم - الثاني الثانوي (قناة تلجرام)",
+   "source_page": "https://t.me/togtherwelcomprep3",
+   "source_kind": "teacher",
+   "published_at": "2027-01-01T20:00:18+00:00",
+   "note": "بوست في قناة المدرس — الملف جوه البوست",
+   "id": "daf770ab410f",
+   "grade_label": "الثاني الثانوي",
+   "found_at": "2027-01-02",
+   "first_seen": "2027-01-02",
    "status": "new"
   },
   {
