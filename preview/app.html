@@ -1418,7 +1418,7 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
 #jwHeaderTheme svg{width:20px;height:20px;display:block}
 </style>
 <style id="jw-peek-css">
-#zaghloolFloat .zg-peek{position:absolute;inset:0;width:100%!important;height:100%!important;display:none;pointer-events:none;object-fit:contain;transform-origin:50% 50%}
+#zaghloolFloat .zg-peek{position:absolute;inset:0;width:100%!important;height:100%!important;display:none;pointer-events:none;object-fit:cover;object-position:50% 0%;transform-origin:50% 50%;-webkit-mask-image:linear-gradient(#000 74%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(#000 74%,rgba(0,0,0,0) 100%)}
 #zaghloolFloat.zg-peeking{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
 #zaghloolFloat.zg-peeking .zg-peek{display:block!important;transform:scaleX(-1) rotate(-9deg)!important}
 #zaghloolFloat.zg-peeking[data-mode="dock-right"] .zg-peek{transform:rotate(-9deg)!important}
@@ -9745,9 +9745,9 @@ function jwCtx(ds){
   var speech=b.querySelector('.zaghlool-bubble'),speechTimer=0;
   speech.id='jwZagSpeech'; speech.dir='rtl'; speech.hidden=true; document.body.appendChild(speech);
   b.setAttribute('aria-label','زغلول: اضغط لعرض نصيحة أو اسحب لتحريكه');
-  var PEEKSRC_L='assets/img-01.png';
-  var PEEKSRC_R='assets/img-02.png';
-  var PEEKW=64, PEEKH=96, TUCK=3, INSET=6;
+  var PEEKSRC_L='zaghlool-character.png';
+  var PEEKSRC_R='zaghlool-character.png';
+  var PEEKW=72, PEEKH=76, TUCK=10, INSET=6;
   var PEEK_PAD=34, PEEK_IN_R=14, PEEK_IN_L=14, SNAP=48;
   var EDGEPX=10, EPW=108, EPH=72;
   function edgePeekSet(side){
@@ -9767,8 +9767,9 @@ function jwCtx(ds){
     /* مفيش قصّ: بنصغّر الصندوق على مقاس الراس بدل ما نقصّ الجسم */
     b.style.removeProperty('clip-path');
     b.classList.add('zg-peeking');
-    b.style.setProperty('width',PEEKW+'px','important');
-    b.style.setProperty('height',PEEKH+'px','important');
+    var _pb2=peekBox();
+    b.style.setProperty('width',_pb2[0]+'px','important');
+    b.style.setProperty('height',_pb2[1]+'px','important');
     /* الراس كلها جوه الشاشة: من غير ما تتقص عند الطرف */
     var _x = (side==='left') ? -12 : Math.round(vw()-PEEKW+12);
     b.style.setProperty('left', _x+'px','important');
@@ -9794,11 +9795,15 @@ function jwCtx(ds){
   var peekImg=document.createElement('img');
   peekImg.className='zg-peek'; peekImg.alt=''; peekImg.setAttribute('aria-hidden','true'); peekImg.src=PEEKSRC_L;
   b.appendChild(peekImg);
+  function peekBox(){
+    var w=vw();
+    return w<=370?[62,66]:[PEEKW,PEEKH];
+  }
   function setPeek(on){
     var has=b.classList.contains('zg-peeking');
     if(on===has) return;
     b.style.setProperty('transition','left .32s ease, top .32s ease, width .32s ease, height .32s ease','important');
-    if(on){ b.classList.add('zg-peeking'); b.style.setProperty('width',PEEKW+'px','important'); b.style.setProperty('height',PEEKH+'px','important'); }
+    if(on){ var _pb=peekBox(); b.classList.add('zg-peeking'); b.style.setProperty('width',_pb[0]+'px','important'); b.style.setProperty('height',_pb[1]+'px','important'); }
     else { b.classList.remove('zg-peeking'); b.style.removeProperty('width'); b.style.removeProperty('height'); }
   }
   function cardEdgeAt(y,side){
@@ -14586,7 +14591,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b129 · 02/01 09:10</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b131 · 02/01 09:20</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -14940,7 +14945,8 @@ img[data-jw-img="char"]:not(#zaghloolFloat img),img[data-jw-img="zg"]:not(#zaghl
 .jwe-weak{display:grid!important;gap:6px!important;margin:12px 0!important;padding:12px 14px!important;
   border:1px solid var(--line,#e6e4f5)!important;border-radius:14px!important;background:var(--surface-2,#faf9ff)!important;text-align:start}
 .jwe-weak>b{display:block!important;font-size:13px!important;font-weight:800!important;margin:0 0 4px!important}
-.jwe-weak>span{display:block!important;font-size:12.5px!important;line-height:1.9!important;color:var(--text,#2a2f4a)!important;white-space:normal!important}
+.jwe-weak>span{display:block!important;font-size:12.5px!important;line-height:1.9!important;color:var(--text,#2a2f4a)!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;min-width:0!important;max-width:100%!important}
+.jwe-weak{overflow:hidden!important;min-width:0!important;grid-template-columns:minmax(0,1fr)!important}
 .jwe-weak>span span,.jwe-weak>span b{display:inline!important;font-size:inherit!important;line-height:inherit!important;margin:0!important;white-space:nowrap!important}
 body.dark .jwe-weak{background:#191d30!important;border-color:#2c3250!important}
 body.dark .jwe-weak span{color:#dcdff2!important}
