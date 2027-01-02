@@ -83,8 +83,11 @@ function dueMessages(storage: Record<string, string>, tz: string): { title: stri
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ ok: false, error: "method" }, 405);
+  /* بوابة الحماية: البوابة بتاعة Supabase بترفض أي طلب من غير JWT.
+     ولو اتحدد JW_CRON_SECRET، لازم الـ header السري كمان يطابقه. */
   const secret = req.headers.get("x-jw-cron") ?? "";
-  if (!CRON_SECRET || secret !== CRON_SECRET) return json({ ok: false, error: "unauthorized" }, 401);
+  if (CRON_SECRET && secret !== CRON_SECRET) return json({ ok: false, error: "unauthorized" }, 401);
+  if (!CRON_SECRET && !req.headers.get("authorization")) return json({ ok: false, error: "unauthorized" }, 401);
 
   const subsRes = await fetch(`${SUPABASE_URL}/rest/v1/jw_push_subs?select=id,user_id,endpoint,p256dh,auth,tz&limit=5000`, { headers: H });
   if (!subsRes.ok) return json({ ok: false, error: "subs_read", status: subsRes.status }, 500);
