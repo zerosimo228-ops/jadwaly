@@ -14252,7 +14252,7 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     return cap.group;
   }
 
-  var TYPES = { brown: null, polar: 0xFBF9F4, panda: 0xFDFDFB };
+  var TYPES = { brown: null, polar: 0xFDFCF8, panda: 0xFFFFFF };
   var current = { type: 'brown', outfit: 'normal' };
 
   function resetColors(){
@@ -14282,6 +14282,21 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     var mx = Math.max(r, g, b), mn = Math.min(r, g, b);
     return (mx - mn) > 0.06;
   }
+  /* ودان الباندا: رؤوس الجسم اللي فوق الراس وبره الجمجمة بتتلوّن أسود */
+  function darkenEars(){
+    var m = bodyMesh(); if (!m) return false;
+    var g = m.geometry, pos = g.attributes.position, col = g.attributes.color;
+    if (!pos || !col) return false;
+    var arr = col.array;
+    for (var i = 0; i < pos.count; i++){
+      var x = pos.getX(i), y = pos.getY(i);
+      if (y > 1.88 && Math.abs(x) > 0.20){
+        arr[i * 3] = 0.07; arr[i * 3 + 1] = 0.07; arr[i * 3 + 2] = 0.07;
+      }
+    }
+    col.needsUpdate = true;
+    return true;
+  }
   function recolorBody(targetHex){
     var m = bodyMesh(); if (!m) return false;
     var attr = m.geometry.attributes.color;
@@ -14295,7 +14310,7 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
       if (isFurRGB(r, g, b)){
         /* بنحافظ على الظل والنور: بنضرب نسبة الإضاءة الأصلية */
         var lum = (r * 0.30 + g * 0.59 + b * 0.11) / 0.45;
-        var f = Math.max(0.55, Math.min(1.85, lum));
+        var f = Math.max(0.88, Math.min(1.06, lum));
         dst[k]     = Math.min(1, tr * f);
         dst[k + 1] = Math.min(1, tg * f);
         dst[k + 2] = Math.min(1, tb * f);
@@ -14320,24 +14335,35 @@ var DICT={ "الترم والفصل والدرس في شاشة واحدة.": "Te
     if (target == null) return;              /* البني = زي ما هو بالحرف */
     recolorBody(target);
     /* راس الدب: الفرو الغامق/الفاتح بيتغيّر، والوش الكريمي والعينين والنضارة بيفضلوا */
+    var earHex = (type === 'panda') ? 0x141414 : target;   /* ودان الباندا سودا صريحة */
     cap.mats.forEach(function(mm){
       var h = hexOf(mm);
-      if (h === 0x7b4a22 || h === 0xb26c36) setHex(mm, target);
+      if (h === 0x7b4a22 || h === 0xb26c36) setHex(mm, earHex);
     });
     if (type === 'panda'){
+      /* ودان سودا صريحة: بنلوّن أي مجسم تحت بون الودن */
+      ['earL', 'earR'].forEach(function(nm){
+        var b2 = bone(nm); if (!b2) return;
+        try { b2.traverse(function(o){
+          if (o && o.isMesh && o.material && o.material.color) o.material.color.setHex(0x141414);
+        }); } catch(e){}
+      });
+    }
+    if (type === 'panda'){
+      darkenEars();
       var w = window.THREE, head = bone('head');
       if (!w || !head) return;
-      var dark = 0x23201f;
+      var dark = 0x121212;
       function ball(name, x, y, z, s){
-        var g = new w.SphereGeometry(0.115, 16, 12);
+        var g = new w.SphereGeometry(0.16, 18, 14);
         var mm = new w.MeshStandardMaterial({ color: dark, roughness: 0.72, metalness: 0.02 });
         var mesh = new w.Mesh(g, mm);
         mesh.name = name; mesh.position.set(x, y, z); mesh.scale.set(s, s * 0.86, s * 0.5);
         head.add(mesh);
         return mesh;
       }
-      ball('jw-panda-l', 0.15, 0.24, 0.32, 0.85);
-      ball('jw-panda-r', -0.15, 0.24, 0.32, 0.85);
+      ball('jw-panda-l', 0.2, 0.26, 0.33, 1.35);
+      ball('jw-panda-r', -0.2, 0.26, 0.33, 1.35);
       [['jw-panda-ear-l', bone('earL')], ['jw-panda-ear-r', bone('earR')]].forEach(function(pair){
         if (!pair[1]) return;
         var g = new w.SphereGeometry(0.155, 14, 10);
@@ -14858,7 +14884,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b151 · 02/01 10:57</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b155 · 02/01 11:01</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
