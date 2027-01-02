@@ -10232,7 +10232,8 @@ function jwCtx(ds){
       var el=document.elementFromPoint(Math.round(x+w/2),Math.round(y+h/2));
       b.style.removeProperty('pointer-events');
       if(el&&el!==b&&!b.contains(el)){
-        if(el.closest&&el.closest('img,svg,canvas,picture,video,.jw-hero,.jw-dl-card')) return false;
+        /* زي اللايف: يجوز يقف على صورة/رسمة جوه كارت — الممنوع النص والأزرار بس */
+        if(el.closest&&el.closest('.mobile-nav')) return false;
       }
     }catch(e){}
     return true;
@@ -10359,7 +10360,24 @@ function jwCtx(ds){
     }
     if(!b.dataset.edgepeek && saved && (saved.dock==='left'||saved.dock==='right')){ edgePeekSet(saved.dock); edgePeekPlace(); return; }
     if(b.dataset.edgepeek){ edgePeekPlace(); return; }
-    var p=saved?{x:saved.x,y:saved.y,dock:null}:{x:Math.max(8,INSET),y:Math.max(8,navTop()-box().h-14),dock:null};
+    var p;
+    if(saved){ p={x:saved.x,y:saved.y,dock:null}; }
+    else{
+      /* زي اللايف: أول ظهور = على رسمة كارت «صباح الخير» (صورة، مش نص) */
+      p={x:Math.max(8,INSET),y:Math.max(8,navTop()-box().h-14),dock:null};
+      try{
+        /* أكبر صورة ظاهرة في التاب (رسمة كارت «صباح الخير») — زي اللايف */
+        var _imgs=document.querySelectorAll('.tab.active img,.tab.active svg'), _best=null, _bw=0;
+        for(var _i=0;_i<_imgs.length;_i++){
+          var _q=_imgs[_i].getBoundingClientRect();
+          if(_q.width>60&&_q.height>40&&_q.bottom>60&&_q.top<navTop()&&_q.width>_bw){ _bw=_q.width; _best=_q; }
+        }
+        if(_best) p={x:Math.max(8,Math.round(_best.left-10)),y:Math.max(8,Math.round(_best.top-4)),dock:null};
+      }catch(e){}
+    }
+    /* ممنوع أي مكان بيتقص عند حرف الشاشة */
+    p.x=Math.min(Math.max(4,p.x),Math.max(4,vw()-box().w-4));
+    p.y=Math.min(Math.max(4,p.y),Math.max(4,vh()-box().h-4));
     var wantPeek=false;
     setPeek(false);
     var z=box(), hh=headH(), d=dockPos(p), peeked=false;
@@ -10469,7 +10487,24 @@ function jwCtx(ds){
   function show(){ b.style.setProperty('z-index','95','important'); }
   /* زي اللايف: مفيش عمود يمين مفروض — بيقعد في أول مكان فاضي (والمراقب بيمنع أي تغطية لنص) */
   function laneX(){ return null }
-  function assert(){ if(dragging||!lastDraw) return; var lx=laneX(); b.style.setProperty('left',Math.round(lx==null?lastDraw.x:lx)+'px','important'); b.style.setProperty('top',Math.round(lastDraw.y)+'px','important'); }
+  function assert(){
+    if(dragging||!lastDraw) return;
+    /* أول ظهور (مفيش موضع محفوظ): نفس اللايف — يقف على رسمة كارت «صباح الخير» */
+    if(!userPinned && lastDraw && lastDraw.x > vw()-box().w-40){
+      try{
+        var imgs=document.querySelectorAll('.tab.active img,.tab.active svg'), best=null, bw=0;
+        for(var i=0;i<imgs.length;i++){ var q=imgs[i].getBoundingClientRect(); if(q.width>60&&q.height>40&&q.bottom>60&&q.top<navTop()&&q.width>bw){bw=q.width;best=q} }
+        if(best){
+          var bx=Math.max(4,Math.min(Math.round(best.left-10),vw()-box().w-4));
+          var by=Math.max(4,Math.min(Math.round(best.top-4),vh()-box().h-4));
+          b.style.setProperty('left',bx+'px','important'); b.style.setProperty('top',by+'px','important');
+          lastDraw={x:bx,y:by};
+          return;
+        }
+      }catch(e){}
+    }
+    var lx=laneX(); b.style.setProperty('left',Math.round(lx==null?lastDraw.x:lx)+'px','important'); b.style.setProperty('top',Math.round(lastDraw.y)+'px','important');
+  }
   function assertLater(){ [60,250,600,1200,2400].forEach(function(t){ setTimeout(assert,t); }); }
   (function hold(){
     if(window.__zgAwake&&!window.__zgAwake()){ setTimeout(hold,400); return; }
@@ -14595,7 +14630,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b139 · 02/01 10:12</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b143 · 02/01 09:33</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
