@@ -859,6 +859,7 @@ body.dark .jw-dl-cta svg{color:#3a2fa0!important}
 html.jw-welcome #zaghloolFloat, html.jw-welcome .jw3-top, html.jw-welcome .top-actions {visibility:hidden!important;pointer-events:none!important}
 #jwFlow {isolation:isolate}
 </style>
+<style id="zg-no-peek-img">#zaghloolFloat.zg-peeking .zg-peek{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important}</style>
 <style id="zg-big-mascot">/* مقاس زغلول زي النسخة الحية بالظبط: 88x132 على الموبايل، و85% منها (75x112) تحت 371px، و108x162 على الديسكتوب */@media(min-width:651px){#zaghloolFloat{width:108px!important;height:162px!important;max-width:108px!important;max-height:none!important}}@media(max-width:650px){#zaghloolFloat{width:88px!important;height:132px!important;max-width:88px!important;max-height:none!important}}@media(max-width:370px){#zaghloolFloat{width:75px!important;height:112px!important;max-width:75px!important;max-height:none!important}}
 #zaghloolFloat .zaghlool-bubble{bottom:calc(100% + 6px)!important}
 </style>
@@ -1420,9 +1421,11 @@ body.dark .jw-offline{background:#3a2e17;color:#f0cf94}
 <style id="jw-peek-css">
 #zaghloolFloat .zg-peek{position:absolute;inset:0;width:100%!important;height:100%!important;display:none;pointer-events:none;object-fit:cover;object-position:50% 0%;transform-origin:50% 50%;-webkit-mask-image:linear-gradient(#000 74%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(#000 74%,rgba(0,0,0,0) 100%)}
 #zaghloolFloat.zg-peeking{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
-#zaghloolFloat.zg-peeking .zg-peek{display:block!important;transform:scaleX(-1) rotate(-9deg)!important}
+#zaghloolFloat.zg-peeking .zg-peek{display:none!important}
+#zaghloolFloat.zg-peeking canvas.zaghlool-character{visibility:visible!important;transform:perspective(460px) rotateY(24deg) rotate(-7deg)!important;transform-origin:100% 46%!important}
+#zaghloolFloat.zg-peeking img.zaghlool-character{visibility:visible!important;transform:perspective(460px) rotateY(24deg) rotate(-7deg)!important;transform-origin:100% 46%!important}
 #zaghloolFloat.zg-peeking[data-mode="dock-right"] .zg-peek{transform:rotate(-9deg)!important}
-#zaghloolFloat.zg-peeking .zaghlool-character{visibility:hidden!important}
+#zaghloolFloat.zg-peeking .zaghlool-character{visibility:visible!important}
 #zaghloolFloat.zg-peeking::after{content:'';position:absolute;inset:-9px;border-radius:12px}
 @keyframes zgBobL{0%,100%{transform:rotate(9deg) translateY(0)}50%{transform:rotate(9deg) translateY(-2px)}}
 @keyframes zgBobR{0%,100%{transform:rotate(-9deg) translateY(0)}50%{transform:rotate(-9deg) translateY(-2px)}}
@@ -9747,7 +9750,7 @@ function jwCtx(ds){
   b.setAttribute('aria-label','زغلول: اضغط لعرض نصيحة أو اسحب لتحريكه');
   var PEEKSRC_L='zaghlool-character.png';
   var PEEKSRC_R='zaghlool-character.png';
-  var PEEKW=72, PEEKH=76, TUCK=10, INSET=6;
+  var PEEKW=88, PEEKH=132, TUCK=32, INSET=6;
   var PEEK_PAD=34, PEEK_IN_R=14, PEEK_IN_L=14, SNAP=48;
   var EDGEPX=10, EPW=108, EPH=72;
   function edgePeekSet(side){
@@ -9771,7 +9774,7 @@ function jwCtx(ds){
     b.style.setProperty('width',_pb2[0]+'px','important');
     b.style.setProperty('height',_pb2[1]+'px','important');
     /* الراس كلها جوه الشاشة: من غير ما تتقص عند الطرف */
-    var _x = (side==='left') ? -12 : Math.round(vw()-PEEKW+12);
+    var _x = (side==='left') ? -TUCK : Math.round(vw()-PEEKW+TUCK);
     b.style.setProperty('left', _x+'px','important');
     b.style.setProperty('right','auto','important');
   }
@@ -9785,7 +9788,7 @@ function jwCtx(ds){
     var _edgeR=Math.min(vRight(),Math.max(0,ceEdge().r));
     var _m=(vw()>=901)?24:(vw()>=651?24:11);   /* على الشاشة الكبيرة مسافة أكبر عن الشريط الجانبي */
     /* الراس على الطرف: كلها جوه الشاشة، مفيش جزء مقصوص */
-    var _l=(side==='left')?-12:Math.round(vw()-PEEKW+12);
+    var _l=(side==='left')?-TUCK:Math.round(vw()-PEEKW+TUCK);
     b.style.setProperty('right','auto','important');
     b.style.setProperty('bottom','auto','important');
     b.style.setProperty('left',_l+'px','important');
@@ -9794,10 +9797,11 @@ function jwCtx(ds){
   }
   var peekImg=document.createElement('img');
   peekImg.className='zg-peek'; peekImg.alt=''; peekImg.setAttribute('aria-hidden','true'); peekImg.src=PEEKSRC_L;
-  b.appendChild(peekImg);
+  /* حاله الطرف بقت بنفس عنصر الشخصية (canvas الـ3D) — مفيش صورة بديلة */
+  if(0) b.appendChild(peekImg);
   function peekBox(){
     var w=vw();
-    return w<=370?[62,66]:[PEEKW,PEEKH];
+    return w<=370?[75,112]:[PEEKW,PEEKH];
   }
   function setPeek(on){
     var has=b.classList.contains('zg-peeking');
@@ -14591,7 +14595,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b132 · 02/01 09:32</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b134 · 02/01 09:40</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
