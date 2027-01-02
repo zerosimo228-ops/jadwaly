@@ -859,7 +859,7 @@ body.dark .jw-dl-cta svg{color:#3a2fa0!important}
 html.jw-welcome #zaghloolFloat, html.jw-welcome .jw3-top, html.jw-welcome .top-actions {visibility:hidden!important;pointer-events:none!important}
 #jwFlow {isolation:isolate}
 </style>
-<style id="zg-big-mascot">#zaghloolFloat{width:108px!important;height:162px!important;max-width:108px!important;max-height:none!important}
+<style id="zg-big-mascot">/* مقاس زغلول زي النسخة الحية بالظبط: 88x132 على الموبايل، و85% منها (75x112) تحت 371px، و108x162 على الديسكتوب */@media(min-width:651px){#zaghloolFloat{width:108px!important;height:162px!important;max-width:108px!important;max-height:none!important}}@media(max-width:650px){#zaghloolFloat{width:88px!important;height:132px!important;max-width:88px!important;max-height:none!important}}@media(max-width:370px){#zaghloolFloat{width:75px!important;height:112px!important;max-width:75px!important;max-height:none!important}}
 #zaghloolFloat .zaghlool-bubble{bottom:calc(100% + 6px)!important}
 </style>
 
@@ -1541,7 +1541,7 @@ body main .global-search input::placeholder,#globalSearch::placeholder{color:var
 html.jw-welcome #jwUpdateNotice,body:has(.modal-backdrop.show,#jwAchBack.show) #jwUpdateNotice{display:none!important}
 @media(prefers-reduced-motion:reduce){#jwUpdateNotice{transition:opacity .2s ease;transform:none!important}}
 </style>
-<style id="zg-big-mascot2">#zaghloolFloat{width:108px!important;height:162px!important;max-width:108px!important;max-height:none!important}
+<style id="zg-big-mascot2">/* مقاس زغلول زي النسخة الحية بالظبط: 88x132 على الموبايل، و85% منها (75x112) تحت 371px، و108x162 على الديسكتوب */@media(min-width:651px){#zaghloolFloat{width:108px!important;height:162px!important;max-width:108px!important;max-height:none!important}}@media(max-width:650px){#zaghloolFloat{width:88px!important;height:132px!important;max-width:88px!important;max-height:none!important}}@media(max-width:370px){#zaghloolFloat{width:75px!important;height:112px!important;max-width:75px!important;max-height:none!important}}
 #zaghloolFloat .zaghlool-bubble{bottom:calc(100% + 6px)!important}
 </style>
 <style id="zg-z20">#zaghloolFloat{z-index:20!important}</style>
@@ -10116,7 +10116,7 @@ function jwCtx(ds){
   }
   function naturalSize(){
     if(natSize) return natSize;
-    var w=(vw()<=340)?72:((vw()<=650)?88:108);          /* نفس مقاس النسخة الحية */
+    var w=(vw()<=370)?75:((vw()<=650)?88:108);          /* نفس مقاس النسخة الحية: 88×132 على الموبايل، 85% تحت 371px */
     natSize=[w,Math.round(w*1.5)];
     return natSize;
   }
@@ -14416,7 +14416,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b120 · 02/01 09:40</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b121 · 02/01 05:35</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
