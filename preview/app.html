@@ -3269,7 +3269,7 @@ $('addManualPlan').addEventListener('click',()=>{let day=Number($('plannerDay').
 function focusSeconds(){return Number($('timerMinutes').value)*60}function restSeconds(){return Number($('restMinutes').value)*60}
 function updateTimerView(){let m=Math.floor(timerRemaining/60),sec=timerRemaining%60;$('focusClock').textContent=String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');$('timerMode').textContent=timerMode==='focus'?'فترة التركيز':'فترة الراحة'}
 function stopTimer(){clearInterval(timerHandle);timerHandle=null;timerRunning=false}
-function finishTimerPhase(){stopTimer();if(timerMode==='focus'){focusSessions.push({id:safeId(),date:isoDate(new Date()),at:new Date().toISOString(),minutes:Number($('timerMinutes').value)});savePlus();timerMode='rest';timerRemaining=restSeconds();renderFullProgress();alert('انتهت فترة التركيز! خُد وقت الراحة المحدد.')}else{timerMode='focus';timerRemaining=focusSeconds();alert('انتهت الراحة. تقدر تبدأ فترة تركيز جديدة.')}updateTimerView()}
+function finishTimerPhase(){stopTimer();if(timerMode==='focus'){focusSessions.push({id:safeId(),date:isoDate(new Date()),at:new Date().toISOString(),minutes:Number($('timerMinutes').value)});try{window.jwPoints&&window.jwPoints.event('focus',{minutes:Number($('timerMinutes').value)})}catch(e){}savePlus();timerMode='rest';timerRemaining=restSeconds();renderFullProgress();alert('انتهت فترة التركيز! خُد وقت الراحة المحدد.')}else{timerMode='focus';timerRemaining=focusSeconds();alert('انتهت الراحة. تقدر تبدأ فترة تركيز جديدة.')}updateTimerView()}
 function tickTimer(){timerRemaining=Math.max(0,Math.ceil((timerDeadline-Date.now())/1000));updateTimerView();if(timerRemaining<=0)finishTimerPhase()}
 function startTimer(){if(timerRunning)return;timerRunning=true;timerDeadline=Date.now()+timerRemaining*1000;timerHandle=setInterval(tickTimer,250)}
 $('timerStart').onclick=()=>{if(timerRemaining<=0)timerRemaining=timerMode==='focus'?focusSeconds():restSeconds();startTimer()};
@@ -10714,16 +10714,17 @@ function jwCtx(ds){
     return {total:total, base:base, shown:shown, name:LV[shown].n, next:LV[shown+1]||null, need:LV[shown+1]?Math.max(0,LV[shown+1].at-total):0, down:shown<base};
   }
   function addPoints(lvl, ok){
+    /* مفيش نقط محلية: بنبعت الحدث للسيرفر وهو اللي بيحسب */
+    try{ window.jwPoints&&window.jwPoints.event('ladder',{level:String(lvl||''),ok:!!ok}) }catch(e){}
     var x=xp();
-    if(ok){ x.total=(Number(x.total)||0)+(PTS[lvl]||2); x.correct=(Number(x.correct)||0)+1; x.streak[lvl]=0; }
-    else { x.streak[lvl]=(Number(x.streak[lvl])||0)+1; }
-    wr(XP,x);
+    if(!ok){ x.streak[lvl]=(Number(x.streak[lvl])||0)+1; wr(XP,x); }
   }
   function statusHtml(){
     var s=standing(), x=localStorage.getItem(XP)!=null;
     var line='<p class="dq-note">مستواك: <b>'+s.name+'</b> · إجمالي النقاط: '+s.total+
       (s.next?(' — باقي '+s.need+' نقطة لمستوى '+s.next.n):' — أعلى مستوى')+
-      (s.down?' (نزلت درجة بعد غلط متكرر)':'')+'</p>';
+      (s.down?' (نزلت درجة بعد غلط متكرر)':'')+'</p>'+
+      '<p class="dq-note" style="opacity:.75;font-size:11px">'+((window.jwPoints&&window.jwPoints.note())||'')+'</p>';
     return line;
   }
   function $(id){return document.getElementById(id)}
@@ -11994,10 +11995,10 @@ function jwCtx(ds){
   }
   function xp(){ var v=rd(XPKEY,null); if(!v||typeof v!=='object') v={total:0,streak:{}}; if(!v.streak) v.streak={}; return v }
   window.jwQuizAward=function(level, ok){
-    var x=xp(), L=String(level||'');
-    if(ok){ x.total=(Number(x.total)||0)+(PTS[L]||2); x.correct=(Number(x.correct)||0)+1; x.streak[L]=0 }
-    else { x.streak[L]=(Number(x.streak[L])||0)+1 }
-    wr(XPKEY,x);
+    var L=String(level||'');
+    /* مفيش نقط محلية: الحدث للسيرفر والسيرفر هو اللي يحسب */
+    try{ window.jwPoints&&window.jwPoints.event('quiz',{level:L,ok:!!ok}) }catch(e){}
+    if(!ok){ var x=xp(); x.streak[L]=(Number(x.streak[L])||0)+1; wr(XPKEY,x); }
   };
   function markDay(){
     try{
@@ -14411,7 +14412,7 @@ html body #jwStudyMore::after{content:"";position:absolute;left:50%;top:50%;tran
   try{ new MutationObserver(function(){ if(!document.getElementById('jwAskBtn')) add() }).observe(document.body,{childList:true,subtree:false}) }catch(e){}
 })();
 </script>
-<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b110 · 02/01 06:40</span></div>
+<div id="jwPreviewBadge" style="position:fixed;inset-inline-start:8px;top:8px;z-index:2147483001;background:#6c63ff;color:#fff;font:800 11px/1.6 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(20,20,60,.25)">معاينة · <span dir="ltr" style="opacity:.9">b111 · 02/01 07:00</span></div>
 <style id="jw-price-fix">/* السعر: الحرف الأول كان بيتقص لأن التدرّج بيتقص على صندوق الحرف */
 .jp-price b{display:inline-block;padding-inline:5px;margin-inline:-5px;line-height:1.15}</style>
 <style id="jw-newyear-css">
@@ -17890,6 +17891,36 @@ html body #zgSoundBtn.zg-inhead.zg-sound-off{background:#ffe9e9!important;border
   body.jw-zg-lane #zaghloolFloat{width:75px!important;height:112px!important;max-width:75px!important}
 }
 </style>
+<script id="jw-points-server">
+/* النقط: السيرفر هو المصدر الوحيد. مفيش أي حساب محلي، ومفيش زيادة من عند الجهاز. */
+(function(){
+  'use strict';
+  var XP='jadwaly_xp_v1', SRC='jadwaly_xp_src';
+  var BASE='https://yepvyqctkdgwovjsiely.supabase.co/functions/v1/jadwaly-stats/api';
+  function rd(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)); return v==null?d:v }catch(e){ return d } }
+  function wr(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} }
+  function device(){ try{ var d=localStorage.getItem('jadwaly_dev'); if(!d){ d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'d'+Math.random().toString(36).slice(2); localStorage.setItem('jadwaly_dev',d) } return d }catch(e){ return '' } }
+  function post(kind, meta){
+    try{
+      var body={ kind:'points', what:kind, device:device(), at:new Date().toISOString() };
+      for(var k in meta) if(Object.prototype.hasOwnProperty.call(meta,k)) body[k]=meta[k];
+      fetch(BASE+'/event',{method:'POST',keepalive:true,cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(function(){});
+    }catch(e){}
+  }
+  window.jwPoints={
+    /* الأحداث بتتبعت للسيرفر وهو اللي يحسب — الجهاز مابيزوّدش نقط */
+    event:function(what,meta){ post(what,meta||{}) },
+    /* آخر رقم جاي من السيرفر */
+    total:function(){ var x=rd(XP,null)||{}; return Math.max(0,Math.round(Number(x.total)||0)) },
+    /* السيرفر بعت رقم جديد؟ نعتمده زي ما هو */
+    adopt:function(xpObj){ if(!xpObj||typeof xpObj!=='object'||typeof xpObj.total!=='number') return false; wr(XP,xpObj); wr(SRC,{at:Date.now(),server:true}); try{window.dispatchEvent(new Event('jadwaly:points'))}catch(e){} return true },
+    note:function(){
+      var on=(navigator.onLine!==false);
+      return on?'النقط بتتحسب على السيرفر':'آخر رقم معروف — هيتحدّث لما النت يرجع';
+    }
+  };
+})();
+</script>
 </body>
 </html>
 
